@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QALA · женская одежда</title>
+<meta name="description" content="Пальто, тренчи и базовый гардероб. Примерка дома, наличие и размеры в WhatsApp.">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+/* VOICE confident, editorial, a little cold
+   IDEA a fashion lookbook you can order from: every look has its sizes and a button
+   PICTURE tall street-style photos, full bleed, cropped hard
+   COLOUR near-black #111, white #fafafa, one signal red #e0301e for price and action
+   TYPE Archivo, ultra-wide 900 for the name and titles, normal width for text. LAYOUT huge wordmark hero, horizontal lookbook, product grid with size chips */
+:root{--bg:#fafafa;--ink:#111;--mut:#6d6d6d;--a:#e0301e;--line:#e4e4e4;--r:6px}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;caret-color:var(--a)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--a);color:#fff}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.wide{font-stretch:125%;font-weight:900;letter-spacing:-.02em;line-height:.92;text-transform:uppercase}
+h2{font-size:clamp(34px,6vw,76px)}
+.w{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(70px,9vw,130px) 0}
+.ribbon{background:var(--a);color:#fff;font-size:13px;text-align:center;padding:8px 12px;font-weight:600}
+.nav{position:sticky;top:0;z-index:40;background:#fafafaeb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .w{height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav .logo{font-size:24px}
+.nav nav{display:flex;gap:28px;font-size:14px;font-weight:600}
+.bag{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.bag span{min-width:24px;height:24px;border-radius:99px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:var(--r);font-weight:800;font-size:15px;white-space:nowrap;transition:transform .2s,background .3s;letter-spacing:.01em}
+.btn:active{transform:scale(.98)}
+.btn.a{background:var(--a);color:#fff}.btn.a:hover{background:#c22412}
+.btn.k{background:var(--ink);color:#fff}.btn.w2{background:#fff;color:var(--ink)}
+/* hero */
+.hero{position:relative;height:min(calc(100dvh - 96px),900px);min-height:560px;color:#fff;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .bg{position:absolute;inset:0;z-index:-2}
+.hero .bg img{object-position:50% 30%;animation:zoom 2.6s cubic-bezier(.16,1,.3,1) both}
+@keyframes zoom{from{transform:scale(1.12)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0000 35%,#000000b3 100%)}
+.hero .name{font-size:clamp(84px,23vw,360px);margin:0 0 -0.08em -0.04em;white-space:nowrap;overflow:hidden}
+.hero .name span{display:inline-block;animation:up 1.1s cubic-bezier(.16,1,.3,1) both}
+.hero .name span:nth-child(2){animation-delay:.06s}.hero .name span:nth-child(3){animation-delay:.12s}.hero .name span:nth-child(4){animation-delay:.18s}
+@keyframes up{from{transform:translateY(105%)}}
+.hero .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;padding-bottom:26px}
+.hero .bar p{max-width:36ch;font-size:clamp(16px,1.6vw,19px);font-weight:500}
+.hero .bar p b{font-weight:800}
+.fade{animation:fd 1s .5s both}@keyframes fd{from{opacity:0;transform:translateY(16px)}}
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.strip div{padding:22px max(2vw,14px);display:flex;gap:12px;align-items:center;font-size:14.5px;font-weight:600;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}.strip i{font-size:24px;color:var(--a)}
+/* lookbook */
+.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
+.lhead p{color:var(--mut);max-width:38ch}
+.arr{display:flex;gap:8px}.arr button{width:50px;height:50px;border:1.5px solid var(--ink);border-radius:var(--r);display:grid;place-items:center;font-size:20px;transition:.2s}.arr button:hover{background:var(--ink);color:#fff}
+.look{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(4vw,16px) 6px;scrollbar-width:none}
+.look figure{position:relative;flex:0 0 min(74vw,380px);aspect-ratio:2/3;overflow:hidden;scroll-snap-align:start;border-radius:var(--r)}
+.look figure img{transition:transform 1s cubic-bezier(.16,1,.3,1)}.look figure:hover img{transform:scale(1.05)}
+.look figcaption{position:absolute;inset:auto 0 0;padding:18px;color:#fff;background:linear-gradient(0deg,#000a,#0000);font-weight:700}
+.look figcaption small{display:block;font-weight:500;opacity:.85}
+/* products */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{padding:10px 16px;border:1.5px solid var(--line);border-radius:var(--r);font-weight:700;font-size:14px}
+.filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px}
+.pc .im{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:var(--r);background:#eee}
+.pc .im img{transition:transform .9s cubic-bezier(.16,1,.3,1)}.pc:hover .im img{transform:scale(1.05)}
+.pc .new{position:absolute;top:10px;left:10px;background:#fff;color:var(--ink);font-size:12px;font-weight:800;padding:4px 8px;border-radius:4px}
+.pc h3{font-size:15.5px;font-weight:700;margin:12px 0 2px}
+.pc .pr{font-weight:800;color:var(--a);white-space:nowrap}
+.pc .pr s{color:var(--mut);font-weight:500;margin-left:6px}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.sizes button{min-width:44px;height:38px;border:1.5px solid var(--line);border-radius:4px;font-size:13px;font-weight:700}
+.sizes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sizes button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.pc .add{width:100%;padding:12px;border-radius:var(--r);border:1.5px solid var(--ink);font-weight:800;font-size:14px;transition:.2s}
+.pc .add:hover,.pc .add.ok{background:var(--ink);color:#fff}
+.hint{font-size:13px;color:var(--a);height:18px;margin-top:4px}
+/* delivery */
+.dlv{background:var(--ink);color:#fff}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ffffff22;margin-top:40px;border-radius:var(--r);overflow:hidden}
+.dgrid div{background:var(--ink);padding:30px 26px}
+.dgrid i{font-size:32px;color:var(--a)}
+.dgrid b{display:block;font-size:20px;margin:16px 0 6px}
+.dgrid p{color:#ffffffa6;font-size:15px}
+/* size guide */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:left}th{font-size:13px;color:var(--mut);font-weight:700}
+td{font-variant-numeric:tabular-nums}
+.sg{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,70px);align-items:start}
+.sg .ph{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden}
+/* bag drawer */
+.drawer{position:fixed;inset:0;z-index:60;display:none}
+.drawer.on{display:block}
+.drawer .sh{position:absolute;inset:0;background:#0007;animation:fd .3s both}
+.drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;padding:26px;display:flex;flex-direction:column;gap:16px;animation:sl .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes sl{from{transform:translateX(100%)}}
+.li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.li .t{width:64px;height:84px;border-radius:4px;overflow:hidden}
+.li small{color:var(--mut)}.li button{color:var(--mut);font-size:20px}
+.empty{color:var(--mut);text-align:center;padding:40px 0}
+footer{border-top:1px solid var(--line);padding:30px 0 90px;font-size:14px;color:var(--mut)}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}footer a{color:var(--a);font-weight:700}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media (max-width:1000px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:1fr 1fr}.strip div:nth-child(2){border-right:0}.strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}.nav nav{display:none}.sg{grid-template-columns:1fr}.sg .ph{display:none}}
+@media (max-width:600px){.dgrid{grid-template-columns:1fr}.hero .bar .btn{width:100%}.strip div{font-size:13px;padding:16px 12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Демо-сайт · пример работы Nurbol Dev · сделаем такой же для вашего магазина</div>
+<header class="nav"><div class="w">
+  <a class="logo wide" href="#top">QALA</a>
+  <nav><a href="#look">Лукбук</a><a href="#shop">Каталог</a><a href="#size">Размеры</a><a href="#dlv">Доставка</a></nav>
+  <button class="bag" id="bagBtn" aria-label="Корзина"><i class="ph ph-handbag" style="font-size:22px"></i><span id="bagN">0</span></button>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="bg" data-parallax="0.3"><img src="https://images.unsplash.com/photo-1706875765091-4c7e533e1f9c?w=2200&q=75&auto=format&fit=crop" alt="Девушка в длинном чёрном пальто"></div>
+  <div class="w">
+    <div class="bar fade"><p><b>Зима 2026.</b> Пальто, тренчи и база, которую носят годами. Примерка дома, оплата после.</p><a class="btn a" href="#shop">Смотреть каталог <i class="ph-bold ph-arrow-down"></i></a></div>
+    <h1 class="name wide" aria-label="QALA"><span>Q</span><span>A</span><span>L</span><span>A</span></h1>
+  </div>
+</section>
+<div class="strip">
+  <div><i class="ph ph-t-shirt"></i>Примерка дома бесплатно</div>
+  <div><i class="ph ph-truck"></i>Доставка по Таразу за 2 часа</div>
+  <div><i class="ph ph-arrows-clockwise"></i>Обмен 14 дней</div>
+  <div><i class="ph ph-whatsapp-logo"></i>Фото и замеры в WhatsApp</div>
+</div>
+
+<section class="band" id="look" style="padding-bottom:40px">
+  <div class="w lhead rv"><h2 data-split class="wide">Лукбук</h2><div class="arr"><button id="lp" aria-label="Назад"><i class="ph ph-arrow-left"></i></button><button id="ln" aria-label="Вперёд"><i class="ph ph-arrow-right"></i></button></div></div>
+  <div class="look" id="lk" data-hpin>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1775871666334-a5e377de0802?w=900&q=70&auto=format&fit=crop" alt="Красный тренч"><figcaption>Тренч «Алма»<small>Красный, оверсайз</small></figcaption></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1767609127923-14192f306af8?w=900&q=70&auto=format&fit=crop" alt="Блейзер"><figcaption>Блейзер «Сити»<small>Шерсть, прямой крой</small></figcaption></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1645990965728-e4e36b8fd758?w=900&q=70&auto=format&fit=crop" alt="Образ со шляпой"><figcaption>Образ «Шымбулак»<small>Куртка и шляпа</small></figcaption></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1764179690282-62eb5052a5a7?w=900&q=70&auto=format&fit=crop" alt="Леопардовый шарф"><figcaption>Шарф «Барыс»<small>Принт, кашемир</small></figcaption></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1761090617068-f1b3257d27ad?w=900&q=70&auto=format&fit=crop" alt="Вешалки бутика"><figcaption>Новинки недели<small>Пополняем по пятницам</small></figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="shop" style="padding-top:40px">
+  <div class="w">
+    <div class="lhead rv"><h2 data-split class="wide">Каталог</h2><p>Выберите размер и добавьте в корзину. Пришлём живые фото, замеры и наличие в WhatsApp.</p></div>
+    <div class="filters" id="flt"></div>
+    <div class="prods" id="prods"></div>
+    <p style="font-size:13px;color:var(--mut);margin-top:24px">Товары и цены в демо примерные, заменим на ваш ассортимент.</p>
+  </div>
+</section>
+
+<section class="band dlv" id="dlv">
+  <div class="w">
+    <h2 data-split class="wide rv">Как получить заказ</h2>
+    <div class="dgrid" data-stagger>
+      <div class="rv"><i class="ph ph-chat-circle-text"></i><b>1. Пишете в WhatsApp</b><p>Состав корзины приходит нам автоматически. Ответим в течение 15 минут.</p></div>
+      <div class="rv"><i class="ph ph-moped"></i><b>2. Курьер привозит 2-3 размера</b><p>Примеряете дома 20 минут. Курьер ждёт.</p></div>
+      <div class="rv"><i class="ph ph-credit-card"></i><b>3. Оплачиваете то, что подошло</b><p>Kaspi, карта или наличные. Остальное курьер забирает.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="size">
+  <div class="w sg">
+    <div class="ph" data-clip><img loading="lazy" src="https://images.unsplash.com/photo-1767968037382-8eb9c564339f?w=900&q=70&auto=format&fit=crop" alt="Вешалка с одеждой"></div>
+    <div class="rv">
+      <h2 data-split class="wide" style="margin-bottom:24px">Размеры</h2>
+      <div style="overflow-x:auto"><table><thead><tr><th>Размер</th><th>RU</th><th>Грудь, см</th><th>Талия, см</th><th>Бёдра, см</th></tr></thead>
+      <tbody><tr><td><b>XS</b></td><td>40-42</td><td>80-84</td><td>62-66</td><td>88-92</td></tr><tr><td><b>S</b></td><td>42-44</td><td>84-88</td><td>66-70</td><td>92-96</td></tr><tr><td><b>M</b></td><td>44-46</td><td>88-92</td><td>70-74</td><td>96-100</td></tr><tr><td><b>L</b></td><td>46-48</td><td>92-98</td><td>74-80</td><td>100-106</td></tr></tbody></table></div>
+      <p style="color:var(--mut);margin-top:18px">Сомневаетесь? Пришлите рост и обычный размер в WhatsApp, стилист подскажет.</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="w"><span>© QALA · демо-сайт · Тараз, ТРЦ «Колос», 2 этаж</span><span>Сайт сделан в <a href="https://wa.me/77066979772">Nurbol Dev</a></span></div></footer>
+
+<div class="drawer" id="dr"><div class="sh" id="drX"></div><div class="pn">
+  <div style="display:flex;justify-content:space-between;align-items:center"><b class="wide" style="font-size:24px">Корзина</b><button id="drC" aria-label="Закрыть" style="font-size:26px"><i class="ph ph-x"></i></button></div>
+  <div id="items" style="flex:1;overflow-y:auto;display:grid;gap:14px;align-content:start"></div>
+  <div style="display:flex;justify-content:space-between;font-weight:800;font-size:18px"><span>Итого</span><span id="tot">0 ₸</span></div>
+  <button class="btn a" id="send"><i class="ph-fill ph-whatsapp-logo"></i>Узнать наличие в WhatsApp</button>
+</div></div>
+
+<script>
+{
+const WA='77066979772';const IMG=id=>`https://images.unsplash.com/photo-${id}?w=700&q=70&auto=format&fit=crop`;
+const P=[
+ {n:'Пальто «Тараз» шерсть',c:'Верхняя одежда',p:64900,o:79900,i:'1706875765091-4c7e533e1f9c',s:['XS','S','M','L'],x:['XS'],nw:1},
+ {n:'Тренч «Алма»',c:'Верхняя одежда',p:42900,i:'1775871666334-a5e377de0802',s:['S','M','L'],nw:1},
+ {n:'Блейзер «Сити»',c:'Костюмы',p:36900,i:'1767609127923-14192f306af8',s:['XS','S','M','L'],x:['L']},
+ {n:'Куртка «Шымбулак»',c:'Верхняя одежда',p:48900,o:54900,i:'1645990965728-e4e36b8fd758',s:['S','M','L']},
+ {n:'Кашемировый шарф',c:'Аксессуары',p:14900,i:'1764179690282-62eb5052a5a7',s:['One size']},
+ {n:'Платье «Дала» принт',c:'Платья',p:29900,i:'1788347101906-dd565b719431',s:['XS','S','M'],nw:1},
+ {n:'Базовый жакет',c:'Костюмы',p:31900,i:'1767968037382-8eb9c564339f',s:['S','M','L'],x:['S']},
+ {n:'Капсула «Неделя»',c:'Платья',p:89900,o:104900,i:'1761090617068-f1b3257d27ad',s:['S','M','L']}];
+const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+const bag=[];const pick={};const prods=document.getElementById('prods'),flt=document.getElementById('flt');
+const cats=['Все',...new Set(P.map(x=>x.c))];
+flt.innerHTML=cats.map(c=>`<button data-c="${c}">${c}</button>`).join('');
+function show(c){flt.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+ prods.innerHTML=P.map((x,k)=>[x,k]).filter(([x])=>c==='Все'||x.c===c).map(([x,k])=>`<article class="pc" data-k="${k}"><div class="im"><img loading="lazy" src="${IMG(x.i)}" alt="${x.n}">${x.nw?'<span class="new">Новинка</span>':''}</div><h3>${x.n}</h3><span class="pr">${fmt(x.p)}${x.o?`<s>${fmt(x.o)}</s>`:''}</span><div class="sizes">${x.s.map(s=>`<button data-s="${s}"${(x.x||[]).includes(s)?' disabled title="Нет в наличии"':''}>${s}</button>`).join('')}</div><button class="add">В корзину</button><div class="hint"></div></article>`).join('')}
+flt.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.c)};
+prods.onclick=e=>{const card=e.target.closest('.pc');if(!card)return;const k=+card.dataset.k;const sb=e.target.closest('[data-s]');
+ if(sb&&!sb.disabled){card.querySelectorAll('[data-s]').forEach(b=>b.classList.remove('on'));sb.classList.add('on');pick[k]=sb.dataset.s;card.querySelector('.hint').textContent='';return}
+ if(e.target.closest('.add')){const s=pick[k]||(P[k].s.length===1?P[k].s[0]:null);if(!s){card.querySelector('.hint').textContent='Выберите размер';return}
+  bag.push({k,s});upd();const b=card.querySelector('.add');b.classList.add('ok');b.textContent='Добавлено ✓';setTimeout(()=>{b.classList.remove('ok');b.textContent='В корзину'},1400)}};
+const dr=document.getElementById('dr');
+function upd(){document.getElementById('bagN').textContent=bag.length;const it=document.getElementById('items');
+ it.innerHTML=bag.length?bag.map((b,j)=>{const x=P[b.k];return `<div class="li"><div class="t"><img src="${IMG(x.i)}" alt=""></div><div><b style="font-size:14.5px">${x.n}</b><br><small>Размер ${b.s} · ${fmt(x.p)}</small></div><button data-j="${j}" aria-label="Убрать"><i class="ph ph-trash"></i></button></div>`}).join(''):'<p class="empty">Корзина пуста. Выберите вещь и размер в каталоге.</p>';
+ document.getElementById('tot').textContent=fmt(bag.reduce((a,b)=>a+P[b.k].p,0))}
+document.getElementById('items').onclick=e=>{const b=e.target.closest('[data-j]');if(b){bag.splice(+b.dataset.j,1);upd()}};
+document.getElementById('bagBtn').onclick=()=>{upd();dr.classList.add('on')};
+document.getElementById('drX').onclick=document.getElementById('drC').onclick=()=>dr.classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dr.classList.remove('on')});
+document.getElementById('send').onclick=()=>{if(!bag.length)return;const t='Здравствуйте! Есть в наличии?\n'+bag.map(b=>`• ${P[b.k].n}, размер ${b.s}`).join('\n')+`\nИтого: ${fmt(bag.reduce((a,b)=>a+P[b.k].p,0))}\nХочу примерку дома.`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank')};
+const lk=document.getElementById('lk');const st=()=>lk.querySelector('figure').offsetWidth+12;
+document.getElementById('ln').onclick=()=>lk.scrollBy({left:st(),behavior:'smooth'});document.getElementById('lp').onclick=()=>lk.scrollBy({left:-st(),behavior:'smooth'});
+show('Все');upd();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+<script>/* Nurbol Dev motion engine: Lenis smooth scroll + GSAP ScrollTrigger.
+   Hooks (all optional): [data-parallax="0.2"], [data-split] headings, [data-clip] images,
+   [data-count] numbers, .btn magnetic, [data-hpin] horizontal pinned gallery, [data-stagger] lists.
+   Falls back to the page's own .rv reveal when the libraries fail or reduced motion is on. */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(src) {
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+    });
+  }
+  if (reduce) return;
+  Promise.all([
+    load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'),
+    load('https://unpkg.com/lenis@1.1.13/dist/lenis.min.js')
+  ]).then(function () {
+    return load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js');
+  }).then(run).catch(function () {});
+
+  function run() {
+    var g = window.gsap, ST = window.ScrollTrigger; g.registerPlugin(ST);
+    document.documentElement.classList.add('eng');
+    var css = document.createElement('style'); css.textContent = 'html.eng .rv{opacity:1;transform:none;transition:none}.sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}.si2{display:inline-block;will-change:transform}'; document.head.appendChild(css);
+    // smooth scroll, synced with ScrollTrigger
+    if (window.Lenis) {
+      var lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+      lenis.on('scroll', ST.update);
+      g.ticker.add(function (t) { lenis.raf(t * 1000); });
+      g.ticker.lagSmoothing(0);
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var id = a.getAttribute('href'); if (id.length < 2) return;
+          var t = document.querySelector(id); if (!t) return;
+          e.preventDefault(); lenis.scrollTo(t, { offset: -72, duration: 1.2 });
+        });
+      });
+    }
+    var ease = 'expo.out';
+    // headings: split into words, rise from a mask
+    document.querySelectorAll('[data-split]').forEach(function (h) {
+      var html = h.innerHTML;
+      var parts = html.split(/(<[^>]+>|\s+)/).filter(Boolean);
+      var depth = 0;
+      h.innerHTML = parts.map(function (p) {
+        if (/^<\//.test(p)) { depth--; return p; }
+        if (/^</.test(p)) { if (!/\/>$/.test(p) && !/^<br/i.test(p)) depth++; return p; }
+        if (/^\s+$/.test(p)) return ' ';
+        return '<span class="sw"><span class="si2">' + p + '</span></span>';
+      }).join('');
+      var words = h.querySelectorAll('.si2');
+      var inHero = !!h.closest('[data-hero]');
+      g.from(words, {
+        yPercent: 110, rotate: 4, duration: 1.1, ease: ease, stagger: 0.05, delay: inHero ? 0.25 : 0,
+        scrollTrigger: inHero ? null : { trigger: h, start: 'top 85%' }
+      });
+    });
+    // images: clip-path wipe + settle scale
+    document.querySelectorAll('[data-clip]').forEach(function (el) {
+      var img = el.querySelector('img');
+      var tl = g.timeline({ scrollTrigger: { trigger: el, start: 'top 85%' } });
+      tl.fromTo(el, { clipPath: 'inset(18% 10% 18% 10% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.4, ease: ease, clearProps: 'clipPath' });
+      if (img) tl.fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.6, ease: ease }, 0);
+    });
+    // parallax
+    document.querySelectorAll('[data-parallax]').forEach(function (el) {
+      var k = parseFloat(el.getAttribute('data-parallax')) || 0.2;
+      g.to(el, { yPercent: k * 100, ease: 'none', scrollTrigger: { trigger: el.closest('section,header') || el, start: 'top top', end: 'bottom top', scrub: true } });
+    });
+    // staggered children
+    document.querySelectorAll('[data-stagger]').forEach(function (box) {
+      g.from(box.children, { y: 40, opacity: 0, duration: 1, ease: ease, stagger: 0.08, scrollTrigger: { trigger: box, start: 'top 85%' } });
+    });
+    // counters
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var end = parseFloat(el.getAttribute('data-count')), dec = (el.getAttribute('data-count').split('.')[1] || '').length;
+      var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
+      var o = { v: 0 };
+      g.to(o, { v: end, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' },
+        onUpdate: function () { el.textContent = pre + o.v.toFixed(dec).replace('.', ',') + suf; } });
+    });
+    // horizontal pinned gallery (desktop only)
+    ST.matchMedia({
+      '(min-width: 901px)': function () {
+        document.querySelectorAll('[data-hpin]').forEach(function (track) {
+          var sec = track.closest('section');
+          var dist = function () { return Math.max(0, track.scrollWidth - track.clientWidth); };
+          track.style.overflow = 'visible';
+          g.to(track, { x: function () { return -dist(); }, ease: 'none',
+            scrollTrigger: { trigger: sec, start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true } });
+        });
+      }
+    });
+    // magnetic buttons (fine pointers only)
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.btn').forEach(function (b) {
+        var xTo = g.quickTo(b, 'x', { duration: 0.5, ease: 'elastic.out(1,0.4)' }),
+            yTo = g.quickTo(b, 'y', { duration: 0.5, ease: 'elastic.out(1,0.4)' });
+        b.addEventListener('mousemove', function (e) {
+          var r = b.getBoundingClientRect();
+          xTo((e.clientX - r.left - r.width / 2) * 0.25); yTo((e.clientY - r.top - r.height / 2) * 0.35);
+        });
+        b.addEventListener('mouseleave', function () { xTo(0); yTo(0); });
+      });
+    }
+    // scroll progress line
+    var bar = document.createElement('div');
+    bar.style.cssText = 'position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:99;background:var(--a,var(--s,#e0301e))';
+    document.body.appendChild(bar);
+    g.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+    ST.refresh();
+  }
+})();
+</script>
+</body>
+</html>
