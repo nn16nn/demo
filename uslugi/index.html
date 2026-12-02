@@ -2,132 +2,215 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nurbol Dev · сайты и боты для бизнеса</title>
-<meta name="description" content="Лендинги, сайты, QR-меню и боты для бизнеса в Казахстане. Выберите услугу и отправьте заявку в WhatsApp или Telegram.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nurbol Dev · сайты, QR-меню и боты для бизнеса</title>
+<meta name="description" content="Сайты, QR-меню и боты для бизнеса в Казахстане. Бесплатное демо за 1 день. Выберите услугу и отправьте заявку в WhatsApp или Telegram.">
 <meta name="theme-color" content="#0e1116">
+<link rel="icon" href="brand/nd-fav.png">
+<meta property="og:title" content="Nurbol Dev · сайты для бизнеса"><meta property="og:image" content="brand/nd-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 <style>
-/* VOICE direct, friendly, no jargon
-   IDEA an order form: the price list itself is the form, tick what you need and send it
-   PICTURE service cards with live example links
-   COLOUR night #0e1116, lime #c8f560 on actions, white text
-   TYPE Unbounded for titles, Onest for text. LAYOUT hero, service grid with checkboxes, brief, sticky send bar */
-:root{--bg:#0e1116;--card:#161a21;--line:#262b35;--ink:#f3f5f7;--mut:#9aa3af;--a:#c8f560;--r:20px}
+/* VOICE confident studio, plain words, no jargon
+   IDEA the brand mark: three bars, one leaning; the page leans forward like it, toward the client's order
+   PICTURE real work: live demo sites as cards, then a price list that is itself the order form
+   COLOUR night #0e1116, lime #c8f560 (brand) for action, white text
+   TYPE Unbounded display, Onest text. LAYOUT hero, works rail, services as form, process, FAQ, sticky send bar */
+:root{--bg:#0e1116;--bg2:#12161d;--card:#161b23;--line:#252b36;--ink:#f3f5f7;--mut:#98a2b0;--a:#c8f560;--r:22px}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:84px;caret-color:var(--a);scrollbar-color:#2f3642 transparent}
 body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Onest,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
 ::selection{background:var(--a);color:#111}
-a{color:inherit}button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:8px}
-h1,h2,h3{font-family:Unbounded,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
-.w{max-width:1100px;margin:0 auto;padding:0 max(5vw,18px)}
-header{padding:28px 0 10px}
-.logo{display:flex;align-items:center;gap:10px;font-family:Unbounded;font-weight:700;font-size:18px}
-.logo span{width:34px;height:34px;border-radius:10px;background:var(--a);color:#111;display:grid;place-items:center;font-size:18px}
-.hero{padding:clamp(36px,7vw,80px) 0 30px}
-.hero h1{font-size:clamp(32px,6vw,64px);max-width:16ch}
+h1,h2,h3{font-family:Unbounded,sans-serif;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(30px,5vw,58px);font-weight:700}
+.w{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(70px,10vw,130px) 0}
+.sub{color:var(--mut);max-width:52ch;margin-top:14px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 26px;border-radius:16px;font-weight:700;font-size:16px;white-space:nowrap;transition:background .3s,transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.a{background:var(--a);color:#0e1116}.btn.a:hover{background:#d6ff74}
+.btn.o{border:1.5px solid #ffffff2e}.btn.o:hover{background:#ffffff0d}
+.nav{position:fixed;inset:12px 12px auto;z-index:40;max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;padding:0 8px 0 10px;border-radius:18px;background:#12161dcc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:10px;font-family:Unbounded;font-weight:700;font-size:16px}
+.brand img{width:40px;height:40px;border-radius:11px;display:block}
+.nav nav{display:flex;gap:26px;font-size:14.5px;color:#c9d0d9}.nav nav a:hover{color:#fff}
+.nav .btn{height:46px;padding:0 18px;font-size:14.5px;border-radius:12px}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate;padding:110px 0 60px}
+.glow{position:absolute;z-index:-1;width:70vmax;height:70vmax;left:55%;top:-20%;border-radius:50%;background:radial-gradient(circle,#c8f56033 0%,#c8f56010 35%,transparent 65%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-12%,10%) scale(1.1)}}
+.gridbg{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 60% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 60% 30%,#000 10%,transparent 70%)}
+.bars{position:absolute;right:max(5vw,18px);top:50%;transform:translateY(-50%);width:min(34vw,420px);aspect-ratio:1;z-index:-1}
+.bars i{position:absolute;top:14%;bottom:14%;width:20%;border-radius:18px;background:linear-gradient(180deg,#1d232d,#141920);border:1px solid #ffffff10}
+.bars i:nth-child(1){left:10%}
+.bars i:nth-child(2){left:40%;background:var(--a);transform:skewX(-8.5deg);transform-origin:bottom;box-shadow:0 30px 80px -20px #c8f56066;animation:lean 1.4s .4s cubic-bezier(.16,1,.3,1) both}
+.bars i:nth-child(3){left:70%}
+@keyframes lean{from{transform:skewX(0) scaleY(.2);opacity:0}}
+.hero h1{font-size:clamp(38px,6.6vw,88px);font-weight:800;max-width:13ch}
 .hero h1 em{font-style:normal;color:var(--a)}
-.hero p{color:var(--mut);font-size:clamp(17px,1.8vw,19px);max-width:52ch;margin:18px 0 0}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.facts span{display:flex;gap:8px;align-items:center;padding:9px 14px;border:1px solid var(--line);border-radius:99px;font-size:14.5px;color:#d7dce2}
-.facts i{color:var(--a);font-size:18px}
-h2{font-size:clamp(24px,3.6vw,36px);margin:46px 0 8px}
-.sub{color:var(--mut);margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.svc{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer;transition:border-color .25s,transform .25s,background .25s;text-align:left}
-.svc:hover{border-color:#3a4150;transform:translateY(-2px)}
-.svc.on{border-color:var(--a);background:#1b2116}
+.hero .lead{font-size:clamp(17px,1.7vw,20px);color:#c7cfd9;max-width:44ch;margin:22px 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:clamp(40px,7vh,70px);max-width:640px;border-radius:18px;overflow:hidden;background:var(--line)}
+.stats div{background:var(--bg2);padding:18px}
+.stats b{display:block;font-family:Unbounded;font-size:clamp(22px,3vw,32px);color:var(--a)}
+.stats span{font-size:13.5px;color:var(--mut)}
+.whead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,18px) 10px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.work{flex:0 0 min(78vw,400px);scroll-snap-align:start;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .3s}
+.work:hover{transform:translateY(-6px);border-color:#3a4252}
+.work .ph{aspect-ratio:4/3;overflow:hidden;position:relative}
+.work .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.work:hover .ph img{transform:scale(1.06)}
+.work .ph span{position:absolute;left:14px;top:14px;background:#0e1116d9;backdrop-filter:blur(8px);color:#fff;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:99px}
+.work .tx{padding:18px 20px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.work b{font-family:Unbounded;font-size:17px;display:block}
+.work small{color:var(--mut);font-size:14px}
+.work .go2{flex:none;width:46px;height:46px;border-radius:50%;background:var(--a);color:#0e1116;display:grid;place-items:center;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:36px}
+.svc{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer;transition:border-color .25s,transform .35s cubic-bezier(.16,1,.3,1),background .25s;text-align:left}
+.svc:hover{border-color:#3a4150;transform:translateY(-3px)}
+.svc.on{border-color:var(--a);background:linear-gradient(180deg,#1b2214,#161b23)}
+.svc.pop::before{content:"Популярно";position:absolute;top:-11px;left:22px;background:var(--a);color:#111;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
 .svc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.svc .ic{width:46px;height:46px;border-radius:14px;background:#c8f5601a;color:var(--a);display:grid;place-items:center;font-size:24px}
-.svc .ck{width:28px;height:28px;border-radius:8px;border:1.5px solid #3a4150;display:grid;place-items:center;color:transparent;flex:none;transition:.2s}
+.svc .ic{width:48px;height:48px;border-radius:14px;background:#c8f5601a;color:var(--a);display:grid;place-items:center;font-size:24px}
+.svc .ck{width:30px;height:30px;border-radius:9px;border:1.5px solid #3a4150;display:grid;place-items:center;color:transparent;flex:none;transition:.2s}
 .svc.on .ck{background:var(--a);border-color:var(--a);color:#111}
-.svc h3{font-size:18px}
+.svc h3{font-size:19px}
 .svc p{color:var(--mut);font-size:15px}
-.svc ul{list-style:none;display:grid;gap:4px;font-size:14.5px;color:#cfd5dc}
+.svc ul{list-style:none;display:grid;gap:5px;font-size:14.5px;color:#cfd5dc}
 .svc li{display:flex;gap:8px}.svc li i{color:var(--a);margin-top:3px}
-.svc .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
-.price{font-weight:700;font-size:17px;white-space:nowrap}
-.price small{color:var(--mut);font-weight:500;font-size:13px}
-.ex{font-size:14px;color:var(--a);text-decoration:none;white-space:nowrap}
-.ex:hover{text-decoration:underline}
-.brief{display:grid;gap:18px;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.svc .row{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.price{font-family:Unbounded;font-weight:700;font-size:20px;white-space:nowrap}
+.term{color:var(--mut);font-size:13px}
+.ex{font-size:14px;color:var(--a);white-space:nowrap}.ex:hover{text-decoration:underline}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.steps div{padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
+.steps i{font-size:28px;color:var(--a)}
+.steps b{display:block;font-family:Unbounded;font-size:16px;margin:14px 0 6px}
+.steps p{color:var(--mut);font-size:14.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.brief{display:grid;gap:18px;padding:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .brief label{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:42px;padding:9px 15px;border-radius:12px;border:1.5px solid var(--line);font-size:14.5px;font-weight:600;transition:.2s}
 .chip.on{background:var(--a);border-color:var(--a);color:#111}
 .inp{width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 14px;font:inherit;font-size:16px}
-.inp:focus{outline:none;border-color:var(--a)}
-textarea.inp{min-height:92px;resize:vertical}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.steps div{padding:20px;border:1px solid var(--line);border-radius:var(--r)}
-.steps b{display:block;font-family:Unbounded;font-size:15px;margin:10px 0 6px}
-.steps p{color:var(--mut);font-size:14.5px}.steps i{font-size:26px;color:var(--a)}
-.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;max-width:1076px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-radius:18px;background:#1b2028f2;backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 20px 50px -20px #000}
+.inp::placeholder{color:#7d8794}.inp:focus{outline:none;border-color:var(--a)}
+textarea.inp{min-height:96px;resize:vertical}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{color:var(--a);transition:transform .3s;flex:none;margin-top:3px}.faq details[open] summary i{transform:rotate(45deg)}
+.faq p{color:var(--mut);margin-top:10px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+footer .brand{color:var(--ink);font-size:14px}footer .brand img{width:30px;height:30px;border-radius:8px}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;max-width:1156px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-radius:18px;background:#1b2028f2;backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 20px 50px -20px #000}
 .bar .t{flex:1;font-size:14.5px;color:#d7dce2}.bar .t b{color:var(--ink)}
-.go{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:12px;font-weight:700;white-space:nowrap;transition:transform .2s}
+.go{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 18px;border-radius:13px;font-weight:700;white-space:nowrap;transition:transform .2s}
 .go:active{transform:scale(.97)}
 .go.wa{background:#25d366;color:#05310f}.go.tg{background:#2aabee;color:#04263a}
-.err{color:#ffb4a8;font-size:14px;display:none;margin-top:6px}
-footer{color:var(--mut);font-size:14px;padding:40px 0 10px;text-align:center}
-@media (max-width:760px){.steps{grid-template-columns:1fr 1fr}.bar .t{display:none}.bar{justify-content:stretch}.go{flex:1;justify-content:center}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:900px){.nav nav{display:none}.bars{opacity:.25;width:70vw;right:-10vw}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.stats div{padding:14px 12px}.stats span{font-size:12px}.bar .t{display:none}.go{flex:1;justify-content:center}.hero .btn{flex:1}.nav .brand span{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="w">
-  <header><div class="logo"><svg width="44" height="44" viewBox="0 0 640 640" aria-hidden="true"><rect width="640" height="640" rx="150" fill="#c8f560"/><g fill="#0e1116"><rect x="180" y="180" width="65" height="280" rx="14"/><polygon points="271,186 324,186 369,454 311,454" stroke="#0e1116" stroke-width="12" stroke-linejoin="round"/><rect x="395" y="180" width="65" height="280" rx="14"/></g></svg>Nurbol Dev</div></header>
-  <section class="hero">
-    <h1>Сайты и боты, которые <em>приводят клиентов</em></h1>
-    <p>Отметьте, что нужно вашему бизнесу, и отправьте заявку в WhatsApp или Telegram. Отвечу в течение 15 минут, покажу бесплатное демо до оплаты.</p>
-    <div class="facts"><span><i class="ph ph-lightning"></i>Сайт от 3 дней</span><span><i class="ph ph-eye"></i>Демо до оплаты</span><span><i class="ph ph-device-mobile"></i>Удобно с телефона</span><span><i class="ph ph-map-pin"></i>Весь Казахстан</span></div>
-  </section>
+<header class="nav">
+  <a class="brand" href="#top"><img src="brand/nd-logo.png" alt="Nurbol Dev" width="40" height="40"><span>Nurbol Dev</span></a>
+  <nav><a href="#works">Работы</a><a href="#services">Услуги и цены</a><a href="#how">Как работаем</a><a href="#faq">Вопросы</a></nav>
+  <a class="btn a" href="#services">Выбрать услугу</a>
+</header>
 
-  <h2>1. Что нужно?</h2>
-  <p class="sub">Можно выбрать несколько. Предоплата 50%, остальное при сдаче. Демо-сайт бесплатно.</p>
-  <div class="grid" id="grid"></div>
-
-  <h2>2. Пару слов о бизнесе</h2>
-  <p class="sub">Необязательно, но так я сразу подготовлю демо под вас.</p>
-  <div class="brief">
-    <div><label>Сфера</label><div class="chips" id="biz"></div></div>
-    <div><label>Когда нужно</label><div class="chips" id="when"></div></div>
-    <div><label for="nm">Имя и название бизнеса</label><input class="inp" id="nm" placeholder="Например, Асель, кофейня «Тары»"></div>
-    <div><label for="tx">Что важно (ссылка на Instagram, пример сайта, пожелания)</label><textarea class="inp" id="tx" placeholder="Например: нужен сайт с меню и заказом через WhatsApp, как у ..."></textarea></div>
+<section class="hero" id="top" data-hero>
+  <div class="gridbg"></div><div class="glow"></div>
+  <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="w" style="width:100%">
+    <h1 data-split>Сайты, которые <em>приводят клиентов</em></h1>
+    <p class="lead">Сайты, QR-меню и боты для бизнеса в Казахстане. Покажу бесплатное демо под ваш бизнес за 1 день, платите, только если понравится.</p>
+    <div class="ctas"><a class="btn a" href="#services">Выбрать услугу <i class="ph-bold ph-arrow-down"></i></a><a class="btn o" href="#works">Смотреть работы</a></div>
+    <div class="stats"><div><b><span data-count="3">3</span> дня</b><span>сайт под ключ от</span></div><div><b><span data-count="1">1</span> день</b><span>бесплатное демо</span></div><div><b><span data-count="50">50</span>%</b><span>предоплата, остальное после</span></div></div>
   </div>
+</section>
 
-  <h2>Как работаем</h2>
-  <div class="steps" style="margin-top:18px">
-    <div><i class="ph ph-chat-circle-text"></i><b>Заявка</b><p>Вы отправляете то, что выбрали на этой странице.</p></div>
-    <div><i class="ph ph-magic-wand"></i><b>Демо за 1 день</b><p>Показываю рабочий вариант под ваш бизнес бесплатно.</p></div>
-    <div><i class="ph ph-pencil-simple-line"></i><b>Правки</b><p>Меняем тексты, фото и цвета, пока не понравится.</p></div>
-    <div><i class="ph ph-rocket-launch"></i><b>Запуск</b><p>Предоплата 50%, остальное при сдаче. Сайт работает на вашем домене.</p></div>
+<section class="band" id="works" style="padding-top:20px">
+  <div class="w whead"><div><h2 data-split>Работы</h2><p class="sub">Живые примеры. Откройте с телефона, так их видят клиенты.</p></div></div>
+  <div class="rail" data-hpin>
+    <a class="work" href="https://nn16nn.github.io/demo/tary-pro/" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1773832767033-eda3d0e62a88?w=900&q=70&auto=format&fit=crop" alt=""><span>QR-меню · реальный клиент</span></div><div class="tx"><div><b>TARY, этно-кофейня</b><small>QR-меню в фирменном стиле</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
+    <a class="work" href="https://nn16nn.github.io/demo/kafe/" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1753538430375-029511de8f7b?w=900&q=70&auto=format&fit=crop" alt=""><span>Сайт СТАРТ</span></div><div class="tx"><div><b>Кафе «Дастархан»</b><small>Меню, корзина, бронь стола</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
+    <a class="work" href="https://nn16nn.github.io/demo/salon/" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=900&q=70&auto=format&fit=crop" alt=""><span>Сайт БИЗНЕС</span></div><div class="tx"><div><b>Салон «ARU studio»</b><small>Прайс, мастера, онлайн-запись</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
+    <a class="work" href="https://nn16nn.github.io/demo/butik/" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1706875765091-4c7e533e1f9c?w=900&q=70&auto=format&fit=crop" alt=""><span>Сайт ПРЕМИУМ</span></div><div class="tx"><div><b>Бутик «QALA»</b><small>Лукбук, каталог, размеры</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
+    <a class="work" href="https://nn16nn.github.io/demo/menu/" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1722571994091-8547420bbc4c?w=900&q=70&auto=format&fit=crop" alt=""><span>QR-меню</span></div><div class="tx"><div><b>QR-меню с заказом</b><small>Вызов официанта, номер стола</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
   </div>
-  <footer>Nurbol Dev · Instagram @nurbol.dev · WhatsApp +7 706 697 97 72 · Telegram @nurboldev_kz</footer>
-</div>
+</section>
+
+<section class="band" id="services" style="background:var(--bg2)">
+  <div class="w">
+    <h2 data-split>Услуги и цены</h2>
+    <p class="sub">Отметьте, что нужно, можно несколько. Внизу кнопка: заявка уйдёт мне в WhatsApp или Telegram.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="w">
+    <h2 data-split>Как работаем</h2>
+    <div class="steps" data-stagger>
+      <div><i class="ph ph-chat-circle-text"></i><b>Заявка</b><p>Вы отмечаете услуги на этой странице и отправляете.</p></div>
+      <div><i class="ph ph-magic-wand"></i><b>Демо за 1 день</b><p>Показываю рабочий вариант под ваш бизнес бесплатно.</p></div>
+      <div><i class="ph ph-pencil-simple-line"></i><b>Правки</b><p>Меняем тексты, фото и цвета, пока не понравится.</p></div>
+      <div><i class="ph ph-rocket-launch"></i><b>Запуск</b><p>Предоплата 50%, остальное при сдаче. Сайт на вашем домене.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="w two">
+    <div>
+      <h2 data-split>Пару слов о бизнесе</h2>
+      <p class="sub">Необязательно, но так я сразу подготовлю демо под вас.</p>
+      <div class="brief" style="margin-top:26px">
+        <div><label>Сфера</label><div class="chips" id="biz"></div></div>
+        <div><label>Когда нужно</label><div class="chips" id="when"></div></div>
+        <div><label for="nm">Имя и название бизнеса</label><input class="inp" id="nm" placeholder="Например, Асель, кофейня «Тары»"></div>
+        <div><label for="tx">Что важно</label><textarea class="inp" id="tx" placeholder="Ссылка на Instagram, пример сайта, пожелания"></textarea></div>
+      </div>
+    </div>
+    <div class="faq" id="faq">
+      <h2 data-split style="margin-bottom:12px">Вопросы</h2>
+      <details><summary>Сколько времени занимает? <i class="ph ph-plus"></i></summary><p>Демо за 1 день. Сайт СТАРТ 3-5 дней, БИЗНЕС 7-10 дней, ПРЕМИУМ 2-3 недели. QR-меню 1-2 дня.</p></details>
+      <details><summary>Что нужно от меня? <i class="ph ph-plus"></i></summary><p>Название, контакты, услуги или меню с ценами и фото. Если фото нет, подберу красивые по вашей теме.</p></details>
+      <details><summary>Как оплачивать? <i class="ph ph-plus"></i></summary><p>50% перед стартом, остальное после сдачи. Kaspi или перевод. Демо бесплатно и ни к чему не обязывает.</p></details>
+      <details><summary>Кто будет менять цены и фото? <i class="ph ph-plus"></i></summary><p>Я, по обслуживанию за 10 000 ₸ в месяц: правки в течение дня, хостинг и контроль работы.</p></details>
+      <details><summary>Работаете не только в Таразе? <i class="ph ph-plus"></i></summary><p>Да, по всему Казахстану, всё делаем онлайн через WhatsApp.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer><div class="w"><span class="brand"><img src="brand/nd-logo.png" alt="" width="30" height="30">Nurbol Dev</span><span>Instagram @nurbol.dev · WhatsApp +7 706 697 97 72 · Telegram @nurboldev_kz</span></div></footer>
 
 <div class="bar">
-  <span class="t" id="sel">Выберите услугу выше</span>
+  <span class="t" id="sel">Отметьте услугу выше</span>
   <button class="go wa" id="wa"><i class="ph-fill ph-whatsapp-logo"></i>WhatsApp</button>
   <button class="go tg" id="tg"><i class="ph-fill ph-telegram-logo"></i>Telegram</button>
 </div>
 
 <script>
 {
-const WA='77066979772',TG='nurboldev_kz';
-const SITE='https://nn16nn.github.io/demo/';
+const WA='77066979772',TG='nurboldev_kz',SITE='https://nn16nn.github.io/demo/';
 const S=[
- ['start','ph-rocket','Сайт СТАРТ','Лендинг: одна продающая страница с онлайн-записью и заявками в WhatsApp. Срок 3-5 дней.',['Структура, которая продаёт','Онлайн-запись и кнопка WhatsApp','Адаптив под телефон'],'70 000 ₸','kafe/'],
- ['biz','ph-storefront','Сайт БИЗНЕС','До 5 страниц: услуги, каталог, цены, отзывы, карта и анимация. Срок 7-10 дней.',['Каталог товаров или услуг','Анимация и галерея','Отзывы, карта, онлайн-запись'],'150 000 ₸','salon/'],
- ['premium','ph-crown','Сайт ПРЕМИУМ','3D, кино-анимация и 2 языка (RU/KZ). Сайт уровня крупных брендов. Срок 2-3 недели.',['3D и киноанимация','Два языка RU/KZ','Уникальный дизайн'],'350 000 ₸','butik/'],
- ['qr','ph-qr-code','QR-меню для кафе','Электронное меню на столы: фото, цены, вызов официанта. Без рекламы.',['QR на каждый стол','Цены меняются за минуту','Макет вкладыша для печати'],'35 000 ₸','menu/'],
- ['pwa','ph-device-mobile','PWA-приложение','Приложение, которое ставится на телефон с сайта, без Play Market.',['Иконка на экране телефона','Работает быстро, даже офлайн','Уведомления'],'от 150 000 ₸',''],
- ['tgbot','ph-telegram-logo','Telegram-бот','Запись и заказы прямо в Telegram, заявки приходят вам.',['Меню кнопками','Заявки вам в личку','Рассылки клиентам'],'от 40 000 ₸',''],
- ['support','ph-lifebuoy','Обслуживание','Обновляю цены, фото, акции, слежу за хостингом и работой сайта.',['Правки в течение дня','Хостинг и домен','Всё работает без вашего участия'],'10 000 ₸/мес','']];
-const grid=document.getElementById('grid');const sel=new Set();
-grid.innerHTML=S.map(([id,ic,t,d,li,p,ex])=>`<div class="svc" role="checkbox" aria-checked="false" tabindex="0" data-id="${id}"><div class="top"><span class="ic"><i class="ph ${ic}"></i></span><span class="ck"><i class="ph-bold ph-check"></i></span></div><h3>${t}</h3><p>${d}</p><ul>${li.map(x=>`<li><i class="ph ph-check"></i>${x}</li>`).join('')}</ul><div class="row"><span class="price">${p}</span>${ex?`<a class="ex" href="${SITE+ex}" target="_blank" rel="noopener">Пример →</a>`:''}</div></div>`).join('');
+ ['start','ph-rocket','Сайт СТАРТ','Одна продающая страница с онлайн-записью и заявками в WhatsApp.',['Структура, которая продаёт','Онлайн-запись и кнопка WhatsApp','Адаптив под телефон'],'70 000 ₸','3-5 дней','kafe/'],
+ ['biz','ph-storefront','Сайт БИЗНЕС','До 5 страниц: услуги, каталог, цены, отзывы, карта и анимация.',['Каталог товаров или услуг','Анимация и галерея','Отзывы, карта, онлайн-запись'],'150 000 ₸','7-10 дней','salon/',1],
+ ['premium','ph-crown','Сайт ПРЕМИУМ','3D, кино-анимация и 2 языка. Сайт уровня крупных брендов.',['3D и киноанимация','Два языка RU/KZ','Уникальный дизайн'],'350 000 ₸','2-3 недели','butik/'],
+ ['qr','ph-qr-code','QR-меню для кафе','Электронное меню на столы в вашем стиле, без рекламы.',['QR на каждый стол','Цены меняются за минуту','Макет вкладыша для печати'],'35 000 ₸','1-2 дня','tary-pro/'],
+ ['pwa','ph-device-mobile','PWA-приложение','Приложение, которое ставится на телефон с сайта, без Play Market.',['Иконка на экране телефона','Работает быстро, даже офлайн','Уведомления'],'от 150 000 ₸','от 2 недель',''],
+ ['tgbot','ph-telegram-logo','Telegram-бот','Запись и заказы прямо в Telegram, заявки приходят вам.',['Меню кнопками','Заявки вам в личку','Рассылки клиентам'],'от 40 000 ₸','от 3 дней',''],
+ ['support','ph-lifebuoy','Обслуживание','Обновляю цены, фото, акции, слежу за хостингом и работой сайта.',['Правки в течение дня','Хостинг и домен','Всё работает без вашего участия'],'10 000 ₸/мес','ежемесячно','']];
+const grid=document.getElementById('grid'),sel=new Set();
+grid.innerHTML=S.map(([id,ic,t,d,li,p,term,ex,pop])=>`<div class="svc${pop?' pop':''}" role="checkbox" aria-checked="false" tabindex="0" data-id="${id}"><div class="top"><span class="ic"><i class="ph ${ic}"></i></span><span class="ck"><i class="ph-bold ph-check"></i></span></div><h3>${t}</h3><p>${d}</p><ul>${li.map(x=>`<li><i class="ph ph-check"></i>${x}</li>`).join('')}</ul><div class="row"><div><div class="price">${p}</div><div class="term">${term}</div></div>${ex?`<a class="ex" href="${SITE+ex}" target="_blank" rel="noopener">Пример →</a>`:''}</div></div>`).join('');
 const toggle=el=>{const id=el.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);el.classList.toggle('on',sel.has(id));el.setAttribute('aria-checked',sel.has(id));upd()};
 grid.onclick=e=>{if(e.target.closest('.ex'))return;const c=e.target.closest('.svc');if(c)toggle(c)};
 grid.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&e.target.classList.contains('svc')){e.preventDefault();toggle(e.target)}};
@@ -135,7 +218,7 @@ const one=(el,vals)=>{el.innerHTML=vals.map(v=>`<button type="button" class="chi
 one(document.getElementById('biz'),['Кафе / ресторан','Салон красоты','Магазин одежды','Стоматология / клиника','Услуги','Другое']);
 one(document.getElementById('when'),['Срочно','На этой неделе','В этом месяце','Пока узнаю цену']);
 const pick=id=>document.querySelector('#'+id+' .chip.on')?.textContent||'';
-function upd(){const n=[...sel].map(id=>S.find(s=>s[0]===id)[2]);document.getElementById('sel').innerHTML=n.length?`Выбрано: <b>${n.join(', ')}</b>`:'Выберите услугу выше'}
+function upd(){const n=[...sel].map(id=>S.find(s=>s[0]===id)[2]);document.getElementById('sel').innerHTML=n.length?`Выбрано: <b>${n.join(', ')}</b>`:'Отметьте услугу выше'}
 function msg(){const n=[...sel].map(id=>{const s=S.find(x=>x[0]===id);return `• ${s[2]} (${s[5]})`});
  const L=['Здравствуйте, Нурбол! Хочу заказать:',...(n.length?n:['• Пока не решил, нужна консультация'])];
  const b=pick('biz'),w=pick('when'),nm=document.getElementById('nm').value.trim(),tx=document.getElementById('tx').value.trim();
@@ -143,6 +226,119 @@ function msg(){const n=[...sel].map(id=>{const s=S.find(x=>x[0]===id);return `�
 document.getElementById('wa').onclick=()=>window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg()),'_blank');
 document.getElementById('tg').onclick=()=>{const t=msg();try{navigator.clipboard.writeText(t)}catch(e){}window.open('https://t.me/'+TG+'?text='+encodeURIComponent(t),'_blank')};
 }
+</script>
+<script>/* Nurbol Dev motion engine: Lenis smooth scroll + GSAP ScrollTrigger.
+   Hooks (all optional): [data-parallax="0.2"], [data-split] headings, [data-clip] images,
+   [data-count] numbers, .btn magnetic, [data-hpin] horizontal pinned gallery, [data-stagger] lists.
+   Falls back to the page's own .rv reveal when the libraries fail or reduced motion is on. */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(src) {
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+    });
+  }
+  if (reduce) return;
+  Promise.all([
+    load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'),
+    load('https://unpkg.com/lenis@1.1.13/dist/lenis.min.js')
+  ]).then(function () {
+    return load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js');
+  }).then(run).catch(function () {});
+
+  function run() {
+    var g = window.gsap, ST = window.ScrollTrigger; g.registerPlugin(ST);
+    document.documentElement.classList.add('eng');
+    var css = document.createElement('style'); css.textContent = 'html.eng .rv{opacity:1;transform:none;transition:none}.sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}.si2{display:inline-block;will-change:transform}'; document.head.appendChild(css);
+    // smooth scroll, synced with ScrollTrigger
+    if (window.Lenis) {
+      var lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+      lenis.on('scroll', ST.update);
+      g.ticker.add(function (t) { lenis.raf(t * 1000); });
+      g.ticker.lagSmoothing(0);
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var id = a.getAttribute('href'); if (id.length < 2) return;
+          var t = document.querySelector(id); if (!t) return;
+          e.preventDefault(); lenis.scrollTo(t, { offset: -72, duration: 1.2 });
+        });
+      });
+    }
+    var ease = 'expo.out';
+    // headings: split into words, rise from a mask
+    document.querySelectorAll('[data-split]').forEach(function (h) {
+      var html = h.innerHTML;
+      var parts = html.split(/(<[^>]+>|\s+)/).filter(Boolean);
+      var depth = 0;
+      h.innerHTML = parts.map(function (p) {
+        if (/^<\//.test(p)) { depth--; return p; }
+        if (/^</.test(p)) { if (!/\/>$/.test(p) && !/^<br/i.test(p)) depth++; return p; }
+        if (/^\s+$/.test(p)) return ' ';
+        return '<span class="sw"><span class="si2">' + p + '</span></span>';
+      }).join('');
+      var words = h.querySelectorAll('.si2');
+      var inHero = !!h.closest('[data-hero]');
+      g.from(words, {
+        yPercent: 110, rotate: 4, duration: 1.1, ease: ease, stagger: 0.05, delay: inHero ? 0.25 : 0,
+        scrollTrigger: inHero ? null : { trigger: h, start: 'top 85%' }
+      });
+    });
+    // images: clip-path wipe + settle scale
+    document.querySelectorAll('[data-clip]').forEach(function (el) {
+      var img = el.querySelector('img');
+      var tl = g.timeline({ scrollTrigger: { trigger: el, start: 'top 85%' } });
+      tl.fromTo(el, { clipPath: 'inset(18% 10% 18% 10% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.4, ease: ease, clearProps: 'clipPath' });
+      if (img) tl.fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.6, ease: ease }, 0);
+    });
+    // parallax
+    document.querySelectorAll('[data-parallax]').forEach(function (el) {
+      var k = parseFloat(el.getAttribute('data-parallax')) || 0.2;
+      g.to(el, { yPercent: k * 100, ease: 'none', scrollTrigger: { trigger: el.closest('section,header') || el, start: 'top top', end: 'bottom top', scrub: true } });
+    });
+    // staggered children
+    document.querySelectorAll('[data-stagger]').forEach(function (box) {
+      g.from(box.children, { y: 40, opacity: 0, duration: 1, ease: ease, stagger: 0.08, scrollTrigger: { trigger: box, start: 'top 85%' } });
+    });
+    // counters
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var end = parseFloat(el.getAttribute('data-count')), dec = (el.getAttribute('data-count').split('.')[1] || '').length;
+      var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
+      var o = { v: 0 };
+      g.to(o, { v: end, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' },
+        onUpdate: function () { el.textContent = pre + o.v.toFixed(dec).replace('.', ',') + suf; } });
+    });
+    // horizontal pinned gallery (desktop only)
+    ST.matchMedia({
+      '(min-width: 901px)': function () {
+        document.querySelectorAll('[data-hpin]').forEach(function (track) {
+          var sec = track.closest('section');
+          var dist = function () { return Math.max(0, track.scrollWidth - track.clientWidth); };
+          track.style.overflow = 'visible';
+          g.to(track, { x: function () { return -dist(); }, ease: 'none',
+            scrollTrigger: { trigger: sec, start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true } });
+        });
+      }
+    });
+    // magnetic buttons (fine pointers only)
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.btn').forEach(function (b) {
+        var xTo = g.quickTo(b, 'x', { duration: 0.5, ease: 'elastic.out(1,0.4)' }),
+            yTo = g.quickTo(b, 'y', { duration: 0.5, ease: 'elastic.out(1,0.4)' });
+        b.addEventListener('mousemove', function (e) {
+          var r = b.getBoundingClientRect();
+          xTo((e.clientX - r.left - r.width / 2) * 0.25); yTo((e.clientY - r.top - r.height / 2) * 0.35);
+        });
+        b.addEventListener('mouseleave', function () { xTo(0); yTo(0); });
+      });
+    }
+    // scroll progress line
+    var bar = document.createElement('div');
+    bar.style.cssText = 'position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:99;background:var(--a,var(--s,#e0301e))';
+    document.body.appendChild(bar);
+    g.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+    ST.refresh();
+  }
+})();
 </script>
 </body>
 </html>
