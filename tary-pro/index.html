@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TARY · Меню</title>
+<meta name="theme-color" content="#f3ebe0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm tea house, calm luxury
+   IDEA the arch window of the TARY logo: everything opens through it
+   PICTURE their own dish photos in arched frames, their arch watermark on cream linen
+   COLOUR cream #f3ebe0, brown #4a3024, terracotta #d98a4e, slate #7d8fa8 from their print
+   TYPE Montserrat like their printed menu. LAYOUT intro, sticky categories, two-column photo cards, drinks as their printed pages */
+:root{--bg:#f3ebe0;--card:#fffaf4;--ink:#4a3024;--mut:#8a7466;--t:#d98a4e;--line:#e6d9c8}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg);scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+::selection{background:#d98a4e55}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--t);outline-offset:2px;border-radius:8px}
+.bgart{position:fixed;inset:0;z-index:0;pointer-events:none;background:url(tary-menu/arch.webp) center 10%/min(900px,130vw) auto no-repeat;opacity:.32;mix-blend-mode:multiply}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .19 0 0 0 0 .14 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:2;max-width:760px;margin:0 auto}
+/* intro */
+.intro{min-height:88svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(40px + env(safe-area-inset-top)) 22px 40px;position:relative}
+.mark{width:min(170px,42vw);aspect-ratio:360/479;position:relative;filter:drop-shadow(0 20px 34px #4a302430)}
+.mark img{width:100%;height:100%;display:block;clip-path:inset(100% 0 0 0 round 50% 50% 0 0);animation:arch 1.6s .15s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes arch{to{clip-path:inset(0 0 0 0 round 50% 50% 0 0)}}
+.steam{position:absolute;left:62%;top:44%;width:22%;height:20%;overflow:visible}
+.steam path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;opacity:0;animation:steam 3.2s 1.5s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.9s}.steam path:nth-child(3){animation-delay:2.3s}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}35%{opacity:.55}100%{opacity:0;transform:translateY(-14px)}}
+.nm{margin-top:24px;font-weight:500;font-size:clamp(36px,11vw,54px);letter-spacing:.22em;padding-left:.22em;opacity:0;animation:up 1s .95s cubic-bezier(.16,1,.3,1) forwards}
+.tg{font-size:14px;letter-spacing:.32em;padding-left:.32em;opacity:0;animation:up 1s 1.1s cubic-bezier(.16,1,.3,1) forwards}
+.ln{width:56px;height:1.5px;background:var(--t);margin:20px auto 14px;transform:scaleX(0);animation:grow .9s 1.3s cubic-bezier(.16,1,.3,1) forwards}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:13.5px;color:var(--mut);opacity:0;animation:up 1s 1.4s cubic-bezier(.16,1,.3,1) forwards}
+.meta b{color:var(--ink);font-weight:600}
+.drip{position:absolute;bottom:18px;left:50%;width:1.5px;height:40px;background:linear-gradient(var(--ink),transparent);transform-origin:top;animation:drip 2.2s 2s ease-in-out infinite;opacity:0}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes drip{0%{opacity:0;transform:scaleY(0)}40%{opacity:.6;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1) translateY(16px)}}
+/* sticky nav */
+.nav{position:sticky;top:0;z-index:10;background:#f3ebe0e6;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.nav .in{max-width:760px;margin:0 auto;padding:10px 14px 0}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:26px;height:auto}
+.search{flex:1;display:flex;align-items:center;gap:8px;height:42px;border-radius:12px;background:#fffaf4;border:1px solid var(--line);padding:0 12px;color:var(--mut)}
+.search input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:none}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;padding:8px 14px;border-radius:99px;font-weight:600;font-size:14px;color:var(--mut);border:1px solid transparent;transition:.25s}
+.cats button.on{background:var(--ink);color:#fff}
+/* sections */
+main{padding:6px 14px 40px}
+.sec h2{font-size:13px;font-weight:700;letter-spacing:.28em;padding-left:.28em;text-transform:uppercase;color:var(--t);text-align:center;margin:36px 0 18px;display:flex;align-items:center;gap:14px}
+.sec h2::before,.sec h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 #4a302410,0 18px 34px -26px #4a302466;opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.card.in{opacity:1;transform:none}
+.ph{aspect-ratio:1;overflow:hidden;border-radius:999px 999px 0 0;margin:8px 8px 0;background:#efe3d3}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.4s cubic-bezier(.16,1,.3,1),opacity .6s;opacity:0}
+.card.in .ph img.ok{transform:scale(1);opacity:1}
+.tx{padding:12px 14px 14px}
+.tx b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.tx p{font-size:12.5px;color:var(--mut);margin:5px 0 10px;line-height:1.4}
+.pr{font-weight:700;font-size:15.5px;white-space:nowrap}
+.hit{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--t);padding:2px 7px;border-radius:99px;vertical-align:2px}
+.noph .tx{padding-top:16px}
+.pages{display:grid;gap:12px}
+.pages img{width:100%;height:auto;aspect-ratio:1400/1808;display:block;border-radius:14px;background:#fff;box-shadow:0 18px 34px -26px #4a302466}
+.fee{text-align:center;font-size:12.5px;color:var(--mut);margin-top:26px}
+.empty{text-align:center;color:var(--mut);padding:40px 0;display:none}
+footer{text-align:center;font-size:11.5px;letter-spacing:.24em;padding:10px 0 34px;opacity:.55}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.mark img{clip-path:none}.nm,.tg,.meta,.card,.ph img{opacity:1!important;transform:none!important}.ln{transform:none}}
+</style>
+</head>
+<body>
+<div class="bgart" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<div class="wrap">
+<header class="intro">
+  <div class="mark"><img src="tary-menu/logo.webp" alt="TARY"><svg class="steam" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 38c-6-8 6-12 0-22"/><path d="M20 38c-6-8 6-12 0-22"/><path d="M32 38c-6-8 6-12 0-22"/></svg></div>
+  <div class="nm">TARY</div><div class="tg">şai dästüri</div><div class="ln"></div>
+  <div class="meta"><span><b>24/7</b></span><span>ул. Байсеитова, 4</span><span>Обслуживание 10% · ночью 15%</span></div>
+  <span class="drip" aria-hidden="true"></span>
+</header>
+</div>
+<div class="nav"><div class="in"><div class="top"><img src="tary-menu/logo.webp" alt=""><label class="search"><svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66 218.34 179.6 168.28a88.21 88.21 0 1 0-11.32 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32ZM40 112a72 72 0 1 1 72 72 72.08 72.08 0 0 1-72-72Z"/></svg><input id="q" type="search" placeholder="Найти блюдо" autocomplete="off"></label></div><nav class="cats" id="cats"></nav></div></div>
+<div class="wrap"><main id="list"></main><p class="empty" id="empty">Ничего не нашли</p>
+<p class="fee">Обслуживание 10% · ночное обслуживание 15%</p></div>
+<footer>TARY · ŞAI DÄSTÜRI</footer>
+<script>
+{
+const D=[{"c": "Завтраки", "items": [{"n": "«Әлем ботқа» с финиками", "d": "Пшеница, молоко, аджуа", "p": 2190, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/4b8826df867f499c935a8f57aee0cf05_thumb.jpeg", "h": true}, {"n": "«Әлем ботқа» с медом", "d": "Пшеница, молоко, мед", "p": 2190, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/196e0b7144204e679930ed889ab3f1b5_thumb.jpeg", "h": false}, {"n": "Каша рисовая", "d": "рис, молоко, топленое сливочное масло, малиновый джем", "p": 1590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/073c12306f4540918080e66aee8a9d0f_thumb.jpeg", "h": false}, {"n": "Каша «Тары»", "d": "тары, молоко, топленое сливочное масло, малиновый джем", "p": 1990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/c87efd7cae4841f4825b26f28ca0bc38_thumb.jpeg", "h": false}, {"n": "Каша «Быламық»", "d": "жареный талкан, молоко, мед, сливки, топленое сливочное масло, малиновый джем", "p": 1990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/30d0e9661f314eaf8fb2a9b0364953bb_thumb.jpeg", "h": false}, {"n": "Яйцо пашот со шпинатом в сливочном соусе", "d": "шпинат, сливочное масло, яйцо, бриошь", "p": 2290, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/90f6754e34c44bac899f549432bbf4bb_thumb.jpeg", "h": false}, {"n": "Домашний омлет с овощами", "d": "молоко, яйца, овощи", "p": 1990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/818393294f98414286f5bf92fd36875a_thumb.jpeg", "h": false}, {"n": "Домашний йогурт с сезонными ягодами", "d": "творог домашний, сливки, банан, ягоды", "p": 1990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/fe0a2800d16541dd9420dadc394bf1c6_thumb.jpeg", "h": false}, {"n": "«Майсөк» с муссом", "d": "Тары, сливочное масло, мед, мусс", "p": 1990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/0586aeb6902e4ee7ab6792283962c969_thumb.jpeg", "h": false}, {"n": "Сырники", "d": "творог домашний, яйца, манная крупа, малиновый джем", "p": 1990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/9uhg454gW5_thumb.jpeg", "h": false}, {"n": "Творожная масса с гранолой собственного приготовления", "d": "творог домашний, сливки, сметана домашняя, мед", "p": 1990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/bc48fb6f6dd249c79b94171d92234ec2_thumb.jpeg", "h": false}, {"n": "Каша Ячменная", "d": "", "p": 1590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/9bfbd733f96c41469682157a53986f61_thumb.jpeg", "h": false}, {"n": "Авторский завтрак Тары", "d": "", "p": 3290, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/eb7b54e359984ed0ab7571993f58044a_thumb.jpeg", "h": false}]}, {"c": "Закуски", "items": [{"n": "Паштет из конины", "d": "сливки, казы, гречишный хлеб", "p": 1990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/0d798924ce4d447690e03b1909dd9063_thumb.jpeg", "h": false}, {"n": "«Ми Палау»", "d": "говяжьи мозги, жая, сливки и специи в заварном тесте", "p": 2490, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/Ah5puoMHar_thumb.jpeg", "h": false}, {"n": "Овощная тарелка с «қазы»", "d": "казы, монгольд, черри, вяленные томаты, зерна граната, тары", "p": 2990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/cbd14a2036f84b94a521f41b6b4d7334_thumb.jpeg", "h": false}]}, {"c": "Супы", "items": [{"n": "Сырный суп", "d": "сыр чеддер, морковь, лук, картофель, сыр плавленный, сливки, хлебцы", "p": 1990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/qzyDtzkgik_thumb.jpeg", "h": false}, {"n": "«Ақ сорпа» из конины", "d": "конина, белая кукуруза, кефир, томаты", "p": 2690, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/98477fa52a7146c5aca11f6f8ab066e1_thumb.jpeg", "h": false}, {"n": "Жибек жолы супы", "d": "", "p": 2590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/560aaf6e1534408faa58f8a59d64e2ad_thumb.jpeg", "h": false}]}, {"c": "Салаты", "items": [{"n": "Фермерский салат с хлебом «мыжыма»", "d": "микс салата, черри, огурцы, зерна граната, медово-горчичная заправка", "p": 2190, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/a17c5eb38c904ffa9a1052907dfebd82_thumb.jpeg", "h": false}, {"n": "Салат из свежих овощей", "d": "лист салата, черри, огурцы, сладкий перец, зерна граната, сметана домашняя, творожный сыр", "p": 2490, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/bfa002b17a0b4521b027e20f1074d91c_thumb.jpeg", "h": false}, {"n": "«Салат »Жайлау", "d": "говяжья вырезка, сладкий перец. вяленый черри, руккола, авторский соус", "p": 3490, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/a307ca207e164f1d9d2eeed6938a5e39_thumb.jpeg", "h": false}]}, {"c": "Основные блюда", "items": [{"n": "«Қазан жаппа»", "d": "жая, перец, лук, черри, лепешка", "p": 4590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/fbf724a9042b4e538ba6656924ebfa14_thumb.jpeg", "h": true}, {"n": "«Балғын куырдак» с домашним картофелем", "d": "жая, лук, картофель, сметана, пшеничный хлеб", "p": 3990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/76094fe7a1074e30b507c1d04f755373_thumb.jpeg", "h": false}, {"n": "Куриная голень с булгуром", "d": "куриная голень, булгур, фирменный соус", "p": 2990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/6c1bb5a58ce74881891cfe96cc2bb556_thumb.jpeg", "h": false}, {"n": "Конина в перечном соусе", "d": "конина, масло сливочное домашнее, черри, бидай, соус перечный", "p": 3990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/a0f0b2fdb2d14bbb85009341a34e305c_thumb.jpeg", "h": false}, {"n": "«Крафт бургер» с говядиной с карамелизованным луком и вишней", "d": "Запеченный фермерский картофель, овощная икра, халапенью, шалап 0,5", "p": 4990, "i": "", "h": false}]}, {"c": "Детское меню", "items": [{"n": "Домашние куриные котлеты с картофельным пюре", "d": "", "p": 2590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/d7f12adb860f4d90b819b38817a08d2a_thumb.jpeg", "h": false}, {"n": "Домашние котлеты из телятины с картофельным пюре", "d": "", "p": 2590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/573427be57ff4cdda0053ac20d87bce4_thumb.jpeg", "h": false}, {"n": "Картофельные шарики", "d": "картофельные шарики, сладкая морковь, сметана домашняя", "p": 2590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/8042dd80b88a4ce2b15c006ce185d961_thumb.jpeg", "h": false}]}, {"c": "Пицца", "items": [{"n": "Маргарита", "d": "", "p": 2590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/36a1979bcbca4d7fa04144485d04b10c_thumb.jpeg", "h": false}, {"n": "Пицца со страчателлой", "d": "", "p": 3590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/fdfbb005310740d7897486356431140d_thumb.jpeg", "h": false}, {"n": "Пицца с сочной кониной", "d": "", "p": 4590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/a91970ef0ef94de1a29ca5e61828101e_thumb.jpeg", "h": false}, {"n": "«Пәтір нан» с сыром", "d": "", "p": 2290, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/27b5c5751e124d8ebdda3c340d08dccc_thumb.jpeg", "h": false}]}, {"c": "Выпечка", "items": [{"n": "Нан мен май", "d": "", "p": 1590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/3cae784e664046fa87d4a294301970c2_thumb.jpeg", "h": false}, {"n": "«Хлеб »Мыжыма", "d": "", "p": 1290, "i": "", "h": false}, {"n": "«Баурсаки с »iрiмшiком", "d": "", "p": 1690, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/4d1bb40560e3435086596c30c8dbdeab_thumb.jpeg", "h": false}, {"n": "Баурсаки с «балқаймақом»", "d": "", "p": 1590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/bae7da8238fa4e728836f5b87c42f017_thumb.jpeg", "h": false}, {"n": "Қаттама", "d": "слоеное тесто с зеленью и сыром", "p": 1990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/JDgyizDuSD_thumb.jpeg", "h": false}, {"n": "«Бәрәміш» с говядиной", "d": "", "p": 1590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/28a9d8185b224d6cad43a90eb418a40d_thumb.jpeg", "h": false}, {"n": "«Бәрәміш» с курицей", "d": "", "p": 1390, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/5a7c9cd3f826484a9b9a08ee7e48d4e7_thumb.jpeg", "h": false}]}, {"c": "Десерты", "items": [{"n": "Чизкейк с тары", "d": "", "p": 2590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/ccf11820f0094ba0a006a4de3ed85bef_thumb.jpeg", "h": true}, {"n": "Сладости «Тары»", "d": "", "p": 3590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/3b414d823bbd470580cc25cf838ffdd0_thumb.jpeg", "h": false}, {"n": "Тирамису", "d": "", "p": 1990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/3dcf6bd7fa744266bd28850fa1fa0aa6_thumb.jpeg", "h": false}, {"n": "Брауни с грецким орехом", "d": "", "p": 2290, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/INbRzcMNhK_thumb.jpeg", "h": false}, {"n": "Эклеры с тары", "d": "", "p": 1590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/3d0740c8ae3d45b093ac505870fff69b_thumb.jpeg", "h": false}, {"n": "Домашний медовик «Балмекен»", "d": "", "p": 2290, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/0ce402b2679c49bfb7b81ab94a00a571_thumb.jpeg", "h": false}, {"n": "Домашние вафли", "d": "", "p": 1290, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/B0pwn0EMD4_thumb.jpeg", "h": false}, {"n": "Зерна граната", "d": "", "p": 990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/c37c3a148bbc414bb776fd36aae67350_thumb.jpeg", "h": false}, {"n": "Мороженое с тары", "d": "", "p": 2590, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/949b616bb12c41469934b824916270f6_thumb.jpeg", "h": false}, {"n": "Мороженое ванильное", "d": "", "p": 1990, "i": "https://kamigroup.fra1.cdn.digitaloceanspaces.com/kami/prod/menuItemThumbnails/c44ad5b149814d72861b00c0047cc74b_thumb.jpeg", "h": false}, {"n": "«Саумал» и кофе", "d": "", "p": 1990, "i": "", "h": false}, {"n": "«Саумал» и «ірімшік»", "d": "", "p": 1990, "i": "", "h": false}]}, {"c": "Кофе и чай", "pages": ["p19", "p20"]}, {"c": "Напитки", "pages": ["p21", "p22"]}];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+const list=document.getElementById('list'),cats=document.getElementById('cats');
+list.innerHTML=D.map((c,i)=>`<section class="sec" id="c${i}"><h2>${e(c.c)}</h2>`+(c.pages?`<div class="pages">${c.pages.map(p=>`<img loading="lazy" decoding="async" src="tary-menu/${p}.webp" alt="${e(c.c)}">`).join('')}</div>`:
+ `<div class="grid">${c.items.map(it=>`<article class="card${it.i?'':' noph'}" data-s="${e((it.n+' '+it.d).toLowerCase())}">${it.i?`<div class="ph"><img loading="lazy" decoding="async" src="${e(it.i)}" alt="${e(it.n)}" onload="this.classList.add('ok')"></div>`:''}<div class="tx"><b>${e(it.n)}${it.h?'<span class="hit">хит</span>':''}</b>${it.d?`<p>${e(it.d)}</p>`:''}<span class="pr">${fmt(it.p)}</span></div></article>`).join('')}</div>`)+`</section>`).join('');
+cats.innerHTML=D.map((c,i)=>`<button data-i="${i}">${e(c.c)}</button>`).join('');
+cats.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;document.getElementById('c'+b.dataset.i).scrollIntoView({behavior:'smooth'})};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.card').forEach((c,k)=>{c.style.transitionDelay=(k%2)*70+'ms';io.observe(c)});
+const secs=[...document.querySelectorAll('.sec')];
+const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const i=secs.indexOf(x.target);cats.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));const b=cats.children[i];b&&cats.scrollTo({left:b.offsetLeft-cats.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}}),{rootMargin:'-130px 0px -60% 0px'});
+secs.forEach(s=>spy.observe(s));
+document.getElementById('q').oninput=ev=>{const v=ev.target.value.trim().toLowerCase();let any=0;
+ document.querySelectorAll('.card').forEach(c=>{const ok=!v||c.dataset.s.includes(v);c.style.display=ok?'':'none';if(ok){c.classList.add('in');any++}});
+ secs.forEach(s=>{const has=s.querySelector('.card')?[...s.querySelectorAll('.card')].some(c=>c.style.display!=='none'):!v;s.style.display=has?'':'none'});
+ document.getElementById('empty').style.display=any||!v?'none':'block'};
+}
+</script>
+</body>
+</html>
