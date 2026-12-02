@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARU studio · салон красоты</title>
+<meta name="description" content="Маникюр, стрижки и окрашивание. Онлайн-запись к мастеру за минуту.">
+<meta name="theme-color" content="#1c1a1b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+/* VOICE calm, precise, quietly luxurious
+   IDEA an appointment book: the page is a booking you can make in four taps
+   PICTURE close portrait photography in tall frames, generous air
+   COLOUR off-white #f8f7f5, graphite #1c1a1b, one deep rose #b3264f for actions only
+   TYPE Cormorant Garamond for display (beauty and care), Manrope for UI. LAYOUT split hero with live booking card, price list as rows */
+:root{--bg:#f8f7f5;--ink:#1c1a1b;--mut:#6b6466;--a:#b3264f;--line:#e7e3e1;--card:#fff;--r:20px}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;caret-color:var(--a)}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:#b3264f33}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,60px)}
+.w{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(70px,9vw,130px) 0}
+.ribbon{background:#000;color:#fff;font-size:13px;text-align:center;padding:8px 12px}.ribbon b{color:#d9ff5a}
+.nav{position:sticky;top:0;z-index:40;background:#f8f7f5e6;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{font-family:'Cormorant Garamond';font-size:28px;font-weight:600;letter-spacing:.02em}
+.logo span{font-style:italic;color:var(--a)}
+.nav nav{display:flex;gap:30px;font-size:15px;color:var(--mut)}.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:99px;font-weight:700;font-size:15.5px;white-space:nowrap;transition:transform .2s,background .3s}
+.btn:active{transform:scale(.97)}
+.btn.a{background:var(--a);color:#fff}.btn.a:hover{background:#9a1f43}
+.btn.l{border:1.5px solid var(--ink)}.btn.l:hover{background:var(--ink);color:#fff}
+.btn.sm{padding:11px 18px;font-size:14px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,5vw,64px) 0 clamp(50px,7vw,90px)}
+.hero h1{font-size:clamp(46px,7.2vw,104px)}
+.hero h1 em{font-style:italic;color:var(--a)}
+.hero p.lead{font-size:clamp(17px,1.7vw,19px);color:var(--mut);max-width:44ch;margin:22px 0 30px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-size:14.5px;color:var(--mut)}
+.trust span{display:flex;align-items:center;gap:8px}.trust i{color:var(--a);font-size:19px}
+.trust b{color:var(--ink)}
+.stage{position:relative}
+.stage .main{aspect-ratio:4/5;border-radius:220px 220px 24px 24px;overflow:hidden;animation:arch 1.5s cubic-bezier(.16,1,.3,1) both}
+@keyframes arch{from{clip-path:inset(30% 0 0 0 round 220px 220px 24px 24px)}to{clip-path:inset(0 0 0 0 round 220px 220px 24px 24px)}}
+.stage .mini{position:absolute;left:-28px;bottom:42px;width:42%;aspect-ratio:1;border-radius:22px;overflow:hidden;border:6px solid var(--bg);box-shadow:0 24px 50px -20px #1c1a1b55;animation:rise 1s .5s cubic-bezier(.16,1,.3,1) both}
+.slot{position:absolute;right:-10px;top:36px;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 24px 50px -24px #1c1a1b66;display:flex;gap:12px;align-items:center;font-size:14px;animation:rise 1s .7s cubic-bezier(.16,1,.3,1) both}
+.slot i{width:40px;height:40px;border-radius:12px;background:#b3264f14;color:var(--a);display:grid;place-items:center;font-size:20px}
+.slot small{display:block;color:var(--mut)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.fade{animation:rise 1s .2s cubic-bezier(.16,1,.3,1) both}
+/* services price list */
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
+.ph p{color:var(--mut);max-width:40ch}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.cats button{padding:10px 18px;border-radius:99px;border:1.5px solid var(--line);font-weight:600;font-size:14.5px;transition:.25s}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plist{border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);transition:background .3s}
+.prow:hover{background:#fff}
+.prow b{font-size:18px;font-weight:700;display:block}
+.prow span.d{color:var(--mut);font-size:14.5px}
+.prow .t{color:var(--mut);font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.prow .p{font-weight:800;font-size:18px;white-space:nowrap;text-align:right;min-width:96px}
+.prow button{grid-column:1/-1;justify-self:start;display:none}
+.prow{cursor:pointer}.prow.on{background:#b3264f0d}
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,70px);align-items:start}
+.sticky{position:sticky;top:96px;border-radius:24px;overflow:hidden;aspect-ratio:4/5}
+/* masters */
+.masters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.m .im{aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.m .im img{transition:transform .9s cubic-bezier(.16,1,.3,1)}.m:hover .im img{transform:scale(1.05)}
+.m h3{font-size:30px}.m p{color:var(--mut);font-size:15px}
+.m .exp{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--a)}
+/* booking */
+.bk{background:var(--ink);color:#fff;border-radius:32px;padding:clamp(24px,5vw,64px);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px)}
+.bk h2 em{font-style:italic;color:#f08aa6}
+.bk .lead{color:#ffffffa6;margin-top:16px}
+.steps{display:grid;gap:22px}
+.st label{display:block;font-weight:700;font-size:14px;margin-bottom:10px;color:#ffffffcc}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:10px 16px;border-radius:12px;border:1.5px solid #ffffff2e;font-weight:600;font-size:14.5px;color:#fff;transition:.2s}
+.chip small{display:block;font-weight:500;font-size:12px;opacity:.6}
+.chip.on{background:#fff;color:var(--ink);border-color:#fff}
+.chip:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.inp{width:100%;height:52px;border-radius:12px;border:1.5px solid #ffffff2e;background:transparent;color:#fff;padding:0 16px;font:inherit;font-size:16px}
+.inp::placeholder{color:#ffffff80}.inp:focus{outline:none;border-color:#fff}
+.sum{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px 18px;border-radius:14px;background:#ffffff10;font-size:14.5px}
+.sum b{font-size:18px}
+.err{color:#ff9db5;font-size:14px;display:none}
+/* faq */
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{transition:transform .3s;color:var(--a)}.faq details[open] summary i{transform:rotate(45deg)}
+.faq p{color:var(--mut);margin-top:10px;max-width:62ch}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.rev div{background:#fff;border-radius:var(--r);padding:26px;border:1px solid var(--line)}
+.rev p{font-family:'Cormorant Garamond';font-size:24px;line-height:1.25;margin:10px 0 14px}
+.rev small{color:var(--mut)}.stars{color:var(--a);letter-spacing:2px}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--mut)}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a.n{color:var(--a);font-weight:700}
+.fab{position:fixed;right:16px;bottom:16px;z-index:45;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 14px 30px -10px #25d366}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media (max-width:900px){.nav nav{display:none}.hero,.split,.bk{grid-template-columns:1fr}.stage{order:-1;max-width:520px}.sticky{display:none}.masters{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.masters{grid-template-columns:1fr}.stage .mini{left:-6px;width:38%}.slot{right:6px}.prow{grid-template-columns:1fr auto}.prow .t{grid-column:1;grid-row:2}.prow .p{grid-row:1/3;grid-column:2}.hero h1{font-size:clamp(40px,12vw,56px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Демо-сайт · пример работы <b>Nurbol Dev</b> · сделаем такой же для вашего салона</div>
+<header class="nav"><div class="w">
+  <a class="logo" href="#top">ARU <span>studio</span></a>
+  <nav><a href="#price">Услуги и цены</a><a href="#team">Мастера</a><a href="#faq">Вопросы</a></nav>
+  <a class="btn a sm" href="#book">Записаться</a>
+</div></header>
+
+<main class="w hero" id="top" data-hero>
+  <div class="fade">
+    <h1 data-split>Маникюр, который держится <em>три недели</em></h1>
+    <p class="lead">Стерильные инструменты из крафт-пакета, японские гели и мастера с опытом от 5 лет. Запишитесь онлайн, свободное время видно сразу.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn a" href="#book">Выбрать время <i class="ph-bold ph-arrow-right"></i></a><a class="btn l" href="#price">Цены</a></div>
+    <div class="trust"><span><i class="ph-fill ph-star"></i><b data-count="4.9">4,9</b> · 318 отзывов</span><span><i class="ph ph-shield-check"></i>Стерилизация сухожаром</span><span><i class="ph ph-clock"></i>Ежедневно 9:00-21:00</span></div>
+  </div>
+  <div class="stage">
+    <div class="main"><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1400&q=75&auto=format&fit=crop" alt="Интерьер салона"></div>
+    <div class="mini"><img src="https://images.unsplash.com/photo-1633955726992-2b7c0d2d2a69?w=600&q=70&auto=format&fit=crop" alt="Маникюр"></div>
+    <div class="slot"><i class="ph ph-calendar-check"></i><div><b>Сегодня свободно</b><small>16:30 и 18:00</small></div></div>
+  </div>
+</main>
+
+<section class="band" id="price" style="padding-top:30px">
+  <div class="w split">
+    <div>
+      <div class="ph rv"><h2 data-split>Услуги и цены</h2><p>Нажмите на услугу, и она добавится в запись. Цены финальные, без доплат на месте.</p></div>
+      <div class="cats" id="cats"></div>
+      <div class="plist" id="plist"></div>
+    </div>
+    <div class="sticky" data-clip><img loading="lazy" src="https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?w=1000&q=70&auto=format&fit=crop" alt="Работа мастера"></div>
+  </div>
+</section>
+
+<section class="band" id="team" style="background:#fff">
+  <div class="w">
+    <div class="ph rv"><h2 data-split>Мастера</h2><p>Каждый мастер ведёт свой профиль работ. Можно выбрать конкретного специалиста при записи.</p></div>
+    <div class="masters" data-stagger>
+      <div class="m rv"><div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1792679430411-5781a737d315?w=800&q=70&auto=format&fit=crop" alt="Мастер Айжан"></div><h3>Айжан</h3><p>Стрижки и сложное окрашивание</p><span class="exp">8 лет опыта</span></div>
+      <div class="m rv"><div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1769687209448-025548dfca8b?w=800&q=70&auto=format&fit=crop" alt="Мастер Дана"></div><h3>Дана</h3><p>Маникюр, дизайн и укрепление</p><span class="exp">6 лет опыта</span></div>
+      <div class="m rv"><div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=800&q=70&auto=format&fit=crop" alt="Мастер Мадина"></div><h3>Мадина</h3><p>Брови, ресницы и уход за кожей</p><span class="exp">5 лет опыта</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="book">
+  <div class="w"><div class="bk rv">
+    <div><h2 data-split>Запись <em>за четыре касания</em></h2><p class="lead">Выберите услугу, мастера, день и время. Заявка уйдёт администратору в WhatsApp, он подтвердит её в течение 10 минут.</p>
+      <p class="lead" style="display:flex;gap:10px;align-items:center;color:#fff"><i class="ph ph-gift" style="font-size:22px;color:#f08aa6"></i>Первый визит: -10% на любую услугу</p></div>
+    <form class="steps" id="bf" novalidate>
+      <div class="st"><label>Услуга</label><div class="chips" id="svc"></div></div>
+      <div class="st"><label>Мастер</label><div class="chips" id="mst"></div></div>
+      <div class="st"><label>День</label><div class="chips" id="days"></div></div>
+      <div class="st"><label>Время</label><div class="chips" id="times"></div></div>
+      <div class="st"><label for="nm">Имя</label><input class="inp" id="nm" autocomplete="given-name" placeholder="Как к вам обращаться"></div>
+      <div class="sum"><span id="sumT">Выберите услугу</span><b id="sumP"></b></div>
+      <p class="err" id="er">Выберите услугу, день, время и укажите имя</p>
+      <button class="btn a" type="submit"><i class="ph-fill ph-whatsapp-logo"></i>Записаться через WhatsApp</button>
+    </form>
+  </div></div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="w">
+    <div class="ph rv"><h2 data-split>Что говорят гости</h2></div>
+    <div class="rev" data-stagger>
+      <div class="rv"><span class="stars">★★★★★</span><p>Покрытие простояло 23 дня без единого скола.</p><small>Аружан · пример отзыва</small></div>
+      <div class="rv"><span class="stars">★★★★★</span><p>Записалась вечером на утро, всё как на сайте.</p><small>Камила · пример отзыва</small></div>
+      <div class="rv"><span class="stars">★★★★★</span><p>Айжан угадала оттенок с первого раза.</p><small>Жанна · пример отзыва</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="background:#fff">
+  <div class="w split">
+    <div><h2 data-split class="rv">Частые вопросы</h2></div>
+    <div class="faq">
+      <details class="rv"><summary>Как вы стерилизуете инструменты? <i class="ph ph-plus"></i></summary><p>Три этапа: дезинфекция, ультразвук и сухожар 180 °C. Крафт-пакет вскрываем при вас.</p></details>
+      <details class="rv"><summary>Можно ли перенести запись? <i class="ph ph-plus"></i></summary><p>Да, напишите в WhatsApp за 3 часа до визита, подберём другое время без штрафа.</p></details>
+      <details class="rv"><summary>Сколько держится покрытие? <i class="ph ph-plus"></i></summary><p>В среднем 3 недели. Если скол появился в первые 7 дней, исправим бесплатно.</p></details>
+      <details class="rv"><summary>Где вы находитесь? <i class="ph ph-plus"></i></summary><p>Тараз, ул. Койгельды, 158, 2 этаж. Парковка у входа.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer><div class="w"><span>© ARU studio · демо-сайт · +7 706 697 97 72</span><span>Сайт сделан в <a class="n" href="https://wa.me/77066979772">Nurbol Dev</a></span></div></footer>
+<a class="fab" href="https://wa.me/77066979772" aria-label="WhatsApp"><i class="ph-fill ph-whatsapp-logo"></i></a>
+
+<script>
+{
+const WA='77066979772';
+const S={'Маникюр':[['Маникюр с покрытием','Снятие, уход, гель-лак',8000,'1 ч 30 мин'],['Укрепление и дизайн','Гель, до 2 дизайнов',11000,'2 ч'],['Педикюр с покрытием','Аппаратный, гель-лак',10000,'1 ч 40 мин']],
+ 'Волосы':[['Женская стрижка','Мытьё, укладка',7000,'1 ч'],['Окрашивание в один тон','Средняя длина',18000,'2 ч 30 мин'],['Airtouch','Сложное окрашивание',45000,'5 ч']],
+ 'Брови и ресницы':[['Коррекция и окрашивание','Форма + цвет',5000,'45 мин'],['Ламинирование ресниц','Изгиб на 6 недель',9000,'1 ч 15 мин']]};
+const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+const st={};const cats=document.getElementById('cats'),pl=document.getElementById('plist'),svc=document.getElementById('svc');
+const all=Object.values(S).flat();
+function show(c){cats.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+ pl.innerHTML=S[c].map(([n,d,p,t])=>`<div class="prow${st.svc===n?' on':''}" data-n="${n}" role="button" tabindex="0"><div><b>${n}</b><span class="d">${d}</span></div><span class="t"><i class="ph ph-clock"></i>${t}</span><span class="p">${fmt(p)}</span></div>`).join('')}
+cats.innerHTML=Object.keys(S).map(c=>`<button data-c="${c}">${c}</button>`).join('');
+cats.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.c)};
+const pick=n=>{st.svc=n;svc.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.v===n));pl.querySelectorAll('.prow').forEach(x=>x.classList.toggle('on',x.dataset.n===n));sum()};
+pl.onclick=e=>{const r=e.target.closest('.prow');if(r){pick(r.dataset.n);document.getElementById('book').scrollIntoView({behavior:'smooth'})}};
+pl.onkeydown=e=>{if(e.key==='Enter')pl.onclick(e)};
+svc.innerHTML=all.slice(0,6).map(([n])=>`<button type="button" class="chip" data-v="${n}">${n}</button>`).join('');
+const mst=document.getElementById('mst');mst.innerHTML=['Любой мастер','Айжан','Дана','Мадина'].map(n=>`<button type="button" class="chip" data-v="${n}">${n}</button>`).join('');
+const days=document.getElementById('days'),times=document.getElementById('times');const dn=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];const now=new Date();
+days.innerHTML=[...Array(6)].map((_,i)=>{const d=new Date(now);d.setDate(now.getDate()+i);const l=i===0?'Сегодня':i===1?'Завтра':dn[d.getDay()];const dm=d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0');return `<button type="button" class="chip" data-v="${l} ${dm}" data-i="${i}">${l}<small>${dm}</small></button>`}).join('');
+function slots(i){const base=['10:00','11:30','13:00','14:30','16:30','18:00','19:30'];return base.map((t,k)=>({t,busy:(k*7+i*3)%4===0||(i===0&&+t.slice(0,2)<=now.getHours())}))}
+times.innerHTML='<span style="opacity:.6;font-size:14px">Сначала выберите день</span>';
+const grp=(el,key,cb)=>el.onclick=e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;el.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=b.dataset.v;cb&&cb(b);sum()};
+grp(svc,'svc',b=>pick(b.dataset.v));grp(mst,'mst');grp(times,'time');
+grp(days,'day',b=>{st.time=null;times.innerHTML=slots(+b.dataset.i).map(s=>`<button type="button" class="chip" data-v="${s.t}"${s.busy?' disabled':''}>${s.t}</button>`).join('')});
+function sum(){const s=all.find(x=>x[0]===st.svc);document.getElementById('sumT').textContent=s?`${s[0]} · ${s[3]}`:'Выберите услугу';document.getElementById('sumP').textContent=s?fmt(s[2]):''}
+document.getElementById('bf').onsubmit=e=>{e.preventDefault();const nm=document.getElementById('nm').value.trim();const er=document.getElementById('er');
+ if(!st.svc||!st.day||!st.time||!nm){er.style.display='block';return}er.style.display='none';
+ const t=`Здравствуйте! Хочу записаться:\n• ${st.svc}\n• Мастер: ${st.mst||'любой'}\n• ${st.day}, ${st.time}\n• Имя: ${nm}`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank')};
+show('Маникюр');
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+<script>/* Nurbol Dev motion engine: Lenis smooth scroll + GSAP ScrollTrigger.
+   Hooks (all optional): [data-parallax="0.2"], [data-split] headings, [data-clip] images,
+   [data-count] numbers, .btn magnetic, [data-hpin] horizontal pinned gallery, [data-stagger] lists.
+   Falls back to the page's own .rv reveal when the libraries fail or reduced motion is on. */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(src) {
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+    });
+  }
+  if (reduce) return;
+  Promise.all([
+    load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'),
+    load('https://unpkg.com/lenis@1.1.13/dist/lenis.min.js')
+  ]).then(function () {
+    return load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js');
+  }).then(run).catch(function () {});
+
+  function run() {
+    var g = window.gsap, ST = window.ScrollTrigger; g.registerPlugin(ST);
+    document.documentElement.classList.add('eng');
+    var css = document.createElement('style'); css.textContent = 'html.eng .rv{opacity:1;transform:none;transition:none}.sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}.si2{display:inline-block;will-change:transform}'; document.head.appendChild(css);
+    // smooth scroll, synced with ScrollTrigger
+    if (window.Lenis) {
+      var lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+      lenis.on('scroll', ST.update);
+      g.ticker.add(function (t) { lenis.raf(t * 1000); });
+      g.ticker.lagSmoothing(0);
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var id = a.getAttribute('href'); if (id.length < 2) return;
+          var t = document.querySelector(id); if (!t) return;
+          e.preventDefault(); lenis.scrollTo(t, { offset: -72, duration: 1.2 });
+        });
+      });
+    }
+    var ease = 'expo.out';
+    // headings: split into words, rise from a mask
+    document.querySelectorAll('[data-split]').forEach(function (h) {
+      var html = h.innerHTML;
+      var parts = html.split(/(<[^>]+>|\s+)/).filter(Boolean);
+      var depth = 0;
+      h.innerHTML = parts.map(function (p) {
+        if (/^<\//.test(p)) { depth--; return p; }
+        if (/^</.test(p)) { if (!/\/>$/.test(p) && !/^<br/i.test(p)) depth++; return p; }
+        if (/^\s+$/.test(p)) return ' ';
+        return '<span class="sw"><span class="si2">' + p + '</span></span>';
+      }).join('');
+      var words = h.querySelectorAll('.si2');
+      var inHero = !!h.closest('[data-hero]');
+      g.from(words, {
+        yPercent: 110, rotate: 4, duration: 1.1, ease: ease, stagger: 0.05, delay: inHero ? 0.25 : 0,
+        scrollTrigger: inHero ? null : { trigger: h, start: 'top 85%' }
+      });
+    });
+    // images: clip-path wipe + settle scale
+    document.querySelectorAll('[data-clip]').forEach(function (el) {
+      var img = el.querySelector('img');
+      var tl = g.timeline({ scrollTrigger: { trigger: el, start: 'top 85%' } });
+      tl.fromTo(el, { clipPath: 'inset(18% 10% 18% 10% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.4, ease: ease, clearProps: 'clipPath' });
+      if (img) tl.fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.6, ease: ease }, 0);
+    });
+    // parallax
+    document.querySelectorAll('[data-parallax]').forEach(function (el) {
+      var k = parseFloat(el.getAttribute('data-parallax')) || 0.2;
+      g.to(el, { yPercent: k * 100, ease: 'none', scrollTrigger: { trigger: el.closest('section,header') || el, start: 'top top', end: 'bottom top', scrub: true } });
+    });
+    // staggered children
+    document.querySelectorAll('[data-stagger]').forEach(function (box) {
+      g.from(box.children, { y: 40, opacity: 0, duration: 1, ease: ease, stagger: 0.08, scrollTrigger: { trigger: box, start: 'top 85%' } });
+    });
+    // counters
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var end = parseFloat(el.getAttribute('data-count')), dec = (el.getAttribute('data-count').split('.')[1] || '').length;
+      var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
+      var o = { v: 0 };
+      g.to(o, { v: end, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' },
+        onUpdate: function () { el.textContent = pre + o.v.toFixed(dec).replace('.', ',') + suf; } });
+    });
+    // horizontal pinned gallery (desktop only)
+    ST.matchMedia({
+      '(min-width: 901px)': function () {
+        document.querySelectorAll('[data-hpin]').forEach(function (track) {
+          var sec = track.closest('section');
+          var dist = function () { return Math.max(0, track.scrollWidth - track.clientWidth); };
+          track.style.overflow = 'visible';
+          g.to(track, { x: function () { return -dist(); }, ease: 'none',
+            scrollTrigger: { trigger: sec, start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true } });
+        });
+      }
+    });
+    // magnetic buttons (fine pointers only)
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.btn').forEach(function (b) {
+        var xTo = g.quickTo(b, 'x', { duration: 0.5, ease: 'elastic.out(1,0.4)' }),
+            yTo = g.quickTo(b, 'y', { duration: 0.5, ease: 'elastic.out(1,0.4)' });
+        b.addEventListener('mousemove', function (e) {
+          var r = b.getBoundingClientRect();
+          xTo((e.clientX - r.left - r.width / 2) * 0.25); yTo((e.clientY - r.top - r.height / 2) * 0.35);
+        });
+        b.addEventListener('mouseleave', function () { xTo(0); yTo(0); });
+      });
+    }
+    // scroll progress line
+    var bar = document.createElement('div');
+    bar.style.cssText = 'position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:99;background:var(--a,var(--s,#e0301e))';
+    document.body.appendChild(bar);
+    g.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+    ST.refresh();
+  }
+})();
+</script>
+</body>
+</html>
