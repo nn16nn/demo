@@ -25,9 +25,9 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .wrap{position:relative;z-index:2;max-width:760px;margin:0 auto}
 /* intro */
 .intro{min-height:88svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(40px + env(safe-area-inset-top)) 22px 40px;position:relative}
-.mark{width:min(170px,42vw);aspect-ratio:360/479;position:relative;filter:drop-shadow(0 20px 34px #4a302430)}
-.mark img{width:100%;height:100%;display:block;clip-path:inset(100% 0 0 0 round 50% 50% 0 0);animation:arch 1.6s .15s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes arch{to{clip-path:inset(0 0 0 0 round 50% 50% 0 0)}}
+.mark{width:min(170px,42vw);aspect-ratio:480/639;position:relative;filter:drop-shadow(0 16px 26px #4a302426)}
+.mark img{width:100%;height:100%;display:block;clip-path:inset(100% 0 0 0);animation:arch 1.6s .15s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes arch{to{clip-path:inset(0 0 0 0)}}
 .steam{position:absolute;left:62%;top:44%;width:22%;height:20%;overflow:visible}
 .steam path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;opacity:0;animation:steam 3.2s 1.5s ease-in-out infinite}
 .steam path:nth-child(2){animation-delay:1.9s}.steam path:nth-child(3){animation-delay:2.3s}
@@ -81,7 +81,7 @@ footer{text-align:center;font-size:11.5px;letter-spacing:.24em;padding:10px 0 34
 <div class="bgart" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 <div class="wrap">
 <header class="intro">
-  <div class="mark"><img src="tary-menu/logo.webp" alt="TARY"><svg class="steam" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 38c-6-8 6-12 0-22"/><path d="M20 38c-6-8 6-12 0-22"/><path d="M32 38c-6-8 6-12 0-22"/></svg></div>
+  <div class="mark"><img src="tary-menu/logo.webp" alt="TARY"></div>
   <div class="nm">TARY</div><div class="tg">şai dästüri</div><div class="ln"></div>
   <div class="meta"><span><b>24/7</b></span><span>ул. Байсеитова, 4</span><span>Обслуживание 10% · ночью 15%</span></div>
   <span class="drip" aria-hidden="true"></span>
