@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дастархан · кафе национальной кухни</title>
+<meta name="description" content="Казахская кухня на углях, свежие бауырсаки каждый час, бронь стола и заказ в WhatsApp.">
+<meta name="theme-color" content="#0e2a22">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+/* VOICE warm, generous, appetite first
+   IDEA a dastarkhan: the table is laid, everything you need is on it
+   PICTURE fire and food photography, full bleed, plus a felt-ornament border
+   COLOUR deep forest #0e2a22, warm white #fbfaf6, saffron #f2a516 on one action at a time
+   TYPE Unbounded for titles, Onest for text. LAYOUT photo hero, menu as the working thing, booking form */
+:root{--bg:#fbfaf6;--ink:#14201b;--mut:#5c6b64;--g:#0e2a22;--g2:#163b30;--s:#f2a516;--line:#e6e2d8;--r:18px}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;caret-color:var(--s)}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:#f2a51655}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--s);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,52px);font-weight:700}
+.w{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.ribbon{background:#000;color:#fff;font-size:13px;text-align:center;padding:8px 12px}.ribbon b{color:#d9ff5a}
+.orn{height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14'%3E%3Cpath d='M0 7h8l6-6 6 6-6 6-6-6m14 0h8c3 0 4-5 7-5s4 5 7 5h8' fill='none' stroke='%23f2a516' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center;opacity:.9}
+/* nav */
+.nav{position:fixed;inset:46px 12px auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-radius:99px;background:#0e2a22d9;backdrop-filter:blur(14px);color:#fff;transition:transform .5s cubic-bezier(.16,1,.3,1),top .3s;max-width:1240px;margin:0 auto}
+.nav.sc{top:12px}.nav.up{transform:translateY(-160%)}
+.logo{font-family:Unbounded;font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
+.logo i{color:var(--s);font-size:22px}
+.nav nav{display:flex;gap:26px;font-size:15px;opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:99px;font-weight:700;font-size:16px;white-space:nowrap;transition:transform .2s,background .3s,box-shadow .3s}
+.btn:active{transform:scale(.97)}
+.btn.s{background:var(--s);color:#1a1300;box-shadow:0 10px 30px -10px #f2a516}
+.btn.s:hover{background:#ffb72a}
+.btn.o{border:1.5px solid #ffffff66;color:#fff}.btn.o:hover{background:#ffffff14}
+.btn.sm{padding:11px 18px;font-size:14.5px}
+/* hero */
+.hero{position:relative;min-height:100dvh;display:grid;align-items:end;color:#fff;overflow:hidden;isolation:isolate}
+.hero .ph{position:absolute;inset:0;z-index:-2;clip-path:inset(0 0 0 0);animation:rev 1.4s cubic-bezier(.16,1,.3,1) both}
+.hero .ph img{transform:scale(1.08);animation:zoom 2.4s cubic-bezier(.16,1,.3,1) both}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e2a2244 0%,#0e2a2200 30%,#0b1f19cc 72%,#0b1f19 100%)}
+@keyframes rev{from{clip-path:inset(12% 8% 12% 8% round 28px)}}
+@keyframes zoom{to{transform:scale(1)}}
+.hero .w{padding:130px max(5vw,18px) clamp(36px,6vh,70px);width:100%}
+.live{display:inline-flex;align-items:center;gap:10px;background:#ffffff1f;border:1px solid #ffffff33;backdrop-filter:blur(8px);padding:8px 16px;border-radius:99px;font-size:14.5px;font-weight:600}
+.live i{color:var(--s)}
+.hero h1{font-size:clamp(36px,5.6vw,76px);font-weight:700;margin:18px 0 16px;max-width:15ch}
+.hero p{font-size:clamp(17px,1.8vw,20px);max-width:46ch;color:#ffffffd9}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:clamp(36px,6vh,60px);background:#ffffff26;border-radius:var(--r);overflow:hidden;max-width:760px}
+.facts div{background:#0b1f19b3;backdrop-filter:blur(10px);padding:16px 18px}
+.facts b{display:block;font-family:Unbounded;font-size:clamp(18px,2.4vw,26px)}
+.facts span{font-size:14px;color:#ffffffb3}
+.up1{animation:rise .9s .35s cubic-bezier(.16,1,.3,1) both}.up2{animation:rise .9s .5s cubic-bezier(.16,1,.3,1) both}.up3{animation:rise .9s .65s cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+/* menu */
+.mhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px}
+.mhead p{color:var(--mut);max-width:44ch}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:26px;padding-bottom:4px}
+.tabs button{flex:none;padding:11px 18px;border-radius:99px;border:1.5px solid var(--line);font-weight:600;font-size:15px;transition:.25s}
+.tabs button.on{background:var(--g);border-color:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.dish{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+.dish:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px #0e2a2266}
+.dish .im{aspect-ratio:4/3;overflow:hidden;position:relative}
+.dish .im img{transition:transform .8s cubic-bezier(.16,1,.3,1)}.dish:hover .im img{transform:scale(1.06)}
+.hit{position:absolute;top:12px;left:12px;background:var(--s);color:#1a1300;font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:99px}
+.dish .tx{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dish h3{font-size:18px}
+.dish p{color:var(--mut);font-size:15px}
+.dish .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px}
+.price{font-weight:700;font-size:18px;white-space:nowrap}
+.add{width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:20px;transition:.25s}
+.add:hover{background:var(--s);color:#1a1300}
+.qty{display:none;align-items:center;gap:10px;font-weight:700}
+.qty button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}
+.dish.in .add{display:none}.dish.in .qty{display:flex}
+.note{font-size:13.5px;color:var(--mut);margin-top:18px}
+/* why */
+.dark{background:var(--g);color:#fff}
+.why{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:center}
+.why .pic{border-radius:28px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.why .tag{position:absolute;left:18px;bottom:18px;right:18px;background:#0b1f19d9;backdrop-filter:blur(10px);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.why .tag i{font-size:30px;color:var(--s)}
+.list{display:grid;gap:4px;margin-top:30px}
+.list div{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:20px 0;border-top:1px solid #ffffff1f}
+.list i{width:48px;height:48px;border-radius:14px;background:#ffffff12;display:grid;place-items:center;font-size:24px;color:var(--s)}
+.list b{font-size:19px;display:block;margin-bottom:2px}
+.list p{color:#ffffffa6;font-size:15.5px}
+/* gallery */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,18px) 10px;scrollbar-width:none}
+.gal figure{flex:0 0 min(78vw,420px);aspect-ratio:3/4;border-radius:22px;overflow:hidden;scroll-snap-align:start}
+.gal figure:nth-child(even){aspect-ratio:4/5;align-self:end}
+.galnav{display:flex;gap:10px}
+.galnav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:20px}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:36px}
+.rev{padding:26px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.stars{color:var(--s);letter-spacing:2px}
+.rev p{margin:12px 0 16px}
+.rev small{color:var(--mut)}
+.score{display:flex;align-items:center;gap:16px}
+.score b{font-family:Unbounded;font-size:56px;line-height:1}
+/* booking */
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,70px)}
+.book .info p{color:var(--mut);margin-top:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px);box-shadow:0 30px 60px -40px #0e2a2255}
+.fld{margin-bottom:22px}
+.fld label{display:block;font-weight:700;font-size:14.5px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);font-weight:600;font-size:15px;transition:.2s}
+.chip small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}.chip.on small{color:#ffffffaa}
+.inp{width:100%;height:52px;border-radius:12px;border:1.5px solid var(--line);padding:0 16px;font:inherit;font-size:16px;background:var(--bg)}
+.inp:focus{outline:none;border-color:var(--g)}
+.err{color:#b42318;font-size:14px;margin-top:8px;display:none}
+.panel .btn{width:100%;justify-content:center;margin-top:6px}
+.ok{display:none;text-align:center;padding:30px 10px}.ok i{font-size:54px;color:#1f9d55}
+/* contact */
+.ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ct div{padding:26px;border-radius:var(--r);background:var(--g2);color:#fff}
+.ct i{font-size:28px;color:var(--s)}
+.ct b{display:block;font-size:18px;margin:12px 0 4px}
+.ct span{color:#ffffffb3;font-size:15.5px}
+footer{background:#0b1f19;color:#ffffff99;font-size:14px;padding:28px 0;text-align:center}
+footer a{color:#d9ff5a}
+/* cart */
+.cart{position:fixed;left:50%;bottom:16px;z-index:45;transform:translate(-50%,160%);transition:transform .5s cubic-bezier(.16,1,.3,1);display:flex;align-items:center;gap:14px;background:var(--g);color:#fff;padding:8px 8px 8px 20px;border-radius:99px;box-shadow:0 20px 50px -14px #0006;width:min(560px,calc(100% - 24px));justify-content:space-between}
+.cart.on{transform:translate(-50%,0)}
+.cart b{font-size:15px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media (max-width:900px){.nav nav{display:none}.why,.book{grid-template-columns:1fr}.why .pic{aspect-ratio:16/11}.ct{grid-template-columns:1fr}}
+@media (max-width:600px){.nav:not(.sc){top:64px}body{font-size:16px}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.facts div{padding:12px}.facts span{font-size:12.5px}.hero h1{font-size:clamp(34px,10vw,44px)}.btn{padding:14px 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Демо-сайт · пример работы <b>Nurbol Dev</b> · сделаем такой же для вашего заведения</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><i class="ph-fill ph-fire"></i>Дастархан</a>
+  <nav><a href="#menu">Меню</a><a href="#why">О нас</a><a href="#reviews">Отзывы</a><a href="#book">Бронь</a></nav>
+  <a class="btn s sm" href="#book">Забронировать стол</a>
+</header>
+
+<section class="hero" id="top" data-hero>
+  <div class="ph" data-parallax="0.22"><img src="https://images.unsplash.com/photo-1753538430375-029511de8f7b?w=2000&q=75&auto=format&fit=crop" alt="Шашлык на углях"></div>
+  <div class="w">
+    <span class="live up1"><i class="ph-fill ph-star"></i>4,9 в 2ГИС · открыто до 02:00</span>
+    <h1 data-split>Мясо на углях и бауырсаки из печи каждый час</h1>
+    <p class="up2">Казахская кухня в центре Тараза. Столик на компанию, доставка горячим и заказ в WhatsApp без звонков.</p>
+    <div class="ctas up3"><a class="btn s" href="#book">Забронировать стол <i class="ph-bold ph-arrow-right"></i></a><a class="btn o" href="#menu">Смотреть меню</a></div>
+    <div class="facts up3"><div><b><span data-count="25">25</span> мин</b><span>доставка по городу</span></div><div><b data-count="120">120</b><span>мест, 3 зала</span></div><div><b>с 2014</b><span>готовим для вас</span></div></div>
+  </div>
+</section>
+<div class="orn" aria-hidden="true"></div>
+
+<section class="band" id="menu">
+  <div class="w">
+    <div class="mhead rv"><h2 data-split>Что сегодня на дастархане</h2><p>Нажмите «+», соберите заказ, и он уйдёт к нам в WhatsApp. Ответим за 5 минут.</p></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Цены и блюда в демо примерные, заменим на ваше меню.</p>
+  </div>
+</section>
+
+<section class="band dark" id="why">
+  <div class="w why">
+    <div class="rv">
+      <h2 data-split>Почему к нам возвращаются</h2>
+      <div class="list" data-stagger>
+        <div><i class="ph ph-fire"></i><span><b>Мясо только на углях</b><p>Саксаул и карагач, никаких электрических грилей. Отсюда тот самый дымок.</p></span></div>
+        <div><i class="ph ph-bread"></i><span><b>Бауырсаки каждый час</b><p>Жарим небольшими партиями, поэтому на стол они попадают ещё горячими.</p></span></div>
+        <div><i class="ph ph-users-three"></i><span><b>Залы на 10, 20 и 60 гостей</b><p>Той, день рождения или встреча коллег. Меню банкета соберём под бюджет.</p></span></div>
+        <div><i class="ph ph-moped"></i><span><b>Доставка за 25 минут</b><p>Упаковываем в термосумки, плов и шашлык доезжают горячими.</p></span></div>
+      </div>
+    </div>
+    <div class="pic" data-clip><img src="https://images.unsplash.com/photo-1773832767033-eda3d0e62a88?w=1200&q=75&auto=format&fit=crop" alt="Чай и десерты">
+      <div class="tag"><i class="ph-fill ph-coffee"></i><span><b>Чай с молоком бесплатно</b><br><small style="opacity:.75">к любому заказу от 5 000 ₸</small></span></div></div>
+  </div>
+</section>
+
+<section class="band" style="padding-bottom:40px">
+  <div class="w mhead rv"><h2 data-split>Атмосфера</h2><div class="galnav"><button aria-label="Назад" id="gp"><i class="ph ph-arrow-left"></i></button><button aria-label="Вперёд" id="gn"><i class="ph ph-arrow-right"></i></button></div></div>
+  <div class="gal" id="gal" data-hpin>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1564216550945-b9aca66d0a10?w=900&q=70&auto=format&fit=crop" alt="Зал кафе утром"></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1789838810583-47fc52f47bb2?w=900&q=70&auto=format&fit=crop" alt="Шашлык на огне"></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1663869579145-a41cc386e630?w=900&q=70&auto=format&fit=crop" alt="Поднос с блюдами"></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1787261534497-e49e68cd43d5?w=900&q=70&auto=format&fit=crop" alt="Завтрак"></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1722571994091-8547420bbc4c?w=900&q=70&auto=format&fit=crop" alt="Шашлык"></figure>
+  </div>
+</section>
+
+<section class="band" id="reviews" style="padding-top:40px">
+  <div class="w">
+    <div class="mhead rv"><h2 data-split>Гости о нас</h2><div class="score"><b data-count="4.9">4,9</b><span><span class="stars">★★★★★</span><br><small style="color:var(--mut)">по отзывам в 2ГИС</small></span></div></div>
+    <div class="revs" data-stagger>
+      <div class="rev rv"><span class="stars">★★★★★</span><p>Бауырсаки правда горячие, принесли сразу к чаю. Шашлык из баранины сочный, без жира.</p><small>Айгерим · пример отзыва</small></div>
+      <div class="rev rv"><span class="stars">★★★★★</span><p>Отмечали день рождения на 18 человек. Меню собрали под наш бюджет, всё вовремя.</p><small>Ерлан · пример отзыва</small></div>
+      <div class="rev rv"><span class="stars">★★★★★</span><p>Заказываю домой через WhatsApp, доезжает горячим. Порции большие, хватает на двоих.</p><small>Динара · пример отзыва</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="book" style="background:#f3f1ea">
+  <div class="w book">
+    <div class="info rv">
+      <h2 data-split>Забронируйте стол за минуту</h2>
+      <p>Выберите день, время и количество гостей. Заявка сразу придёт администратору в WhatsApp, без звонков и ожидания на линии.</p>
+      <p style="display:flex;gap:10px;align-items:center;margin-top:24px;color:var(--ink);font-weight:600"><i class="ph-fill ph-check-circle" style="color:#1f9d55;font-size:22px"></i>Подтверждаем бронь в течение 10 минут</p>
+    </div>
+    <div class="panel rv">
+      <form id="bf" novalidate>
+        <div class="fld"><label>День</label><div class="chips" id="days"></div></div>
+        <div class="fld"><label>Время</label><div class="chips" id="times"></div></div>
+        <div class="fld"><label>Гостей</label><div class="chips" id="guests"></div></div>
+        <div class="fld"><label for="nm">Ваше имя</label><input class="inp" id="nm" autocomplete="given-name" placeholder="Например, Асель"><div class="err" id="er">Выберите день, время и укажите имя</div></div>
+        <button class="btn s" type="submit"><i class="ph-fill ph-whatsapp-logo"></i>Отправить бронь в WhatsApp</button>
+      </form>
+      <div class="ok" id="ok"><i class="ph-fill ph-check-circle"></i><h3 style="margin:14px 0 8px">Заявка готова</h3><p style="color:var(--mut)">Отправьте сообщение в открывшемся WhatsApp, и мы подтвердим бронь.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="w">
+    <h2 data-split class="rv" style="margin-bottom:32px">Ждём вас</h2>
+    <div class="ct" data-stagger>
+      <div class="rv"><i class="ph ph-map-pin"></i><b>пр. Толе би, 52</b><span>Тараз, вход со двора, парковка на 20 машин</span></div>
+      <div class="rv"><i class="ph ph-clock"></i><b>Каждый день 10:00 до 02:00</b><span>Кухня работает до 01:30</span></div>
+      <div class="rv"><i class="ph ph-whatsapp-logo"></i><b>+7 706 697 97 72</b><span>Заказы и бронь в WhatsApp</span></div>
+    </div>
+  </div>
+</section>
+<footer>© Дастархан · демо-сайт. Сделано в <a href="https://wa.me/77066979772">Nurbol Dev</a>, сайты для бизнеса за 3 дня.</footer>
+
+<div class="cart" id="cart"><b id="ct"></b><button class="btn s sm" id="go"><i class="ph-fill ph-whatsapp-logo"></i>Оформить</button></div>
+
+<script>
+{
+const WA='77066979772';
+const IMG=id=>`https://images.unsplash.com/photo-${id}?w=700&q=70&auto=format&fit=crop`;
+const MENU={
+ 'Горячее':[
+  ['Шашлык из баранины','Мякоть на углях, лук, лаваш',3900,'1722571994091-8547420bbc4c',1],
+  ['Шашлык из курицы','Бедро в маринаде с кумином',2900,'1789838810583-47fc52f47bb2'],
+  ['Ассорти на компанию','4 вида мяса, 1,2 кг, на 3-4 гостей',14900,'1753538430375-029511de8f7b',1],
+  ['Шашлык из говядины','Вырезка, соус ткемали',3600,'1747253255646-3bffa4565a7a']],
+ 'Завтраки':[
+  ['Бауырсаки с балкаймаком','Горячие, из печи каждый час',1500,'1773832767033-eda3d0e62a88',1],
+  ['Казахский завтрак','Яичница, казы, салат, бауырсаки',2900,'1787261534497-e49e68cd43d5'],
+  ['Сырники','Со сметаной и вареньем',1800,'1681477508108-6d3164936ac4'],
+  ['Поднос на двоих','Всё понемногу к чаю',5400,'1663869579145-a41cc386e630']],
+ 'Напитки':[
+  ['Чай с молоком','Чайник на 4 пиалы',900,'1564216550945-b9aca66d0a10'],
+  ['Кофе латте','Двойной эспрессо, 300 мл',1300,'1612305738942-8456623c8a52'],
+  ['Лимонад облепиха','Домашний, 1 л',2200,'1663284351125-69e2cb53fd29']]};
+const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+const cart={};const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
+const cats=Object.keys(MENU);
+function show(c){tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+ grid.innerHTML=MENU[c].map(([n,d,p,img,h])=>`<article class="dish${cart[n]?' in':''}" data-n="${n}" data-p="${p}"><div class="im"><img loading="lazy" src="${IMG(img)}" alt="${n}">${h?'<span class="hit">Хит</span>':''}</div><div class="tx"><h3>${n}</h3><p>${d}</p><div class="row"><span class="price">${fmt(p)}</span><button class="add" aria-label="Добавить ${n}"><i class="ph-bold ph-plus"></i></button><span class="qty"><button aria-label="Меньше" data-d="-1"><i class="ph-bold ph-minus"></i></button><span>${cart[n]?.q||0}</span><button aria-label="Больше" data-d="1"><i class="ph-bold ph-plus"></i></button></span></div></div></article>`).join('')}
+tabs.innerHTML=cats.map(c=>`<button data-c="${c}">${c}</button>`).join('');
+tabs.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.c)};
+grid.onclick=e=>{const card=e.target.closest('.dish');if(!card)return;const n=card.dataset.n,p=+card.dataset.p;
+ let d=e.target.closest('.add')?1:+(e.target.closest('[data-d]')?.dataset.d||0);if(!d)return;
+ const q=(cart[n]?.q||0)+d;if(q<=0)delete cart[n];else cart[n]={q,p};
+ card.classList.toggle('in',!!cart[n]);card.querySelector('.qty span').textContent=cart[n]?.q||0;upd()};
+function upd(){const it=Object.values(cart);const cnt=it.reduce((a,x)=>a+x.q,0),sum=it.reduce((a,x)=>a+x.q*x.p,0);
+ document.getElementById('cart').classList.toggle('on',cnt>0);document.getElementById('ct').textContent=`${cnt} поз. на ${fmt(sum)}`}
+document.getElementById('go').onclick=()=>{const t='Здравствуйте! Хочу заказать:\n'+Object.entries(cart).map(([n,x])=>`• ${n} × ${x.q}`).join('\n')+`\nИтого: ${fmt(Object.values(cart).reduce((a,x)=>a+x.q*x.p,0))}`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank')};
+show(cats[0]);
+/* booking */
+const sel={};const days=document.getElementById('days'),times=document.getElementById('times'),guests=document.getElementById('guests');
+const dn=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];const now=new Date();
+days.innerHTML=[...Array(6)].map((_,i)=>{const d=new Date(now);d.setDate(now.getDate()+i);const l=i===0?'Сегодня':i===1?'Завтра':dn[d.getDay()];return `<button type="button" class="chip" data-v="${l} ${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')}">${l}<small>${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')}</small></button>`}).join('');
+times.innerHTML=['12:00','14:00','17:00','19:00','20:00','21:00'].map(t=>`<button type="button" class="chip" data-v="${t}">${t}</button>`).join('');
+guests.innerHTML=['1-2','3-4','5-8','9+'].map(t=>`<button type="button" class="chip" data-v="${t}">${t}</button>`).join('');
+[days,times,guests].forEach(g=>g.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel[g.id]=b.dataset.v});
+document.getElementById('bf').onsubmit=e=>{e.preventDefault();const nm=document.getElementById('nm').value.trim();
+ if(!sel.days||!sel.times||!nm){document.getElementById('er').style.display='block';return}
+ const t=`Здравствуйте! Хочу забронировать стол:\n📅 ${sel.days}, ${sel.times}\n👥 Гостей: ${sel.guests||'2'}\n👤 ${nm}`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank');e.target.style.display='none';document.getElementById('ok').style.display='block'};
+/* gallery */
+const gal=document.getElementById('gal');const step=()=>gal.querySelector('figure').offsetWidth+14;
+document.getElementById('gn').onclick=()=>gal.scrollBy({left:step(),behavior:'smooth'});document.getElementById('gp').onclick=()=>gal.scrollBy({left:-step(),behavior:'smooth'});
+/* nav hide on scroll down, reveal */
+let ly=0;const nav=document.getElementById('nav');const io2=new IntersectionObserver(()=>{});
+const tick=()=>{const y=scrollY;nav.classList.toggle('up',y>ly&&y>300);nav.classList.toggle('sc',y>40);ly=y};let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{tick();raf=0})},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+<script>/* Nurbol Dev motion engine: Lenis smooth scroll + GSAP ScrollTrigger.
+   Hooks (all optional): [data-parallax="0.2"], [data-split] headings, [data-clip] images,
+   [data-count] numbers, .btn magnetic, [data-hpin] horizontal pinned gallery, [data-stagger] lists.
+   Falls back to the page's own .rv reveal when the libraries fail or reduced motion is on. */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(src) {
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+    });
+  }
+  if (reduce) return;
+  Promise.all([
+    load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'),
+    load('https://unpkg.com/lenis@1.1.13/dist/lenis.min.js')
+  ]).then(function () {
+    return load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js');
+  }).then(run).catch(function () {});
+
+  function run() {
+    var g = window.gsap, ST = window.ScrollTrigger; g.registerPlugin(ST);
+    document.documentElement.classList.add('eng');
+    var css = document.createElement('style'); css.textContent = 'html.eng .rv{opacity:1;transform:none;transition:none}.sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}.si2{display:inline-block;will-change:transform}'; document.head.appendChild(css);
+    // smooth scroll, synced with ScrollTrigger
+    if (window.Lenis) {
+      var lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+      lenis.on('scroll', ST.update);
+      g.ticker.add(function (t) { lenis.raf(t * 1000); });
+      g.ticker.lagSmoothing(0);
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var id = a.getAttribute('href'); if (id.length < 2) return;
+          var t = document.querySelector(id); if (!t) return;
+          e.preventDefault(); lenis.scrollTo(t, { offset: -72, duration: 1.2 });
+        });
+      });
+    }
+    var ease = 'expo.out';
+    // headings: split into words, rise from a mask
+    document.querySelectorAll('[data-split]').forEach(function (h) {
+      var html = h.innerHTML;
+      var parts = html.split(/(<[^>]+>|\s+)/).filter(Boolean);
+      var depth = 0;
+      h.innerHTML = parts.map(function (p) {
+        if (/^<\//.test(p)) { depth--; return p; }
+        if (/^</.test(p)) { if (!/\/>$/.test(p) && !/^<br/i.test(p)) depth++; return p; }
+        if (/^\s+$/.test(p)) return ' ';
+        return '<span class="sw"><span class="si2">' + p + '</span></span>';
+      }).join('');
+      var words = h.querySelectorAll('.si2');
+      var inHero = !!h.closest('[data-hero]');
+      g.from(words, {
+        yPercent: 110, rotate: 4, duration: 1.1, ease: ease, stagger: 0.05, delay: inHero ? 0.25 : 0,
+        scrollTrigger: inHero ? null : { trigger: h, start: 'top 85%' }
+      });
+    });
+    // images: clip-path wipe + settle scale
+    document.querySelectorAll('[data-clip]').forEach(function (el) {
+      var img = el.querySelector('img');
+      var tl = g.timeline({ scrollTrigger: { trigger: el, start: 'top 85%' } });
+      tl.fromTo(el, { clipPath: 'inset(18% 10% 18% 10% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.4, ease: ease, clearProps: 'clipPath' });
+      if (img) tl.fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.6, ease: ease }, 0);
+    });
+    // parallax
+    document.querySelectorAll('[data-parallax]').forEach(function (el) {
+      var k = parseFloat(el.getAttribute('data-parallax')) || 0.2;
+      g.to(el, { yPercent: k * 100, ease: 'none', scrollTrigger: { trigger: el.closest('section,header') || el, start: 'top top', end: 'bottom top', scrub: true } });
+    });
+    // staggered children
+    document.querySelectorAll('[data-stagger]').forEach(function (box) {
+      g.from(box.children, { y: 40, opacity: 0, duration: 1, ease: ease, stagger: 0.08, scrollTrigger: { trigger: box, start: 'top 85%' } });
+    });
+    // counters
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var end = parseFloat(el.getAttribute('data-count')), dec = (el.getAttribute('data-count').split('.')[1] || '').length;
+      var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
+      var o = { v: 0 };
+      g.to(o, { v: end, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' },
+        onUpdate: function () { el.textContent = pre + o.v.toFixed(dec).replace('.', ',') + suf; } });
+    });
+    // horizontal pinned gallery (desktop only)
+    ST.matchMedia({
+      '(min-width: 901px)': function () {
+        document.querySelectorAll('[data-hpin]').forEach(function (track) {
+          var sec = track.closest('section');
+          var dist = function () { return Math.max(0, track.scrollWidth - track.clientWidth); };
+          track.style.overflow = 'visible';
+          g.to(track, { x: function () { return -dist(); }, ease: 'none',
+            scrollTrigger: { trigger: sec, start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true } });
+        });
+      }
+    });
+    // magnetic buttons (fine pointers only)
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.btn').forEach(function (b) {
+        var xTo = g.quickTo(b, 'x', { duration: 0.5, ease: 'elastic.out(1,0.4)' }),
+            yTo = g.quickTo(b, 'y', { duration: 0.5, ease: 'elastic.out(1,0.4)' });
+        b.addEventListener('mousemove', function (e) {
+          var r = b.getBoundingClientRect();
+          xTo((e.clientX - r.left - r.width / 2) * 0.25); yTo((e.clientY - r.top - r.height / 2) * 0.35);
+        });
+        b.addEventListener('mouseleave', function () { xTo(0); yTo(0); });
+      });
+    }
+    // scroll progress line
+    var bar = document.createElement('div');
+    bar.style.cssText = 'position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:99;background:var(--a,var(--s,#e0301e))';
+    document.body.appendChild(bar);
+    g.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+    ST.refresh();
+  }
+})();
+</script>
+</body>
+</html>
