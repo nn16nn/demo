@@ -44,8 +44,8 @@ h2{font-size:clamp(30px,4.6vw,52px);font-weight:700}
 .btn.sm{padding:11px 18px;font-size:14.5px}
 /* hero */
 .hero{position:relative;min-height:100dvh;display:grid;align-items:end;color:#fff;overflow:hidden;isolation:isolate}
-.hero .ph{position:absolute;inset:0;z-index:-2;clip-path:inset(0 0 0 0);animation:rev 1.4s cubic-bezier(.16,1,.3,1) both}
-.hero .ph img{transform:scale(1.08);animation:zoom 2.4s cubic-bezier(.16,1,.3,1) both}
+.hero .pic{position:absolute;inset:0;z-index:-2;clip-path:inset(0 0 0 0);animation:rev 1.4s cubic-bezier(.16,1,.3,1) both}
+.hero .pic img{transform:scale(1.08);animation:zoom 2.4s cubic-bezier(.16,1,.3,1) both}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e2a2244 0%,#0e2a2200 30%,#0b1f19cc 72%,#0b1f19 100%)}
 @keyframes rev{from{clip-path:inset(12% 8% 12% 8% round 28px)}}
 @keyframes zoom{to{transform:scale(1)}}
@@ -152,7 +152,7 @@ footer a{color:#d9ff5a}
 </header>
 
 <section class="hero" id="top" data-hero>
-  <div class="ph" data-parallax="0.22"><img src="https://images.unsplash.com/photo-1753538430375-029511de8f7b?w=2000&q=75&auto=format&fit=crop" alt="Шашлык на углях"></div>
+  <div class="pic" data-parallax="0.22"><img src="https://images.unsplash.com/photo-1753538430375-029511de8f7b?w=2000&q=75&auto=format&fit=crop" alt="Шашлык на углях"></div>
   <div class="w">
     <span class="live up1"><i class="ph-fill ph-star"></i>4,9 в 2ГИС · открыто до 02:00</span>
     <h1 data-split>Мясо на углях и бауырсаки из печи каждый час</h1>

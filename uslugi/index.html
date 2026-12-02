@@ -9,14 +9,14 @@
 <link rel="icon" href="brand/nd-fav.png">
 <meta property="og:title" content="Nurbol Dev · сайты для бизнеса"><meta property="og:image" content="brand/nd-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 <style>
 /* VOICE confident studio, plain words, no jargon
    IDEA the brand mark: three bars, one leaning; the page leans forward like it, toward the client's order
    PICTURE real work: live demo sites as cards, then a price list that is itself the order form
    COLOUR night #0e1116, lime #c8f560 (brand) for action, white text
-   TYPE Unbounded display, Onest text. LAYOUT hero, works rail, services as form, process, FAQ, sticky send bar */
+   TYPE Manrope display, Onest text. LAYOUT hero, works rail, services as form, process, FAQ, sticky send bar */
 :root{--bg:#0e1116;--bg2:#12161d;--card:#161b23;--line:#252b36;--ink:#f3f5f7;--mut:#98a2b0;--a:#c8f560;--r:22px}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;caret-color:var(--a);scrollbar-color:#2f3642 transparent}
@@ -24,7 +24,7 @@ body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Onest,system-ui,sans
 ::selection{background:var(--a);color:#111}
 a{color:inherit;text-decoration:none}button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:8px}
-h1,h2,h3{font-family:Unbounded,sans-serif;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h1,h2,h3{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
 h2{font-size:clamp(30px,5vw,58px);font-weight:700}
 .w{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
 .band{padding:clamp(70px,10vw,130px) 0}
@@ -34,7 +34,7 @@ h2{font-size:clamp(30px,5vw,58px);font-weight:700}
 .btn.a{background:var(--a);color:#0e1116}.btn.a:hover{background:#d6ff74}
 .btn.o{border:1.5px solid #ffffff2e}.btn.o:hover{background:#ffffff0d}
 .nav{position:fixed;inset:12px 12px auto;z-index:40;max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;padding:0 8px 0 10px;border-radius:18px;background:#12161dcc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff12}
-.brand{display:flex;align-items:center;gap:10px;font-family:Unbounded;font-weight:700;font-size:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Manrope;font-weight:700;font-size:16px}
 .brand img{width:40px;height:40px;border-radius:11px;display:block}
 .nav nav{display:flex;gap:26px;font-size:14.5px;color:#c9d0d9}.nav nav a:hover{color:#fff}
 .nav .btn{height:46px;padding:0 18px;font-size:14.5px;border-radius:12px}
@@ -48,25 +48,25 @@ h2{font-size:clamp(30px,5vw,58px);font-weight:700}
 .bars i:nth-child(2){left:40%;background:var(--a);transform:skewX(-8.5deg);transform-origin:bottom;box-shadow:0 30px 80px -20px #c8f56066;animation:lean 1.4s .4s cubic-bezier(.16,1,.3,1) both}
 .bars i:nth-child(3){left:70%}
 @keyframes lean{from{transform:skewX(0) scaleY(.2);opacity:0}}
-.hero h1{font-size:clamp(38px,6.6vw,88px);font-weight:800;max-width:13ch}
+.hero h1{font-size:clamp(42px,7.4vw,96px);font-weight:800;max-width:12ch}
 .hero h1 em{font-style:normal;color:var(--a)}
 .hero .lead{font-size:clamp(17px,1.7vw,20px);color:#c7cfd9;max-width:44ch;margin:22px 0 32px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:clamp(40px,7vh,70px);max-width:640px;border-radius:18px;overflow:hidden;background:var(--line)}
 .stats div{background:var(--bg2);padding:18px}
-.stats b{display:block;font-family:Unbounded;font-size:clamp(22px,3vw,32px);color:var(--a)}
-.stats span{font-size:13.5px;color:var(--mut)}
+.stats b{display:block;font-family:Manrope;font-weight:800;font-size:clamp(22px,3vw,32px);color:var(--a)}
+.stats div>span{display:block;font-size:13.5px;line-height:1.35;color:var(--mut);margin-top:4px}.stats b span{font:inherit;color:inherit}
 .whead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,18px) 10px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .work{flex:0 0 min(78vw,400px);scroll-snap-align:start;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .3s}
 .work:hover{transform:translateY(-6px);border-color:#3a4252}
-.work .ph{aspect-ratio:4/3;overflow:hidden;position:relative}
-.work .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
-.work:hover .ph img{transform:scale(1.06)}
-.work .ph span{position:absolute;left:14px;top:14px;background:#0e1116d9;backdrop-filter:blur(8px);color:#fff;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:99px}
+.work .pic{aspect-ratio:4/3;overflow:hidden;position:relative}
+.work .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.work:hover .pic img{transform:scale(1.06)}
+.work .pic span{position:absolute;left:14px;top:14px;background:#0e1116d9;backdrop-filter:blur(8px);color:#fff;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:99px}
 .work .tx{padding:18px 20px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.work b{font-family:Unbounded;font-size:17px;display:block}
+.work b{font-family:Manrope;font-weight:800;font-size:18px;letter-spacing:-.02em;display:block;line-height:1.2;margin-bottom:4px}
 .work small{color:var(--mut);font-size:14px}
 .work .go2{flex:none;width:46px;height:46px;border-radius:50%;background:var(--a);color:#0e1116;display:grid;place-items:center;font-size:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:36px}
@@ -83,13 +83,13 @@ h2{font-size:clamp(30px,5vw,58px);font-weight:700}
 .svc ul{list-style:none;display:grid;gap:5px;font-size:14.5px;color:#cfd5dc}
 .svc li{display:flex;gap:8px}.svc li i{color:var(--a);margin-top:3px}
 .svc .row{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
-.price{font-family:Unbounded;font-weight:700;font-size:20px;white-space:nowrap}
+.price{font-family:Manrope;font-weight:800;letter-spacing:-.02em;font-size:20px;white-space:nowrap}
 .term{color:var(--mut);font-size:13px}
 .ex{font-size:14px;color:var(--a);white-space:nowrap}.ex:hover{text-decoration:underline}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
 .steps div{padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
 .steps i{font-size:28px;color:var(--a)}
-.steps b{display:block;font-family:Unbounded;font-size:16px;margin:14px 0 6px}
+.steps b{display:block;font-family:Manrope;font-size:16px;margin:14px 0 6px}
 .steps p{color:var(--mut);font-size:14.5px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
 .brief{display:grid;gap:18px;padding:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
@@ -131,19 +131,19 @@ footer .brand{color:var(--ink);font-size:14px}footer .brand img{width:30px;heigh
   <div class="w" style="width:100%">
     <h1 data-split>Сайты, которые <em>приводят клиентов</em></h1>
     <p class="lead">Сайты, QR-меню и боты для бизнеса в Казахстане. Покажу бесплатное демо под ваш бизнес за 1 день, платите, только если понравится.</p>
-    <div class="ctas"><a class="btn a" href="#services">Выбрать услугу <i class="ph-bold ph-arrow-down"></i></a><a class="btn o" href="#works">Смотреть работы</a></div>
-    <div class="stats"><div><b><span data-count="3">3</span> дня</b><span>сайт под ключ от</span></div><div><b><span data-count="1">1</span> день</b><span>бесплатное демо</span></div><div><b><span data-count="50">50</span>%</b><span>предоплата, остальное после</span></div></div>
+    <div class="ctas"><a class="btn a" href="#services">Выбрать услугу</a><a class="btn o" href="#works">Смотреть работы</a></div>
+    <div class="stats"><div><b>от <span data-count="3">3</span> дней</b><span>сайт под ключ</span></div><div><b><span data-count="1">1</span> день</b><span>бесплатное демо</span></div><div><b><span data-count="50">50</span>%</b><span>предоплата, остальное при сдаче</span></div></div>
   </div>
 </section>
 
 <section class="band" id="works" style="padding-top:20px">
   <div class="w whead"><div><h2 data-split>Работы</h2><p class="sub">Живые примеры. Откройте с телефона, так их видят клиенты.</p></div></div>
   <div class="rail" data-hpin>
-    <a class="work" href="https://nn16nn.github.io/demo/tary-pro/" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1773832767033-eda3d0e62a88?w=900&q=70&auto=format&fit=crop" alt=""><span>QR-меню · реальный клиент</span></div><div class="tx"><div><b>TARY, этно-кофейня</b><small>QR-меню в фирменном стиле</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
-    <a class="work" href="https://nn16nn.github.io/demo/kafe/" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1753538430375-029511de8f7b?w=900&q=70&auto=format&fit=crop" alt=""><span>Сайт СТАРТ</span></div><div class="tx"><div><b>Кафе «Дастархан»</b><small>Меню, корзина, бронь стола</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
-    <a class="work" href="https://nn16nn.github.io/demo/salon/" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=900&q=70&auto=format&fit=crop" alt=""><span>Сайт БИЗНЕС</span></div><div class="tx"><div><b>Салон «ARU studio»</b><small>Прайс, мастера, онлайн-запись</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
-    <a class="work" href="https://nn16nn.github.io/demo/butik/" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1706875765091-4c7e533e1f9c?w=900&q=70&auto=format&fit=crop" alt=""><span>Сайт ПРЕМИУМ</span></div><div class="tx"><div><b>Бутик «QALA»</b><small>Лукбук, каталог, размеры</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
-    <a class="work" href="https://nn16nn.github.io/demo/menu/" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1722571994091-8547420bbc4c?w=900&q=70&auto=format&fit=crop" alt=""><span>QR-меню</span></div><div class="tx"><div><b>QR-меню с заказом</b><small>Вызов официанта, номер стола</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
+    <a class="work" href="https://nn16nn.github.io/demo/tary-pro/" target="_blank" rel="noopener"><div class="pic"><img loading="lazy" src="https://nn16nn.github.io/demo/tary/tary-menu/p01.webp" alt="Меню TARY" style="object-position:76% 38%;background:#fff"><span>QR-меню · реальный клиент</span></div><div class="tx"><div><b>TARY, этно-кофейня</b><small>QR-меню в фирменном стиле</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
+    <a class="work" href="https://nn16nn.github.io/demo/kafe/" target="_blank" rel="noopener"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1753538430375-029511de8f7b?w=900&q=70&auto=format&fit=crop" alt=""><span>Сайт СТАРТ</span></div><div class="tx"><div><b>Кафе «Дастархан»</b><small>Меню, корзина, бронь стола</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
+    <a class="work" href="https://nn16nn.github.io/demo/salon/" target="_blank" rel="noopener"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=900&q=70&auto=format&fit=crop" alt=""><span>Сайт БИЗНЕС</span></div><div class="tx"><div><b>Салон «ARU studio»</b><small>Прайс, мастера, онлайн-запись</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
+    <a class="work" href="https://nn16nn.github.io/demo/butik/" target="_blank" rel="noopener"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1706875765091-4c7e533e1f9c?w=900&q=70&auto=format&fit=crop" alt=""><span>Сайт ПРЕМИУМ</span></div><div class="tx"><div><b>Бутик «QALA»</b><small>Лукбук, каталог, размеры</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
+    <a class="work" href="https://nn16nn.github.io/demo/menu/" target="_blank" rel="noopener"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1722571994091-8547420bbc4c?w=900&q=70&auto=format&fit=crop" alt=""><span>QR-меню</span></div><div class="tx"><div><b>QR-меню с заказом</b><small>Вызов официанта, номер стола</small></div><span class="go2"><i class="ph-bold ph-arrow-up-right"></i></span></div></a>
   </div>
 </section>
 
