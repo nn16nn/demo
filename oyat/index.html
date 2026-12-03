@@ -1,0 +1,21 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ботты ояту</title><meta name="theme-color" content="#0e1116"><link rel="icon" href="brand/nd-fav.png"><link rel="apple-touch-icon" href="brand/nd-fav.png">
+<style>*{margin:0;box-sizing:border-box}body{min-height:100dvh;background:#0e1116;color:#f1efe9;font-family:Inter,system-ui,sans-serif;display:grid;place-items:center;padding:24px;text-align:center}
+.lg{display:flex;gap:8px;justify-content:center;margin-bottom:28px}.lg i{width:14px;height:52px;border-radius:4px;background:#ecebe6}.lg i:nth-child(2){background:#c8f560;transform:skewX(-12deg)}
+h1{font-size:28px;font-weight:800;letter-spacing:-.02em}p{color:#8b93a1;margin-top:8px;font-size:15px}
+button{margin-top:36px;width:220px;height:220px;border-radius:50%;border:0;background:#c8f560;color:#0e1116;font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 0 0 0 #c8f56066;transition:transform .15s}
+button:active{transform:scale(.96)}button.busy{animation:p 1.4s infinite;background:#e2f7a8}button.ok{background:#3ddc84;color:#06210f}
+@keyframes p{0%{box-shadow:0 0 0 0 #c8f56088}100%{box-shadow:0 0 0 40px #c8f56000}}
+#st{margin-top:28px;font-size:18px;font-weight:700;min-height:26px}#t{color:#8b93a1;font-size:13px;margin-top:6px}</style></head>
+<body><main><div class="lg"><i></i><i></i><i></i></div><h1>Nurbol Dev бот</h1><p>Render ұйықтап қалса, басыңыз</p>
+<button id="b">ОЯТУ</button><div id="st"></div><div id="t"></div></main>
+<script>
+const URL_="https://tg-leadbot.onrender.com/";const b=document.getElementById('b'),st=document.getElementById('st'),tt=document.getElementById('t');
+async function ping(){try{const r=await fetch(URL_+'?t='+Date.now(),{cache:'no-store'});return r.ok}catch(e){return false}}
+async function wake(){if(b.classList.contains('busy'))return;b.className='busy';b.textContent='...';const t0=Date.now();
+ for(let i=0;i<40;i++){st.textContent=i?'Оянып жатыр…':'Сигнал жіберілді…';tt.textContent=Math.round((Date.now()-t0)/1000)+' с';
+  if(await ping()){b.className='ok';b.textContent='✓';st.textContent='Бот ояу ✓';tt.textContent='Telegram-да жаза беріңіз';return}
+  await new Promise(r=>setTimeout(r,3000))}
+ b.className='';b.textContent='ОЯТУ';st.textContent='Жауап жоқ, қайта басыңыз';}
+b.onclick=wake;ping().then(ok=>{if(ok){b.className='ok';b.textContent='✓';st.textContent='Бот ояу ✓'}});
+</script></body></html>
