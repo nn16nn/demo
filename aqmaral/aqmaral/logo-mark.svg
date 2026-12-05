@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250" fill="none">
+  <!-- AQMARAL белгісі: күмбез-терезе (TARY рухында, бірақ витражсыз).
+       Жоғарыда — манты бүрмелері, ортада — лағман/кеспе толқыны, астында — жайма парақтары мен оқтау. -->
+  <defs>
+    <clipPath id="arch"><path d="M30 222V104a70 70 0 0 1 140 0v118z"/></clipPath>
+  </defs>
+  <!-- сыртқы контур -->
+  <path d="M22 230V104a78 78 0 0 1 156 0v126z" fill="#16302A"/>
+  <path d="M30 222V104a70 70 0 0 1 140 0v118z" stroke="#E3A92B" stroke-width="2.5"/>
+  <g clip-path="url(#arch)">
+    <!-- манты: бүрмеленген дөңгелек, ортасында түйін -->
+    <path d="M100 52c-24 0-40 16-40 36 0 6 2 10 6 12h68c4-2 6-6 6-12 0-20-16-36-40-36z" fill="#EBDDC3"/>
+    <g stroke="#16302A" stroke-width="2.2" stroke-linecap="round">
+      <path d="M100 58v40M88 60l4 38M112 60l-4 38M77 66l9 32M123 66l-9 32M68 77l13 21M132 77l-13 21"/>
+    </g>
+    <circle cx="100" cy="56" r="5" fill="#E3A92B"/>
+    <!-- лағман / кеспе толқындары -->
+    <g stroke="#EBDDC3" stroke-width="5" stroke-linecap="round">
+      <path d="M26 122c12-9 24-9 36 0s24 9 36 0 24-9 36 0 24 9 36 0"/>
+      <path d="M26 140c12-9 24-9 36 0s24 9 36 0 24-9 36 0 24 9 36 0" opacity=".8"/>
+      <path d="M26 158c12-9 24-9 36 0s24 9 36 0 24-9 36 0 24 9 36 0" opacity=".6"/>
+    </g>
+    <!-- жайма: жайылған қабаттар -->
+    <path d="M30 188h140v34H30z" fill="#EBDDC3"/>
+    <path d="M30 200h140M30 211h140" stroke="#d6c39f" stroke-width="2"/>
+  </g>
+  <!-- оқтау: күмбездің шетінен шығып тұрады -->
+  <rect x="6" y="176" width="188" height="16" rx="8" fill="#E3A92B"/>
+  <rect x="6" y="176" width="22" height="16" rx="8" fill="#B07A1E"/>
+  <rect x="172" y="176" width="22" height="16" rx="8" fill="#B07A1E"/>
+  <path d="M34 181h132" stroke="#f3cf7d" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
