@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Кафе Жибек: Домашний плов и лагман к обеду за 40 минут</title><meta name="description" content="Казахская и уйгурская кухня из свежих продуктов, доставка по Таразу и столики для компании"><meta name="theme-color" content="#fbfbfd"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="preload" as="image" href="aqmaral/lagman2.webp"><style>
+:root{--bg:#fbfbfd;--bg2:#f2f2f5;--ink:#1d1d1f;--mut:#6e6e73;--line:#e3e3e8;--a:#15802b;--on:#ffffff;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,-apple-system,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:clamp(72px,11vw,140px) 0}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.05;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,60px)}
+.lead{font-size:clamp(19px,2.2vw,24px);color:var(--mut);line-height:1.4;max-width:34ch}
+.eyebrow{display:block;color:var(--a);font-weight:600;font-size:17px;margin-bottom:14px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:99px;
+  font:600 17px/1 Onest,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:var(--a);color:var(--on)}.btn.solid:hover{opacity:.9}
+.btn.ghost{color:var(--a);background:transparent}.btn.ghost:hover{text-decoration:underline}
+.btn svg{width:20px;height:20px}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,251,253,.8);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.on{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand svg{width:24px;height:32px;flex:none}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-size:14px}
+.nav nav a{text-decoration:none;color:var(--mut)}.nav nav a:hover{color:var(--ink)}
+.nav .btn{min-height:36px;padding:0 16px;font-size:14px}
+.lswi{display:flex;background:var(--bg2);border-radius:99px;padding:3px}
+.lswi button{border:0;background:none;font:600 12px Onest,sans-serif;padding:8px 10px;border-radius:99px;color:var(--mut);cursor:pointer;min-width:44px;min-height:32px}
+.lswi button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* hero */
+.hero{padding:clamp(56px,9vw,110px) 0 0;text-align:center}
+.hero .eyebrow{margin-bottom:18px}
+.hero h1{font-size:clamp(42px,7.6vw,92px);max-width:15ch;margin:0 auto}
+.hero .lead{margin:22px auto 0}
+.hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.trust{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin-top:24px;color:var(--mut);font-size:15px}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust .ico{width:17px;height:17px}
+.stars{color:#f5a623;letter-spacing:1px}
+.shot{margin:clamp(40px,6vw,72px) auto 0;width:min(1240px,100% - 24px);aspect-ratio:16/9;border-radius:clamp(22px,3vw,36px);overflow:hidden;background:var(--bg2);transform:scale(.92);transform-origin:50% 0;transition:transform .1s linear}
+.shot img{width:100%;height:100%;object-fit:cover}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vw,64px)}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 22px}
+.stats b{display:block;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.03em;line-height:1.05}
+.stats span{color:var(--mut);font-size:15px}
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px}
+.card{background:#fff;border-radius:var(--r);padding:30px 26px;border:1px solid var(--line)}
+.card .ico{width:30px;height:30px;color:var(--a);margin-bottom:22px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:16px}
+.dark{background:#000;color:#f5f5f7}
+.dark .lead,.dark .card p{color:#a1a1a6}
+.dark .card{background:#1c1c1e;border-color:#2c2c2e}
+.dark .eyebrow{color:#f5f5f7;opacity:.7}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:48px}
+.svc .card{display:flex;flex-direction:column;gap:6px;min-height:220px}
+.svc .card a{margin-top:auto;padding-top:16px;color:var(--a);font-weight:600;text-decoration:none}
+.svc .card:first-child{grid-column:1/-1;min-height:0;background:var(--bg2);border-color:transparent}
+/* menu */
+.mtabs{display:flex;gap:8px;overflow-x:auto;margin:36px 0 8px;padding-bottom:6px;scrollbar-width:none}
+.mtabs a{flex:none;padding:10px 18px;border-radius:99px;background:var(--bg2);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+.mtabs a.on{background:var(--ink);color:#fff}
+.mcat h3{font-size:26px;margin:40px 0 16px}
+.mlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.mi{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.mi .tx{flex:1}
+.mi b{font-size:17px;font-weight:600}
+.mi .hit{font-size:11px;font-weight:700;color:var(--a);margin-left:8px;vertical-align:2px}
+.mi p{color:var(--mut);font-size:14.5px;line-height:1.4;margin-top:2px}
+.mi .pr{font-weight:600;white-space:nowrap}
+.mi .add{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;cursor:pointer;flex:none;color:var(--ink)}
+.mi.has .add{background:var(--a);color:var(--on);border-color:var(--a)}
+.mi .q{font-size:13px;color:var(--a);font-weight:700;min-width:22px}
+.mnote{color:var(--mut);font-size:15px;margin-top:14px}
+.cart{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:60;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:99px;padding:8px 8px 8px 20px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);transition:transform .4s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 24px)}
+.cart.on{transform:translate(-50%,0)}
+.cart span{font-weight:600;font-size:15px;white-space:nowrap}
+.cart .btn{min-height:42px;padding:0 18px;font-size:15px}
+.cart .x{background:none;border:0;color:#fff;opacity:.6;width:40px;height:40px;font-size:20px;cursor:pointer}
+/* results */
+.res{list-style:none;display:grid;gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.res li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
+.res b{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;line-height:1.15}
+.res p{color:var(--mut);font-size:18px}
+.midcta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:40px}
+.midcta .mut{color:var(--mut);font-size:15px}
+/* gallery */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 14px;margin-top:44px;scrollbar-width:none}
+.gal figure{flex:0 0 min(78vw,520px);scroll-snap-align:center;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--bg2);position:relative}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:12px;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:4px 8px;border-radius:99px}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.galnav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);font-size:18px;cursor:pointer;color:var(--ink)}
+/* reviews */
+.rvw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+.rvw .card p{color:var(--ink);font-size:16.5px;margin:12px 0 18px}
+.rvw .who{color:var(--mut);font-size:14px}
+.score{display:flex;align-items:baseline;gap:12px;justify-content:center;margin-top:18px}
+.score b{font-size:56px;letter-spacing:-.04em}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px;counter-reset:s}
+.steps .card{counter-increment:s}
+.steps .card::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--a);color:var(--on);font-weight:700;margin-bottom:22px}
+/* faq */
+.faq{margin-top:40px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-size:19px;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:18px;font-size:26px;font-weight:300;color:var(--mut);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mut);padding:0 0 22px;max-width:62ch}
+.obj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+.obj .fear{font-weight:600;font-size:18px;margin-bottom:10px;color:var(--ink)}
+/* book */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,34px)}
+.step{margin-bottom:22px}
+.step>b{display:block;font-size:15px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font:500 15px Onest,sans-serif;cursor:pointer;min-height:44px;color:var(--ink)}
+.chip small{display:block;font-size:12px;color:var(--mut)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}.chip.on small{color:#ccc}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.inp{width:100%;font:16px Onest,sans-serif;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.panel .btn{width:100%;margin-top:4px}
+.note{color:var(--mut);font-size:13.5px;margin-top:12px}
+/* qr */
+.qrbox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.qrcard{background:#fff;border-radius:28px;padding:28px;text-align:center;text-decoration:none;border:1px solid var(--line)}
+.qrcard svg{width:100%;max-width:240px;height:auto;margin:0 auto 14px}
+/* footer */
+footer{background:var(--bg2);padding:56px 0 calc(90px + env(safe-area-inset-bottom));color:var(--mut);font-size:15px}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer b{display:block;color:var(--ink);margin-bottom:8px}
+footer a{color:var(--a);text-decoration:none}
+.hours td{padding:2px 14px 2px 0}.hours tr.today{color:var(--ink);font-weight:600}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.35)}
+.fab svg{width:28px;height:28px}
+body.carton .fab{display:none}
+.ribbon{background:#1d1d1f;color:#f5f5f7;text-align:center;font-size:12.5px;padding:8px 12px}
+.ribbon a{color:#ffd76a;font-weight:700;text-decoration:none}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:860px){
+  .nav nav{display:none}.nav .lswi{margin-left:auto}
+  .stats,.grid3,.steps,.rvw,.obj{grid-template-columns:1fr}
+  .svc,.mlist{grid-template-columns:1fr}
+  .res li{grid-template-columns:1fr;gap:8px}
+  .book,.qrbox{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr}
+  .shot{aspect-ratio:4/5}
+}
+@media (max-width:520px){.nav .btn.solid{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.shot{transform:none}}
+</style></head><body><div class="ribbon">ПРИМЕР (вымышленное кафе) · Демо-версия сайта для «Кафе Жибек» — подготовлено <a href="https://www.instagram.com/nurbol.dev/" target="_blank" rel="noopener">Nurbol Dev ↗</a></div><div class="nav" id="nav"><div class="wrap"><a class="brand" href="#"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img" aria-label="logo"><defs><clipPath id="f13969"><path d="M22 388V176Q22 70 150 14Q278 70 278 176V388Z"/></clipPath></defs><g clip-path="url(#f13969)"><rect width="300" height="400" fill="#e8f6ea"/><path d="M150 250L-264.8 184.3L-230.0 71.2Z" fill="#ffffff" stroke="#0b2d11" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L-230.0 71.2L-165.0 -27.8Z" fill="#298a72" stroke="#0b2d11" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L-165.0 -27.8L-75.0 -104.6Z" fill="#f6fcf7" stroke="#0b2d11" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L-75.0 -104.6L32.8 -153.3Z" fill="#15802b" stroke="#0b2d11" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L32.8 -153.3L150.0 -170.0Z" fill="#892674" stroke="#0b2d11" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L150.0 -170.0L267.2 -153.3Z" fill="#0c4b19" stroke="#0b2d11" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L267.2 -153.3L375.0 -104.6Z" fill="#ffffff" stroke="#0b2d11" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L375.0 -104.6L465.0 -27.8Z" fill="#298a72" stroke="#0b2d11" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L465.0 -27.8L530.0 71.2Z" fill="#f6fcf7" stroke="#0b2d11" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L530.0 71.2L564.8 184.3Z" fill="#15802b" stroke="#0b2d11" stroke-width="8" stroke-linejoin="round"/><circle cx="150" cy="250" r="119" fill="none" stroke="#0b2d11" stroke-width="8"/><rect x="0" y="330" width="300" height="70" fill="#f6fcf7" stroke="#0b2d11" stroke-width="8"/><path d="M0 356H300M0 378H300" stroke="#0b2d11" stroke-width="8"/><g transform="translate(150 268) scale(1.22) translate(-150 -268)"><path d="M76 308Q76 214 150 212Q224 214 224 308Z" fill="#f6fcf7" stroke="#0b2d11" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="150" cy="200" r="11" fill="#f6fcf7" stroke="#0b2d11" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><rect x="60" y="308" width="180" height="20" rx="10" fill="#298a72" stroke="#0b2d11" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M110 250Q118 234 134 228" fill="none" stroke="#0b2d11" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></g></g><path d="M22 388V176Q22 70 150 14Q278 70 278 176V388Z" fill="none" stroke="#0b2d11" stroke-width="16" stroke-linejoin="round"/></svg><span>Кафе Жибек</span></a><nav><a href="#services">Меню</a><a href="#book">Заказ и бронь</a><a href="#contact">Контакты</a></nav><div class="lswi" role="group" aria-label="Язык / Тіл"><button type="button" class="on" data-l="ru">РУС</button><button type="button" data-l="kk">ҚАЗ</button></div><a class="btn solid" href="#book">Заказать</a></div></div><main><header class="hero"><div class="wrap"><span class="eyebrow rv">Кафе национальной кухни</span><h1 class="rv" data-k="headline">Домашний плов и лагман к обеду за 40 минут</h1><p class="lead rv" data-k="subheadline">Казахская и уйгурская кухня из свежих продуктов, доставка по Таразу и столики для компании</p><div class="cta rv"><a class="btn solid" href="#book">Заказать</a><a class="btn ghost" href="#services">Смотреть меню ›</a></div><div class="trust rv"><span><span class="stars">★</span> 4.8 · 312 отзывов в Google</span><span><svg class="ico" width="17" height="17" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg> <span id="openNow"></span></span><span><svg class="ico" width="17" height="17" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg> Тараз</span></div></div><div class="shot"><img src="aqmaral/lagman2.webp" alt="Кафе Жибек" fetchpriority="high" onerror="this.closest('figure,.shot').remove()"></div></header><div class="wrap"><div class="stats"><div class="rv"><b>4.8 ★</b><span>рейтинг в Google</span></div><div class="rv"><b>312</b><span>отзывов клиентов</span></div><div class="rv"><b>Своё тесто</b><span>лагман тянем вручную</span></div></div></div><section class="dark"><div class="wrap center"><span class="eyebrow rv">Для кого</span><h2 class="rv">Кому у нас нравится</h2><div class="grid3"><div class="card rv"><svg class="ico" width="30" height="30" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg><h3>Обед в рабочий день</h3><p>Нужно вкусно поесть и успеть вернуться к делам</p></div><div class="card rv"><svg class="ico" width="30" height="30" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg><h3>Семья и гости</h3><p>Хочется посидеть большой компанией без лишней суеты</p></div><div class="card rv"><svg class="ico" width="30" height="30" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,128a39.3,39.3,0,0,0-6.27.5L175.49,37.19A8,8,0,0,0,168,32H136a8,8,0,0,0,0,16h26.46l32.3,86.13a40.13,40.13,0,0,0-18,25.87H136.54l-25-66.81A8,8,0,0,0,104,88H24a8,8,0,0,0,0,16h8v13.39A56.12,56.12,0,0,0,0,168a8,8,0,0,0,8,8h8.8a40,40,0,0,0,78.4,0h81.6A40,40,0,1,0,216,128ZM42.67,130.27A8,8,0,0,0,48,122.73V104H98.46l21,56H16.81A40.07,40.07,0,0,1,42.67,130.27ZM56,192a24,24,0,0,1-22.62-16H78.62A24,24,0,0,1,56,192Zm160,0a24,24,0,0,1-15.43-42.36l7.94,21.17a8,8,0,0,0,15-5.62L215.55,144H216a24,24,0,0,1,0,48Z"/></svg><h3>Ужин дома</h3><p>Устали после работы, а готовить уже нет сил</p></div></div></div></section><section id="services"><div class="wrap"><span class="eyebrow rv">Меню</span><h2 class="rv">Что у нас вкусного</h2><p class="mnote">Нажмите «+», соберите заказ — он уйдёт в WhatsApp. Цены в демо примерные, заменим на ваши.</p><div class="mtabs"><a href="#m0" class="on">Горячее</a><a href="#m1" class="">Напитки</a></div><div class="mcat" id="m0"><h3>Горячее</h3><div class="mlist"><div class="mi" data-n="Плов" data-p="2500"><div class="tx"><b>Плов</b><span class="hit">ХИТ</span><p>Рис девзира, баранина, морковь</p></div><span class="pr">2 500 ₸</span><span class="q"></span><button class="add" type="button" aria-label="Добавить Плов">+</button></div><div class="mi" data-n="Лагман" data-p="2300"><div class="tx"><b>Лагман</b><span class="hit">ХИТ</span><p>Ручная лапша, говядина, овощи</p></div><span class="pr">2 300 ₸</span><span class="q"></span><button class="add" type="button" aria-label="Добавить Лагман">+</button></div><div class="mi" data-n="Манты" data-p="2200"><div class="tx"><b>Манты</b><p>5 шт., говядина с луком</p></div><span class="pr">2 200 ₸</span><span class="q"></span><button class="add" type="button" aria-label="Добавить Манты">+</button></div><div class="mi" data-n="Бешбармак" data-p="3900"><div class="tx"><b>Бешбармак</b><p>Конина, тесто жайма</p></div><span class="pr">3 900 ₸</span><span class="q"></span><button class="add" type="button" aria-label="Добавить Бешбармак">+</button></div></div></div><div class="mcat" id="m1"><h3>Напитки</h3><div class="mlist"><div class="mi" data-n="Чай с молоком" data-p="900"><div class="tx"><b>Чай с молоком</b><p>Чайник на двоих</p></div><span class="pr">900 ₸</span><span class="q"></span><button class="add" type="button" aria-label="Добавить Чай с молоком">+</button></div><div class="mi" data-n="Компот" data-p="1200"><div class="tx"><b>Компот</b><p>Домашний, 1 л</p></div><span class="pr">1 200 ₸</span><span class="q"></span><button class="add" type="button" aria-label="Добавить Компот">+</button></div></div></div></div></section><div class="cart" id="cart"><span id="cartT"></span><button class="btn solid" id="cartGo" type="button">Заказать</button><button class="x" id="cartX" type="button" aria-label="Очистить">×</button></div><section style="padding-top:0"><div class="wrap"><span class="eyebrow rv">Результат</span><h2 class="rv">Почему возвращаются</h2><ol class="res"><li class="rv"><b>Как дома</b><p>Тесто для лагмана тянем вручную каждое утро</p></li><li class="rv"><b>Быстро</b><p>Обед готов за 15 минут, доставка около 40</p></li><li class="rv"><b>Сытно</b><p>Порции такие, что хватает и на второе блюдо</p></li></ol><div class="midcta rv"><a class="btn solid" href="#book">Заказать</a><span class="mut">Ответим в WhatsApp за 10 минут</span></div></div></section><section style="padding-bottom:40px"><div class="wrap"><span class="eyebrow rv">Галерея</span><h2 class="rv">Как у нас</h2></div><div class="gal" tabindex="0" aria-label="Фото"><figure><img loading="lazy" src="aqmaral/manti1.webp" alt="" onerror="this.closest('figure,.shot').remove()"><figcaption>Фото · демо</figcaption></figure><figure><img loading="lazy" src="aqmaral/lagman1.webp" alt="" onerror="this.closest('figure,.shot').remove()"><figcaption>Фото · демо</figcaption></figure><figure><img loading="lazy" src="aqmaral/manti2.webp" alt="" onerror="this.closest('figure,.shot').remove()"><figcaption>Фото · демо</figcaption></figure><figure><img loading="lazy" src="aqmaral/kespe1.webp" alt="" onerror="this.closest('figure,.shot').remove()"><figcaption>Фото · демо</figcaption></figure><figure><img loading="lazy" src="aqmaral/zhaima1.webp" alt="" onerror="this.closest('figure,.shot').remove()"><figcaption>Фото · демо</figcaption></figure></div><div class="wrap galnav"><button type="button" data-d="0" aria-label="Назад">‹</button><button type="button" data-d="1" aria-label="Вперёд">›</button></div></section><section class="center" style="background:var(--bg2)"><div class="wrap"><span class="eyebrow rv">Отзывы</span><h2 class="rv">Что говорят клиенты</h2><div class="score rv"><b>4.8</b><span class="stars">★★★★★</span><span class="mut">312 отзывов в Google</span></div><div class="rvw" style="text-align:left"><div class="card rv"><span class="stars">★★★★★</span><p>«Лагман как у бабушки, тесто тянут сами. Порции огромные!»</p><div class="who">Айгерим · месяц назад</div></div><div class="card rv"><span class="stars">★★★★★</span><p>«Заказали плов на работу, привезли горячим за 35 минут.»</p><div class="who">Ерлан · 2 недели назад</div></div><div class="card rv"><span class="stars">★★★★★</span><p>«Уютно, быстро обслужили, цены нормальные.»</p><div class="who">Динара · неделю назад</div></div></div></div></section><section><div class="wrap center"><span class="eyebrow rv">Как это работает</span><h2 class="rv">Три шага, и готово</h2><div class="steps" style="text-align:left"><div class="card rv"><h3>Выбираете блюда</h3><p>Меню с ценами прямо на телефоне.</p></div><div class="card rv"><h3>Отправляете заказ</h3><p>Заказ или бронь уходит в WhatsApp одной кнопкой.</p></div><div class="card rv"><h3>Забираете или ждёте доставку</h3><p>Время и сумму подтвердим сразу.</p></div></div></div></section><section style="padding-top:0"><div class="wrap"><span class="eyebrow rv">Вопросы</span><h2 class="rv">Часто спрашивают</h2><div class="obj"><div class="card rv"><p class="fear">«Доставка остынет»</p><p>Упаковываем в термобоксы, плов приезжает горячим</p></div><div class="card rv"><p class="fear">«Не будет мест»</p><p>Бронь стола в WhatsApp за минуту</p></div><div class="card rv"><p class="fear">«Дорого»</p><p>Цены в меню, без скрытых наценок</p></div></div><div class="faq"><details><summary data-k="f0q">Есть ли доставка?</summary><p data-k="f0a">Да, по Таразу, заказ через WhatsApp.</p></details><details><summary data-k="f1q">Можно ли забронировать стол?</summary><p data-k="f1a">Да, выберите «Забронировать стол» в форме внизу.</p></details><details><summary data-k="f2q">Есть ли банкеты?</summary><p data-k="f2a">Готовим для компаний, обсудим меню в WhatsApp.</p></details></div></div></section><section id="book"><div class="wrap book"><div><span class="eyebrow rv">Заказ и бронь</span><h2 class="rv">Закажите или забронируйте стол</h2><p class="lead rv" style="margin-top:18px">Доставка, самовывоз или столик — выберите, что нужно, и заявка сразу уйдёт в WhatsApp заведения.</p></div><div class="panel rv"><div class="step"><b>1. Что выбираете</b><div class="chips grp" id="kind" data-label="Что выбираете"><button type="button" class="chip" data-v="Доставка">Доставка</button><button type="button" class="chip" data-v="Самовывоз">Самовывоз</button><button type="button" class="chip" data-v="Забронировать стол">Забронировать стол</button><button type="button" class="chip" data-v="Банкет / праздник">Банкет / праздник</button></div></div><div class="step"><b>2. Сколько гостей</b><div class="chips grp" id="extra" data-label="Сколько гостей"><button type="button" class="chip" data-v="1–2">1–2</button><button type="button" class="chip" data-v="3–4">3–4</button><button type="button" class="chip" data-v="5–8">5–8</button><button type="button" class="chip" data-v="9+">9+</button></div></div><div class="step"><b>3. День</b><div class="chips" id="days"></div></div><div class="step"><b>4. Время</b><div class="chips" id="times"><span class="note">Сначала выберите день</span></div></div><div class="step"><b>5. Ваше имя</b><input class="inp" id="bName" autocomplete="name" placeholder="Как к вам обращаться?"></div><button class="btn solid" id="bookGo" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2s9.8 4.4 9.8 9.8-4.4 9.8-9.8 9.8z"/></svg> Отправить в WhatsApp</button><p class="note">Состав заказа и время уточнит администратор в WhatsApp.</p></div></div></section></main><footer id="contact"><div class="wrap cols"><div><b>Кафе Жибек</b>Тараз, ул. Толе би 45<br><a href="https://2gis.kz/search/Кафе Жибек Тараз, ул. Толе би 45" target="_blank" rel="noopener">Маршрут ›</a></div><div><b>Связь</b><a href="tel:+77768480360">+77768480360</a><br><a href="https://wa.me/77768480360" target="_blank" rel="noopener">Написать в WhatsApp</a></div><div><b>Часы работы</b><table class="hours"><tr><td>понедельник</td><td>10:00–23:00</td></tr><tr><td>вторник</td><td>10:00–23:00</td></tr><tr><td>среда</td><td>10:00–23:00</td></tr><tr><td>четверг</td><td>10:00–23:00</td></tr><tr><td>пятница</td><td>10:00–23:00</td></tr><tr><td>суббота</td><td>10:00–23:00</td></tr><tr><td>воскресенье</td><td>10:00–23:00</td></tr></table></div></div></footer><a class="fab" href="https://wa.me/77768480360" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2s9.8 4.4 9.8 9.8-4.4 9.8-9.8 9.8z"/></svg></a><script>window.__D={"wa": "77768480360", "periods": [{"o": [0, 10, 0], "c": [0, 23, 0]}, {"o": [1, 10, 0], "c": [1, 23, 0]}, {"o": [2, 10, 0], "c": [2, 23, 0]}, {"o": [3, 10, 0], "c": [3, 23, 0]}, {"o": [4, 10, 0], "c": [4, 23, 0]}, {"o": [5, 10, 0], "c": [5, 23, 0]}, {"o": [6, 10, 0], "c": [6, 23, 0]}], "prefix": "Здравствуйте! Хочу сделать заказ", "cartMsg": "Здравствуйте! Хочу заказать:"}</script><script>
+(function(){
+var D=window.__D||{},nav=document.getElementById('nav');
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+var shot=document.querySelector('.shot'),tick=false;
+function onS(){tick=false;nav.classList.toggle('on',scrollY>8);
+  if(shot){var r=shot.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.9)));shot.style.transform='scale('+(.92+.08*p)+')'}}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onS)}},{passive:true});onS();
+var g=document.querySelector('.gal');
+document.querySelectorAll('.galnav button').forEach(function(b){b.onclick=function(){g.scrollBy({left:(b.dataset.d==='1'?1:-1)*g.clientWidth*.8,behavior:'smooth'})}});
+if(g)g.addEventListener('keydown',function(e){if(e.key==='ArrowRight')g.scrollBy({left:g.clientWidth*.8,behavior:'smooth'});if(e.key==='ArrowLeft')g.scrollBy({left:-g.clientWidth*.8,behavior:'smooth'})});
+function now(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Almaty'}))}
+var P=D.periods||[];
+function openAt(day,m){if(!P.length)return m>=600&&m<1200;for(var i=0;i<P.length;i++){var o=P[i].o,c=P[i].c;if(!c)return true;
+  var os=o[0]*1440+o[1]*60+o[2],cs=c[0]*1440+c[1]*60+c[2],t=day*1440+m;if(cs<=os)cs+=10080;if((t>=os&&t<cs)||(t+10080>=os&&t+10080<cs))return true}return false}
+var st=document.getElementById('openNow');if(st&&P.length){var n=now(),op=openAt(n.getDay(),n.getHours()*60+n.getMinutes());st.textContent=op?'Открыто сейчас':'Сейчас закрыто'}
+var rows=document.querySelectorAll('.hours tr');if(rows.length===7){rows[(now().getDay()+6)%7].classList.add('today')}
+var sel={d:'',t:''},G={},days=document.getElementById('days'),times=document.getElementById('times');
+var WD=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],MO=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+function mk(t,sub,dis){var b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=t+(sub?'<small>'+sub+'</small>':'');if(dis)b.disabled=true;return b}
+function one(box,b){box.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}
+function slots(dt){var o=[],td=now();for(var m=540;m<=1260;m+=60){if(!openAt(dt.getDay(),m)||!openAt(dt.getDay(),m+30))continue;if(dt.toDateString()===td.toDateString()&&m<td.getHours()*60+td.getMinutes()+60)continue;o.push(m)}return o}
+function drawT(dt){times.innerHTML='';var s=slots(dt);if(!s.length){times.innerHTML='<span class="note">Нет свободного времени, выберите другой день</span>';return}
+  s.forEach(function(m){var t=('0'+Math.floor(m/60)).slice(-2)+':00',b=mk(t);b.onclick=function(){one(times,b);sel.t=t};times.appendChild(b)})}
+if(days){var base=now();for(var i=0;i<7;i++){(function(i){var dt=new Date(base);dt.setDate(base.getDate()+i);var l=i===0?'Сегодня':i===1?'Завтра':WD[dt.getDay()];
+  var b=mk(l,dt.getDate()+' '+MO[dt.getMonth()],!slots(dt).length);b.onclick=function(){one(days,b);sel.d=l+' '+dt.getDate()+' '+MO[dt.getMonth()];sel.t='';drawT(dt)};days.appendChild(b)})(i)}}
+document.querySelectorAll('.grp').forEach(function(gr){gr.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){one(gr,b);G[gr.id]=b.dataset.v}})});
+document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){var box=document.getElementById('svcs');if(!box)return;box.querySelectorAll('.chip').forEach(function(b){if(b.dataset.v===a.dataset.svc){one(box,b);G.svcs=a.dataset.svc}})})});
+function wa(t){if(D.wa)open('https://wa.me/'+D.wa+'?text='+encodeURIComponent(t),'_blank');else location.hash='#contact'}
+var go=document.getElementById('bookGo');if(go)go.onclick=function(){var nm=(document.getElementById('bName')||{}).value||'',t=D.prefix||'Здравствуйте!';
+  document.querySelectorAll('.grp').forEach(function(gr){if(G[gr.id])t+='\n• '+gr.dataset.label+': '+G[gr.id]});t+=(sel.d?'\nКогда: '+sel.d+(sel.t?' в '+sel.t:''):'')+(nm?'\nИмя: '+nm:'');wa(t)};
+var cart={},cEl=document.getElementById('cart');
+function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸'}
+function draw(){var c=0,s=0;Object.keys(cart).forEach(function(k){c+=cart[k].q;s+=cart[k].q*cart[k].p});
+  document.querySelectorAll('.mi').forEach(function(m){var it=cart[m.dataset.n];m.classList.toggle('has',!!it);m.querySelector('.q').textContent=it?'×'+it.q:''});
+  document.body.classList.toggle('carton',c>0);if(cEl){cEl.classList.toggle('on',c>0);document.getElementById('cartT').textContent=c+' поз.'+(s?' · '+fmt(s):'')}}
+document.querySelectorAll('.mi .add').forEach(function(b){b.onclick=function(){var m=b.closest('.mi'),n=m.dataset.n;cart[n]=cart[n]||{q:0,p:+m.dataset.p||0};cart[n].q++;draw()}});
+var cx=document.getElementById('cartX');if(cx)cx.onclick=function(){cart={};draw()};
+var cg=document.getElementById('cartGo');if(cg)cg.onclick=function(){var s=0,t=D.cartMsg||'Здравствуйте! Хочу заказать:';Object.keys(cart).forEach(function(k){t+='\n• '+k+' ×'+cart[k].q;s+=cart[k].q*cart[k].p});if(s)t+='\nИтого примерно: '+fmt(s);wa(t)};
+var tabs=document.querySelectorAll('.mtabs a'),cats=document.querySelectorAll('.mcat');
+if(tabs.length)addEventListener('scroll',function(){var cur=0;cats.forEach(function(c,i){if(c.getBoundingClientRect().top<180)cur=i});tabs.forEach(function(t,i){t.classList.toggle('on',i===cur)})},{passive:true});
+})();
+</script></body></html>
