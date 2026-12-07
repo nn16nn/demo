@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Сымбат клиника</title><meta name="robots" content="noindex"><meta name="theme-color" content="#10156b"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@600;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet"><style>:root{--m:#2535eb;--d:#10156b;--l:#e8eafd;--bg:#ffffff;--fg:#0f1115;--mut:#6b7080;--line:#e9e9ee;--rad:22px;--fh:'Golos Text';--fb:'Onest'}
+:root{--r:var(--rad)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--fb),system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fh),var(--fb),sans-serif;letter-spacing:-.02em;line-height:1.08}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.ribbon{position:relative;z-index:60;background:#0f1115;color:#fff;font-size:13px;text-align:center;padding:9px 14px}
+.ribbon a{color:#d9ff5a;font-weight:700;text-decoration:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--m);z-index:70}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:transform .35s,background .35s;transform:translateY(-100%)}
+.nav.on{transform:none;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{font-family:var(--fh),sans-serif;font-weight:700;font-size:17px;max-width:50vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .btn{padding:10px 16px;font-size:14px}
+.navr{display:flex;align-items:center;gap:8px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:var(--r);font-weight:700;font-size:16px;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--m);color:#fff;box-shadow:0 12px 30px -10px var(--m)}
+.btn.light{background:#fff;color:var(--d);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.btn.line{border:1.5px solid currentColor}
+.btn.shine::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shine 3.4s 2s infinite}
+@keyframes shine{0%{left:-60%}35%,100%{left:130%}}
+section{padding:100px 0}
+.kicker{display:inline-block;font-weight:800;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--m);margin-bottom:14px}
+h2{font-size:clamp(30px,4.6vw,54px);font-weight:700;margin-bottom:42px;max-width:780px}
+.mut{color:var(--mut)}
+/* trust strip */
+.trust{border-bottom:1px solid var(--line)}
+.trust .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:center;padding-top:20px;padding-bottom:20px;font-weight:600;font-size:15px}
+.trust .it{display:inline-flex;align-items:center;gap:8px}
+.stars{color:#f5b301;letter-spacing:2px}
+.st-dot{width:9px;height:9px;border-radius:50%;background:#9ca3af}
+.st-dot.open{background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+/* services */
+.c3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.c3>div{padding:24px;border:1px solid var(--line);border-radius:var(--r);background:color-mix(in srgb,var(--m) 5%,transparent)}
+.c3 b{display:block;font-family:var(--fh),sans-serif;font-size:19px;margin:6px 0 6px}
+.c3 p{color:var(--mut);margin:0}
+.c3 .ic{font-size:26px}
+.c3 .fear{font-style:italic;color:var(--fg);font-weight:600}
+.c3 .fear:before{content:"«"}.c3 .fear:after{content:"»"}
+.midcta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+section .kicker{display:none}.cur,.cur2{display:none!important}
+.ico{flex:none;vertical-align:-.2em}
+.gallery figcaption{display:none}
+.qrbox{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}.qrbox p{max-width:52ch;margin:14px 0 24px}
+.qrcard{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;color:#111;border-radius:24px;padding:26px 30px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);transform:rotate(-2deg);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.qrcard:hover{transform:rotate(0) scale(1.03)}.qrcard .qr{width:190px;height:190px}.qrcard small{color:#666}
+@media (max-width:760px){.qrbox{grid-template-columns:1fr}}
+::selection{background:color-mix(in srgb,var(--m) 28%,transparent);color:inherit}
+html{caret-color:var(--m);scrollbar-color:color-mix(in srgb,var(--m) 45%,var(--bg)) transparent}
+:focus-visible{outline:2px solid var(--m);outline-offset:3px;border-radius:6px}
+a{text-underline-offset:.2em}
+.aud{display:grid;gap:0;border-top:1px solid var(--line)}
+.aud>div{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
+.aud .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--m) 12%,var(--bg));color:var(--m)}
+.aud b{display:block;font-family:var(--fh),sans-serif;font-size:20px;margin-bottom:4px}.aud p{color:var(--mut);margin:0;max-width:60ch}
+.res{list-style:none;padding:0;margin:0;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:r}
+.res li{position:relative;padding-top:22px;border-top:2px solid var(--m)}
+.res b{display:block;font-family:var(--fh),sans-serif;font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+.res p{color:var(--mut);margin:0}
+.obj{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.obj>div{padding:22px 24px;border-radius:var(--r);background:color-mix(in srgb,var(--fg) 4%,var(--bg))}
+.obj .fear{font-family:var(--fh),sans-serif;font-size:19px;font-weight:700;margin:0 0 10px}
+.obj .fear:before{content:"«"}.obj .fear:after{content:"»"}
+.obj p+p{margin:0;color:var(--mut);display:flex;gap:8px;align-items:flex-start}.obj .ico{color:var(--m);margin-top:2px}
+.it .ico{color:var(--m)}.chipf .ico{width:26px;height:26px;color:var(--m)}
+.mi .em{color:var(--m)}
+.btn:active{transform:translateY(1px) scale(.98)}
+@media (max-width:640px){.aud>div{grid-template-columns:44px 1fr}.aud .ic{width:44px;height:44px}}
+.svc{display:grid;gap:16px}
+.si{position:relative;overflow:hidden}
+.si .n{font-family:var(--fh),sans-serif;font-weight:700;color:var(--m)}
+.si h3{font-size:21px;margin:10px 0 8px}
+.si p{color:var(--mut)}
+.si .pick{display:inline-block;margin-top:16px;font-weight:700;font-size:14px;color:var(--m)}
+/* gallery */
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:230px;gap:14px}
+.gallery figure{position:relative;border-radius:var(--r);overflow:hidden;background:var(--line)}
+.gallery figure:first-child{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.gallery figure:hover img{transform:scale(1.14)}
+.gallery figcaption{position:absolute;left:10px;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:4px 9px;border-radius:8px}
+/* about */
+.about{background:var(--d);color:#fff}
+.about .big{font-family:var(--fh),sans-serif;font-weight:600;font-size:clamp(22px,3.2vw,38px);line-height:1.35;max-width:940px}
+.about .big .wd{opacity:.32;transition:opacity .4s}
+.about .big .wd.lit{opacity:1}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:50px}
+.feat div{border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:24px}
+.feat b{display:block;font-family:var(--fh),sans-serif;font-size:19px;margin-bottom:6px}
+.feat span{opacity:.72;font-size:15px}
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+.panel{background:color-mix(in srgb,var(--fg) 4%,var(--bg));border:1px solid var(--line);border-radius:calc(var(--r) + 6px);padding:28px}
+.step{margin-bottom:24px}
+.step>b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 15px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:14.5px;transition:all .2s}
+.chip:hover{border-color:var(--m)}
+.chip.on{background:var(--m);border-color:var(--m);color:#fff}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.chip small{display:block;font-size:11px;font-weight:600;opacity:.75}
+.inp{width:100%;padding:15px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px;outline:none}
+.inp:focus{border-color:var(--m)}
+.book .btn{width:100%;margin-top:6px}
+.book .note{font-size:13px;color:var(--mut);margin-top:12px}
+/* reviews */
+.rvw-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px}
+.rvw-head h2{margin:0}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-family:var(--fh),sans-serif;font-size:56px;font-weight:700;line-height:1}
+.rvws{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.rvw{flex:0 0 min(360px,86vw);scroll-snap-align:start;background:color-mix(in srgb,var(--fg) 4%,var(--bg));border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px}
+.rvw p{font-size:15.5px}
+.rvw .who{display:flex;align-items:center;gap:10px;margin-top:auto;font-weight:700;font-size:14px}
+.rvw .av{width:36px;height:36px;border-radius:50%;background:var(--m);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.rvw .who small{display:block;font-weight:500;color:var(--mut)}
+/* faq */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:19px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--m);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mut);margin-top:12px;max-width:720px}
+/* contact */
+.contact .box{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+.info{border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:22px}
+.info small{display:block;color:var(--mut);font-size:13px;margin-bottom:4px}
+.info b{font-size:18px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:5px 0;border-bottom:1px dashed var(--line)}
+.hours td:last-child{text-align:right;color:var(--mut)}
+.hours tr.today td{font-weight:800;color:var(--fg)}
+.map{border-radius:var(--r);overflow:hidden;min-height:340px;background:var(--line)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0}
+.final{margin-top:60px;border-radius:calc(var(--r) + 10px);padding:68px 28px;text-align:center;color:#fff;background:radial-gradient(800px circle at 20% 0%,color-mix(in srgb,var(--m) 70%,#fff) 0%,var(--m) 35%,var(--d) 100%)}
+.final h2{margin:0 auto 26px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 22px 110px}
+footer a{text-decoration:underline}
+.fab{position:fixed;right:18px;bottom:18px;z-index:55;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(37,211,102,.45);animation:bob 3s ease-in-out infinite}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ring 2.2s infinite}
+@keyframes ring{to{transform:scale(1.6);opacity:0}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.fab svg{width:30px;height:30px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none}}
+.fadein{opacity:0;animation:fade 1s .7s forwards}
+.fadein2{opacity:0;animation:fade 1s .95s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:860px){
+  section{padding:76px 0}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .gallery figure:first-child{grid-column:span 2;grid-row:span 1;height:240px}
+  .contact .box,.book{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.fadein,.fadein2{opacity:1!important;transform:none!important}
+  .w>span{transform:none!important}
+}
+
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate;background:var(--d)}
+.hero .bg{position:absolute;inset:-4%;z-index:-3;background-size:cover;background-position:center;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate3d(-2%,-2%,0)}}
+.hero .shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.35) 45%,color-mix(in srgb,var(--d) 92%,#000))}
+.blob{position:absolute;z-index:-2;border-radius:50%;filter:blur(70px);opacity:.75;animation:float 14s ease-in-out infinite}
+.b1{width:520px;height:520px;background:var(--m);top:-140px;right:-120px}.b2{width:420px;height:420px;background:#fff;opacity:.18;bottom:-160px;left:-120px;animation-delay:-5s}
+@keyframes float{50%{transform:translate3d(-40px,40px,0) scale(1.08)}}
+.hero .wrap{padding-top:120px;padding-bottom:74px;width:100%}
+.live{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);padding:8px 16px 8px 12px;border-radius:99px;font-size:14px;font-weight:600}
+.hero h1{font-size:clamp(38px,7.4vw,86px);font-weight:800;margin:22px 0 18px;max-width:920px}
+.hero .sub{font-size:clamp(17px,2.1vw,21px);max-width:600px;opacity:.92}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .btn.line{color:#fff;border-color:rgba(255,255,255,.55)}
+.marquee{background:var(--d);color:#fff;overflow:hidden;padding:18px 0;border-top:1px solid rgba(255,255,255,.08)}
+.track{display:flex;gap:44px;width:max-content;animation:mq 28s linear infinite;font-family:var(--fh);font-weight:600;font-size:clamp(16px,2.2vw,22px);white-space:nowrap}
+.track span{display:inline-flex;align-items:center;gap:44px}.track span::after{content:"✦";color:var(--m)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.svc{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.si{background:var(--l);border-radius:var(--r);padding:30px 26px;transition:transform .3s,box-shadow .3s}
+.si:hover{transform:translateY(-6px);box-shadow:0 24px 50px -20px color-mix(in srgb,var(--d) 45%,transparent)}
+.si .n{display:flex;width:50px;height:50px;border-radius:16px;background:var(--m);color:#fff;align-items:center;justify-content:center}
+.lang{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;font-size:12.5px;font-weight:800;letter-spacing:.06em}.lang button{padding:8px 12px;opacity:.75}.lang button.on{background:var(--m);color:#fff;opacity:1}.lang button:focus-visible{outline:2px solid var(--m);outline-offset:2px}.hero{position:relative}.hero .lang{position:absolute;top:18px;right:18px;z-index:6;background:color-mix(in srgb,var(--bg) 82%,transparent);color:var(--fg);backdrop-filter:blur(8px)}.brand{display:inline-flex;align-items:center;gap:10px}.brand svg{height:38px;width:auto;flex:none}.hlogo{display:flex;align-items:center;gap:14px;margin-bottom:26px}.hlogo svg{height:clamp(58px,8vw,78px);width:auto;flex:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}.hlogo b{font-family:var(--fh),serif;font-weight:700;font-size:clamp(16px,2vw,20px);letter-spacing:.14em;text-transform:uppercase}</style><style>.lsw{position:fixed;z-index:90;display:flex;gap:2px;padding:4px;border-radius:99px;background:rgba(14,16,20,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px -8px rgba(0,0,0,.45);font:700 12.5px/1 system-ui,sans-serif;letter-spacing:.06em}.lsw button{border:0;background:none;color:#fff;opacity:.72;padding:8px 12px;border-radius:99px;cursor:pointer}.lsw button.on{background:var(--m,#c8f560);color:#fff;opacity:1}.lsw button:focus-visible{outline:2px solid #fff;outline-offset:2px}</style></head><body><div class="progress" id="pg"></div><div class="ribbon">Демо-версия сайта для «Сымбат клиника» - подготовлено <a href="https://www.instagram.com/nurbol.dev/" target="_blank" rel="noopener">Nurbol Dev ↗</a></div><nav class="nav" id="nav"><div class="wrap"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img" aria-label="logo"><defs><clipPath id="f85503"><path d="M22 388V210Q22 30 150 22Q278 30 278 210V388Z"/></clipPath></defs><g clip-path="url(#f85503)"><rect width="300" height="400" fill="#e8eafd"/><path d="M150 250L-269.4 228.0L-250.6 123.7Z" fill="#ffffff" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L-250.6 123.7L-206.2 27.4Z" fill="#b254db" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L-206.2 27.4L-139.1 -54.7Z" fill="#fbfbff" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L-139.1 -54.7L-53.6 -117.3Z" fill="#2535eb" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L-53.6 -117.3L44.8 -156.6Z" fill="#ddd14c" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L44.8 -156.6L150.0 -170.0Z" fill="#1220c1" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L150.0 -170.0L255.2 -156.6Z" fill="#ffffff" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L255.2 -156.6L353.6 -117.3Z" fill="#b254db" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L353.6 -117.3L439.1 -54.7Z" fill="#fbfbff" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L439.1 -54.7L506.2 27.4Z" fill="#2535eb" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L506.2 27.4L550.6 123.7Z" fill="#ddd14c" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L550.6 123.7L569.4 228.0Z" fill="#1220c1" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><circle cx="150" cy="250" r="113" fill="none" stroke="#10156b" stroke-width="8"/><rect x="0" y="330" width="300" height="70" fill="#fbfbff" stroke="#10156b" stroke-width="8"/><path d="M0 356H300M0 378H300" stroke="#10156b" stroke-width="8"/><g transform="translate(150 268) scale(1.22) translate(-150 -268)"><ellipse cx="150" cy="232" rx="56" ry="70" fill="#fbfbff" stroke="#10156b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="150" cy="232" rx="36" ry="48" fill="#b254db" stroke="#10156b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M150 302V346M136 346H164" fill="none" stroke="#10156b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M212 176L218 162L224 176L238 182L224 188L218 202L212 188L198 182Z" fill="#fbfbff" stroke="#10156b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></g></g><path d="M22 388V210Q22 30 150 22Q278 30 278 210V388Z" fill="none" stroke="#10156b" stroke-width="16" stroke-linejoin="round"/></svg><span>Сымбат клиника</span></span><div class="navr"><div class="lang lswi" role="group" aria-label="Язык / Тіл"><button type="button" class="on" data-l="ru">РУС</button><button type="button" data-l="kk">ҚАЗ</button></div><a class="btn solid" href="#book">Записаться</a></div></div></nav><header class="hero"><div class="lang lswi" role="group" aria-label="Язык / Тіл"><button type="button" class="on" data-l="ru">РУС</button><button type="button" data-l="kk">ҚАЗ</button></div><div class="bg" style="background-image:url('https://tg-leadbot.onrender.com/ph/1038/0')"></div><div class="shade"></div><div class="wrap"><span class="live"><span class="st-dot open"></span>Салон красоты · ★ 5.0</span><div class="hlogo fadein"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img" aria-label="logo"><defs><clipPath id="f85503"><path d="M22 388V210Q22 30 150 22Q278 30 278 210V388Z"/></clipPath></defs><g clip-path="url(#f85503)"><rect width="300" height="400" fill="#e8eafd"/><path d="M150 250L-269.4 228.0L-250.6 123.7Z" fill="#ffffff" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L-250.6 123.7L-206.2 27.4Z" fill="#b254db" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L-206.2 27.4L-139.1 -54.7Z" fill="#fbfbff" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L-139.1 -54.7L-53.6 -117.3Z" fill="#2535eb" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L-53.6 -117.3L44.8 -156.6Z" fill="#ddd14c" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L44.8 -156.6L150.0 -170.0Z" fill="#1220c1" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L150.0 -170.0L255.2 -156.6Z" fill="#ffffff" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L255.2 -156.6L353.6 -117.3Z" fill="#b254db" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L353.6 -117.3L439.1 -54.7Z" fill="#fbfbff" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L439.1 -54.7L506.2 27.4Z" fill="#2535eb" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L506.2 27.4L550.6 123.7Z" fill="#ddd14c" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><path d="M150 250L550.6 123.7L569.4 228.0Z" fill="#1220c1" stroke="#10156b" stroke-width="8" stroke-linejoin="round"/><circle cx="150" cy="250" r="113" fill="none" stroke="#10156b" stroke-width="8"/><rect x="0" y="330" width="300" height="70" fill="#fbfbff" stroke="#10156b" stroke-width="8"/><path d="M0 356H300M0 378H300" stroke="#10156b" stroke-width="8"/><g transform="translate(150 268) scale(1.22) translate(-150 -268)"><ellipse cx="150" cy="232" rx="56" ry="70" fill="#fbfbff" stroke="#10156b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="150" cy="232" rx="36" ry="48" fill="#b254db" stroke="#10156b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M150 302V346M136 346H164" fill="none" stroke="#10156b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M212 176L218 162L224 176L238 182L224 188L218 202L212 188L198 182Z" fill="#fbfbff" stroke="#10156b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></g></g><path d="M22 388V210Q22 30 150 22Q278 30 278 210V388Z" fill="none" stroke="#10156b" stroke-width="16" stroke-linejoin="round"/></svg><b>Сымбат клиника</b></div><h1 data-k="headline"><span class="w"><span class="" style="animation-delay:0.12s">Сымбат</span></span> <span class="w"><span class="" style="animation-delay:0.20s">клиника</span></span></h1><p class="sub fadein" data-k="subheadline">Салон красоты - запишитесь онлайн за минуту</p><div class="ctas fadein2"><a class="btn light shine" href="#book" data-k="cta">Записаться</a><a class="btn line" href="tel:+77758802401">Позвонить</a></div></div></header><div class="marquee"><div class="track"><span>Онлайн-запись</span><span>Быстрая связь</span><span>Удобное расположение</span><span>Салон красоты</span><span>Онлайн-запись</span><span>Быстрая связь</span><span>Удобное расположение</span><span>Салон красоты</span></div></div><div class="trust"><div class="wrap"><span class="it"><span class="stars">★★★★★</span> 5.0 <span class="mut">· 33 отзывов в Google</span></span><span class="it" id="openNow"></span><span class="it"><svg class="ico" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg> <span class="mut">ул. Иляева 105</span></span><span class="it"><svg class="ico" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></svg> <span class="mut">Запись через WhatsApp</span></span></div></div><section style="padding-top:0"><div class="wrap"><span class="kicker rv">Галерея</span><h2 class="rv d1">Атмосфера</h2><div class="gallery"><figure class="rv d0"><img loading="lazy" src="https://tg-leadbot.onrender.com/ph/1038/1" alt="" onerror="var g=this.closest('.gallery');this.parentNode.remove();if(g&&!g.children.length)g.closest('section').remove()"><figcaption>Google Maps · Сымбат клиника</figcaption></figure><figure class="rv d1"><img loading="lazy" src="https://tg-leadbot.onrender.com/ph/1038/2" alt="" onerror="var g=this.closest('.gallery');this.parentNode.remove();if(g&&!g.children.length)g.closest('section').remove()"><figcaption>Google Maps · Сымбат клиника</figcaption></figure><figure class="rv d2"><img loading="lazy" src="https://tg-leadbot.onrender.com/ph/1038/3" alt="" onerror="var g=this.closest('.gallery');this.parentNode.remove();if(g&&!g.children.length)g.closest('section').remove()"><figcaption>Google Maps · Сымбат клиника</figcaption></figure><figure class="rv d0"><img loading="lazy" src="https://tg-leadbot.onrender.com/ph/1038/4" alt="" onerror="var g=this.closest('.gallery');this.parentNode.remove();if(g&&!g.children.length)g.closest('section').remove()"><figcaption>Google Maps · Сымбат клиника</figcaption></figure></div></div></section><section id="services"><div class="wrap"><span class="kicker rv">Услуги</span><h2 class="rv d1" data-k="svcH">Что мы делаем</h2><div class="svc"><article class="si rv d0"><span class="n"><svg class="ico" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M72,88V40a8,8,0,0,1,16,0V88a8,8,0,0,1-16,0ZM216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40ZM200,53.9c-32.17,24.57-38.47,84.42-39.7,106.1H200ZM119.89,38.69a8,8,0,1,0-15.78,2.63L112,88.63a32,32,0,0,1-64,0l7.88-47.31a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/></svg></span><h3 data-k="s0t">Онлайн-запись</h3><p data-k="s0x">Выберите удобное время прямо с телефона.</p><a class="pick" href="#book" data-svc="Онлайн-запись">Записаться →</a></article><article class="si rv d1"><span class="n"><svg class="ico" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,104h-8.37a88,88,0,0,0-175.26,0H32a8,8,0,0,0-8,8,104.35,104.35,0,0,0,56,92.28V208a16,16,0,0,0,16,16h64a16,16,0,0,0,16-16v-3.72A104.35,104.35,0,0,0,232,112,8,8,0,0,0,224,104Zm-24.46,0H148.12a71.84,71.84,0,0,1,41.27-29.57A71.45,71.45,0,0,1,199.54,104ZM173.48,56.23q2.75,2.25,5.27,4.75a87.92,87.92,0,0,0-49.15,43H100.1A72.26,72.26,0,0,1,168,56C169.83,56,171.66,56.09,173.48,56.23ZM128,40a71.87,71.87,0,0,1,19,2.57A88.36,88.36,0,0,0,83.33,104H56.46A72.08,72.08,0,0,1,128,40Zm36.66,152A8,8,0,0,0,160,199.3V208H96v-8.7A8,8,0,0,0,91.34,192a88.29,88.29,0,0,1-51-72H215.63A88.29,88.29,0,0,1,164.66,192Z"/></svg></span><h3 data-k="s1t">Быстрая связь</h3><p data-k="s1x">Ответим в WhatsApp в течение рабочего дня.</p><a class="pick" href="#book" data-svc="Быстрая связь">Записаться →</a></article><article class="si rv d2"><span class="n"><svg class="ico" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.33,103.67,183.56,29.74A8,8,0,0,0,175.89,24H80.11a8,8,0,0,0-7.67,5.74L50.67,103.67a63.46,63.46,0,0,0,17.42,64.67A87.39,87.39,0,0,0,120,191.63V232H88a8,8,0,1,0,0,16h80a8,8,0,1,0,0-16H136V191.63a87.41,87.41,0,0,0,51.91-23.29A63.46,63.46,0,0,0,205.33,103.67ZM86.09,40h83.82L190,108.19c.09.3.17.6.25.9-21.42,7.68-45.54-1.6-58.63-8.23C106.43,88.11,86.43,86.49,71.68,88.93ZM177,156.65a71.69,71.69,0,0,1-98,0,47.55,47.55,0,0,1-13-48.46l.45-1.52c12-4.06,31.07-5.14,57.93,8.47,11.15,5.65,29.16,12.85,48.43,12.85a68.64,68.64,0,0,0,19.05-2.6A47.2,47.2,0,0,1,177,156.65Z"/></svg></span><h3 data-k="s2t">Удобное расположение</h3><p data-k="s2x">ул. Иляева 105, Шымкент</p><a class="pick" href="#book" data-svc="Удобное расположение">Записаться →</a></article></div></div></section><section class="about"><div class="wrap"><span class="kicker rv">О нас</span><p class="big" id="big" data-k="about">Мы ценим ваше время и делаем всё, чтобы вам было удобно.</p><div class="feat"><div class="rv d0"><b>Онлайн-запись</b><span>в пару касаний с телефона</span></div><div class="rv d1"><b>Ответ в WhatsApp</b><span>быстро и без звонков</span></div><div class="rv d2"><b>Удобный адрес</b><span>маршрут - одной кнопкой</span></div></div></div></section><section id="book"><div class="wrap book"><div><span class="kicker rv">Онлайн-запись</span><h2 class="rv d1">Запишитесь за минуту</h2><p class="mut rv d2">Выберите услугу, день и время - заявка сразу придёт администратору в WhatsApp. Без звонков и ожидания на линии.</p></div><div class="panel rv d1"><div class="step"><b>1. Услуга</b><div class="chips grp" id="svcs" data-label="Услуга"><button type="button" class="chip" data-v="Онлайн-запись">Онлайн-запись</button><button type="button" class="chip" data-v="Быстрая связь">Быстрая связь</button><button type="button" class="chip" data-v="Удобное расположение">Удобное расположение</button></div></div><div class="step"><b>2. День</b><div class="chips" id="days"></div></div><div class="step"><b>3. Время</b><div class="chips" id="times"><span class="mut">Сначала выберите день</span></div></div><div class="step"><b>4. Ваше имя</b><input class="inp" id="bName" placeholder="Как к вам обращаться?"></div><button class="btn solid shine" id="bookGo" type="button">Отправить в WhatsApp</button><p class="note">Время ориентировочное - администратор подтвердит запись.</p></div></div></section><section style="padding-top:20px"><div class="wrap"><div class="rvw-head rv"><div><span class="kicker">Отзывы</span><h2>Что говорят клиенты</h2></div><div class="score"><span class="big">5.0</span><div><span class="stars">★★★★★</span><div class="mut">33 отзывов в Google</div></div></div></div><div class="rvws rv d1"><div class="rvw"><span class="stars">★★★★★</span><p>«Уже несколько лет знаю Ирину Михайловну- это отличный мастер своего дела, весьма приятный собеседник и, наконец, просто красивая женщина!  Салон и специалисты постоянно совершенствуются, внедряя новые технологии косметологии, всегда у них есть что-то новенькое! И цены не задирают, приемлемые они у них!) Всегда проконсультируют, подскажут что лучше именно для вашей кожи и для вашего лица!
+Не тратьте свои время и деньг»</p><div class="who"><span class="av">А</span><div>Анна Елемесова<small>5 лет назад · Google</small></div></div></div><div class="rvw"><span class="stars">★★★★★</span><p>«Ирина, Таня, вы просто супер. Делала там татуаж, рука очень легкая. Всем красоткам рекомендую.»</p><div class="who"><span class="av">Н</span><div>Назира Алтынбековна Мусабекова<small>5 лет назад · Google</small></div></div></div><div class="rvw"><span class="stars">★★★★★</span><p>«Пришла на татуаж губ, сделали отлично 👍🏻. И девочка косметолог умница»</p><div class="who"><span class="av">Р</span><div>Римма<small>5 лет назад · Google</small></div></div></div><div class="rvw"><span class="stars">★★★★★</span><p>«Тихий спокойный салон. Есть только косметологи и татуаж»</p><div class="who"><span class="av">Я</span><div>Янина Колобаева<small>7 лет назад · Google</small></div></div></div><div class="rvw"><span class="stars">★★★★★</span><p>«МАРГАРИТА КАЗАНКОВСКАЯ-КОСМЕТОЛОГ  ВЫСШЕЙ КВАЛИФИКАЦИИ👍РАБОТАЕТ ЧЁТКО и НОВЕЙШИМИ СЕРТИФИЦИРОВАННЫМИ ПРЕПАРАТАМИ-ЗОЛОТЫЕ РУЧКИ♥️♥️♥️»</p><div class="who"><span class="av">О</span><div>Оля Артемьева<small>7 лет назад · Google</small></div></div></div></div></div></section><section style="padding-top:20px"><div class="wrap"><span class="kicker rv">Вопросы</span><h2 class="rv d1">Частые вопросы</h2><div class="faq"><details class="rv"><summary data-k="f0q">Как записаться?</summary><p data-k="f0a">Выберите услугу и время в форме записи - заявка придёт нам в WhatsApp.</p></details><details class="rv"><summary data-k="f1q">Можно ли задать вопрос до визита?</summary><p data-k="f1a">Конечно, напишите нам в WhatsApp - ответим в рабочее время.</p></details><details class="rv"><summary data-k="f2q">Где вы находитесь?</summary><p data-k="f2a">ул. Иляева 105, Шымкент</p></details></div></div></section><section class="contact" id="contact"><div class="wrap"><span class="kicker rv">Контакты</span><h2 class="rv d1">Ждём вас</h2><div class="box"><div class="info rv"><div><small>Адрес</small><b>ул. Иляева 105, Шымкент</b></div><div><small>Телефон</small><b><a href="tel:+77758802401">+77758802401</a></b></div><div><small>Часы работы</small><table class="hours"><tr><td>Понедельник</td><td>10:00-20:00</td></tr><tr><td>Вторник</td><td>24 часа в сутки</td></tr><tr><td>Среда</td><td>09:30-19:30</td></tr><tr><td>Четверг</td><td>09:30-19:30</td></tr><tr><td>Пятница</td><td>09:30-19:00</td></tr><tr><td>Суббота</td><td>10:00-19:00</td></tr><tr><td>Воскресенье</td><td>11:00-17:00</td></tr></table></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="https://wa.me/77758802401">WhatsApp</a><a class="btn line" href="https://maps.google.com/?cid=511904152441498260&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA" target="_blank" rel="noopener">Построить маршрут</a></div></div><div class="map rv d1"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%D0%A1%D1%8B%D0%BC%D0%B1%D0%B0%D1%82%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D0%B0%20%D1%83%D0%BB.%20%D0%98%D0%BB%D1%8F%D0%B5%D0%B2%D0%B0%20105%2C%20%D0%A8%D1%8B%D0%BC%D0%BA%D0%B5%D0%BD%D1%82&output=embed"></iframe></div></div><div class="final rv"><h2>Записаться - это займёт минуту</h2><a class="btn light shine" href="#book">Записаться →</a></div></div></section><footer>© Сымбат клиника. Демо-сайт от <a href="https://www.instagram.com/nurbol.dev/">Nurbol Dev</a> - тексты, фото и цвета изменим под вас. Фото и отзывы - из Google Maps.</footer><a class="fab" href="https://wa.me/77758802401" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2s9.8 4.4 9.8 9.8-4.4 9.8-9.8 9.8z"/></svg></a><script>window.__D={"periods": [{"o": [0, 11, 0], "c": [0, 17, 0]}, {"o": [1, 10, 0], "c": [1, 20, 0]}, {"o": [2, 0, 0], "c": [3, 0, 0]}, {"o": [3, 9, 30], "c": [3, 19, 30]}, {"o": [4, 9, 30], "c": [4, 19, 30]}, {"o": [5, 9, 30], "c": [5, 19, 0]}, {"o": [6, 10, 0], "c": [6, 19, 0]}], "hasHours": true, "wa": "77758802401", "t": {"open": "Открыто сейчас", "closed": "Сейчас закрыто", "today": "Сегодня", "tomorrow": "Завтра", "noslots": "Нет свободного времени - выберите другой день"}, "kz": null, "prefix": "Здравствуйте! Хочу записаться", "cartMsg": "Здравствуйте! Хочу записаться на:"};</script><script>
+(function(){
+  var D=window.__D||{};
+  var pg=document.getElementById('pg'),nav=document.getElementById('nav');
+  addEventListener('scroll',function(){var h=document.documentElement,s=h.scrollTop/(h.scrollHeight-h.clientHeight||1);pg.style.width=(s*100)+'%';nav.classList.toggle('on',h.scrollTop>innerHeight*.55);lit();par()},{passive:true});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+  document.querySelectorAll('.rv,.arch').forEach(function(el){io.observe(el)});
+  var big=document.getElementById('big'),wds=[];
+  function splitBig(){if(!big)return;big.innerHTML=big.textContent.split(' ').map(function(w){return '<span class="wd">'+w+'</span>'}).join(' ');wds=big.querySelectorAll('.wd');lit()}
+  function lit(){if(!big)return;var r=big.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));var n=Math.round(p*wds.length);wds.forEach(function(w,i){w.classList.toggle('lit',i<n)})}
+  splitBig();
+  var bg=document.querySelector('.hero .bg');
+  function par(){if(bg&&scrollY<innerHeight)bg.style.translate='0 '+(scrollY*.25)+'px'}
+  /* время Алматы */
+  function now(){var s=new Date().toLocaleString('en-US',{timeZone:'Asia/Almaty'});return new Date(s)}
+  var P=D.periods||[];
+  function openAt(day,mins){ /* day:0=вс */
+    if(!P.length)return D.hasHours?false:(mins>=600&&mins<1140&&day!==0);
+    for(var i=0;i<P.length;i++){var o=P[i].o,c=P[i].c;if(!c)return true;
+      var os=o[0]*1440+o[1]*60+o[2],cs=c[0]*1440+c[1]*60+c[2],t=day*1440+mins;if(cs<=os)cs+=10080;
+      if((t>=os&&t<cs)||(t+10080>=os&&t+10080<cs))return true}
+    return false}
+  var st=document.getElementById('openNow');
+  if(st&&(P.length)){var n=now(),op=openAt(n.getDay(),n.getHours()*60+n.getMinutes());
+    st.innerHTML='<span class="st-dot'+(op?' open':'')+'"></span>'+(op?(D.t.open||'Открыто сейчас'):(D.t.closed||'Сейчас закрыто'))}
+  /* хиты дней */
+  var rows=document.querySelectorAll('.hours tr');if(rows.length===7){var d=now().getDay();var idx=(d+6)%7;rows[idx]&&rows[idx].classList.add('today')}
+  /* онлайн-запись */
+  var sel={s:'',d:'',t:''};
+  var days=document.getElementById('days'),times=document.getElementById('times');
+  var WD=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],MO=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+  function mk(t,sub,dis){var b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=t+(sub?'<small>'+sub+'</small>':'');if(dis)b.disabled=true;return b}
+  function pickOne(box,b){box.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}
+  function slots(dt){var out=[],today=now();for(var m=8*60;m<=21*60;m+=60){if(!openAt(dt.getDay(),m)||!openAt(dt.getDay(),m+30))continue;
+      if(dt.toDateString()===today.toDateString()&&m<today.getHours()*60+today.getMinutes()+60)continue;out.push(m)}return out}
+  function drawTimes(dt){times.innerHTML='';var s=slots(dt);if(!s.length){times.innerHTML='<span class="mut">'+(D.t.noslots||'Нет свободного времени — выберите другой день')+'</span>';return}
+    s.forEach(function(m){var t=('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);var b=mk(t);b.onclick=function(){pickOne(times,b);sel.t=t};times.appendChild(b)})}
+  if(days){var base=now();for(var i=0;i<7;i++){(function(i){var dt=new Date(base);dt.setDate(base.getDate()+i);
+      var lbl=i===0?(D.t.today||'Сегодня'):i===1?(D.t.tomorrow||'Завтра'):WD[dt.getDay()];var b=mk(lbl,dt.getDate()+' '+MO[dt.getMonth()],!slots(dt).length);
+      b.onclick=function(){pickOne(days,b);sel.d=lbl+' '+dt.getDate()+' '+MO[dt.getMonth()];sel.t='';drawTimes(dt)};days.appendChild(b)})(i)}}
+  var G={};
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){pickOne(g,b);G[g.id]=b.dataset.v}})});
+  document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){var v=a.dataset.svc;document.querySelectorAll('#svcs .chip').forEach(function(b){if(b.dataset.v===v){pickOne(document.getElementById('svcs'),b);G.svcs=v}})})});
+  var go=document.getElementById('bookGo');
+  if(go)go.onclick=function(){var nm=(document.getElementById('bName')||{}).value||'';
+    var txt=(D.prefix||'Здравствуйте!');document.querySelectorAll('.grp').forEach(function(g){if(G[g.id])txt+='\n• '+g.dataset.label+': '+G[g.id]});
+    txt+=(sel.d?'\n📅 '+sel.d+(sel.t?' в '+sel.t:''):'')+(nm?'\n👤 '+nm:'');
+    if(D.wa){open('https://wa.me/'+D.wa+'?text='+encodeURIComponent(txt),'_blank')}else{location.hash='#contact'}};
+  /* меню-корзина */
+  var cart={},cartEl=document.getElementById('cart');
+  function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸'}
+  function draw(){var cnt=0,sum=0;Object.keys(cart).forEach(function(k){cnt+=cart[k].q;sum+=cart[k].q*cart[k].p});
+    document.querySelectorAll('.mi').forEach(function(m){var it=cart[m.dataset.n];m.classList.toggle('has',!!it);m.querySelector('.q').textContent=it?'×'+it.q:''});
+    document.body.classList.toggle('carton',cnt>0);
+    if(cartEl){cartEl.classList.toggle('on',cnt>0);document.getElementById('cartT').textContent='🛒 '+cnt+' поз. · '+(sum?fmt(sum):'')}}
+  document.querySelectorAll('.mi .add').forEach(function(b){b.onclick=function(){var m=b.closest('.mi'),n=m.dataset.n;cart[n]=cart[n]||{q:0,p:+m.dataset.p||0};cart[n].q++;draw();
+    b.animate&&b.animate([{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:300})}});
+  var cx=document.getElementById('cartX');if(cx)cx.onclick=function(){cart={};draw()};
+  var cg=document.getElementById('cartGo');if(cg)cg.onclick=function(){var sum=0,t=D.cartMsg||'Здравствуйте! Хочу заказать:';
+    Object.keys(cart).forEach(function(k){t+='\n• '+k+' ×'+cart[k].q;sum+=cart[k].q*cart[k].p});if(sum)t+='\nИтого примерно: '+fmt(sum);
+    if(D.wa)open('https://wa.me/'+D.wa+'?text='+encodeURIComponent(t),'_blank')};
+  var tabs=document.querySelectorAll('.mtabs a'),cats=document.querySelectorAll('.mcat');
+  if(tabs.length){addEventListener('scroll',function(){var cur=0;cats.forEach(function(c,i){if(c.getBoundingClientRect().top<200)cur=i});
+    tabs.forEach(function(t,i){t.classList.toggle('on',i===cur)})},{passive:true})}
+  /* премиум */
+  var pre=document.getElementById('pre');
+  if(pre){var c=0,ct=pre.querySelector('.ct'),bar=pre.querySelector('.bar i');var iv=setInterval(function(){c=Math.min(100,c+Math.ceil(Math.random()*9));ct.textContent=c+'%';bar.style.width=c+'%';
+      if(c>=100){clearInterval(iv);setTimeout(function(){pre.classList.add('done');setTimeout(function(){pre.remove()},1100)},250)}},55)}
+  var cu=document.querySelector('.cur'),cu2=document.querySelector('.cur2');
+  if(cu){var mx=0,my=0,x2=0,y2=0;addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;cu.style.left=mx+'px';cu.style.top=my+'px'},{passive:true});
+    (function loop(){x2+=(mx-x2)*.18;y2+=(my-y2)*.18;cu2.style.left=x2+'px';cu2.style.top=y2+'px';requestAnimationFrame(loop)})();
+    document.querySelectorAll('a,button,.si').forEach(function(el){el.addEventListener('pointerenter',function(){cu2.classList.add('big')});el.addEventListener('pointerleave',function(){cu2.classList.remove('big')})});
+    document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)'});b.addEventListener('pointerleave',function(){b.style.transform=''})})}
+  var KZ=D.kz,orig={};
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){var l=b.dataset.lang;document.querySelectorAll('[data-lang]').forEach(function(x){x.classList.toggle('on',x.dataset.lang===l)});
+    document.querySelectorAll('[data-k]').forEach(function(el){var k=el.dataset.k;if(!(k in orig))orig[k]=el.textContent;el.textContent=(l==='kz'&&KZ&&KZ[k])?KZ[k]:orig[k]});
+    document.documentElement.lang=l==='kz'?'kk':'ru';splitBig()}});
+  var qz=document.getElementById('qz');
+  if(qz){var qs=qz.querySelectorAll('.qstep'),qi=0,qa=[],qb=qz.querySelector('.qbar i');
+    function show(i){qs.forEach(function(s,j){s.classList.toggle('on',j===i)});qb.style.width=((i+1)/qs.length*100)+'%'}
+    document.querySelectorAll('.quizbtn').forEach(function(b){b.onclick=function(){qi=0;qa=[];show(0);qz.classList.add('on')}});
+    qz.querySelector('.x').onclick=function(){qz.classList.remove('on')};
+    qz.addEventListener('click',function(e){if(e.target===qz)qz.classList.remove('on')});
+    qz.querySelectorAll('.qopts .chip').forEach(function(b){b.onclick=function(){qa[qi]=b.textContent;qi++;show(qi)}});
+    qz.querySelector('#qGo').onclick=function(){var nm=qz.querySelector('input').value;var txt='Здравствуйте! Подбор через сайт:\n• '+qa.join('\n• ')+(nm?'\n👤 '+nm:'');
+      if(D.wa)open('https://wa.me/'+D.wa+'?text='+encodeURIComponent(txt),'_blank');qz.classList.remove('on')}}
+})();
+</script><script>(function(){var M={"Язык / Тіл": "Язык / Тіл", "РУС": "РУС", "ҚАЗ": "ҚАЗ", "Записаться": "Жазылу", "Салон красоты - запишитесь онлайн за минуту": "Сұлулық салоны - бір минутта онлайн жазылыңыз", "Позвонить": "Қоңырау шалу", "Онлайн-запись": "Онлайн-жазылу", "Быстрая связь": "Жылдам байланыс", "Удобное расположение": "Ыңғайлы орналасқан жер", "Салон красоты": "Сұлулық салоны", "· 33 отзывов в Google": "· Google-де 33 пікір", "Запись через WhatsApp": "WhatsApp арқылы жазылу", "Галерея": "Галерея", "Атмосфера": "Атмосфера", "Услуги": "Қызметтер", "Что мы делаем": "Біз не істейміз", "Выберите удобное время прямо с телефона.": "Телефоннан-ақ өзіңізге ыңғайлы уақытты таңдаңыз.", "Записаться →": "Жазылу →", "Ответим в WhatsApp в течение рабочего дня.": "Жұмыс күні ішінде WhatsApp-та жауап береміз.", "О нас": "Біз туралы", "Мы ценим ваше время и делаем всё, чтобы вам было удобно.": "Біз сіздің уақытыңызды бағалаймыз және ыңғайлы болуы үшін барлығын жасаймыз.", "в пару касаний с телефона": "телефоныңыздан бірнеше рет түрту арқылы", "Ответ в WhatsApp": "WhatsApp-та жауап беру", "быстро и без звонков": "жылдам әрі қоңыраусыз", "Удобный адрес": "Ыңғайлы мекенжай", "маршрут - одной кнопкой": "бағыт - бір түймемен", "Запишитесь за минуту": "Бір минутта жазылыңыз", "Выберите услугу, день и время - заявка сразу придёт администратору в WhatsApp. Без звонков и ожидания на линии.": "Қызметті, күнді және уақытты таңдаңыз - өтініш бірден әкімшіге WhatsApp-қа келеді. Қоңырау шалып, желіде күтудің қажеті жоқ.", "1. Услуга": "1. Қызмет", "2. День": "2. Күн", "3. Время": "3. Уақыт", "Сначала выберите день": "Алдымен күнді таңдаңыз", "4. Ваше имя": "4. Сіздің атыңыз", "Как к вам обращаться?": "Сізге қалай хабарласуға болады?", "Отправить в WhatsApp": "WhatsApp-қа жіберу", "Время ориентировочное - администратор подтвердит запись.": "Уақыты шамамен көрсетілген - әкімші жазылуды растайды.", "Отзывы": "Пікірлер", "Что говорят клиенты": "Клиенттер не дейді", "33 отзывов в Google": "33 отзывов в Google", "5 лет назад · Google": "5 лет назад · Google", "7 лет назад · Google": "7 жыл бұрын · Google", "Вопросы": "Сұрақтар", "Частые вопросы": "Жиі қойылатын сұрақтар", "Как записаться?": "Қалай жазылуға болады?", "Выберите услугу и время в форме записи - заявка придёт нам в WhatsApp.": "Жазылу формасынан қызмет пен уақытты таңдаңыз - өтінім бізге WhatsApp-қа келеді.", "Можно ли задать вопрос до визита?": "Келмей тұрып сұрақ қоюға бола ма?", "Конечно, напишите нам в WhatsApp - ответим в рабочее время.": "Әрине, бізге WhatsApp-қа жазыңыз - жұмыс уақытында жауап береміз.", "Где вы находитесь?": "Қай жерде орналасқансыздар?", "Контакты": "Байланыс", "Ждём вас": "Сізді асыға күтеміз", "Адрес": "Мекенжай", "Телефон": "Телефон", "Часы работы": "Жұмыс уақыты", "Понедельник": "Дүйсенбі", "Вторник": "Сейсенбі", "24 часа в сутки": "Тәулігіне 24 сағат", "Среда": "Сәрсенбі", "Четверг": "Бейсенбі", "Пятница": "Жұма", "Суббота": "Сенбі", "Воскресенье": "Жексенбі", "Построить маршрут": "Маршрут құру", "Записаться - это займёт минуту": "Жазылу - бұл бір минутты алады", "- тексты, фото и цвета изменим под вас. Фото и отзывы - из Google Maps.": "- мәтіндерді, фотосуреттер мен түстерді сіз үшін өзгертеміз. Фотосуреттер мен пікірлер - Google Maps-тен.", "Открыто сейчас": "Қазір ашық", "Сейчас закрыто": "Қазір жабық", "Сегодня": "Бүгін", "Завтра": "Ертең", "Нет свободного времени - выберите другой день": "Бос уақыт жоқ - басқа күнді таңдаңыз", "Здравствуйте! Хочу записаться": "Сәлеметсіз бе! Жазылғым келеді", "Здравствуйте! Хочу записаться на:": "Сәлеметсіз бе! Мына қызметке жазылғым келеді:", "Вс": "Жк", "Пн": "Дй", "Вт": "Сй", "Ср": "Ср", "Чт": "Чт", "Пт": "Пт", "Сб": "Сб", "янв": "қаң", "фев": "ақп", "мар": "нар", "апр": "сәу", "мая": "мам", "июн": "мау", "июл": "шіл", "авг": "там", "сен": "қыр", "окт": "қазан", "ноя": "қар", "дек": "жел", "Нет свободного времени — выберите другой день": "Бос уақыт жоқ — басқа күнді таңдаңыз", "Здравствуйте!": "Сәлеметсіз бе!", "поз. ·": "поз. ·", "Здравствуйте! Хочу заказать:": "Сәлеметсіз бе! Тапсырыс бергім келеді:", "\\nИтого примерно:": "\\nЖалпы сомасы шамамен:", "Здравствуйте! Подбор через сайт:\\n•": "Сәлеметсіз бе! Сайт арқылы таңдау:\\n•", "Демо-версия сайта для «Сымбат клиника» - подготовлено": "«Сымбат клиника» сайтының демо-нұсқасы - дайындалды", "Сымбат клиника": "Сымбат клиника", "Салон красоты · ★ 5.0": "Сұлулық салоны · ★ 5.0", "Сымбат": "Сымбат", "клиника": "клиника", "ул. Иляева 105": "Иляев көш. 105", "Google Maps · Сымбат клиника": "Google Maps · Сымбат клиника", "ул. Иляева 105, Шымкент": "Иляев көш. 105, Шымкент", "«Уже несколько лет знаю Ирину Михайловну- это отличный мастер своего дела, весьма приятный собеседник и, наконец, просто красивая женщина! Салон и специалисты постоянно совершенствуются, внедряя новые технологии косметологии, всегда у них есть что-то новенькое! И цены не задирают, приемлемые они у них!) Всегда проконсультируют, подскажут что лучше именно для вашей кожи и для вашего лица! Не тратьте свои время и деньг»": "«Бірнеше жылдан бері Ирина Михайловнаны білемін - ол өз ісінің нағыз шебері, өте жағымды сұхбаттас және ең бастысы, жай ғана әдемі әйел! Салон мен мамандар косметологияның жаңа технологияларын енгізе отырып, үнемі жетіліп отырады, оларда әрқашан бір жаңалық болады! Бағаны да шарықтатпайды, қолжетімді!) Әрқашан кеңес береді, сіздің теріңізге және бетіңізге не жақсы екенін айтып жібереді! Уақытыңыз бен ақшаңызды босқа шығындамаңыз»", "Анна Елемесова": "Анна Елемесова", "«Ирина, Таня, вы просто супер. Делала там татуаж, рука очень легкая. Всем красоткам рекомендую.»": "«Ирина, Таня, сіздер жай ғана суперсіздер. Онда татуаж жасаттым, қолы жеңіл екен. Барлық сұлуларға кеңес беремін.»", "Назира Алтынбековна Мусабекова": "Назира Алтынбековна Мусабекова", "«Пришла на татуаж губ, сделали отлично 👍🏻. И девочка косметолог умница»": "«Ерінге татуаж жасатуға келдім, өте жақсы жасады 👍🏻. Косметолог қыз да өте ақылды»", "Римма": "Римма", "«Тихий спокойный салон. Есть только косметологи и татуаж»": "«Тыныш, жайлы салон. Тек косметологтар мен татуаж бар»", "Янина Колобаева": "Янина Колобаева", "«МАРГАРИТА КАЗАНКОВСКАЯ-КОСМЕТОЛОГ ВЫСШЕЙ КВАЛИФИКАЦИИ👍РАБОТАЕТ ЧЁТКО и НОВЕЙШИМИ СЕРТИФИЦИРОВАННЫМИ ПРЕПАРАТАМИ-ЗОЛОТЫЕ РУЧКИ♥️♥️♥️»": "«МАРГАРИТА КАЗАНКОВСКАЯ - ЖОҒАРЫ САНАТТЫ КОСМЕТОЛОГ 👍 АҚПАТПАСЫЗ ЖӘНЕ ЖАҢА СЕРТИФИКАТТАЛҒАН ПРЕПАРАТТАРМЕН ЖҰМЫС ІСТЕЙДІ - АЛТЫН ҚОЛДАР ♥️♥️♥️»", "Оля Артемьева": "Оля Артемьеva", "© Сымбат клиника. Демо-сайт от": "© Сымбат клиника. Демо-сайтты жасаған"},R={},cur='ru';for(var k in M)R[M[k]]=k;
+function tx(s,d){var t=s.trim();if(!t)return null;var r=d[t.replace(/\s+/g,' ')];return r?s.replace(t,r):null}
+function walk(n,d){if(n.nodeType===3){var r=tx(n.nodeValue,d);if(r!=null&&r!==n.nodeValue)n.nodeValue=r;return}
+if(n.nodeType!==1)return;var g=n.tagName;if(g==='SCRIPT'||g==='STYLE'||g==='svg'||g==='SVG'||(n.classList&&(n.classList.contains('lsw')||n.classList.contains('lswi'))))return;
+if(n.hasAttribute('data-k')){var f=n.textContent.replace(/\s+/g,' ').trim();if(d[f]){n.textContent=d[f];return}}
+['placeholder','aria-label','title','alt'].forEach(function(a){var v=n.getAttribute(a);if(v){var r=tx(v,d);if(r!=null)n.setAttribute(a,r)}});
+for(var c=n.firstChild;c;c=c.nextSibling)walk(c,d)}
+function set(l){if(l===cur)return;cur=l;walk(document.body,l==='kk'?M:R);document.documentElement.lang=l==='kk'?'kk':'ru';
+document.querySelectorAll('.lsw button,.lswi button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l);b.setAttribute('aria-pressed',b.dataset.l===l)});
+try{localStorage.setItem('lng',l)}catch(e){}}
+new MutationObserver(function(ms){if(cur!=='kk')return;ms.forEach(function(m){if(m.type==='characterData')walk(m.target,M);m.addedNodes.forEach(function(x){walk(x,M)})})})
+.observe(document.body,{childList:true,subtree:true,characterData:true});
+document.querySelectorAll('.lsw button,.lswi button').forEach(function(b){b.onclick=function(){set(b.dataset.l)}});
+var q=/[?&]lang=(kk|kz)/.test(location.search),st=null;try{st=localStorage.getItem('lng')}catch(e){}
+if(q||st==='kk')setTimeout(function(){set('kk')},60);})();</script></body></html>
