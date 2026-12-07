@@ -57,6 +57,9 @@ img{display:block;max-width:100%}
 .nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.24em;font-size:15px}
 .nav .brand img{width:26px;height:35px;object-fit:contain}
 .nav .sp{flex:1}
+.lsw{display:flex;padding:3px;border-radius:99px;border:1px solid var(--line);background:rgba(15,14,14,.5)}
+.lsw button{min-width:46px;height:38px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--mut)}
+.lsw button.on{background:var(--cream);color:#0f0e0e}
 .nav .links{display:flex;gap:26px;font-size:14px;color:var(--mut)}
 .nav .links a:hover{color:var(--cream)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;font-size:15px;transition:transform .35s cubic-bezier(.16,1,.3,1),background .3s,color .3s;will-change:transform}
@@ -197,11 +200,12 @@ footer a{color:var(--apri);font-weight:700}
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="veil" id="veil"></div>
 
-<div class="ribbon">3D-концепт сайта магазина одежды · бренд вымышленный · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev ↗</a></div>
+<div class="ribbon" data-kk="Киім дүкеніне арналған 3D-сайт концепті · бренд ойдан шығарылған · жасаған &lt;a href=&quot;https://nn16nn.github.io/demo/uslugi/&quot;&gt;Nurbol Dev ↗&lt;/a&gt;">3D-концепт сайта магазина одежды · бренд вымышленный · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev ↗</a></div>
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="ÖRNEK atelier"><svg viewBox="0 0 120 120" width="30" height="30" style="fill:none;stroke:var(--apri);stroke-width:7;stroke-linecap:round"><path pathLength="1" d="M60 104V62M60 62C60 30 22 22 18 50c-3 22 24 28 28 10 2-11-12-13-13-4M60 62C60 30 98 22 102 50c3 22-24 28-28 10-2-11 12-13 13-4M60 62c-8-10-8-22 0-32 8 10 8 22 0 32M42 104h36"/></svg>ÖRNEK</a>
   <span class="sp"></span>
-  <nav class="links" aria-label="Разделы"><a href="#menu">Каталог</a><a href="#scene">Лукбук</a><a href="#visit">Доставка</a></nav>
+  <nav class="links" aria-label="Разделы"><a href="#menu">Каталог</a><a href="#scene">Лукбук</a><a href="#visit" data-kk="Жеткізу">Доставка</a></nav>
+  <div class="lsw" role="group" aria-label="Язык / Тіл"><button type="button" data-l="ru" class="on" aria-pressed="true">РУС</button><button type="button" data-l="kk" aria-pressed="false">ҚАЗ</button></div>
   <a class="btn a" href="#menu">Каталог</a>
 </header>
 
@@ -210,18 +214,18 @@ footer a{color:var(--apri);font-weight:700}
     <div class="stick">
       <div class="beat on" data-b="0">
         <h1 class="mega" aria-label="ÖRNEK atelier"><span class="w"><i style="--i:0">ÖRNEK</i></span></h1>
-        <div class="kz fx">atelier · коллекция «дала»</div>
-        <p class="lead fx">Пальто, трикотаж и шляпы спокойных цветов степи. Шьём небольшими партиями в Казахстане.</p>
+        <div class="kz fx" data-kk="atelier · «дала» коллекциясы">atelier · коллекция «дала»</div>
+        <p class="lead fx" data-kk="Дала түстеріндегі пальто, трикотаж және қалпақтар. Қазақстанда шағын партиямен тігеміз.">Пальто, трикотаж и шляпы спокойных цветов степи. Шьём небольшими партиями в Казахстане.</p>
       </div>
       <div class="beat" data-b="1">
-        <h2 class="h2" data-split>Осень–зима. Цвета <em>верблюжьей</em> шерсти</h2>
-        <p class="lead fx">Нажмите на любое фото в 3D: откроется вещь, цена и размеры.</p>
+        <h2 class="h2" data-split data-kk="Күз–қыс. <em>Түйе</em> жүнінің түстері">Осень–зима. Цвета <em>верблюжьей</em> шерсти</h2>
+        <p class="lead fx" data-kk="3D-дағы кез келген суретті басыңыз: киім, бағасы мен өлшемдері ашылады.">Нажмите на любое фото в 3D: откроется вещь, цена и размеры.</p>
       </div>
       <div class="beat" data-b="2">
-        <h2 class="h2" data-split>Примерьте дома. Платите, <em>если подошло</em></h2>
-        <div class="ctas fx"><a class="btn a" href="#menu">Смотреть каталог</a><a class="btn o" href="#visit">Доставка и размеры</a></div>
+        <h2 class="h2" data-split data-kk="Үйде киіп көріңіз. <em>Жараса ғана</em> төлейсіз">Примерьте дома. Платите, <em>если подошло</em></h2>
+        <div class="ctas fx"><a class="btn a" href="#menu" data-kk="Каталогты көру">Смотреть каталог</a><a class="btn o" href="#visit" data-kk="Жеткізу және өлшемдер">Доставка и размеры</a></div>
       </div>
-      <div class="hint" id="hint">ЛИСТАЙТЕ<i></i></div>
+      <div class="hint" id="hint"><span data-kk="АЙНАЛДЫРЫҢЫЗ">ЛИСТАЙТЕ</span><i></i></div>
       <div class="prog" aria-hidden="true"><b></b><b></b><b></b></div>
     </div>
   </section>
@@ -230,45 +234,45 @@ footer a{color:var(--apri);font-weight:700}
     <div class="edge"></div>
     <div class="wrap">
       <span class="lab rv">Каталог</span>
-      <h2 class="rv">Наведите на вещь. Ткань почти чувствуется рукой</h2>
-      <p class="sub rv">Новая коллекция «Дала». Нажмите на карточку, чтобы выбрать размер.</p>
+      <h2 class="rv" data-kk="Киімге меңзеңіз. Матасын қолмен ұстағандай боласыз">Наведите на вещь. Ткань почти чувствуется рукой</h2>
+      <p class="sub rv" data-kk="Жаңа «Дала» коллекциясы. Өлшемін таңдау үшін карточканы басыңыз.">Новая коллекция «Дала». Нажмите на карточку, чтобы выбрать размер.</p>
       <div class="tilts" id="tilts"></div>
     </div>
   </section>
 
   <section class="stack" id="scene" aria-label="Лукбук">
     <div class="stick">
-      <div class="hd"><span class="lab">Лукбук</span><h2>Пять образов на сезон</h2><p>Листайте: образы сменяют друг друга, как на показе.</p></div>
+      <div class="hd"><span class="lab">Лукбук</span><h2 data-kk="Маусымға бес образ">Пять образов на сезон</h2><p data-kk="Айналдырыңыз: образдар көрсетілімдегідей бірінен соң бірі ауысады.">Листайте: образы сменяют друг друга, как на показе.</p></div>
       <div class="deck" id="deck"></div>
     </div>
   </section>
 
   <section class="sec" id="visit">
     <div class="wrap">
-      <span class="lab rv">Доставка</span>
-      <h2 class="rv">Привезём в любой город Казахстана</h2>
+      <span class="lab rv" data-kk="Жеткізу">Доставка</span>
+      <h2 class="rv" data-kk="Қазақстанның кез келген қаласына жеткіземіз">Привезём в любой город Казахстана</h2>
       <div class="facts">
-        <div class="rv"><b>1–3</b><span>дня доставка по стране</span></div>
-        <div class="rv"><b>XS–XL</b><span>размеры, таблица на каждой вещи</span></div>
-        <div class="rv"><b data-count="14">0</b><span>дней на обмен и возврат</span></div>
-        <div class="rv"><b>0 ₸</b><span>примерка курьером до оплаты</span></div>
+        <div class="rv"><b>1–3</b><span data-kk="күнде ел бойынша жеткізу">дня доставка по стране</span></div>
+        <div class="rv"><b>XS–XL</b><span data-kk="өлшемдер, әр киімде кестесі бар">размеры, таблица на каждой вещи</span></div>
+        <div class="rv"><b data-count="14">0</b><span data-kk="күн ішінде айырбастау не қайтару">дней на обмен и возврат</span></div>
+        <div class="rv"><b>0 ₸</b><span data-kk="төлемге дейін курьермен киіп көру">примерка курьером до оплаты</span></div>
       </div>
     </div>
   </section>
 
   <section class="sec final">
     <div class="wrap">
-      <span class="lab rv" style="justify-content:center">Новая коллекция</span>
-      <h2 class="rv">Ваше пальто уже сшито</h2>
+      <span class="lab rv" style="justify-content:center" data-kk="Жаңа коллекция">Новая коллекция</span>
+      <h2 class="rv" data-kk="Сіздің пальтоңыз тігіліп қойған">Ваше пальто уже сшито</h2>
       <div class="orbit" aria-hidden="true"><div class="ring" id="ring"></div></div>
-      <div class="ctas rv"><a class="btn a" href="#menu">Смотреть каталог</a><a class="btn o" href="https://wa.me/77066979772?text=%D0%A5%D0%BE%D1%87%D1%83%203D-%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%D0%B0%20%D0%BE%D0%B4%D0%B5%D0%B6%D0%B4%D1%8B" target="_blank" rel="noopener">Хочу такой сайт</a></div>
+      <div class="ctas rv"><a class="btn a" href="#menu" data-kk="Каталогты көру">Смотреть каталог</a><a class="btn o" href="https://wa.me/77066979772?text=%D0%A5%D0%BE%D1%87%D1%83%203D-%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%D0%B0%20%D0%BE%D0%B4%D0%B5%D0%B6%D0%B4%D1%8B" target="_blank" rel="noopener" data-kk="Осындай сайт керек">Хочу такой сайт</a></div>
     </div>
   </section>
 </main>
-<footer><div class="wrap"><div><b>ÖRNEK atelier</b> · вымышленный бренд для демонстрации · фото: Unsplash</div><div>3D-сайт: <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></div></div></footer>
+<footer><div class="wrap"><div data-kk="<b>ÖRNEK atelier</b> · көрсетуге арналған ойдан шығарылған бренд · фото: Unsplash"><b>ÖRNEK atelier</b> · вымышленный бренд для демонстрации · фото: Unsplash</div><div>3D-сайт: <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></div></div></footer>
 
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-  <div class="box"><button class="x" id="dlgX" aria-label="Закрыть">×</button><img id="dlgI" alt=""><div class="bd"><h3 id="dlgT"></h3><p id="dlgD"></p><div class="sizes" id="sizes" role="radiogroup" aria-label="Размер"><button type="button" role="radio" aria-checked="false">XS</button><button type="button" role="radio" aria-checked="true" class="on">S</button><button type="button" role="radio" aria-checked="false">M</button><button type="button" role="radio" aria-checked="false">L</button><button type="button" role="radio" aria-checked="false">XL</button></div><div class="row"><span class="pr" id="dlgP"></span><a class="btn a" id="dlgBuy" href="#" target="_blank" rel="noopener">Заказать</a></div></div></div>
+  <div class="box"><button class="x" id="dlgX" aria-label="Закрыть">×</button><img id="dlgI" alt=""><div class="bd"><h3 id="dlgT"></h3><p id="dlgD"></p><div class="sizes" id="sizes" role="radiogroup" aria-label="Размер"><button type="button" role="radio" aria-checked="false">XS</button><button type="button" role="radio" aria-checked="true" class="on">S</button><button type="button" role="radio" aria-checked="false">M</button><button type="button" role="radio" aria-checked="false">L</button><button type="button" role="radio" aria-checked="false">XL</button></div><div class="row"><span class="pr" id="dlgP"></span><a class="btn a" id="dlgBuy" href="#" target="_blank" rel="noopener" data-kk="Тапсырыс беру">Заказать</a></div></div></div>
 </div>
 
 <script>
@@ -279,15 +283,20 @@ import * as THREE from './vendor/three.module.min.js';
 
 const D = window.DISHES, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const LOCAL = location.hostname === 'localhost';
+const KKP = [["«Дала» пальтосы, кэмел", "80% жүн, еркін пішім"], ["«Бөрік» фетр қалпағы", "100% жүн, қолдан тігілген лента"], ["«Қыс» пальтосы", "тығыз жүн, жылытқышы бар"], ["«Тұман» жакеті", "жүн мен кашемир"], ["Былғары қолғап", "жұмсақ былғары, жүн астар"], ["«Көл» пальтосы, бежевый", "70% жүн, миди ұзындық"], ["«Жел» оверсайз пальтосы", "кең иық, белбеу"], ["«Қала» миди пальтосы", "жүн, екі қатар түйме"], ["«Қар» пальтосы", "жүн, қысқы нұсқа"], ["«Таң» пальтосы", "жүн, қайырма жаға"], ["Палаццо шалбар", "жүн мен вискоза"], ["«Жылу» кардиганы", "меринос жүні"], ["«Бетпақ» свитері", "ірі тоқыма, мохер"], ["«Шоқан» пальтосы, қоңыр", "жүн, тік пішім"], ["«Сарыарқа» тренчі", "мақта, су өткізбейді"], ["Кең жиекті қалпақ", "фетр, қолдан әрленген"], ["«Ақ жол» белбеулі пальто", "жүн, белбеуі бар"], ["«Дала» образы: пальто мен қалпақ", "жеңілдікпен жиынтық"], ["«Түн» пальтосы, қара", "жүн, макси ұзындық"], ["«Қоржын» сөмкесі", "табиғи былғары"], ["«Күз» пальтосы", "жүн, жұмсақ иық"], ["Кардиган мен деним", "күнделікті образ"], ["Қалалық пальто", "жүн, жеңіл"], ["ÖRNEK шоуруымы", "алдын ала жазылу арқылы киіп көру"]], CAT = {"Пальто": "Пальто", "Аксессуары": "Аксессуарлар", "Жакеты": "Жакеттер", "Брюки": "Шалбар", "Трикотаж": "Трикотаж", "Тренчи": "Тренч", "Образы": "Образдар", "Сумки": "Сөмкелер", "Шоурум": "Шоурум"};
+let LANG = 'ru';
+try { if (localStorage.getItem('ornek-lang') === 'kk') LANG = 'kk'; } catch (e) {}
+const NM = k => LANG === 'kk' ? KKP[k][0] : D[k][1], DS = k => LANG === 'kk' ? KKP[k][1] : D[k][3], CT = k => LANG === 'kk' ? (CAT[D[k][4]] || D[k][4]) : D[k][4];
 const SRC = (d, w = 800) => LOCAL ? `localimg/${D.indexOf(d)}.webp` : `https://images.unsplash.com/photo-${d[0]}?w=${w}&q=72&fm=jpg&fit=crop&crop=faces,entropy&ar=3:4`;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOB = matchMedia('(max-width: 760px)').matches || matchMedia('(pointer: coarse)').matches;
-const fmt = p => p ? p.toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸' : 'по записи';
+const fmt = p => p ? p.toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸' : (LANG === 'kk' ? 'жазылу арқылы' : 'по записи');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => 1 - Math.pow(1 - t, 4);
 
 /* ---------- split headings into masked words ---------- */
-$$('[data-split]').forEach(el => {
+const I18N = $$('[data-kk]'); I18N.forEach(e => { e.dataset.ru = e.innerHTML; });
+function splitAll() { $$('[data-split]').forEach(el => {
   let i = 0;
   const walk = n => [...n.childNodes].forEach(c => {
     if (c.nodeType === 3) {
@@ -303,31 +312,35 @@ $$('[data-split]').forEach(el => {
     } else walk(c);
   });
   walk(el);
-});
+}); }
 
 /* ---------- build DOM sections ---------- */
 const TILT = [0, 1, 3, 5, 12, 19];
-$('#tilts').innerHTML = TILT.map(k => { const d = D[k]; return `<article class="tc rv" data-k="${k}" tabindex="0"><div class="face"><img loading="lazy" src="${SRC(d)}" alt="${d[1]}"><div class="grad"></div><div class="shine"></div></div><span class="cat">${d[4]}</span><div class="info"><div><b>${d[1]}</b>${d[3] ? `<small>${d[3]}</small>` : ''}</div><span class="price">${fmt(d[2])}</span></div></article>`; }).join('');
+let rendered = false;
+function render() {
+$('#tilts').innerHTML = TILT.map(k => { const d = D[k]; return `<article class="tc rv${rendered ? ' in' : ''}" data-k="${k}" tabindex="0"><div class="face"><img loading="lazy" src="${SRC(d)}" alt="${NM(k)}"><div class="grad"></div><div class="shine"></div></div><span class="cat">${CT(k)}</span><div class="info"><div><b>${NM(k)}</b>${DS(k) ? `<small>${DS(k)}</small>` : ''}</div><span class="price">${fmt(d[2])}</span></div></article>`; }).join('');
 const DECK = [6, 9, 14, 17, 18];
-$('#deck').innerHTML = DECK.map((k, i) => { const d = D[k]; return `<div class="sc" data-k="${k}"><img loading="lazy" src="${SRC(d)}" alt="${d[1]}"><span class="n">LOOK 0${i + 1}</span><div class="cap"><b>${d[1]}</b><span>${fmt(d[2])}</span></div></div>`; }).join('');
-$('#ring').innerHTML = D.slice(10, 22).map((d, k) => `<div style="--k:${k}"><img loading="lazy" src="${SRC(d)}" alt=""></div>`).join('');
+$('#deck').innerHTML = DECK.map((k, i) => { const d = D[k]; return `<div class="sc" data-k="${k}"><img loading="lazy" src="${SRC(d)}" alt="${NM(k)}"><span class="n">LOOK 0${i + 1}</span><div class="cap"><b>${NM(k)}</b><span>${fmt(d[2])}</span></div></div>`; }).join('');
+if (!rendered) $('#ring').innerHTML = D.slice(10, 22).map((d, k) => `<div style="--k:${k}"><img loading="lazy" src="${SRC(d)}" alt=""></div>`).join('');
+rendered = true;
+}
+splitAll(); render(); bindCards();
 
 /* ---------- dish dialog ---------- */
 const dlg = $('#dlg');
 function openDish(k) {
-  curK = k; const d = D[k]; $('#dlgI').src = SRC(d, 900); $('#dlgI').alt = d[1];
-  $('#dlgT').textContent = d[1]; $('#dlgD').textContent = d[3] || d[4]; $('#dlgP').textContent = fmt(d[2]);
+  curK = k; const d = D[k]; $('#dlgI').src = SRC(d, 900); $('#dlgI').alt = NM(k);
+  $('#dlgT').textContent = NM(k); $('#dlgD').textContent = DS(k) || CT(k); $('#dlgP').textContent = fmt(d[2]);
   const sz = $('#sizes .on').textContent;
-  $('#dlgBuy').href = 'https://wa.me/77066979772?text=' + encodeURIComponent('ÖRNEK (демо): ' + d[1] + ', размер ' + sz);
+  $('#dlgBuy').href = 'https://wa.me/77066979772?text=' + encodeURIComponent('ÖRNEK (демо): ' + NM(k) + (LANG === 'kk' ? ', өлшемі ' : ', размер ') + sz);
   $('#sizes').style.display = d[2] ? '' : 'none';
   dlg.classList.add('on'); $('#dlgX').focus();
 }
 const closeDish = () => dlg.classList.remove('on');
-$('#sizes').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#sizes button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); }); const d = D[curK]; $('#dlgBuy').href = 'https://wa.me/77066979772?text=' + encodeURIComponent('ÖRNEK (демо): ' + d[1] + ', размер ' + b.textContent); };
+$('#sizes').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#sizes button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); }); const d = D[curK]; $('#dlgBuy').href = 'https://wa.me/77066979772?text=' + encodeURIComponent('ÖRNEK (демо): ' + NM(curK) + (LANG === 'kk' ? ', өлшемі ' : ', размер ') + b.textContent); };
 let curK = 0;
 $('#dlgX').onclick = closeDish; dlg.onclick = e => { if (e.target === dlg) closeDish(); };
 addEventListener('keydown', e => { if (e.key === 'Escape') closeDish(); });
-$$('.tc').forEach(c => { c.onclick = () => openDish(+c.dataset.k); c.onkeydown = e => { if (e.key === 'Enter') openDish(+c.dataset.k); }; });
 
 /* ---------- three.js scene ---------- */
 const canvas = $('#gl');
@@ -454,7 +467,8 @@ const io = new IntersectionObserver(es => es.forEach(x => {
 $$('.rv').forEach(el => io.observe(el));
 
 /* ---------- 3D tilt cards ---------- */
-$$('.tc').forEach(c => {
+function bindCards() { $$('.tc').forEach(c => {
+  c.onclick = () => openDish(+c.dataset.k); c.onkeydown = e => { if (e.key === 'Enter') openDish(+c.dataset.k); };
   if (MOB) return;
   c.addEventListener('pointermove', e => {
     const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -463,11 +477,19 @@ $$('.tc').forEach(c => {
     c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
   });
   c.addEventListener('pointerleave', () => { c.classList.remove('live'); c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); });
-});
-const tiltEls = $$('.tc');
+}); }
 
 /* ---------- stacked deck ---------- */
-const stackEl = $('#scene'), cards = $$('.sc');
+const stackEl = $('#scene'); let cards = $$('.sc');
+function setLang(l) {
+  LANG = l; document.documentElement.lang = l === 'kk' ? 'kk' : 'ru';
+  try { localStorage.setItem('ornek-lang', l); } catch (e) {}
+  I18N.forEach(e => { e.innerHTML = l === 'kk' ? e.dataset.kk : e.dataset.ru; });
+  splitAll(); render(); bindCards(); cards = $$('.sc');
+  $$('.lsw button').forEach(b => { const on = b.dataset.l === l; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+}
+$$('.lsw button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+if (LANG === 'kk') setLang('kk');
 function deck() {
   const r = stackEl.getBoundingClientRect();
   const p = clamp(-r.top / (r.height - innerHeight), 0, 1) * (cards.length - 1);
@@ -489,7 +511,6 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   deck();
-  if (!MOB) tiltEls.forEach(() => {});
   if (!visible || !active) return;
   const p = storyP();
   curP = lerp(curP, p, RM ? 1 : .085);
