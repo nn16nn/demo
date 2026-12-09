@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Меню · Shafran - Шагабутдинова</title><meta name="robots" content="noindex"><meta name="theme-color" content="#3b2207">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+:root{--m:#c26b0c;--d:#3b2207;--l:#fbf4e6;--bg:#fff;--ink:#16130f;--mut:#6f6a64;--line:#eeebe6}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+::selection{background:color-mix(in srgb,var(--m) 30%,transparent)}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--m);outline-offset:2px;border-radius:8px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.top{position:relative;background:var(--d);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 18px 22px;overflow:hidden}
+.cover{position:absolute;inset:0;opacity:.35}.cover+.in{position:relative}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,var(--d));pointer-events:none}
+.top .in{position:relative;z-index:1;max-width:720px;margin:0 auto}
+.top small{opacity:.75;font-size:13px;display:flex;align-items:center;gap:6px}
+.top h1{font-size:clamp(28px,8vw,40px);line-height:1.05;margin:8px 0 12px;letter-spacing:-.02em}
+.logo{width:64px;height:64px;object-fit:contain;border-radius:16px;background:#fff;padding:6px;margin-bottom:12px}.fee{font-size:13px;opacity:.75;margin-top:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;opacity:.9}.meta i{color:var(--l)}
+.tbl{display:none;margin-top:14px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;width:max-content}
+.bar{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:720px;margin:0 auto;padding:10px 14px 0}
+.search{display:flex;align-items:center;gap:8px;height:44px;border-radius:12px;background:#f4f2ef;padding:0 12px;color:var(--mut)}
+.search input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:none}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.cats button{flex:none;padding:9px 14px;border-radius:99px;font-weight:600;font-size:14.5px;color:var(--mut);transition:.2s}
+.cats button.on{background:var(--d);color:#fff}
+main{max-width:720px;margin:0 auto;padding:6px 14px}
+.cat h2{font-size:22px;margin:22px 4px 10px;letter-spacing:-.01em}
+.it{display:grid;grid-template-columns:1fr 96px;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.it.noimg{grid-template-columns:1fr auto}
+.it b{font-size:16.5px;display:block}
+.it p{color:var(--mut);font-size:14px;margin:3px 0 8px}
+.it .pr{font-weight:800;white-space:nowrap}
+.hit{display:inline-block;background:var(--m);color:#fff;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.pic{position:relative;width:96px;height:96px;border-radius:14px;overflow:hidden;background:var(--l)}
+.add{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--d);box-shadow:0 4px 12px #0003;display:grid;place-items:center;font-size:18px}
+.it.noimg .add{position:static;background:var(--d);color:#fff;box-shadow:none;align-self:center}
+.q{position:absolute;left:6px;top:6px;min-width:24px;height:24px;border-radius:99px;background:var(--m);color:#fff;font-size:13px;font-weight:800;display:none;place-items:center;padding:0 6px}
+.it.noimg .q{position:static;align-self:center;margin-right:-8px}
+.it.in .q{display:grid}
+.empty{text-align:center;color:var(--mut);padding:40px 0;display:none}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:8px;max-width:696px;margin:0 auto}
+.dock button{height:56px;border-radius:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 30px -10px #0006}
+.dock .call{flex:0 0 56px;background:#fff;color:var(--d);border:1px solid var(--line)}
+.dock .ord{flex:1;background:var(--d);color:#fff;padding:0 18px;justify-content:space-between}
+.dock .ord span{opacity:.8;font-weight:600}
+.sheet{position:fixed;inset:0;z-index:50;display:none}.sheet.on{display:block}
+.sheet .sh{position:absolute;inset:0;background:#0006}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:86dvh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));animation:up .35s cubic-bezier(.16,1,.3,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.pn h3{font-size:20px;margin-bottom:10px}
+.ln{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.st{display:flex;align-items:center;gap:10px;font-weight:700}.st button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:16px 0}
+.big{width:100%;height:54px;border-radius:14px;background:var(--d);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.big.alt{background:#f4f2ef;color:var(--ink)}
+.inp{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;margin-top:6px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:24px 0 8px}footer a{color:var(--m);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style><style>.lsw{position:fixed;z-index:90;display:flex;gap:2px;padding:4px;border-radius:99px;background:rgba(14,16,20,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px -8px rgba(0,0,0,.45);font:700 12.5px/1 system-ui,sans-serif;letter-spacing:.06em}.lsw button{border:0;background:none;color:#fff;opacity:.72;padding:8px 12px;border-radius:99px;cursor:pointer}.lsw button.on{background:var(--m,#c8f560);color:#fff;opacity:1}.lsw button:focus-visible{outline:2px solid #fff;outline-offset:2px}</style></head><body>
+<header class="top"><div class="cover"><img src="https://tg-leadbot.onrender.com/ph/1289/0" alt=""></div><div class="in"><img class="logo" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20300%20400%22%20role%3D%22img%22%20aria-label%3D%22logo%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22f72892%22%3E%3Cpath%20d%3D%22M22%20388V150A128%20128%200%200%201%20278%20150V388Z%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path%3D%22url%28%23f72892%29%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23fbf4e6%22/%3E%3Cpath%20d%3D%22M150%20250L-239.4%2092.7L-184.9%20-3.4Z%22%20fill%3D%22%23884b08%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M150%20250L-184.9%20-3.4L-107.3%20-82.0Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M150%20250L-107.3%20-82.0L-11.9%20-137.6Z%22%20fill%3D%22%238dca23%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M150%20250L-11.9%20-137.6L94.8%20-166.4Z%22%20fill%3D%22%23fefcf7%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M150%20250L94.8%20-166.4L205.2%20-166.4Z%22%20fill%3D%22%23c26b0c%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M150%20250L205.2%20-166.4L311.9%20-137.6Z%22%20fill%3D%22%23fefcf7%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M150%20250L311.9%20-137.6L407.3%20-82.0Z%22%20fill%3D%22%23884b08%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M150%20250L407.3%20-82.0L484.9%20-3.4Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M150%20250L484.9%20-3.4L539.4%2092.7Z%22%20fill%3D%22%238dca23%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Crect%20x%3D%220%22%20y%3D%22330%22%20width%3D%22300%22%20height%3D%2270%22%20fill%3D%22%23fefcf7%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%228%22/%3E%3Cpath%20d%3D%22M0%20356H300M0%20378H300%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%228%22/%3E%3Cg%20transform%3D%22translate%28150%20268%29%20scale%281.22%29%20translate%28-150%20-268%29%22%3E%3Cpath%20d%3D%22M76%20308Q76%20214%20150%20212Q224%20214%20224%20308Z%22%20fill%3D%22%23fff8e6%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22200%22%20r%3D%2211%22%20fill%3D%22%23fff8e6%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2260%22%20y%3D%22308%22%20width%3D%22180%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%238dca23%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M110%20250Q118%20234%20134%20228%22%20fill%3D%22none%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/g%3E%3Cpath%20d%3D%22M22%20388V150A128%20128%200%200%201%20278%20150V388Z%22%20fill%3D%22none%22%20stroke%3D%22%233b2207%22%20stroke-width%3D%2216%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt=""><small><i class="ph ph-qr-code"></i>Электронное меню</small><h1>Shafran - Шагабутдинова</h1>
+<div class="meta"><span><i class="ph-fill ph-star"></i> 4.4</span><span><i class="ph ph-map-pin"></i> улица Толе Би 112</span></div><div class="tbl" id="tbl"></div></div></header>
+<div class="bar"><div class="in"><label class="search"><i class="ph ph-magnifying-glass"></i><input id="q" type="search" placeholder="Найти блюдо" autocomplete="off"></label>
+<nav class="cats" id="cats"></nav></div></div>
+<main id="list"></main><p class="empty" id="empty">Ничего не нашли. Попробуйте другое слово.</p>
+<footer>Цены в тенге. QR-меню сделано в <a href="https://www.instagram.com/nurbol.dev/">Nurbol Dev</a></footer>
+<div class="dock"><button class="call" id="call" aria-label="Позвать официанта"><i class="ph-fill ph-bell-ringing" style="font-size:24px"></i></button>
+<button class="ord" id="ord"><b><i class="ph ph-receipt"></i> Мой заказ</b><span id="sum">пусто</span></button></div>
+<div class="sheet" id="sheet"><div class="sh" data-x></div><div class="pn" id="pn"></div></div>
+<script>
+{
+const D={"menu": [{"cat": "Основные блюда", "items": [{"n": "Домашний лагман", "d": "Тянутая лапша с мясом и овощами", "p": 2800, "h": true, "i": ""}, {"n": "Мясо с фри", "d": "Сочное мясо с картофелем фри", "p": 3400, "h": false, "i": ""}, {"n": "Восточные хошаны", "d": "Жареные пирожки с рубленым мясом", "p": 2200, "h": true, "i": ""}, {"n": "Ассорти шашлыков", "d": "Мясо ассорти с луком и зеленью", "p": 5500, "h": false, "i": ""}]}, {"cat": "Салаты", "items": [{"n": "Теплый салат с брынзой", "d": "Свежие овощи и кусочки брынзы", "p": 2400, "h": false, "i": ""}, {"n": "Салат Ташкент", "d": "Говядина, редька и заправка", "p": 2200, "h": true, "i": ""}, {"n": "Греческий салат", "d": "Томаты, огурцы, оливки и сыр фета", "p": 2000, "h": false, "i": ""}]}, {"cat": "Напитки", "items": [{"n": "Ташкентский чай", "d": "Зеленый чай с лимоном и сухофруктами", "p": 1500, "h": true, "i": ""}, {"n": "Черный чай с чабрецом", "d": "Ароматный чай в чайнике", "p": 1200, "h": false, "i": ""}, {"n": "Фирменный морс", "d": "Ягодный прохладительный напиток", "p": 900, "h": false, "i": ""}]}, {"cat": "Десерты", "items": [{"n": "Медовик", "d": "Домашний медовый торт", "p": 1400, "h": false, "i": ""}, {"n": "Чизкейк", "d": "Нежный творожный десерт", "p": 1600, "h": false, "i": ""}]}], "wa": "77768483399", "name": "Shafran - Шагабутдинова"};const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const table=(location.hash.match(/t(\d{1,3})/)||[])[1]||'';
+if(table){const t=document.getElementById('tbl');t.style.display='block';t.textContent='Стол № '+table}
+const cart={};const list=document.getElementById('list'),cats=document.getElementById('cats');
+list.innerHTML=D.menu.map((c,ci)=>`<section class="cat" id="c${ci}"><h2>${e(c.cat)}</h2>${c.items.map((it,ii)=>`<div class="it${it.i?'':' noimg'}" data-k="${ci}-${ii}" data-s="${e((it.n+' '+it.d).toLowerCase())}"><div><b>${e(it.n)}${it.h?'<span class="hit">хит</span>':''}</b><p>${e(it.d)}</p><span class="pr">${fmt(it.p)}</span></div>${it.i?`<div class="pic"><img loading="lazy" src="${e(it.i)}" alt=""><span class="q">0</span><button class="add" aria-label="Добавить"><i class="ph-bold ph-plus"></i></button></div>`:`<div style="display:flex;gap:10px"><span class="q">0</span><button class="add" aria-label="Добавить"><i class="ph-bold ph-plus"></i></button></div>`}</div>`).join('')}</section>`).join('');
+cats.innerHTML=D.menu.map((c,i)=>`<button data-i="${i}">${e(c.cat)}</button>`).join('');
+cats.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const s=document.getElementById('c'+b.dataset.i);window.scrollTo({top:s.offsetTop-110,behavior:'smooth'})};
+const secs=[...document.querySelectorAll('.cat')];const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){const i=secs.indexOf(x.target);cats.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));const ab=cats.children[i];ab&&ab.scrollIntoView({inline:'center',block:'nearest'})}})},{rootMargin:'-120px 0px -65% 0px'});secs.forEach(s=>io.observe(s));
+const item=k=>{const[a,b]=k.split('-');return D.menu[a].items[b]};
+list.onclick=ev=>{const r=ev.target.closest('.it');if(!r||!ev.target.closest('.add'))return;const k=r.dataset.k;cart[k]=(cart[k]||0)+1;paint()};
+function paint(){document.querySelectorAll('.it').forEach(r=>{const n=cart[r.dataset.k]||0;r.classList.toggle('in',n>0);r.querySelector('.q').textContent=n});
+ const ks=Object.keys(cart);const cnt=ks.reduce((a,k)=>a+cart[k],0),sum=ks.reduce((a,k)=>a+cart[k]*item(k).p,0);
+ document.getElementById('sum').textContent=cnt?`${cnt} поз. · ${fmt(sum)}`:'пусто';return{cnt,sum}}
+document.getElementById('q').oninput=ev=>{const v=ev.target.value.trim().toLowerCase();let any=0;
+ document.querySelectorAll('.it').forEach(r=>{const ok=!v||r.dataset.s.includes(v);r.style.display=ok?'':'none';any+=ok});
+ secs.forEach(s=>s.style.display=[...s.querySelectorAll('.it')].some(r=>r.style.display!=='none')?'':'none');document.getElementById('empty').style.display=any?'none':'block'};
+const sheet=document.getElementById('sheet'),pn=document.getElementById('pn');
+const close=()=>sheet.classList.remove('on');sheet.onclick=ev=>{if(ev.target.dataset.x!==undefined)close()};
+const wa=t=>{if(D.wa)window.open('https://wa.me/'+D.wa+'?text='+encodeURIComponent(t),'_blank')};
+function order(){const{cnt,sum}=paint();pn.innerHTML=`<h3>Мой заказ</h3>`+(cnt?Object.keys(cart).map(k=>`<div class="ln"><span>${e(item(k).n)}<br><small style="color:var(--mut)">${fmt(item(k).p)}</small></span><span class="st"><button data-m="${k}">−</button>${cart[k]}<button data-p="${k}">+</button></span></div>`).join('')+`<div class="tot"><span>Итого</span><span>${fmt(sum)}</span></div>`+(table?'':`<input class="inp" id="tb" inputmode="numeric" placeholder="Номер стола">`)+`<button class="big" id="send"><i class="ph-fill ph-whatsapp-logo"></i>Отправить официанту</button><p class="note">Список можно просто показать официанту с экрана.</p>`:`<p style="color:var(--mut);padding:20px 0">Нажимайте «+» у блюд, и они появятся здесь. Удобно, чтобы посчитать сумму и показать официанту.</p>`)+`<button class="big alt" data-x>Закрыть</button>`;sheet.classList.add('on')}
+pn.onclick=ev=>{const m=ev.target.dataset.m,p=ev.target.dataset.p;if(m){cart[m]--;if(!cart[m])delete cart[m];order()}if(p){cart[p]++;order()}
+ if(ev.target.closest('#send')){const t=table||(document.getElementById('tb')||{}).value||'?';const{sum}=paint();wa(`Стол № ${t}. Заказ:\n`+Object.keys(cart).map(k=>`• ${item(k).n} × ${cart[k]}`).join('\n')+`\nИтого: ${fmt(sum)}`)}
+ if(ev.target.dataset.x!==undefined)close()};
+document.getElementById('ord').onclick=order;
+document.getElementById('call').onclick=()=>{pn.innerHTML=`<h3>Позвать официанта</h3>`+(table?`<p style="margin:6px 0 4px">Стол № ${e(table)}</p>`:`<input class="inp" id="tb2" inputmode="numeric" placeholder="Номер стола">`)+['Позвать официанта','Принести счёт','Оплата картой / Kaspi QR'].map(x=>`<button class="big alt" data-w="${x}">${x}</button>`).join('')+`<button class="big alt" data-x>Закрыть</button>`;sheet.classList.add('on')};
+pn.addEventListener('click',ev=>{const w=ev.target.closest('[data-w]');if(!w)return;const t=table||(document.getElementById('tb2')||{}).value||'?';wa(`Стол № ${t}: ${w.dataset.w}`);w.textContent='Отправлено ✓'});
+paint();
+}
+</script><div class="lsw" style="position:absolute;right:12px;top:12px" role="group" aria-label="Язык / Тіл"><button type="button" class="on" data-l="ru" aria-pressed="true">РУС</button><button type="button" data-l="kk" aria-pressed="false">ҚАЗ</button></div><script>(function(){var M={"Электронное меню": "Электрондық мәзір", "Найти блюдо": "Тағамды іздеу", "Ничего не нашли. Попробуйте другое слово.": "Ештеңе табылмады. Басқа сөзбен көріңіз.", "Цены в тенге. QR-меню сделано в": "Бағалар теңге көрсетілген. QR-мәзір жасалған", "Позвать официанта": "Официантты шақыру", "Мой заказ": "Менің тапсырысым", "пусто": "бос", "Основные блюда": "Негізгі тағамдар", "Ассорти шашлыков": "Шашлык ассортиі", "Салаты": "Салаттар", "Салат Ташкент": "Ташкент салаты", "Греческий салат": "Грек салаты", "Напитки": "Сусындар", "Ташкентский чай": "Ташкент шайы", "Черный чай с чабрецом": "Киікшөп қосылған қара шай", "Ароматный чай в чайнике": "Шәйнектегі хауыздан шыққан хош иісті шай", "Фирменный морс": "Фирмалық морс", "Десерты": "Десерттер", "Медовик": "Медовик", "Стол №": "Үстел №", "хит": "хит", "поз. ·": "поз. ·", "Итого": "Барлығы", "Отправить официанту": "Официантқа жіберу", "Список можно просто показать официанту с экрана.": "Тізімді жай ғана экраннан официантқа көрсетуге болады.", "Нажимайте «+» у блюд, и они появятся здесь. Удобно, чтобы посчитать сумму и показать официанту.": "Тағамдардың қасындағы «+» батырмасын басыңыз, сонда олар осында пайда болады. Соманы есептеп, официантқа көрсетуге өте ыңғайлы.", "Закрыть": "Жабу", ". Заказ:\\n": ". Тапсырыс:\\n", "\\nИтого:": "\\nБарлығы:", "Принести счёт": "Шотты әкелу", "Оплата картой / Kaspi QR": "Картамен / Kaspi QR арқылы төлеу", "Отправлено ✓": "Жіберілді ✓", "Shafran - Шагабутдинова": "Shafran - Шагабутдинова", "улица Толе Би 112": "улица Толе Би 112", "Домашний лагман": "Үй лағманы", "Тянутая лапша с мясом и овощами": "Ет пен көкөністер қосылған созылған лағман", "Мясо с фри": "Фри қосылған ет", "Сочное мясо с картофелем фри": "Қытырлақ картоп фри қосылған шырынды ет", "Восточные хошаны": "Шығыс хошандары", "Жареные пирожки с рубленым мясом": "Турамал еті бар қуырылған пирожкилер", "Мясо ассорти с луком и зеленью": "Пияз бен көк шөп қосылған ассорти ет", "Теплый салат с брынзой": "Брынза қосылған жылы салат", "Свежие овощи и кусочки брынзы": "Таза көкөністер мен брынза кесектері", "Говядина, редька и заправка": "Сиыр еті, тұрп және дәмдеуіш", "Томаты, огурцы, оливки и сыр фета": "Қызанақ, қияр, зәйтүн және фета сыры", "Зеленый чай с лимоном и сухофруктами": "Лимон мен кептірілген жемістер қосылған көк чай", "Ягодный прохладительный напиток": "Жемісті салқын сусын", "Домашний медовый торт": "Үй бал торты", "Чизкейк": "Чизкейк", "Нежный творожный десерт": "Нәзік сүзбе десерті"},R={},cur='ru';for(var k in M)R[M[k]]=k;
+function tx(s,d){var t=s.trim();if(!t)return null;var r=d[t.replace(/\s+/g,' ')];return r?s.replace(t,r):null}
+function walk(n,d){if(n.nodeType===3){var r=tx(n.nodeValue,d);if(r!=null&&r!==n.nodeValue)n.nodeValue=r;return}
+if(n.nodeType!==1)return;var g=n.tagName;if(g==='SCRIPT'||g==='STYLE'||g==='svg'||g==='SVG'||(n.classList&&(n.classList.contains('lsw')||n.classList.contains('lswi'))))return;
+if(n.hasAttribute('data-k')){var f=n.textContent.replace(/\s+/g,' ').trim();if(d[f]){n.textContent=d[f];return}}
+['placeholder','aria-label','title','alt'].forEach(function(a){var v=n.getAttribute(a);if(v){var r=tx(v,d);if(r!=null)n.setAttribute(a,r)}});
+for(var c=n.firstChild;c;c=c.nextSibling)walk(c,d)}
+function set(l){if(l===cur)return;cur=l;walk(document.body,l==='kk'?M:R);document.documentElement.lang=l==='kk'?'kk':'ru';
+document.querySelectorAll('.lsw button,.lswi button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l);b.setAttribute('aria-pressed',b.dataset.l===l)});
+try{localStorage.setItem('lng',l)}catch(e){}}
+new MutationObserver(function(ms){if(cur!=='kk')return;ms.forEach(function(m){if(m.type==='characterData')walk(m.target,M);m.addedNodes.forEach(function(x){walk(x,M)})})})
+.observe(document.body,{childList:true,subtree:true,characterData:true});
+document.querySelectorAll('.lsw button,.lswi button').forEach(function(b){b.onclick=function(){set(b.dataset.l)}});
+var q=/[?&]lang=(kk|kz)/.test(location.search),st=null;try{st=localStorage.getItem('lng')}catch(e){}
+if(q||st==='kk')setTimeout(function(){set('kk')},60);})();</script></body></html>
