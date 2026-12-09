@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KERUEN Logistics — грузоперевозки по Казахстану</title>
+<meta name="description" content="KERUEN Logistics — авто, ж/д, авиа и морские перевозки, склад и таможня. Отслеживание груза 24/7.">
+<meta name="theme-color" content="#f1f0ec">
+<link rel="preload" href="vendor/three.module.min.js" as="script" crossorigin>
+<style>
+@font-face{font-family:H1;font-weight:800;src:url(fonts/manrope-latin-800.woff2) format('woff2')}
+@font-face{font-family:H2;font-weight:800;src:url(fonts/manrope-cyrillic-800.woff2) format('woff2')}
+@font-face{font-family:H3;font-weight:800;src:url(fonts/manrope-cyrillic-ext-800.woff2) format('woff2')}
+@font-face{font-family:B1;font-weight:500;src:url(fonts/o-latin-500.woff2) format('woff2')}@font-face{font-family:B1;font-weight:700;src:url(fonts/o-latin-700.woff2) format('woff2')}
+@font-face{font-family:B2;font-weight:500;src:url(fonts/o-cyrillic-500.woff2) format('woff2')}@font-face{font-family:B2;font-weight:700;src:url(fonts/o-cyrillic-700.woff2) format('woff2')}
+@font-face{font-family:B3;font-weight:500;src:url(fonts/o-cyrillic-ext-500.woff2) format('woff2')}@font-face{font-family:B3;font-weight:700;src:url(fonts/o-cyrillic-ext-700.woff2) format('woff2')}
+:root{--bg:#f1f0ec;--ink:#0c0d0f;--mut:#5d6166;--line:rgba(12,13,15,.12);--cy:#14a8cf;--red:#d8392b;--yel:#f2b705;--sea:#0a3557;--fh:H2,H3,H1,system-ui,sans-serif;--fb:B2,B3,B1,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg)}
+body{font:500 17px/1.55 var(--fb);color:var(--ink);background:var(--bg);overflow-x:clip}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:8px}
+.h{font-family:var(--fh);font-weight:800;letter-spacing:-.03em;line-height:.95}
+/* preloader */
+.pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:transform 1.1s cubic-bezier(.76,0,.24,1)}
+.pre.out{transform:translateY(-100%)}
+.pre .c{display:grid;justify-items:center;gap:18px}
+.pre .bar{width:220px;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.pre .bar i{display:block;height:100%;width:var(--p,0%);background:var(--ink);transition:width .25s}
+.pre .n{font-family:var(--fh);font-weight:800;font-size:15px;letter-spacing:.3em}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+#sea{position:fixed;inset:0;z-index:1;pointer-events:none;background:var(--sea);opacity:0}
+/* nav */
+.ribbon{position:relative;z-index:6;text-align:center;font-size:12px;padding:8px 14px;background:var(--ink);color:#c6c9cd}
+.ribbon a{color:#fff;font-weight:700}
+.nav{position:fixed;left:0;right:0;top:34px;z-index:5;display:flex;align-items:center;gap:20px;padding:16px max(4vw,18px);transition:top .4s,background .4s}
+.nav.s{top:0;background:rgba(241,240,236,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav.dark{color:#fff}.nav.dark.s{background:rgba(10,53,87,.6)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--fh);font-weight:800;font-size:20px;letter-spacing:.06em}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--ink);position:relative}
+.nav.dark .logo i{background:#fff}
+.logo i::before,.logo i::after{content:"";position:absolute;left:7px;right:7px;height:5px;border-radius:2px;background:var(--cy)}
+.logo i::before{top:9px}.logo i::after{top:16px;background:var(--red)}
+.nav .sp{flex:1}
+.nav .lk{display:flex;gap:26px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;font-size:15px;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s}
+.btn.k{background:var(--ink);color:#fff}.btn.k:hover{background:#2a2d31}
+.btn.o{border:2px solid currentColor}
+.btn:active{transform:scale(.97)}
+.nav.dark .btn.k{background:#fff;color:var(--ink)}
+/* story */
+.story{position:relative;z-index:2;height:720vh}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.panel{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s ease}
+.panel.on{opacity:1}
+.panel.on .ia{pointer-events:auto}
+/* hero */
+.hero{background:linear-gradient(180deg,transparent 52%,rgba(241,240,236,.92) 78%);display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(4vw,18px) clamp(40px,8vh,90px)}
+.hero .mega{font-size:clamp(64px,15.5vw,250px);line-height:.82;letter-spacing:-.055em}
+.hero .row{display:flex;gap:30px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-top:22px}
+.hero p{max-width:34ch;font-size:clamp(16px,1.5vw,20px);color:var(--mut)}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.w>i{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*60ms)}
+.panel.on .w>i{transform:none}
+/* services */
+.ghost{position:absolute;left:0;right:0;top:14vh;text-align:center;font-size:clamp(40px,11.5vw,200px);color:transparent;-webkit-text-stroke:1.5px rgba(12,13,15,.16);white-space:nowrap}
+.svc::before{content:"";position:absolute;left:-10vw;right:-10vw;top:-60px;bottom:-80px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(241,240,236,.9) 40%)}
+.svc{position:absolute;left:max(4vw,18px);right:max(4vw,18px);bottom:clamp(28px,6vh,70px)}
+.svc h2{font-size:clamp(30px,4vw,58px);max-width:16ch}
+.svc h2 em{font-style:normal;background:var(--ink);color:#fff;padding:0 .14em;border-radius:.12em}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.cd{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:18px 18px 20px;transform:translateY(30px);opacity:0;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .6s;transition-delay:calc(var(--i)*80ms)}
+.panel.on .cd{transform:none;opacity:1}
+.cd b{display:block;font-family:var(--fh);font-weight:800;font-size:18px;letter-spacing:-.01em}
+.cd b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c,var(--cy));margin-right:9px;vertical-align:1px}
+.cd span{display:block;font-size:14px;color:var(--mut);margin-top:6px;line-height:1.45}
+/* tracking */
+.trk{position:absolute;right:max(4vw,18px);top:50%;translate:0 -50%;width:min(440px,92vw);background:#fff;border-radius:26px;padding:26px;box-shadow:0 40px 80px -40px rgba(0,0,0,.35);border:1px solid var(--line)}
+.trk .lab{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--mut)}
+.trk h3{font-size:clamp(26px,2.6vw,36px);margin:8px 0 16px}
+.trk .id{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:14px;padding:12px 16px;font-weight:700}
+.trk .id span{color:#1a9c5a;font-size:13px}
+.route{position:relative;margin:24px 4px 6px;height:4px;background:var(--line);border-radius:4px}
+.route i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ink);width:var(--tp,0%)}
+.route .tr{position:absolute;top:50%;left:var(--tp,0%);width:30px;height:30px;margin:-15px;border-radius:50%;background:var(--cy);border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.stops{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:14px}
+.stops b{display:block;color:var(--ink);font-size:15px}
+.eta{margin-top:18px;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--mut)}
+.eta b{color:var(--ink)}
+.rel{position:absolute;left:max(4vw,18px);top:50%;translate:0 -50%;max-width:min(520px,44vw)}
+.rel h2{font-size:clamp(34px,4.6vw,70px)}
+.rel p{color:var(--mut);margin-top:16px;max-width:38ch}
+/* ocean */
+.ocean{color:#fff}
+.ocean .top{position:absolute;left:max(4vw,18px);top:16vh;max-width:640px}
+.ocean h2{font-size:clamp(36px,5vw,76px)}
+.ocean .top p{color:#b8d2e6;margin-top:14px;max-width:40ch}
+.glass{position:absolute;left:max(4vw,18px);right:max(4vw,18px);bottom:clamp(28px,6vh,70px);display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gl{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:20px;padding:20px;transform:translateY(30px);opacity:0;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .6s;transition-delay:calc(var(--i)*90ms)}
+.panel.on .gl{transform:none;opacity:1}
+.gl b{display:block;font-family:var(--fh);font-weight:800;font-size:19px}
+.gl span{display:block;font-size:14px;color:#cfe0ee;margin-top:6px;line-height:1.45}
+/* hud */
+.hud{position:fixed;left:max(4vw,18px);bottom:22px;z-index:4;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.14em;transition:color .4s}
+.hud svg{width:44px;height:44px;transform:rotate(-90deg)}
+.hud circle{fill:none;stroke-width:3}
+.hud .bgc{stroke:var(--line)}.hud .fg{stroke:currentColor;stroke-linecap:round}
+.hint{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:4;font-size:12px;font-weight:700;letter-spacing:.24em;display:flex;gap:10px;align-items:center;transition:opacity .4s}
+.hint kbd{font:inherit;border:1.5px solid currentColor;border-radius:8px;padding:5px 10px}
+body.sea .hud,body.sea .hint{color:#fff}
+/* after */
+.after{position:relative;z-index:3;background:var(--ink);color:#fff;padding:clamp(80px,11vw,150px) max(5vw,18px)}
+.after .wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.after h2{font-size:clamp(38px,5.4vw,80px)}
+.after p{color:#a9adb3;margin-top:18px;max-width:40ch}
+.calc{background:#17191c;border:1px solid #2a2d31;border-radius:26px;padding:clamp(20px,3vw,32px);display:grid;gap:12px}
+.calc label{display:grid;gap:6px;font-size:13px;color:#a9adb3;font-weight:700}
+.calc input,.calc select{height:52px;border-radius:14px;border:1px solid #2f3337;background:#0f1113;color:#fff;font:500 16px var(--fb);padding:0 16px}
+.calc .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc .btn{margin-top:6px;background:#fff;color:var(--ink);min-height:56px}
+footer{position:relative;z-index:3;background:#08090a;color:#7d8187;padding:34px max(5vw,18px) calc(34px + env(safe-area-inset-bottom));font-size:14px;display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between}
+footer a{color:#fff;font-weight:700}
+@media (max-width:900px){
+  .nav .lk{display:none}
+  .cards,.glass{grid-template-columns:1fr 1fr}
+  .rel{left:max(4vw,18px);right:max(4vw,18px);top:16vh;translate:none;max-width:none}
+  .trk{top:auto;bottom:90px;translate:none;left:max(4vw,18px);right:max(4vw,18px);width:auto}
+  .after .wrap{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .nav .btn{display:none}
+  .cd span,.gl span{display:none}
+  .cd{padding:14px}.gl{padding:14px}
+  .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}.w>i{transform:none}}
+</style>
+</head>
+<body class="lock">
+<div class="pre" id="pre"><div class="c"><div class="n">KERUEN</div><div class="bar"><i id="pbar"></i></div></div></div>
+<canvas id="gl" aria-hidden="true"></canvas><div id="sea"></div>
+
+<div class="ribbon">Демо-сайт логистической компании · бренд вымышленный · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev ↗</a></div>
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="KERUEN Logistics"><i></i>KERUEN</a><span class="sp"></span>
+  <nav class="lk" aria-label="Разделы"><a href="#svc">Услуги</a><a href="#trk">Отследить груз</a><a href="#calc">Расчёт</a></nav>
+  <a class="btn k" href="#calc">Рассчитать доставку</a>
+</header>
+
+<main id="top">
+<section class="story" id="story" aria-label="KERUEN Logistics">
+  <div class="stick">
+    <div class="panel hero on" data-a="0" data-b=".12">
+      <h1 class="h mega" aria-label="KERUEN Logistics"><span class="w"><i style="--i:0">KERUEN</i></span></h1>
+      <div class="row">
+        <p>Грузоперевозки по Казахстану и Центральной Азии: авто, ж/д, авиа и море. Один договор, один менеджер, груз под контролем 24/7.</p>
+        <div class="ctas ia"><a class="btn k" href="#calc">Рассчитать доставку</a><a class="btn o" href="#trk">Отследить груз</a></div>
+      </div>
+    </div>
+    <div class="panel" id="svc" data-a=".24" data-b=".46">
+      <div class="ghost h">НАШИ УСЛУГИ</div>
+      <div class="svc">
+        <h2 class="h">Всё для груза <em>под одной крышей</em></h2>
+        <div class="cards">
+          <div class="cd" style="--i:0;--c:#14a8cf"><b>Автоперевозки</b><span>FTL и сборные грузы по Казахстану, России и Китаю. Отправка в день заявки.</span></div>
+          <div class="cd" style="--i:1;--c:#d8392b"><b>Ж/Д контейнеры</b><span>20′ и 40′ через Хоргос и Достык. Фиксированный тариф на весь маршрут.</span></div>
+          <div class="cd" style="--i:2;--c:#f2b705"><b>Авиадоставка</b><span>Срочные и ценные грузы: от 2 дней, с таможней «под ключ».</span></div>
+          <div class="cd" style="--i:3;--c:#0c0d0f"><b>Склад и 3PL</b><span>Хранение, комплектация и отгрузка маркетплейсам в Алматы.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel" id="trk" data-a=".5" data-b=".68">
+      <div class="rel"><h2 class="h">Надёжность на каждом этапе</h2><p>Маршрут, сроки и счёт известны заранее. Статус груза приходит вам в WhatsApp, без звонков менеджеру.</p></div>
+      <div class="trk ia">
+        <div class="lab">ОТСЛЕЖИВАНИЕ 24/7</div>
+        <h3 class="h">Груз в пути</h3>
+        <div class="id">KRN-48213 <span>● онлайн</span></div>
+        <div class="route" id="route"><i></i><span class="tr"></span></div>
+        <div class="stops"><div><b>Алматы</b>склад</div><div style="text-align:center"><b>Хоргос</b>граница</div><div style="text-align:right"><b>Актау</b>порт</div></div>
+        <div class="eta"><span>Прибытие</span><b id="eta">через 3 дня</b></div>
+      </div>
+    </div>
+    <div class="panel ocean" data-a=".76" data-b="1.01">
+      <div class="top"><h2 class="h">Морем через Каспий и дальше</h2><p>Контейнеры через порт Актау: в Баку, Турцию и Европу. Документы и таможню берём на себя.</p></div>
+      <div class="glass">
+        <div class="gl" style="--i:0"><b>Таможня без задержек</b><span>Брокеры готовят документы заранее, без штрафов и простоев.</span></div>
+        <div class="gl" style="--i:1"><b>Прозрачная цена</b><span>Подробная смета до отправки, без скрытых платежей.</span></div>
+        <div class="gl" style="--i:2"><b>Решаем с первого раза</b><span>Персональный менеджер на связи с 8:00 до 22:00.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="after" id="calc">
+  <div class="wrap">
+    <div><h2 class="h">Рассчитаем доставку за 15 минут</h2><p>Укажите маршрут и вес. Менеджер пришлёт точную стоимость и сроки в WhatsApp.</p></div>
+    <form class="calc" id="form">
+      <div class="two"><label>Откуда<input name="from" value="Алматы" required></label><label>Куда<input name="to" placeholder="Актау" required></label></div>
+      <div class="two"><label>Вес, кг<input name="kg" type="number" inputmode="numeric" placeholder="1500" required></label>
+      <label>Транспорт<select name="t"><option>Авто</option><option>Ж/Д</option><option>Авиа</option><option>Море</option></select></label></div>
+      <button class="btn" type="submit">Получить расчёт в WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div><b style="color:#fff">KERUEN Logistics</b> · вымышленная компания для демонстрации</div><div>Сайт: <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></div></footer>
+
+<div class="hud" id="hud" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="bgc" cx="22" cy="22" r="19"/><circle class="fg" id="ring" cx="22" cy="22" r="19" stroke-dasharray="119.4" stroke-dashoffset="119.4"/></svg><span id="pct">00%</span></div>
+<div class="hint" id="hint"><kbd>ПРОБЕЛ</kbd> или листайте</div>
+
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const MOB = matchMedia('(max-width: 760px)').matches || matchMedia('(pointer: coarse)').matches;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+/* split hero word */
+/* ---------- renderer ---------- */
+const canvas = $('#gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !MOB, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.5 : 2));
+renderer.shadowMap.enabled = !MOB; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const BG = new THREE.Color(0xf1f0ec);
+const scene = new THREE.Scene(); scene.background = BG; scene.fog = new THREE.Fog(0xf1f0ec, 60, 170);
+const camera = new THREE.PerspectiveCamera(34, 1, .1, 600);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d4cc, 1.15));
+const sun = new THREE.DirectionalLight(0xffffff, 2.1); sun.position.set(-30, 50, 30); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .04; Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 160 });
+scene.add(sun); scene.add(sun.target);
+
+const M = c => new THREE.MeshStandardMaterial({ color: c, roughness: .55, metalness: .08 });
+const mesh = (g, m, cast = true) => { const o = new THREE.Mesh(g, m); o.castShadow = cast; o.receiveShadow = true; return o; };
+const box = (w, h, d, m) => mesh(new THREE.BoxGeometry(w, h, d), m);
+
+/* corrugated container texture */
+function ribTex(hex) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
+  g.fillStyle = hex; g.fillRect(0, 0, 256, 64);
+  for (let x = 0; x < 256; x += 8) { g.fillStyle = 'rgba(0,0,0,.14)'; g.fillRect(x, 0, 3, 64); g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(x + 4, 0, 2, 64); }
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, 256, 3); g.fillRect(0, 61, 256, 3);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+const TEX = {}; ['#d8392b', '#1d5fa8', '#f2b705', '#f4f4f2', '#2f8f5b', '#e46f1b'].forEach(h => TEX[h] = ribTex(h));
+const CG = new THREE.BoxGeometry(6, 2.6, 2.44);
+function container(hex) {
+  const side = new THREE.MeshStandardMaterial({ map: TEX[hex], roughness: .6, metalness: .15 });
+  const end = M(new THREE.Color(hex).multiplyScalar(.85));
+  return mesh(CG, [end, end, side, side, side, side]);
+}
+
+/* ---------- yard ---------- */
+const ground = mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({ color: 0xe9e7e1, roughness: 1 }), false);
+ground.rotation.x = -Math.PI / 2; scene.add(ground);
+const stack = new THREE.Group(); scene.add(stack);
+[['#d8392b', -12.2, 0, 1.3], ['#1d5fa8', -12.2, 0, 3.9], ['#1d5fa8', -12.2, -2.6, 1.3], ['#d8392b', -12.2, -2.6, 3.9],
+ ['#f2b705', -12.2, 2.6, 1.3], ['#2f8f5b', -12.2, -5.2, 1.3]].forEach(([c, x, z, y]) => {
+  const o = container(c); o.position.set(x, y, z); o.rotation.y = Math.PI / 2; stack.add(o); });
+
+/* reach stacker */
+const stacker = new THREE.Group(); scene.add(stacker);
+const cyan = M(0x14a8cf), dark = M(0x1b1d20), glass = new THREE.MeshStandardMaterial({ color: 0x223244, roughness: .15, metalness: .6 });
+const body = box(6.2, 1.5, 2.8, cyan); body.position.set(0, 1.55, 0); stacker.add(body);
+const cw = box(1.2, 1.6, 2.8, dark); cw.position.set(-3.4, 1.6, 0); stacker.add(cw);
+const cab = box(1.7, 1.9, 1.5, cyan); cab.position.set(.2, 3.2, -.55); stacker.add(cab);
+const win = box(1.75, 1.1, 1.3, glass); win.position.set(.2, 3.45, -.55); stacker.add(win);
+const WG = new THREE.CylinderGeometry(.85, .85, .7, 24); WG.rotateX(Math.PI / 2);
+[[2, 1.45], [2, -1.45], [-2.2, 1.45], [-2.2, -1.45]].forEach(([x, z]) => { const w = mesh(WG, dark); w.position.set(x, .85, z); stacker.add(w); });
+const boomPivot = new THREE.Group(); boomPivot.position.set(-1.2, 3.0, .75); stacker.add(boomPivot);
+const BL = 8;
+const boom = box(BL, .55, .6, cyan); boom.position.x = BL / 2; boomPivot.add(boom);
+const boom2 = box(BL * .55, .42, .46, M(0x0f8fb0)); boom2.position.x = BL * .74; boomPivot.add(boom2);
+const ram = box(3.2, .22, .22, M(0xb9c2c9)); ram.position.set(1.6, -.5, 0); ram.rotation.z = .35; boomPivot.add(ram);
+const spreader = new THREE.Group(); scene.add(spreader);
+const spf = box(6.1, .32, .5, M(0xf2b705)); spreader.add(spf);
+const spf2 = box(.4, .32, 2.5, M(0xf2b705)); spf2.position.x = -2.85; spreader.add(spf2);
+const spf3 = spf2.clone(); spf3.position.x = 2.85; spreader.add(spf3);
+const hook = box(.5, .7, .5, dark); hook.position.y = .45; spreader.add(hook);
+
+/* truck */
+const truck = new THREE.Group(); scene.add(truck);
+const black = M(0x2b3036), trailerM = M(0x3a3f45), chrome = M(0xc9ced3);
+const cabT = box(2.6, 2.7, 2.5, black); cabT.position.set(5.2, 2.15, 0); truck.add(cabT);
+const cabW = box(.1, 1, 2.2, glass); cabW.position.set(6.52, 2.8, 0); truck.add(cabW);
+const hood = box(1.2, 1.5, 2.4, black); hood.position.set(6.9, 1.55, 0); truck.add(hood);
+const grill = box(.08, 1, 1.8, chrome); grill.position.set(7.53, 1.55, 0); truck.add(grill);
+const deck = box(7.2, .32, 2.5, trailerM); deck.position.set(-1.6, 1.36, 0); truck.add(deck);
+const TW = new THREE.CylinderGeometry(.55, .55, .45, 20); TW.rotateX(Math.PI / 2);
+[6.6, 4.4, -3.9, -5.0].forEach(x => [1.1, -1.1].forEach(z => { const w = mesh(TW, black); w.position.set(x, .55, z); truck.add(w); }));
+const SLOT = new THREE.Vector3(-1.6, 1.52 + 1.3, 0);
+const cargo = container('#f4f4f2'); scene.add(cargo);
+const logoP = new THREE.Mesh(new THREE.PlaneGeometry(3.6, .9), new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#0c0d0f'; g.font = '800 88px H1, sans-serif'; g.fillText('KERUEN', 18, 98); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })(), transparent: true }));
+logoP.position.set(0, .2, 1.23); cargo.add(logoP);
+const logoB = logoP.clone(); logoB.rotation.y = Math.PI; logoB.position.z = -1.23; cargo.add(logoB);
+
+/* road along a curve */
+const path = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(0, 0, 0), new THREE.Vector3(30, 0, 0), new THREE.Vector3(60, 0, -4), new THREE.Vector3(82, 0, -22),
+  new THREE.Vector3(96, 0, -48), new THREE.Vector3(118, 0, -66), new THREE.Vector3(150, 0, -72), new THREE.Vector3(200, 0, -72)]);
+function ribbon(curve, w, y, mat, n = 400) {
+  const pos = [], idx = [], up = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, p = curve.getPointAt(t), tg = curve.getTangentAt(t), side = new THREE.Vector3().crossVectors(up, tg).normalize().multiplyScalar(w / 2);
+    pos.push(p.x + side.x, y, p.z + side.z, p.x - side.x, y, p.z - side.z);
+    if (i < n) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = mesh(g, mat, false); m.receiveShadow = false; scene.add(m); return m;
+}
+const roadCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-40, 0, 0), ...path.points]);
+ribbon(roadCurve, 12, .02, M(0x3a3d42));
+ribbon(roadCurve, 12.8, .015, M(0xcfcbc2));
+const dashG = new THREE.PlaneGeometry(2.4, .22); dashG.rotateX(-Math.PI / 2);
+const dashM = new THREE.MeshBasicMaterial({ color: 0xf4f1e8 });
+const dashes = new THREE.InstancedMesh(dashG, dashM, 140); scene.add(dashes);
+{ const d = new THREE.Object3D(); for (let i = 0; i < 140; i++) { const t = i / 140, p = roadCurve.getPointAt(t), tg = roadCurve.getTangentAt(t);
+  d.position.set(p.x, .04, p.z); d.rotation.set(0, -Math.atan2(tg.z, tg.x), 0); d.updateMatrix(); dashes.setMatrixAt(i, d.matrix); } }
+let U0 = .1; { let best = 1e9; for (let i = 0; i < 2000; i++) { const u = i / 2000, x = roadCurve.getPointAt(u).x; if (Math.abs(x - 9.8) < best && roadCurve.getPointAt(u).z > -1) { best = Math.abs(x - 9.8); U0 = u; } } }
+/* trees and buildings along the road for scale */
+const treeG = new THREE.ConeGeometry(1.6, 4.5, 7), treeM = M(0x5f8f63), trunkG = new THREE.CylinderGeometry(.25, .25, 1.2, 6);
+for (let i = 0; i < 60; i++) {
+  const t = .2 + Math.random() * .78, p = roadCurve.getPointAt(t), tg = roadCurve.getTangentAt(t);
+  const s = (t < .45 ? -1 : (Math.random() < .5 ? -1 : 1)) * (10 + Math.random() * 16), nx = -tg.z, nz = tg.x;
+  const tr = mesh(treeG, treeM); tr.position.set(p.x + nx * s, 2.9, p.z + nz * s); scene.add(tr);
+  const tk = mesh(trunkG, M(0x6b5a48)); tk.position.set(tr.position.x, .6, tr.position.z); scene.add(tk);
+}
+for (let i = 0; i < 14; i++) {
+  const t = .3 + i * .045, p = roadCurve.getPointAt(t), tg = roadCurve.getTangentAt(t), s = (t < .45 ? -1 : (i % 2 ? 1 : -1)) * 24;
+  const h = 4 + Math.random() * 6, b = box(8 + Math.random() * 8, h, 8 + Math.random() * 6, M(i % 3 ? 0xdedbd3 : 0xc9c4b8));
+  b.position.set(p.x - tg.z * s, h / 2, p.z + tg.x * s); b.rotation.y = Math.random(); scene.add(b);
+}
+
+/* ---------- ocean scene ---------- */
+const sea = new THREE.Scene(); sea.background = new THREE.Color(0x0a3557); sea.fog = new THREE.Fog(0x0a3557, 120, 420);
+sea.add(new THREE.HemisphereLight(0xcfe6ff, 0x08253d, 1.3));
+const sun2 = new THREE.DirectionalLight(0xffffff, 2); sun2.position.set(-40, 80, 20); sea.add(sun2);
+const waterU = { uT: { value: 0 } };
+const water = new THREE.Mesh(new THREE.PlaneGeometry(900, 900, 1, 1), new THREE.ShaderMaterial({
+  uniforms: waterU, fog: false,
+  vertexShader: `varying vec2 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xz;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`,
+  fragmentShader: `uniform float uT;varying vec2 vP;
+  float h(vec2 p){return sin(p.x*.08+uT*.6)*.5+sin(p.y*.11-uT*.5)*.5+sin((p.x+p.y)*.05+uT*.3)*.6+sin(p.x*.31+p.y*.27+uT*1.4)*.18;}
+  void main(){float e=.5;float dx=h(vP+vec2(e,0.))-h(vP-vec2(e,0.));float dy=h(vP+vec2(0.,e))-h(vP-vec2(0.,e));
+  vec3 n=normalize(vec3(-dx,2.2,-dy));float l=clamp(dot(n,normalize(vec3(-.4,1.,.3))),0.,1.);
+  vec3 deep=vec3(.02,.16,.3),hi=vec3(.07,.38,.58);vec3 c=mix(deep,hi,pow(l,6.));
+  float sp=pow(l,60.);c+=vec3(sp*.35);gl_FragColor=vec4(c,1.);}`
+}));
+water.rotation.x = -Math.PI / 2; sea.add(water);
+const ship = new THREE.Group(); sea.add(ship);
+{ const s = new THREE.Shape(); s.moveTo(-40, -8); s.lineTo(30, -8); s.quadraticCurveTo(46, -6, 52, 0); s.quadraticCurveTo(46, 6, 30, 8); s.lineTo(-40, 8); s.quadraticCurveTo(-44, 0, -40, -8);
+  const g = new THREE.ExtrudeGeometry(s, { depth: 6, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, -3, 0);
+  const hull = new THREE.Mesh(g, [M(0x8a1f1a), M(0x1a1c1f)]); ship.add(hull);
+  const deckS = new THREE.Mesh(new THREE.ShapeGeometry(s), M(0x3b4045)); deckS.rotation.x = -Math.PI / 2; deckS.position.y = 3.02; ship.add(deckS);
+  const bridge = new THREE.Mesh(new THREE.BoxGeometry(7, 12, 15), M(0xf2f2ef)); bridge.position.set(-34, 9, 0); ship.add(bridge);
+  const bw = new THREE.Mesh(new THREE.BoxGeometry(7.1, 1.4, 15.1), glass); bw.position.set(-34, 13.6, 0); ship.add(bw);
+  const cols = ['#d8392b', '#1d5fa8', '#f2b705', '#f4f4f2', '#2f8f5b', '#e46f1b'];
+  const mats = cols.map(c => new THREE.MeshStandardMaterial({ map: TEX[c], roughness: .6 }));
+  const geo = new THREE.BoxGeometry(6, 2.6, 2.44);
+  const counts = cols.map(() => 0), list = [];
+  for (let xi = 0; xi < 9; xi++) for (let zi = 0; zi < 6; zi++) for (let yi = 0; yi < 3; yi++) {
+    if (yi === 2 && Math.random() < .35) continue;
+    const ci = Math.floor(Math.random() * cols.length); list.push([ci, -26 + xi * 6.3, 4.3 + yi * 2.62, -6.1 + zi * 2.46]); counts[ci]++;
+  }
+  cols.forEach((c, ci) => { const im = new THREE.InstancedMesh(geo, mats[ci], counts[ci]); let k = 0; const d = new THREE.Object3D();
+    list.filter(l => l[0] === ci).forEach(([, x, y, z]) => { d.position.set(x, y, z); d.updateMatrix(); im.setMatrixAt(k++, d.matrix); }); ship.add(im); });
+  /* wake */
+  const wc = document.createElement('canvas'); wc.width = 64; wc.height = 256; const g2 = wc.getContext('2d');
+  const gr = g2.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(255,255,255,.75)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g2.fillStyle = gr; g2.fillRect(0, 0, 64, 256);
+  const wt = new THREE.CanvasTexture(wc);
+  const wake = new THREE.Mesh(new THREE.PlaneGeometry(22, 160), new THREE.MeshBasicMaterial({ map: wt, transparent: true, depthWrite: false }));
+  wake.rotation.x = -Math.PI / 2; wake.rotation.z = Math.PI / 2; wake.position.set(-120, -2.9, 0); ship.add(wake);
+}
+ship.position.y = 0;
+
+/* ---------- loading ---------- */
+let loaded = false;
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  let p = 0; const bar = $('#pbar');
+  const tick = () => { p = Math.min(100, p + 9 + Math.random() * 14); bar.style.setProperty('--p', p + '%'); bar.style.width = p + '%';
+    if (p < 100) setTimeout(tick, 70); else setTimeout(() => { $('#pre').classList.add('out'); document.body.classList.remove('lock'); loaded = true; t0 = performance.now(); }, 250); };
+  tick();
+});
+let t0 = 0;
+
+function size() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 52 : 34; camera.updateProjectionMatrix(); }
+size(); addEventListener('resize', size);
+
+/* ---------- scroll ---------- */
+const story = $('#story'), panels = $$('.panel'), nav = $('#nav'), ring = $('#ring'), pct = $('#pct'), hint = $('#hint');
+function storyP() { const r = story.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight), 0, 1); }
+let cur = 0;
+addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); scrollBy({ top: innerHeight * .9, behavior: 'smooth' }); } });
+
+/* tracking route widget */
+const route = $('#route'), eta = $('#eta');
+
+/* form */
+$('#form').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target);
+  const t = `KERUEN (демо): расчёт доставки ${f.get('from')} → ${f.get('to')}, ${f.get('kg')} кг, ${f.get('t')}`;
+  open('https://wa.me/77066979772?text=' + encodeURIComponent(t), '_blank', 'noopener'); });
+
+/* ---------- loop ---------- */
+const tmp = new THREE.Vector3(), tip = new THREE.Vector3(), look = new THREE.Vector3();
+const camPos = new THREE.Vector3(10, 7, 34), camLook = new THREE.Vector3(0, 3, 0);
+function frame(now) {
+  requestAnimationFrame(frame);
+  const target = storyP(); cur = RM ? target : lerp(cur, target, .08); const p = cur;
+  const intro = loaded ? ease(clamp((now - t0) / 1800, 0, 1)) : 0;
+
+  /* 1. stacker lifts container onto truck: p 0.02–0.2 */
+  const k1 = ease(seg(p, .02, .19));
+  stacker.position.x = lerp(-6.5, 1.5, k1);
+  const ang = lerp(.62, .175, k1) + Math.sin(now / 900) * .004 * (1 - k1);
+  boomPivot.rotation.z = ang;
+  boomPivot.updateWorldMatrix(true, false);
+  tip.set(BL, -.1, 0).applyMatrix4(boomPivot.matrixWorld);
+  spreader.position.set(tip.x - .1, tip.y - .55, 0);
+  /* 2. truck route: p 0.22–0.7 */
+  const k2 = ease(seg(p, .22, .70));
+  const u = lerp(U0, .93, k2);
+  const tp = roadCurve.getPointAt(u), tg = roadCurve.getTangentAt(u);
+  truck.position.set(tp.x, 0, tp.z); truck.rotation.y = -Math.atan2(tg.z, tg.x);
+  if (k1 < 1 || p < .2) {
+    const drop = seg(p, .17, .2);
+    cargo.position.set(spreader.position.x, spreader.position.y - 1.45, 0);
+    cargo.rotation.set(0, 0, 0);
+    if (drop >= 1) { truck.updateWorldMatrix(true, false); cargo.position.copy(SLOT).applyMatrix4(truck.matrixWorld); cargo.rotation.y = truck.rotation.y; }
+  } else {
+    truck.updateWorldMatrix(true, false); cargo.position.copy(SLOT).applyMatrix4(truck.matrixWorld); cargo.rotation.y = truck.rotation.y;
+    spreader.position.y += (1 - seg(p, .2, .3)) * 0;
+  }
+  /* camera */
+  const tw = truck.position;
+  if (p < .22) {
+    const k = ease(seg(p, 0, .2));
+    camPos.set(lerp(-2, 6, k), lerp(9, 6.5, k), lerp(MOB ? 38 : 36, MOB ? 29 : 27, k) + (1 - intro) * 30);
+    camLook.set(lerp(-3, 6, k), lerp(4, 3, k) - (MOB ? 5.5 : 1.5), 0);
+  } else {
+    const k = ease(seg(p, .38, .54));              // side → top-down
+    const side = tmp.set(tw.x + 4, 6.5, tw.z + (MOB ? 29 : 27));
+    const top = new THREE.Vector3(tw.x + 2, MOB ? 95 : 70, tw.z + 6);
+    camPos.lerpVectors(side, top, k);
+    camLook.set(tw.x + 4, lerp(3 - (MOB ? 5.5 : 1.5), 0, k), tw.z + (MOB ? lerp(0, 18, k) : 0));
+  }
+  camera.position.copy(camPos); camera.lookAt(camLook);
+  sun.position.set(camLook.x - 30, 50, camLook.z + 30); sun.target.position.copy(camLook);
+
+  /* 3. ocean: p > .7 */
+  const k3 = seg(p, .70, .76);                    // plunge fade
+  $('#sea').style.opacity = k3 < 1 ? Math.sin(k3 * Math.PI) : 0;
+  const inSea = p > .73;
+  document.body.classList.toggle('sea', inSea); nav.classList.toggle('dark', inSea);
+  if (inSea) {
+    const k = ease(seg(p, .74, 1));
+    waterU.uT.value = now / 1000;
+    ship.position.x = -18 + k * 28 + Math.sin(now / 3000) * .6;
+    const zx = ship.position.x;
+    camera.position.set(zx + lerp(10, -6, k), lerp(55, MOB ? 240 : 170, k), lerp(30, 50, k));
+    camera.lookAt(zx + lerp(6, 0, k) - (MOB ? 8 : 0), 0, MOB ? 14 * k : 0);
+    renderer.render(sea, camera);
+  } else renderer.render(scene, camera);
+
+  /* panels */
+  panels.forEach(el => { const a = +el.dataset.a, b = +el.dataset.b; el.classList.toggle('on', target >= a && target < b); });
+  const rp = seg(p, .52, .7); route.style.setProperty('--tp', (rp * 100).toFixed(1) + '%');
+  eta.textContent = rp > .95 ? 'прибыл в порт' : rp > .5 ? 'через 1 день' : 'через 3 дня';
+  ring.style.strokeDashoffset = (119.4 * (1 - target)).toFixed(1); pct.textContent = String(Math.round(target * 100)).padStart(2, '0') + '%';
+  nav.classList.toggle('s', scrollY > 30);
+  const after = story.getBoundingClientRect().bottom < innerHeight * .6;
+  $('#hud').style.opacity = after ? 0 : 1; hint.style.opacity = target > .03 || after ? 0 : 1;
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
