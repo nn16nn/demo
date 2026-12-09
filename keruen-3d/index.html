@@ -50,7 +50,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
 .btn:active{transform:scale(.97)}
 .nav.dark .btn.k{background:#fff;color:var(--ink)}
 /* story */
-.story{position:relative;z-index:2;height:720vh}
+.story{position:relative;z-index:2;height:620vh}
 .stick{position:sticky;top:0;height:100svh;overflow:hidden}
 .panel{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s ease}
 .panel.on{opacity:1}
@@ -136,13 +136,46 @@ footer a{color:#fff;font-weight:700}
   .hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}.w>i{transform:none}}
+
+/* ===== photo stage ===== */
+#stage{position:fixed;inset:0;z-index:0;background:#0b0d10;overflow:hidden;perspective:1200px}
+.scene{position:absolute;inset:0;will-change:transform,clip-path,opacity}
+.scene img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;will-change:transform}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,12,.62),rgba(8,10,12,.18) 50%,rgba(8,10,12,.05)),linear-gradient(180deg,rgba(8,10,12,.6),rgba(8,10,12,.1) 30%,rgba(8,10,12,.2) 60%,rgba(8,10,12,.82))}
+.panel p,.panel h1,.panel h2{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+@media (max-width:760px){.scene::after{background:linear-gradient(180deg,rgba(8,10,12,.7),rgba(8,10,12,.35) 45%,rgba(8,10,12,.85))}}
+body{background:#0b0d10}
+.nav{color:#fff}.nav .btn.k{background:#fff;color:var(--ink)}.nav.s{background:rgba(11,13,16,.6)}
+.logo i{background:#fff}
+.hud,.hint{color:#fff}.hud .bgc{stroke:rgba(255,255,255,.25)}
+.panel{color:#fff}
+.hero{background:none}
+.hero p{color:#d5d8dc}
+.btn.o{color:#fff}
+.svc::before{display:none}
+.svc h2 em{background:#fff;color:var(--ink)}
+.cd{background:rgba(14,16,19,.72);border-color:rgba(255,255,255,.12)}
+.cd span{color:#b4b9bf}
+.rel p{color:#d5d8dc}
+.ghost{-webkit-text-stroke:1.5px rgba(255,255,255,.22)}
+.trk{color:var(--ink)}
+.ocean{background:none}
+.code{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:#c9cdd2;display:inline-flex;gap:8px;align-items:center;margin-bottom:14px}
+.code::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--yel)}
+.credit{position:fixed;right:max(4vw,18px);bottom:26px;z-index:4;font-size:11px;color:rgba(255,255,255,.55)}
 </style>
 </head>
 <body class="lock">
 <div class="pre" id="pre"><div class="c"><div class="n">KERUEN</div><div class="bar"><i id="pbar"></i></div></div></div>
-<canvas id="gl" aria-hidden="true"></canvas><div id="sea"></div>
+<div id="stage" aria-hidden="true">
+  <div class="scene" data-i="0"><img alt="" src="https://images.unsplash.com/photo-1782398138808-694776d26c4c?w=2000&q=78&fm=jpg&fit=crop"></div>
+  <div class="scene" data-i="1"><img alt="" src="https://images.unsplash.com/photo-1590496793907-4d66e2994b4d?w=2000&q=78&fm=jpg&fit=crop"></div>
+  <div class="scene" data-i="2"><img alt="" src="https://images.unsplash.com/photo-1788972013158-2e82e093b044?w=2000&q=78&fm=jpg&fit=crop"></div>
+  <div class="scene" data-i="3"><img alt="" src="https://images.unsplash.com/photo-1627309366653-2dedc084cdf1?w=2000&q=78&fm=jpg&fit=crop"></div>
+  <div class="scene" data-i="4"><img alt="" src="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=2000&q=78&fm=jpg&fit=crop"></div>
+</div>
 
-<div class="ribbon">Демо-сайт логистической компании · бренд вымышленный · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev ↗</a></div>
+<div class="ribbon">Демо-сайт логистической компании · бренд вымышленный · фото Unsplash · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev ↗</a></div>
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="KERUEN Logistics"><i></i>KERUEN</a><span class="sp"></span>
   <nav class="lk" aria-label="Разделы"><a href="#svc">Услуги</a><a href="#trk">Отследить груз</a><a href="#calc">Расчёт</a></nav>
@@ -152,47 +185,51 @@ footer a{color:#fff;font-weight:700}
 <main id="top">
 <section class="story" id="story" aria-label="KERUEN Logistics">
   <div class="stick">
-    <div class="panel hero on" data-a="0" data-b=".12">
+    <div class="panel hero on" data-a="0" data-b=".17">
+      <div class="code">KRNU 482130 · 40′HC</div>
       <h1 class="h mega" aria-label="KERUEN Logistics"><span class="w"><i style="--i:0">KERUEN</i></span></h1>
       <div class="row">
-        <p>Грузоперевозки по Казахстану и Центральной Азии: авто, ж/д, авиа и море. Один договор, один менеджер, груз под контролем 24/7.</p>
-        <div class="ctas ia"><a class="btn k" href="#calc">Рассчитать доставку</a><a class="btn o" href="#trk">Отследить груз</a></div>
+        <p>Грузоперевозки по Казахстану и Центральной Азии: авто, ж/д, авиа и море. Один договор, один менеджер, груз под контролем 24/7</p>
+        <div class="ctas ia"><a class="btn k" style="background:#fff;color:#0c0d0f" href="#calc">Рассчитать доставку</a><a class="btn o" href="#trk">Отследить груз</a></div>
       </div>
     </div>
-    <div class="panel" id="svc" data-a=".24" data-b=".46">
-      <div class="ghost h">НАШИ УСЛУГИ</div>
+    <div class="panel" id="svc" data-a=".2" data-b=".37">
+      <div class="ghost h">ПОРТ · СКЛАД · ДОРОГА</div>
       <div class="svc">
+        <div class="code">Погрузка 24/7</div>
         <h2 class="h">Всё для груза <em>под одной крышей</em></h2>
         <div class="cards">
-          <div class="cd" style="--i:0;--c:#14a8cf"><b>Автоперевозки</b><span>FTL и сборные грузы по Казахстану, России и Китаю. Отправка в день заявки.</span></div>
-          <div class="cd" style="--i:1;--c:#d8392b"><b>Ж/Д контейнеры</b><span>20′ и 40′ через Хоргос и Достык. Фиксированный тариф на весь маршрут.</span></div>
-          <div class="cd" style="--i:2;--c:#f2b705"><b>Авиадоставка</b><span>Срочные и ценные грузы: от 2 дней, с таможней «под ключ».</span></div>
-          <div class="cd" style="--i:3;--c:#0c0d0f"><b>Склад и 3PL</b><span>Хранение, комплектация и отгрузка маркетплейсам в Алматы.</span></div>
+          <div class="cd" style="--i:0;--c:#f2b705"><b>Автоперевозки</b><span>FTL и сборные грузы по Казахстану, России и Китаю</span></div>
+          <div class="cd" style="--i:1;--c:#f2b705"><b>Ж/Д контейнеры</b><span>20′ и 40′ через Хоргос и Достык, тариф на весь маршрут</span></div>
+          <div class="cd" style="--i:2;--c:#f2b705"><b>Авиадоставка</b><span>Срочные и ценные грузы с таможней «под ключ»</span></div>
+          <div class="cd" style="--i:3;--c:#f2b705"><b>Склад и 3PL</b><span>Хранение, комплектация и отгрузка маркетплейсам</span></div>
         </div>
       </div>
     </div>
-    <div class="panel" id="trk" data-a=".5" data-b=".68">
-      <div class="rel"><h2 class="h">Надёжность на каждом этапе</h2><p>Маршрут, сроки и счёт известны заранее. Статус груза приходит вам в WhatsApp, без звонков менеджеру.</p></div>
+    <div class="panel" id="trk" data-a=".4" data-b=".58">
+      <div class="rel"><div class="code">Маршрут Алматы → Актау</div><h2 class="h">Надёжность на каждом этапе</h2><p>Маршрут, сроки и счёт известны заранее. Статус груза приходит вам в WhatsApp, без звонков менеджеру</p></div>
       <div class="trk ia">
-        <div class="lab">ОТСЛЕЖИВАНИЕ 24/7</div>
+        <div class="lab">Отслеживание груза</div>
         <h3 class="h">Груз в пути</h3>
-        <div class="id">KRN-48213 <span>● онлайн</span></div>
+        <div class="id">KRNU 482130 <span>● онлайн</span></div>
         <div class="route" id="route"><i></i><span class="tr"></span></div>
         <div class="stops"><div><b>Алматы</b>склад</div><div style="text-align:center"><b>Хоргос</b>граница</div><div style="text-align:right"><b>Актау</b>порт</div></div>
         <div class="eta"><span>Прибытие</span><b id="eta">через 3 дня</b></div>
       </div>
     </div>
-    <div class="panel ocean" data-a=".76" data-b="1.01">
-      <div class="top"><h2 class="h">Морем через Каспий и дальше</h2><p>Контейнеры через порт Актау: в Баку, Турцию и Европу. Документы и таможню берём на себя.</p></div>
+    <div class="panel" data-a=".61" data-b=".78">
+      <div class="rel"><div class="code">Склад класса А · Алматы</div><h2 class="h">Склад, который отгружает сам</h2><p>Принимаем паллеты, комплектуем заказы и отправляем на Kaspi, Wildberries и Ozon в день поступления заказа</p></div>
+    </div>
+    <div class="panel ocean" data-a=".81" data-b="1.01">
+      <div class="top"><div class="code">Порт Актау · Каспий</div><h2 class="h">Морем через Каспий и дальше</h2><p>Контейнеры через порт Актау: в Баку, Турцию и Европу. Документы и таможню берём на себя</p></div>
       <div class="glass">
-        <div class="gl" style="--i:0"><b>Таможня без задержек</b><span>Брокеры готовят документы заранее, без штрафов и простоев.</span></div>
-        <div class="gl" style="--i:1"><b>Прозрачная цена</b><span>Подробная смета до отправки, без скрытых платежей.</span></div>
-        <div class="gl" style="--i:2"><b>Решаем с первого раза</b><span>Персональный менеджер на связи с 8:00 до 22:00.</span></div>
+        <div class="gl" style="--i:0"><b>Таможня без задержек</b><span>Брокеры готовят документы заранее</span></div>
+        <div class="gl" style="--i:1"><b>Прозрачная цена</b><span>Подробная смета до отправки</span></div>
+        <div class="gl" style="--i:2"><b>Решаем с первого раза</b><span>Персональный менеджер с 8:00 до 22:00</span></div>
       </div>
     </div>
   </div>
 </section>
-
 <section class="after" id="calc">
   <div class="wrap">
     <div><h2 class="h">Рассчитаем доставку за 15 минут</h2><p>Укажите маршрут и вес. Менеджер пришлёт точную стоимость и сроки в WhatsApp.</p></div>
@@ -208,346 +245,49 @@ footer a{color:#fff;font-weight:700}
 <footer><div><b style="color:#fff">KERUEN Logistics</b> · вымышленная компания для демонстрации</div><div>Сайт: <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></div></footer>
 
 <div class="hud" id="hud" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="bgc" cx="22" cy="22" r="19"/><circle class="fg" id="ring" cx="22" cy="22" r="19" stroke-dasharray="119.4" stroke-dashoffset="119.4"/></svg><span id="pct">00%</span></div>
-<div class="hint" id="hint"><kbd>ПРОБЕЛ</kbd> или листайте</div>
+<div class="hint" id="hint"><kbd>Пробел</kbd> или листайте</div>
 
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import { RoomEnvironment } from './vendor/jsm/RoomEnvironment.js';
-import { RoundedBoxGeometry } from './vendor/jsm/RoundedBoxGeometry.js';
+<script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const MOB = matchMedia('(max-width: 760px)').matches || matchMedia('(pointer: coarse)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+const ease = t => 1 - Math.pow(1 - t, 3);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
-const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-/* split hero word */
-/* ---------- renderer ---------- */
-const canvas = $('#gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: !MOB, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.5 : 2));
-renderer.shadowMap.enabled = !MOB; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-const BG = new THREE.Color(0xf1f0ec);
-const scene = new THREE.Scene(); scene.background = BG; scene.fog = new THREE.Fog(0xf1f0ec, 60, 170);
-const camera = new THREE.PerspectiveCamera(34, 1, .1, 600);
-const pmrem = new THREE.PMREMGenerator(renderer); const ENV = pmrem.fromScene(new RoomEnvironment(), .04).texture;
-scene.environment = ENV; scene.environmentIntensity = .55;
-scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d4cc, .8));
-const sun = new THREE.DirectionalLight(0xffffff, 2.1); sun.position.set(-30, 50, 30); sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .04; Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 160 });
-scene.add(sun); scene.add(sun.target);
-
-const M = c => new THREE.MeshStandardMaterial({ color: c, roughness: .55, metalness: .08 });
-const mesh = (g, m, cast = true) => { const o = new THREE.Mesh(g, m); o.castShadow = cast; o.receiveShadow = true; return o; };
-const box = (w, h, d, m) => mesh(new THREE.BoxGeometry(w, h, d), m);
-
-/* corrugated container texture */
-function ribTex(hex) {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
-  g.fillStyle = hex; g.fillRect(0, 0, 256, 64);
-  for (let x = 0; x < 256; x += 8) { g.fillStyle = 'rgba(0,0,0,.14)'; g.fillRect(x, 0, 3, 64); g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(x + 4, 0, 2, 64); }
-  g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, 256, 3); g.fillRect(0, 61, 256, 3);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
-}
-function doorTex(hex) {
-  if (doorTex[hex]) return doorTex[hex];
-  const c = document.createElement('canvas'); c.width = 128; c.height = 128; const g = c.getContext('2d');
-  g.fillStyle = hex; g.fillRect(0, 0, 128, 128); g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(63, 0, 2, 128);
-  for (let i = 0; i < 4; i++) { g.fillStyle = 'rgba(30,30,30,.55)'; g.fillRect(14 + i * 30, 6, 4, 116); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(18 + i * 30, 6, 1, 116); }
-  g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 6; g.strokeRect(3, 3, 122, 122);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return (doorTex[hex] = t);
-}
-const TEX = {}; ['#d8392b', '#1d5fa8', '#f2b705', '#f4f4f2', '#2f8f5b', '#e46f1b'].forEach(h => TEX[h] = ribTex(h));
-const CG = new THREE.BoxGeometry(6, 2.6, 2.44);
-function container(hex) {
-  const side = new THREE.MeshStandardMaterial({ map: TEX[hex], roughness: .6, metalness: .15 });
-  const end = new THREE.MeshStandardMaterial({ map: doorTex(hex), roughness: .6, metalness: .15 });
-  return mesh(CG, [end, end, side, side, side, side]);
-}
-
-/* ---------- yard ---------- */
-const ground = mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({ color: 0xe9e7e1, roughness: 1 }), false);
-ground.rotation.x = -Math.PI / 2; scene.add(ground);
-const stack = new THREE.Group(); scene.add(stack);
-[['#d8392b', -12.2, 0, 1.3], ['#1d5fa8', -12.2, 0, 3.9], ['#1d5fa8', -12.2, -2.6, 1.3], ['#d8392b', -12.2, -2.6, 3.9],
- ['#f2b705', -12.2, 2.6, 1.3], ['#2f8f5b', -12.2, -5.2, 1.3]].forEach(([c, x, z, y]) => {
-  const o = container(c); o.position.set(x, y, z); o.rotation.y = Math.PI / 2; stack.add(o); });
-
-/* reach stacker */
-const stacker = new THREE.Group(); scene.add(stacker);
-const cyan = new THREE.MeshPhysicalMaterial({ color: 0x14a8cf, roughness: .32, metalness: .15, clearcoat: .8, clearcoatRoughness: .15 }), dark = new THREE.MeshStandardMaterial({ color: 0x1b1d20, roughness: .85 }), glass = new THREE.MeshPhysicalMaterial({ color: 0x14212c, roughness: .05, metalness: .4, clearcoat: 1 });
-const body = box(6.2, 1.5, 2.8, cyan); body.position.set(0, 1.55, 0); stacker.add(body);
-const cw = box(1.2, 1.6, 2.8, dark); cw.position.set(-3.4, 1.6, 0); stacker.add(cw);
-const cab = box(1.7, 1.9, 1.5, cyan); cab.position.set(.2, 3.2, -.55); stacker.add(cab);
-const win = box(1.75, 1.1, 1.3, glass); win.position.set(.2, 3.45, -.55); stacker.add(win);
-const WG = new THREE.CylinderGeometry(.85, .85, .7, 24); WG.rotateX(Math.PI / 2);
-const SRIM = new THREE.CylinderGeometry(.48, .48, .72, 20); SRIM.rotateX(Math.PI / 2);
-const rimM = new THREE.MeshStandardMaterial({ color: 0xd9dde0, roughness: .2, metalness: 1 });
-[[2, 1.45], [2, -1.45], [-2.2, 1.45], [-2.2, -1.45]].forEach(([x, z]) => { const w = mesh(WG, dark); w.position.set(x, .85, z); stacker.add(w); const r = mesh(SRIM, rimM); r.position.set(x, .85, z * 1.005); stacker.add(r); });
-const boomPivot = new THREE.Group(); boomPivot.position.set(-1.2, 3.0, .75); stacker.add(boomPivot);
-const BL = 8;
-const boom = box(BL, .55, .6, cyan); boom.position.x = BL / 2; boomPivot.add(boom);
-const boom2 = box(BL * .55, .42, .46, M(0x0f8fb0)); boom2.position.x = BL * .74; boomPivot.add(boom2);
-const ram = box(3.2, .22, .22, M(0xb9c2c9)); ram.position.set(1.6, -.5, 0); ram.rotation.z = .35; boomPivot.add(ram);
-const spreader = new THREE.Group(); scene.add(spreader);
-const spf = box(6.1, .32, .5, M(0xf2b705)); spreader.add(spf);
-const spf2 = box(.4, .32, 2.5, M(0xf2b705)); spf2.position.x = -2.85; spreader.add(spf2);
-const spf3 = spf2.clone(); spf3.position.x = 2.85; spreader.add(spf3);
-const hook = box(.5, .7, .5, dark); hook.position.y = .45; spreader.add(hook);
-
-/* truck — tractor + skeletal trailer, PBR */
-const truck = new THREE.Group(); scene.add(truck);
-const paint = new THREE.MeshPhysicalMaterial({ color: 0xf3f4f2, roughness: .28, metalness: .2, clearcoat: 1, clearcoatRoughness: .08 });
-const trim = new THREE.MeshStandardMaterial({ color: 0x1d2024, roughness: .55, metalness: .3 });
-const steel = new THREE.MeshStandardMaterial({ color: 0x3b4046, roughness: .6, metalness: .6 });
-const chrome = new THREE.MeshStandardMaterial({ color: 0xe6e9ec, roughness: .12, metalness: 1 });
-const rubber = new THREE.MeshStandardMaterial({ color: 0x18191b, roughness: .92, metalness: 0 });
-const tglass = new THREE.MeshPhysicalMaterial({ color: 0x0e1a24, roughness: .04, metalness: .3, clearcoat: 1, transmission: 0 });
-const lamp = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff3d6, emissiveIntensity: 1.6 });
-const tail = new THREE.MeshStandardMaterial({ color: 0xb3120e, emissive: 0xc0150f, emissiveIntensity: .8 });
-const accentM = new THREE.MeshStandardMaterial({ color: 0x14a8cf, roughness: .4, metalness: .2 });
-const rb = (w, h, d, r, m) => mesh(new RoundedBoxGeometry(w, h, d, 3, r), m);
-const add = (o, x, y, z, ry = 0, rz = 0) => { o.position.set(x, y, z); o.rotation.y = ry; o.rotation.z = rz; truck.add(o); return o; };
-// cab
-add(rb(2.3, 2.5, 2.46, .22, paint), 5.35, 2.65, 0);                     // cab box
-add(rb(2.1, .55, 2.3, .2, paint), 5.25, 4.1, 0);                         // roof fairing
-add(rb(.9, 1.5, 2.46, .16, paint), 6.85, 1.85, 0);                       // nose
-add(box(.06, 1.05, 2.15, tglass), 6.53, 3.15, 0, 0, -.09);               // windshield
-[1.24, -1.24].forEach(z => add(box(1.0, .8, .04, tglass), 5.75, 3.15, z)); // side windows
-add(box(.08, .9, 1.7, chrome), 7.31, 1.85, 0);                           // grille frame
-for (let i = 0; i < 5; i++) add(box(.06, .06, 1.6, trim), 7.34, 1.5 + i * .18, 0); // grille slats
-add(rb(.4, .5, 2.5, .1, trim), 7.3, .95, 0);                              // bumper
-[.92, -.92].forEach(z => { add(box(.06, .22, .42, lamp), 7.36, 1.25, z); });
-add(box(.3, .1, 2.5, accentM), 5.1, 1.55, 0);                             // brand stripe
-[1.38, -1.38].forEach(z => { const arm = add(box(.5, .05, .05, trim), 6.45, 3.3, z * 1.04); const mir = add(rb(.1, .55, .26, .04, trim), 6.7, 3.15, z * 1.2); });
-[1.0, -1.0].forEach(z => { const t = mesh(new THREE.CylinderGeometry(.34, .34, 1.3, 20), chrome); t.rotation.z = Math.PI / 2; add(t, 4.75, .85, z * 1.05); });
-[.7, -.7].forEach(z => { const ex = mesh(new THREE.CylinderGeometry(.09, .09, 2.6, 12), chrome); add(ex, 4.05, 3.2, z); });
-add(box(5.8, .3, 1.0, steel), 3.8, .95, 0);                               // tractor frame
-add(mesh(new THREE.CylinderGeometry(.62, .62, .14, 24), steel), 2.9, 1.18, 0); // fifth wheel
-// trailer: skeletal chassis
-[.45, -.45].forEach(z => add(box(7.6, .38, .14, steel), -1.6, 1.25, z));
-for (let i = 0; i < 6; i++) add(box(.12, .14, 2.44, steel), -5.1 + i * 1.4, 1.4, 0);
-add(box(.18, 1.0, .18, steel), 1.2, .55, .7); add(box(.18, 1.0, .18, steel), 1.2, .55, -.7); // landing legs
-[1.12, -1.12].forEach(z => { add(box(.05, .2, .32, tail), -5.42, 1.05, z * .9); add(box(.04, .7, .55, rubber), -5.0, .55, z * 1.02); });
-// wheels: tyre + rim + hub, duals at the rear
-const tyreG = new THREE.CylinderGeometry(.56, .56, .42, 28); tyreG.rotateX(Math.PI / 2);
-const rimG = new THREE.CylinderGeometry(.32, .32, .44, 20); rimG.rotateX(Math.PI / 2);
-const hubG = new THREE.CylinderGeometry(.12, .12, .46, 10); hubG.rotateX(Math.PI / 2);
-function wheel(x, z) { add(mesh(tyreG, rubber), x, .56, z); add(mesh(rimG, chrome), x, .56, z * 1.005); add(mesh(hubG, trim), x, .56, z * 1.01); }
-[[6.3, 1.06], [6.3, -1.06]].forEach(([x, z]) => wheel(x, z));
-[3.6, 2.4].forEach(x => [1.02, .58, -.58, -1.02].forEach(z => wheel(x, z)));
-[-3.6, -4.7].forEach(x => [1.02, .58, -.58, -1.02].forEach(z => wheel(x, z)));
-const SLOT = new THREE.Vector3(-1.6, 1.52 + 1.3, 0);
-const cargo = container('#f4f4f2'); scene.add(cargo);
-const logoP = new THREE.Mesh(new THREE.PlaneGeometry(3.6, .9), new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#0c0d0f'; g.font = '800 88px H1, sans-serif'; g.fillText('KERUEN', 18, 98); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })(), transparent: true }));
-logoP.position.set(0, .2, 1.23); cargo.add(logoP);
-const logoB = logoP.clone(); logoB.rotation.y = Math.PI; logoB.position.z = -1.23; cargo.add(logoB);
-
-/* road along a curve */
-const path = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0, 0, 0), new THREE.Vector3(30, 0, 0), new THREE.Vector3(60, 0, -4), new THREE.Vector3(82, 0, -22),
-  new THREE.Vector3(96, 0, -48), new THREE.Vector3(118, 0, -66), new THREE.Vector3(150, 0, -72), new THREE.Vector3(200, 0, -72)]);
-function ribbon(curve, w, y, mat, n = 400) {
-  const pos = [], idx = [], up = new THREE.Vector3(0, 1, 0);
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, p = curve.getPointAt(t), tg = curve.getTangentAt(t), side = new THREE.Vector3().crossVectors(up, tg).normalize().multiplyScalar(w / 2);
-    pos.push(p.x + side.x, y, p.z + side.z, p.x - side.x, y, p.z - side.z);
-    if (i < n) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-  }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-  const m = mesh(g, mat, false); m.receiveShadow = false; scene.add(m); return m;
-}
-const roadCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-40, 0, 0), ...path.points]);
-const roadM = new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: .95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-ribbon(roadCurve, 12, .08, roadM);
-ribbon(roadCurve, 13, .03, new THREE.MeshStandardMaterial({ color: 0xcfcbc2, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
-const dashG = new THREE.PlaneGeometry(2.4, .22); dashG.rotateX(-Math.PI / 2);
-const dashM = new THREE.MeshBasicMaterial({ color: 0xf4f1e8, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
-const dashes = new THREE.InstancedMesh(dashG, dashM, 140); scene.add(dashes);
-{ const d = new THREE.Object3D(); for (let i = 0; i < 140; i++) { const t = i / 140, p = roadCurve.getPointAt(t), tg = roadCurve.getTangentAt(t);
-  d.position.set(p.x, .12, p.z); d.rotation.set(0, -Math.atan2(tg.z, tg.x), 0); d.updateMatrix(); dashes.setMatrixAt(i, d.matrix); } }
-let U0 = .1; { let best = 1e9; for (let i = 0; i < 2000; i++) { const u = i / 2000, x = roadCurve.getPointAt(u).x; if (Math.abs(x - 9.8) < best && roadCurve.getPointAt(u).z > -1) { best = Math.abs(x - 9.8); U0 = u; } } }
-/* trees and buildings along the road for scale */
-const treeG = new THREE.ConeGeometry(1.6, 4.5, 7), treeM = M(0x5f8f63), trunkG = new THREE.CylinderGeometry(.25, .25, 1.2, 6);
-for (let i = 0; i < 60; i++) {
-  const t = .2 + Math.random() * .78, p = roadCurve.getPointAt(t), tg = roadCurve.getTangentAt(t);
-  const s = (t < .45 ? -1 : (Math.random() < .5 ? -1 : 1)) * (10 + Math.random() * 16), nx = -tg.z, nz = tg.x;
-  const tr = mesh(treeG, treeM); tr.position.set(p.x + nx * s, 2.9, p.z + nz * s); scene.add(tr);
-  const tk = mesh(trunkG, M(0x6b5a48)); tk.position.set(tr.position.x, .6, tr.position.z); scene.add(tk);
-}
-for (let i = 0; i < 14; i++) {
-  const t = .3 + i * .045, p = roadCurve.getPointAt(t), tg = roadCurve.getTangentAt(t), s = (t < .45 ? -1 : (i % 2 ? 1 : -1)) * 24;
-  const h = 4 + Math.random() * 6, b = box(8 + Math.random() * 8, h, 8 + Math.random() * 6, M(i % 3 ? 0xdedbd3 : 0xc9c4b8));
-  b.position.set(p.x - tg.z * s, h / 2, p.z + tg.x * s); b.rotation.y = Math.random(); scene.add(b);
-}
-
-/* ---------- ocean scene ---------- */
-const sea = new THREE.Scene(); sea.background = new THREE.Color(0x0a3557); sea.fog = new THREE.Fog(0x0a3557, 120, 420);
-sea.environment = ENV; sea.environmentIntensity = .5;
-sea.add(new THREE.HemisphereLight(0xcfe6ff, 0x08253d, 1.0));
-const sun2 = new THREE.DirectionalLight(0xffffff, 2); sun2.position.set(-40, 80, 20); sea.add(sun2);
-const waterU = { uT: { value: 0 } };
-const water = new THREE.Mesh(new THREE.PlaneGeometry(900, 900, 1, 1), new THREE.ShaderMaterial({
-  uniforms: waterU, fog: false,
-  vertexShader: `varying vec2 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xz;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`,
-  fragmentShader: `uniform float uT;varying vec2 vP;
-  float h(vec2 p){return sin(p.x*.08+uT*.6)*.5+sin(p.y*.11-uT*.5)*.5+sin((p.x+p.y)*.05+uT*.3)*.6+sin(p.x*.31+p.y*.27+uT*1.4)*.18;}
-  void main(){float e=.5;float dx=h(vP+vec2(e,0.))-h(vP-vec2(e,0.));float dy=h(vP+vec2(0.,e))-h(vP-vec2(0.,e));
-  vec3 n=normalize(vec3(-dx,2.2,-dy));float l=clamp(dot(n,normalize(vec3(-.4,1.,.3))),0.,1.);
-  vec3 deep=vec3(.02,.16,.3),hi=vec3(.07,.38,.58);vec3 c=mix(deep,hi,pow(l,6.));
-  float sp=pow(l,60.);c+=vec3(sp*.35);gl_FragColor=vec4(c,1.);}`
-}));
-water.rotation.x = -Math.PI / 2; sea.add(water);
-const ship = new THREE.Group(); sea.add(ship);
-{
-  const hullBlack = new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: .55, metalness: .25 });
-  const hullRed = new THREE.MeshStandardMaterial({ color: 0x7e1d18, roughness: .6, metalness: .1 });
-  const deckGrey = new THREE.MeshStandardMaterial({ color: 0x5d6a5f, roughness: .85 });
-  const white = new THREE.MeshStandardMaterial({ color: 0xf1f2ef, roughness: .45, metalness: .05 });
-  const grey = new THREE.MeshStandardMaterial({ color: 0x9aa1a6, roughness: .5, metalness: .5 });
-  // plan-view outline: long parallel midbody, fine bow, transom stern
-  const s = new THREE.Shape();
-  s.moveTo(-48, -9); s.lineTo(30, -9); s.bezierCurveTo(44, -9, 52, -5, 58, 0); s.bezierCurveTo(52, 5, 44, 9, 30, 9); s.lineTo(-48, 9); s.lineTo(-49, 7); s.lineTo(-49, -7); s.closePath();
-  const ext = (depth, m, y) => { const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: .4, bevelThickness: .4, bevelSegments: 2, curveSegments: 24 }); g.rotateX(-Math.PI / 2); const o = mesh(g, m); o.position.y = y; ship.add(o); return o; };
-  ext(3.2, hullRed, -3.4);                 // boot-top below the waterline
-  ext(6.2, hullBlack, -.2);                // topsides
-  const deck = mesh(new THREE.ShapeGeometry(s, 24), deckGrey); deck.rotation.x = -Math.PI / 2; deck.position.y = 6.45; ship.add(deck);
-  // white boot-top line
-  const ln = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: .25, bevelEnabled: false, curveSegments: 24 }), white); ln.rotation.x = -Math.PI / 2; ln.position.y = -.25; ln.scale.set(1.004, 1.004, 1); ship.add(ln);
-  // forecastle + mast
-  const fc = box(10, 2.2, 15, white); fc.position.set(46, 7.6, 0); ship.add(fc);
-  const mast = mesh(new THREE.CylinderGeometry(.25, .25, 8, 8), grey); mast.position.set(48, 12, 0); ship.add(mast);
-  // accommodation block with window rows (aft)
-  const wc = document.createElement('canvas'); wc.width = 256; wc.height = 256; const g = wc.getContext('2d');
-  g.fillStyle = '#f1f2ef'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#20303c';
-  for (let r = 0; r < 6; r++) for (let c = 0; c < 10; c++) g.fillRect(10 + c * 24, 14 + r * 40, 14, 16);
-  const wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace;
-  const wm = new THREE.MeshStandardMaterial({ map: wt, roughness: .45 });
-  const acc = mesh(new THREE.BoxGeometry(9, 16, 16), [wm, wm, white, white, wm, wm]); acc.position.set(-40, 14.5, 0); ship.add(acc);
-  const brd = box(4, 2.2, 24, white); brd.position.set(-37.5, 23.2, 0); ship.add(brd);       // bridge with wings
-  const bwin = box(4.1, .9, 24.1, new THREE.MeshPhysicalMaterial({ color: 0x0f1c26, roughness: .05, metalness: .4, clearcoat: 1 })); bwin.position.set(-37.5, 23.5, 0); ship.add(bwin);
-  const fun = mesh(new RoundedBoxGeometry(5, 9, 6, 3, .8), white); fun.position.set(-45, 22, 0); ship.add(fun);
-  const band = box(5.05, 1.6, 6.05, new THREE.MeshStandardMaterial({ color: 0x14a8cf, roughness: .4 })); band.position.set(-45, 24, 0); ship.add(band);
-  const top = box(5.06, 1, 6.06, new THREE.MeshStandardMaterial({ color: 0x15181c })); top.position.set(-45, 26.2, 0); ship.add(top);
-  // container bays with lashing bridges between them
-  const cols = ['#d8392b', '#1d5fa8', '#f2b705', '#f4f4f2', '#2f8f5b', '#e46f1b', '#1d5fa8', '#f4f4f2'];
-  const mats = cols.map(c => new THREE.MeshStandardMaterial({ map: TEX[c], roughness: .62, metalness: .2 }));
-  const geo = new THREE.BoxGeometry(6, 2.6, 2.44); const counts = cols.map(() => 0), list = [];
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let bi = 0; bi < 11; bi++) {
-    const bx = -30 + bi * 6.6, width = bi > 8 ? 4 : 7, tiers = 4 - (bi > 8 ? 1 : 0) - (rnd() < .3 ? 1 : 0);
-    for (let zi = 0; zi < width; zi++) for (let yi = 0; yi < tiers; yi++) {
-      if (yi === tiers - 1 && rnd() < .25) continue;
-      const ci = Math.floor(rnd() * cols.length); list.push([ci, bx, 7.8 + yi * 2.62, (zi - (width - 1) / 2) * 2.46]); counts[ci]++;
-    }
-    if (bi < 10) { const lb = box(.25, 7, 17, grey); lb.position.set(bx + 3.3, 9.9, 0); ship.add(lb); }
-  }
-  cols.forEach((c, ci) => { const im = new THREE.InstancedMesh(geo, mats[ci], counts[ci]); im.castShadow = true; let k = 0; const d = new THREE.Object3D();
-    list.filter(l => l[0] === ci).forEach(([, x, y, z]) => { d.position.set(x, y, z); d.updateMatrix(); im.setMatrixAt(k++, d.matrix); }); ship.add(im); });
-  // wake + bow wave
-  const fc2 = document.createElement('canvas'); fc2.width = 128; fc2.height = 512; const f2 = fc2.getContext('2d');
-  for (let i = 0; i < 1400; i++) { const y = Math.random() * 512, sp = 10 + y / 512 * 54, x = 64 + (Math.random() - .5) * sp * 2;
-    f2.fillStyle = `rgba(255,255,255,${(1 - y / 512) * .5 * Math.random()})`; f2.beginPath(); f2.arc(x, y, 1 + Math.random() * 3, 0, 7); f2.fill(); }
-  const ft = new THREE.CanvasTexture(fc2);
-  const wake = new THREE.Mesh(new THREE.PlaneGeometry(40, 220), new THREE.MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false }));
-  wake.rotation.x = -Math.PI / 2; wake.rotation.z = Math.PI / 2; wake.position.set(-158, .05, 0); ship.add(wake);
-  [1, -1].forEach(sg => { const bw = new THREE.Mesh(new THREE.PlaneGeometry(10, 60), new THREE.MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false, opacity: .8 }));
-    bw.rotation.x = -Math.PI / 2; bw.rotation.z = Math.PI / 2 + sg * .22; bw.position.set(30, .06, sg * 13); ship.add(bw); });
-}
-ship.position.y = 0;
-
-/* ---------- loading ---------- */
-let loaded = false;
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-  let p = 0; const bar = $('#pbar');
-  const tick = () => { p = Math.min(100, p + 9 + Math.random() * 14); bar.style.setProperty('--p', p + '%'); bar.style.width = p + '%';
-    if (p < 100) setTimeout(tick, 70); else setTimeout(() => { $('#pre').classList.add('out'); document.body.classList.remove('lock'); loaded = true; t0 = performance.now(); }, 250); };
-  tick();
-});
-let t0 = 0;
-
-function size() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 52 : 34; camera.updateProjectionMatrix(); }
-size(); addEventListener('resize', size);
-
-/* ---------- scroll ---------- */
-const story = $('#story'), panels = $$('.panel'), nav = $('#nav'), ring = $('#ring'), pct = $('#pct'), hint = $('#hint');
+const scenes = $$('.scene'), imgs = scenes.map(s => s.querySelector('img'));
+let opened = false;
+/* preload first two photos, then open */
+let n = 0; const need = 2;
+imgs.slice(0, need).forEach(im => { const done = () => { n++; $('#pbar').style.width = (n / need * 100) + '%'; if (n === need) open(); };
+  im.complete ? done() : (im.onload = im.onerror = done); });
+setTimeout(open, 6000);
+function open() { if (opened) return; opened = true; setTimeout(() => { $('#pre').classList.add('out'); document.body.classList.remove('lock'); }, 250); }
+const story = $('#story'), panels = $$('.panel'), nav = $('#nav'), ring = $('#ring'), pct = $('#pct'), hint = $('#hint'), route = $('#route'), eta = $('#eta');
 function storyP() { const r = story.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight), 0, 1); }
+// scene i is fully on screen from S[i] to S[i+1]; the next one flies in from depth during the last 0.08 of the window
+const S = [0, .2, .4, .61, .81, 1.01], T = .07;
 let cur = 0;
 addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); scrollBy({ top: innerHeight * .9, behavior: 'smooth' }); } });
-
-/* tracking route widget */
-const route = $('#route'), eta = $('#eta');
-
-/* form */
 $('#form').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target);
-  const t = `KERUEN (демо): расчёт доставки ${f.get('from')} → ${f.get('to')}, ${f.get('kg')} кг, ${f.get('t')}`;
-  open('https://wa.me/77066979772?text=' + encodeURIComponent(t), '_blank', 'noopener'); });
-
-/* ---------- loop ---------- */
-const tmp = new THREE.Vector3(), tip = new THREE.Vector3(), look = new THREE.Vector3();
-const camPos = new THREE.Vector3(10, 7, 34), camLook = new THREE.Vector3(0, 3, 0);
-function frame(now) {
+  open_wa(`KERUEN (демо): расчёт доставки ${f.get('from')} → ${f.get('to')}, ${f.get('kg')} кг, ${f.get('t')}`); });
+function open_wa(t) { window.open('https://wa.me/77066979772?text=' + encodeURIComponent(t), '_blank', 'noopener'); }
+function frame() {
   requestAnimationFrame(frame);
-  const target = storyP(); cur = RM ? target : lerp(cur, target, .08); const p = cur;
-  const intro = loaded ? ease(clamp((now - t0) / 1800, 0, 1)) : 0;
-
-  /* 1. stacker lifts container onto truck: p 0.02–0.2 */
-  const k1 = ease(seg(p, .02, .19));
-  stacker.position.x = lerp(-6.5, 1.5, k1);
-  const ang = lerp(.62, .175, k1) + Math.sin(now / 900) * .004 * (1 - k1);
-  boomPivot.rotation.z = ang;
-  boomPivot.updateWorldMatrix(true, false);
-  tip.set(BL, -.1, 0).applyMatrix4(boomPivot.matrixWorld);
-  spreader.position.set(tip.x - .1, tip.y - .55, 0);
-  /* 2. truck route: p 0.22–0.7 */
-  const k2 = ease(seg(p, .22, .70));
-  const u = lerp(U0, .93, k2);
-  const tp = roadCurve.getPointAt(u), tg = roadCurve.getTangentAt(u);
-  truck.position.set(tp.x, 0, tp.z); truck.rotation.y = -Math.atan2(tg.z, tg.x);
-  if (k1 < 1 || p < .2) {
-    const drop = seg(p, .17, .2);
-    cargo.position.set(spreader.position.x, spreader.position.y - 1.45, 0);
-    cargo.rotation.set(0, 0, 0);
-    if (drop >= 1) { truck.updateWorldMatrix(true, false); cargo.position.copy(SLOT).applyMatrix4(truck.matrixWorld); cargo.rotation.y = truck.rotation.y; }
-  } else {
-    truck.updateWorldMatrix(true, false); cargo.position.copy(SLOT).applyMatrix4(truck.matrixWorld); cargo.rotation.y = truck.rotation.y;
-    spreader.position.y += (1 - seg(p, .2, .3)) * 0;
-  }
-  /* camera */
-  const tw = truck.position;
-  if (p < .22) {
-    const k = ease(seg(p, 0, .2));
-    camPos.set(lerp(-2, 6, k), lerp(9, 6.5, k), lerp(MOB ? 38 : 36, MOB ? 29 : 27, k) + (1 - intro) * 30);
-    camLook.set(lerp(-3, 6, k), lerp(4, 3, k) - (MOB ? 5.5 : 1.5), 0);
-  } else {
-    const k = ease(seg(p, .38, .54));              // side → top-down
-    const side = tmp.set(tw.x + 4, 6.5, tw.z + (MOB ? 29 : 27));
-    const top = new THREE.Vector3(tw.x + 2, MOB ? 95 : 70, tw.z + 6);
-    camPos.lerpVectors(side, top, k);
-    camLook.set(tw.x + 4, lerp(3 - (MOB ? 5.5 : 1.5), 0, k), tw.z + (MOB ? lerp(0, 18, k) : 0));
-  }
-  camera.position.copy(camPos); camera.lookAt(camLook);
-  sun.position.set(camLook.x - 30, 50, camLook.z + 30); sun.target.position.copy(camLook);
-
-  /* 3. ocean: p > .7 */
-  const k3 = seg(p, .70, .76);                    // plunge fade
-  $('#sea').style.opacity = k3 < 1 ? Math.sin(k3 * Math.PI) : 0;
-  const inSea = p > .73;
-  document.body.classList.toggle('sea', inSea); nav.classList.toggle('dark', inSea);
-  if (inSea) {
-    const k = ease(seg(p, .74, 1));
-    waterU.uT.value = now / 1000;
-    ship.position.x = -18 + k * 28 + Math.sin(now / 3000) * .6;
-    const zx = ship.position.x;
-    camera.position.set(zx + lerp(26, -6, k), lerp(70, MOB ? 240 : 170, k), lerp(58, 50, k));
-    camera.lookAt(zx + lerp(6, 0, k) - (MOB ? 8 : 0), 0, MOB ? 14 * k : 0);
-    renderer.render(sea, camera);
-  } else renderer.render(scene, camera);
-
-  /* panels */
+  const target = storyP(); cur = RM ? target : cur + (target - cur) * .12; const p = cur;
+  scenes.forEach((sc, i) => {
+    const a = S[i], b = S[i + 1];
+    const enter = i === 0 ? 1 : ease(seg(p, a - T, a + .02));       // fly in from depth
+    const life = seg(p, a, b);                                        // slow push-in while on screen
+    const leave = seg(p, b - T, b + .02);
+    const sc0 = .62 + .38 * enter, rx = (1 - enter) * 14, ty = (1 - enter) * 18;
+    const ins = (1 - enter) * 10;
+    sc.style.opacity = enter <= 0 ? 0 : 1;
+    sc.style.zIndex = i;
+    sc.style.transform = `translateY(${ty}vh) rotateX(${rx}deg) scale(${sc0})`;
+    sc.style.clipPath = `inset(${ins}% ${ins}% ${ins}% ${ins}% round ${ins * 4}px)`;
+    imgs[i].style.transform = `scale(${1.02 + life * .1 + leave * .06}) translateY(${(life - .5) * -3}%)`;
+    sc.style.filter = leave > 0 ? `brightness(${1 - leave * .5})` : '';
+  });
   panels.forEach(el => { const a = +el.dataset.a, b = +el.dataset.b; el.classList.toggle('on', target >= a && target < b); });
-  const rp = seg(p, .52, .7); route.style.setProperty('--tp', (rp * 100).toFixed(1) + '%');
+  const rp = seg(p, .43, .57); route.style.setProperty('--tp', (rp * 100).toFixed(1) + '%');
   eta.textContent = rp > .95 ? 'прибыл в порт' : rp > .5 ? 'через 1 день' : 'через 3 дня';
   ring.style.strokeDashoffset = (119.4 * (1 - target)).toFixed(1); pct.textContent = String(Math.round(target * 100)).padStart(2, '0') + '%';
   nav.classList.toggle('s', scrollY > 30);
