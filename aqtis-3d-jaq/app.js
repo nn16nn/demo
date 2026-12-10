@@ -152,19 +152,19 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.6 : 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
 renderer.localClippingEnabled = true;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x081012);
-scene.fog = new THREE.Fog(0x081012, 11, 26);
+scene.background = new THREE.Color(0x0f2547);
+scene.fog = new THREE.Fog(0x0f2547, 11, 26);
 const pm = new THREE.PMREMGenerator(renderer);
 scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = .85;
 const cam = new THREE.PerspectiveCamera(MOB ? 44 : 30, 1, .05, 60);
 const key = new THREE.DirectionalLight(0xffffff, 2.1); key.position.set(-3, 5, 4); scene.add(key);
-const rim = new THREE.DirectionalLight(0x7fe3cc, 2.6); rim.position.set(4, 2, -4); scene.add(rim);
+const rim = new THREE.DirectionalLight(0x8ebdd3, 2.6); rim.position.set(4, 2, -4); scene.add(rim);
 const fill = new THREE.DirectionalLight(0xbfd8ff, .5); fill.position.set(1, -1, 3); scene.add(fill);
 /* materials */
 const cut = new THREE.Plane(new THREE.Vector3(0, 0, -1), 3), clean = new THREE.Plane(new THREE.Vector3(0, -1, 0), 2), CP = [cut];
 const M = {
-  enamel: new THREE.MeshPhysicalMaterial({ color: 0xf4f2ec, roughness: .2, clearcoat: .8, clearcoatRoughness: .15, sheen: .25, sheenColor: new THREE.Color(0xcff5ec), clippingPlanes: CP }),
+  enamel: new THREE.MeshPhysicalMaterial({ color: 0xf4f2ec, roughness: .2, clearcoat: .8, clearcoatRoughness: .15, sheen: .25, sheenColor: new THREE.Color(0xdfeaf5), clippingPlanes: CP }),
   cement: new THREE.MeshPhysicalMaterial({ color: 0xeee3c9, roughness: .42, clearcoat: .2, clippingPlanes: CP }),
   inside: new THREE.MeshStandardMaterial({ color: 0xe9cb92, roughness: .7, side: THREE.BackSide, clippingPlanes: CP }),
   pulp: new THREE.MeshStandardMaterial({ color: 0xf06a7a, roughness: .5, emissive: 0x6a1420, emissiveIntensity: .5, side: THREE.DoubleSide, clippingPlanes: CP }),
@@ -204,11 +204,11 @@ const decay = new THREE.Mesh(new THREE.SphereGeometry(.1, 24, 16), M.decay); dec
 const plaque = new THREE.Mesh(crownGeo(1.035, 1.03), M.plaque); plaque.position.y = -.01; tooth.add(plaque);
 const plaqueNeck = new THREE.Mesh(new THREE.CylinderGeometry(.42, .37, .2, 48, 1, true), M.plaque); plaqueNeck.position.y = -.05; tooth.add(plaqueNeck);
 /* gum line: thin ring + soft disc */
-const gumC = 0xf08a9a;
+const gumC = 0xc8606e;
 const gum = new THREE.Mesh(new THREE.TorusGeometry(.6, .009, 10, 120), new THREE.MeshBasicMaterial({ color: gumC })); gum.rotation.x = Math.PI / 2; gum.scale.set(1.1, 1, 1); gum.position.y = -.14; root.add(gum);
 const gum2 = new THREE.Mesh(new THREE.RingGeometry(.4, .6, 120), new THREE.MeshBasicMaterial({ color: gumC, transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false })); gum2.rotation.x = -Math.PI / 2; gum2.scale.set(1.1, 1, 1); gum2.position.y = -.14; root.add(gum2);
 /* orbit lines (signature: instrument tracing) */
-const orbitM = new THREE.LineBasicMaterial({ color: 0x7fe3cc, transparent: true, opacity: .22 });
+const orbitM = new THREE.LineBasicMaterial({ color: 0x8ebdd3, transparent: true, opacity: .22 });
 const orbits = [];
 for (let k = 0; k < 3; k++) { const pts = []; for (let i = 0; i <= 160; i++) { const a = i / 160 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * (1.3 + k * .32), 0, Math.sin(a) * (1.3 + k * .32))); } const l = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), orbitM); l.rotation.set(.35 + k * .25, 0, .2 - k * .3); l.position.y = -.15; root.add(l); orbits.push(l); }
 const cap = new THREE.Mesh(crownGeo(1.06, 1.04), M.zirc); root.add(cap);
@@ -229,7 +229,7 @@ const lowerJ = new THREE.Group(); arch.add(lowerJ);
 const upperPivot = new THREE.Group(); upperPivot.position.set(0, .35, -4.6); arch.add(upperPivot);
 const upperJ = new THREE.Group(); upperJ.position.set(0, -.35, 4.6); upperPivot.add(upperJ);
 const enamelA = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .26, clearcoat: .9, clearcoatRoughness: .1, sheen: .35, sheenColor: new THREE.Color(0xfff3e2), sheenRoughness: .5 });
-const gumA = new THREE.MeshPhysicalMaterial({ color: 0xd8727e, roughness: .36, clearcoat: .55, clearcoatRoughness: .25, sheen: .6, sheenColor: new THREE.Color(0xffb7c0), side: THREE.DoubleSide });
+const gumA = new THREE.MeshPhysicalMaterial({ color: 0xc65f6d, roughness: .36, clearcoat: .55, clearcoatRoughness: .25, sheen: .6, sheenColor: new THREE.Color(0xe8a2ac), side: THREE.DoubleSide });
 const cNeck = new THREE.Color(0xe4d3ae), cBody = new THREE.Color(0xf5f1e8), cEdge = new THREE.Color(0xd3dde3);
 const g2 = (x, z, cx, cz, s) => Math.exp(-((x - cx) ** 2 + (z - cz) ** 2) / (s * s));
 /* one crown: type I incisor, C canine, P premolar, M molar */
@@ -333,13 +333,13 @@ const pmat = new THREE.ShaderMaterial({
   uniforms: { uT: { value: 0 }, uPR: { value: renderer.getPixelRatio() } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   vertexShader: `attribute float sp;uniform float uT,uPR;varying float vA;void main(){vec3 p=position;p.y=mod(p.y+uT*sp*.25+7.,14.)-7.;p.x+=sin(uT*.3*sp+p.y)*.25;
   vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=(1.5+sp*2.5)*uPR*(8./-mv.z);vA=sp*smoothstep(18.,4.,-mv.z);gl_Position=projectionMatrix*mv;}`,
-  fragmentShader: `varying float vA;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(.6,.95,.86,(1.-smoothstep(.1,.5,d))*vA*.5);}`
+  fragmentShader: `varying float vA;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(.56,.74,.83,(1.-smoothstep(.1,.5,d))*vA*.5);}`
 });
 scene.add(new THREE.Points(pg, pmat));
 /* choreography: one keyframe per beat */
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const K = [
-  { p: V(0, 2.6, 12.8), t: V(0, -.45, -.7), o: 0, y: 0 },
+  { p: V(0, 2.4, 15.2), t: V(0, -.3, -.7), o: 0, y: .1 },
   { p: V(.35, .12, 5.6), t: V(0, -.3, 0), o: -1, y: 0 },
   { p: V(1.8, 2.6, 4.4), t: V(0, .35, 0), o: 1, y: 0 },
   { p: V(1.45, 2.4, 3.7), t: V(.1, .45, .1), o: -1, y: 0 },
@@ -347,14 +347,14 @@ const K = [
   { p: V(3.6, 1.2, 8.0), t: V(0, .35, 0), o: -1, y: 0 },
   { p: V(-4.6, 3.2, 14.2), t: V(0, -.3, -.7), o: 0, y: .1 },
 ];
-if (MOB) K.forEach((k, i) => { const d = k.p.clone().sub(k.t); k.p.copy(k.t).add(d.multiplyScalar(i === 0 || i === 6 ? 1.45 : i === 5 ? 1.4 : 1.3)); if (i === 6) k.y = .12; });
+if (MOB) K.forEach((k, i) => { const d = k.p.clone().sub(k.t); k.p.copy(k.t).add(d.multiplyScalar(i === 0 ? 1.12 : i === 6 ? 1.3 : i === 5 ? 1.4 : 1.3)); if (i === 6) k.y = .12; });
 let prog = 0, mx = 0, my = 0;
 addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
 let W = 1, H = 1;
 function size() { W = innerWidth; H = innerHeight; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
 size(); addEventListener('resize', size);
 const tP = new THREE.Vector3(), tT = new THREE.Vector3(), clock = new THREE.Clock();
-const cBrown = new THREE.Color(0x3b2817), cMint = new THREE.Color(0x7fe3cc), cEnamel = new THREE.Color(0xf1ede4), cTmp = new THREE.Color();
+const cBrown = new THREE.Color(0x3b2817), cMint = new THREE.Color(0x8ebdd3), cEnamel = new THREE.Color(0xf1ede4), cTmp = new THREE.Color();
 function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), .05), now = clock.elapsedTime;
