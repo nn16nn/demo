@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KILT — автосервис в Таразе · смета до ремонта</title>
+<meta name="description" content="KILT — диагностика, ремонт и ТО легковых авто. Смета в WhatsApp до начала работ, фото каждого этапа, гарантия 6 месяцев.">
+<meta name="theme-color" content="#15171a">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<style>
+@font-face{font-family:H1;font-weight:800;font-display:swap;src:url(fonts/manrope-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:H2;font-weight:800;font-display:swap;src:url(fonts/manrope-cyrillic-800-normal.woff2) format('woff2')}
+@font-face{font-family:H3;font-weight:800;font-display:swap;src:url(fonts/manrope-cyrillic-ext-800-normal.woff2) format('woff2')}
+@font-face{font-family:B1;font-weight:500;font-display:swap;src:url(fonts/o-latin-500.woff2) format('woff2')}@font-face{font-family:B1;font-weight:700;font-display:swap;src:url(fonts/o-latin-700.woff2) format('woff2')}
+@font-face{font-family:B2;font-weight:500;font-display:swap;src:url(fonts/o-cyrillic-500.woff2) format('woff2')}@font-face{font-family:B2;font-weight:700;font-display:swap;src:url(fonts/o-cyrillic-700.woff2) format('woff2')}
+@font-face{font-family:B3;font-weight:500;font-display:swap;src:url(fonts/o-cyrillic-ext-500.woff2) format('woff2')}@font-face{font-family:B3;font-weight:700;font-display:swap;src:url(fonts/o-cyrillic-ext-700.woff2) format('woff2')}
+@font-face{font-family:Mo1;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Mo2;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-500-normal.woff2) format('woff2')}
+:root{--ink:#15171a;--ink2:#23262b;--paper:#efede8;--card:#f8f7f4;--mut:#6c6f75;--line:rgba(21,23,26,.12);--sig:#ff5a1f;--sig2:#e04a12;--ok:#2f9e5b;
+  --h:H2,H3,H1,system-ui,sans-serif;--b:B2,B3,B1,system-ui,sans-serif;--m:Mo2,Mo1,ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{font:500 16px/1.55 var(--b);color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sig);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.mono{font-family:var(--m);font-size:13px;letter-spacing:.01em}
+h1,h2,h3{font-family:var(--h);font-weight:800;letter-spacing:-.025em;line-height:1.02}
+h2{font-size:clamp(32px,4.4vw,54px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;transition:transform .2s var(--ease),background .2s}
+.btn:active{transform:scale(.98)}
+.btn-sig{background:var(--sig);color:#fff}.btn-sig:hover{background:var(--sig2)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:#000}
+.ribbon{background:#0b0c0e;color:#a9adb3;font-size:12.5px;text-align:center;padding:7px 14px}
+.ribbon a{color:#fff;font-weight:700}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(21,23,26,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff}
+header .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--h);font-weight:800;font-size:24px;letter-spacing:.06em}
+.logo svg{width:34px;height:34px}
+header nav{display:flex;gap:22px;font-size:14.5px;color:#c9ccd1}
+header nav a:hover{color:#fff}
+header .sp{flex:1}
+.lang{display:flex;border:1px solid rgba(255,255,255,.2);border-radius:9px;overflow:hidden}
+.lang button{min-width:44px;min-height:36px;font:500 12.5px var(--m);color:#c9ccd1}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.tel{font:500 14px var(--m);color:#fff;white-space:nowrap}
+header .btn{min-height:42px;padding:0 16px;font-size:14.5px}
+/* hero */
+.hero{position:relative;color:#fff;background:var(--ink);overflow:hidden}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.04);animation:kb 14s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,16,18,.94) 0%,rgba(15,16,18,.78) 45%,rgba(15,16,18,.25) 100%),linear-gradient(0deg,rgba(15,16,18,.85),transparent 40%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:40px;align-items:end;min-height:min(86svh,780px);padding:64px 0 56px}
+.hero .kick{display:inline-flex;gap:8px;align-items:center;color:#ffb594;margin-bottom:18px}
+.hero .kick i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(47,158,91,.25)}
+.hero h1{font-size:clamp(40px,5.4vw,74px);max-width:15ch}
+.hero h1 span{color:var(--sig)}
+.hero p.lead{margin-top:20px;max-width:46ch;font-size:18px;color:#d3d6da}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* work-order ticket (signature) */
+.ticket{background:var(--card);color:var(--ink);border-radius:16px;padding:20px 20px 16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);position:relative;max-width:420px;justify-self:end;width:100%}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:58px;border-top:2px dashed var(--line)}
+.ticket .tt{display:flex;justify-content:space-between;align-items:center;height:30px;margin-bottom:22px}
+.ticket .tt b{font-family:var(--h);font-size:17px}
+.ticket .st{display:inline-flex;align-items:center;gap:6px;background:#e7f5ec;color:#1f7a44;border-radius:20px;padding:3px 10px;font:500 12px var(--m)}
+.ticket ul{list-style:none;display:grid;gap:9px}
+.ticket li{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;font-size:14.5px}
+.ticket li .ck{width:20px;height:20px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.ticket li .ck.off{background:transparent;border:1.5px solid var(--line)}
+.ticket li .pr{font:500 13.5px var(--m)}
+.ticket .sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.ticket .sum b{font:500 22px var(--m)}
+.ticket .note{margin-top:10px;font-size:12.5px;color:var(--mut)}
+.trust{position:relative;background:#1b1d21;color:#d6d8dc;border-top:1px solid rgba(255,255,255,.06)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.trust div{padding:20px 18px;border-left:1px solid rgba(255,255,255,.07);display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.35}
+.trust div:first-child{border-left:0;padding-left:0}
+.trust b{display:block;color:#fff;font-weight:700;font-size:15.5px}
+.trust svg{flex:none;width:22px;height:22px;color:var(--sig);margin-top:2px}
+section{padding:96px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.sh p{max-width:44ch;color:var(--mut)}
+/* symptoms */
+.sym{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.chips{display:grid;gap:10px}
+.chip{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-radius:14px;background:var(--card);border:1.5px solid transparent;font-weight:700;font-size:16.5px;transition:border-color .2s,transform .2s var(--ease)}
+.chip:hover{transform:translateX(3px)}
+.chip .ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--paper);display:grid;place-items:center}
+.chip .ic svg{width:22px;height:22px}
+.chip small{display:block;font-weight:500;color:var(--mut);font-size:13.5px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:#fff}
+.chip[aria-pressed=true] .ic{background:var(--ink);color:#fff}
+.diag{position:sticky;top:84px;background:var(--ink);color:#fff;border-radius:20px;overflow:hidden}
+.diag .ph{aspect-ratio:16/8;background:#222 center/cover no-repeat;position:relative}
+.diag .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink),transparent 60%)}
+.diag .in{padding:6px 26px 26px;position:relative;margin-top:-40px}
+.diag h3{font-size:30px}
+.diag .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.diag h4{font:500 12.5px var(--m);color:#9aa0a8;margin-bottom:6px;text-transform:none}
+.diag ul{list-style:none;display:grid;gap:5px;font-size:15px;color:#e2e4e7}
+.diag ul li::before{content:"— ";color:var(--sig)}
+.diag .meta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.diag .meta>span{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;font:500 14px var(--m)}
+.diag .meta b{display:block;font:500 11.5px var(--m);color:#9aa0a8}
+.diag .btn{margin-top:20px;width:100%}
+.diag.swap .in{animation:fadeUp .45s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* prices */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{min-height:42px;padding:0 16px;border-radius:10px;background:var(--card);font-weight:700;font-size:14.5px}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.plist{background:var(--card);border-radius:18px;overflow:hidden}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:center;padding:16px 22px;border-top:1px solid var(--line)}
+.prow:first-child{border-top:0}
+.prow b{font-weight:700}
+.prow small{display:block;color:var(--mut);font-size:13.5px}
+.prow .t{font:500 13px var(--m);color:var(--mut);white-space:nowrap}
+.prow .p{font:500 16px var(--m);white-space:nowrap;text-align:right;min-width:110px}
+.pnote{margin-top:12px;color:var(--mut);font-size:13.5px}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.step .ph{aspect-ratio:4/3;background:#ccc center/cover no-repeat}
+.step .in{padding:18px 18px 22px}
+.step .n{font:500 13px var(--m);color:var(--sig)}
+.step h3{font-size:22px;margin:6px 0 8px;letter-spacing:-.015em}
+.step p{color:var(--mut);font-size:15px}
+/* split */
+.dark{background:var(--ink);color:#fff}
+.dark .sh p{color:#9aa0a8}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:12px}
+.gal div{border-radius:16px;background:#2a2d31 center/cover no-repeat}
+.gal div:first-child{grid-row:1/3}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
+.why h3{font-size:21px;letter-spacing:-.01em;margin-bottom:8px}
+.why p{color:#aeb3ba;font-size:15px}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:17.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 22px var(--m);color:var(--sig);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--mut);max-width:60ch}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.form{background:var(--card);border-radius:20px;padding:26px;display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.form input,.form select{min-height:50px;border-radius:11px;border:1.5px solid var(--line);background:#fff;padding:0 14px;font-weight:500;font-size:16px}
+.form input:focus,.form select:focus{outline:none;border-color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.slots button{min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:500 13.5px var(--m)}
+.slots button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.err{color:#c0392b;font-size:13.5px;min-height:18px}
+.info{display:grid;gap:14px}
+.info .card{background:var(--card);border-radius:18px;padding:22px}
+.info h3{font-size:22px;margin-bottom:8px}
+.info p{color:var(--mut)}
+.info .big{font:500 22px var(--m);color:var(--ink)}
+.map{aspect-ratio:16/10;border-radius:18px;background:#d9d6cf;position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+footer{background:#0b0c0e;color:#9aa0a8;padding:40px 0 calc(40px + env(safe-area-inset-bottom));font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.mbar{display:none}
+@media (max-width:980px){
+  header nav,.tel{display:none}
+  .hero .wrap{grid-template-columns:1fr;min-height:auto;padding:48px 0 32px}
+  .ticket{justify-self:stretch;max-width:none}
+  .trust .wrap{grid-template-columns:1fr 1fr}
+  .trust div{padding:16px 12px 16px 0;border-left:0}
+  .sym,.book,.faq{grid-template-columns:1fr}
+  .diag{position:static}
+  .steps{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px}
+  .gal div:first-child{grid-column:1/3;grid-row:auto}
+  .why{grid-template-columns:1fr}
+  section{padding:68px 0}
+  .sh{flex-direction:column;align-items:start}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(21,23,26,.95)}
+  .mbar a{flex:1}
+  footer{padding-bottom:110px}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .prow{grid-template-columns:1fr auto;row-gap:2px}
+  .prow .t{grid-column:1;grid-row:2}
+  .prow .p{grid-row:1/3;grid-column:2}
+  .row2{grid-template-columns:1fr}
+  .diag .grid{grid-template-columns:1fr}
+  header .btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ribbon" data-kk="Автосервис сайтының демосы · бренд ойдан шығарылған · суреттер Unsplash · жасаған <a href='https://nn16nn.github.io/demo/uslugi/'>Nurbol Dev ↗</a>">Демо-сайт автосервиса · бренд вымышленный · фото Unsplash · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev ↗</a></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="KILT"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#ff5a1f"/><path d="M25.5 9a6.5 6.5 0 0 0-6.2 8.5L10 26.8a2.6 2.6 0 0 0 3.7 3.7l9.3-9.3A6.5 6.5 0 0 0 31 15l-3.6 3.6-3.6-.9-.9-3.6L26.5 10.5c-.3-1-.7-1.5-1-1.5z" fill="#fff"/></svg>KILT</a>
+    <nav aria-label="Разделы"><a href="#sym" data-kk="Не мазалайды?">Что беспокоит?</a><a href="#price" data-kk="Бағалар">Цены</a><a href="#how" data-kk="Қалай жөндейміз">Как ремонтируем</a><a href="#faq" data-kk="Сұрақтар">Вопросы</a></nav>
+    <span class="sp"></span>
+    <a class="tel" href="tel:+77066979772">+7 706 697 97 72</a>
+    <div class="lang" role="group" aria-label="Язык"><button data-l="ru" aria-pressed="true">РУС</button><button data-l="kk" aria-pressed="false">ҚАЗ</button></div>
+    <a class="btn btn-sig" href="#book" data-kk="Жазылу">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1727893119356-1702fe921cf9?w=1800&q=72&fm=jpg&fit=crop" alt="" fetchpriority="high"></div>
+  <div class="wrap">
+    <div>
+      <div class="kick mono"><i></i><span data-kk="Бүгін 3 бос орын бар · Тараз">Сегодня свободно 3 окна · Тараз</span></div>
+      <h1 data-kk="Бағасын көлікті <span>көтермей тұрып</span> айтамыз">Называем цену <span>до того, как</span> поднимем машину</h1>
+      <p class="lead" data-kk="Жеңіл көліктерге диагностика, жөндеу және ТО. Смета WhatsApp-қа келеді, әр кезеңнің суреті жіберіледі, ескі бөлшектер өзіңізге қайтарылады.">Диагностика, ремонт и ТО легковых авто. Смета приходит в WhatsApp, фото каждого этапа — вам, старые детали — тоже вам.</p>
+      <div class="cta"><a class="btn btn-sig" href="#book" data-kk="Жөндеуге жазылу">Записаться на ремонт</a><a class="btn btn-ghost" href="#sym" data-kk="Не мазалайды? →">Что беспокоит? →</a></div>
+    </div>
+    <div class="ticket" aria-label="Пример сметы">
+      <div class="tt"><b data-kk="Заказ-наряд № 0418">Заказ-наряд № 0418</b><span class="st">● <span data-kk="келісілді">согласовано</span></span></div>
+      <ul>
+        <li><span class="ck"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="currentColor" stroke-width="2" fill="none"/></svg></span><span data-kk="Жүріс бөлігінің диагностикасы">Диагностика ходовой</span><span class="pr">0 ₸</span></li>
+        <li><span class="ck"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="currentColor" stroke-width="2" fill="none"/></svg></span><span data-kk="Алдыңғы колодкаларды ауыстыру">Замена передних колодок</span><span class="pr">6 000 ₸</span></li>
+        <li><span class="ck"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="currentColor" stroke-width="2" fill="none"/></svg></span><span data-kk="Стабилизатор тірегі (2 дана)">Стойки стабилизатора (2 шт)</span><span class="pr">8 000 ₸</span></li>
+        <li><span class="ck off"></span><span data-kk="Развал-схождение — сіздің шешіміңіз">Развал-схождение — на ваше решение</span><span class="pr">8 000 ₸</span></li>
+      </ul>
+      <div class="sum"><span class="mono" data-kk="Жұмыс, бөлшектерсіз">Работа, без запчастей</span><b>14 000 ₸</b></div>
+      <div class="note" data-kk="Сіз «иә» демейінше бірде-бір жұмыс басталмайды.">Ни одна работа не начнётся, пока вы не ответите «да».</div>
+    </div>
+  </div>
+</section>
+<div class="trust">
+  <div class="wrap">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b data-kk="6 ай кепілдік">Гарантия 6 месяцев</b><span data-kk="жұмысқа және біз қойған бөлшекке">на работу и наши детали</span></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span><b data-kk="Фотоесеп">Фото-отчёт</b><span data-kk="әр кезең WhatsApp-та">каждый этап в WhatsApp</span></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg><span><b data-kk="Алдымен смета">Смета до ремонта</b><span data-kk="бағасы кейін өспейді">цена потом не растёт</span></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10h12v4a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M11 3v3M14 3v3"/></svg><span><b data-kk="Күту аймағы">Зона ожидания</b><span data-kk="кофе, Wi-Fi, көлік көрінеді">кофе, Wi-Fi, видно машину</span></span></div>
+  </div>
+</div>
+
+<section id="sym">
+  <div class="wrap">
+    <div class="sh"><h2 data-kk="Көлікте не<br>мазалайды?">Что беспокоит<br>в машине?</h2><p data-kk="Белгіні таңдаңыз: ықтимал себебін, не тексеретінімізді және шамамен қанша тұратынын көрсетеміз.">Выберите симптом — покажем вероятную причину, что проверим и сколько примерно это стоит.</p></div>
+    <div class="sym">
+      <div class="chips" id="chips" role="group" aria-label="Симптомы"></div>
+      <div class="diag" id="diag" aria-live="polite">
+        <div class="ph" id="dPh"></div>
+        <div class="in">
+          <span class="mono" style="color:#ffb594" data-kk="Ықтимал себептері">Вероятные причины</span>
+          <h3 id="dT"></h3>
+          <div class="grid">
+            <div><h4 data-kk="Не болуы мүмкін">Что может быть</h4><ul id="dCause"></ul></div>
+            <div><h4 data-kk="Не тексереміз">Что проверим</h4><ul id="dCheck"></ul></div>
+          </div>
+          <div class="meta"><span><b data-kk="диагностика">диагностика</b><span id="dDiag"></span></span><span><b data-kk="жөндеу, жұмыс">ремонт, работа</b><span id="dPrice"></span></span><span><b data-kk="уақыты">время</b><span id="dTime"></span></span></div>
+          <a class="btn btn-sig" href="#book" id="dBook" data-kk="Осы мәселемен жазылу">Записаться с этой проблемой</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="price" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2 data-kk="Бағалар ашық">Цены — открыто</h2><p data-kk="Жұмыстың бағасы, бөлшектерсіз. Бөлшекті өзіңіз әкелсеңіз болады немесе біз чекпен аламыз.">Стоимость работы без запчастей. Детали можно привезти свои или мы купим — с чеком.</p></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="plist" id="plist" role="tabpanel"></div>
+    <p class="pnote" data-kk="Бағалар жеңіл көліктерге. Кроссовер мен джипке +20%. Жұмыс басталмай тұрып нақты сметаны WhatsApp-қа жібереміз.">Цены для легковых. Кроссоверы и внедорожники +20%. Точную смету пришлём в WhatsApp до начала работ.</p>
+  </div>
+</section>
+
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2 data-kk="Жөндеу қалай өтеді">Как проходит ремонт</h2><p data-kk="Ең көп қорқатын нәрсе — бағаның өсіп кетуі мен ауыстырылмаған бөлшек. Сондықтан бәрі көз алдыңызда.">Главные страхи — что цена вырастет и что деталь «поменяли» только на бумаге. Поэтому всё на ваших глазах.</p></div>
+    <div class="steps">
+      <div class="step"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1771340012378-3c86cb649193?w=700&q=70&fm=jpg&fit=crop)"></div><div class="in"><span class="n">01</span><h3 data-kk="Сіздің көзіңізше қарау">Осмотр при вас</h3><p data-kk="Шебер көлікті сізбен бірге қарап, нені байқағанын түсіндіреді.">Мастер смотрит машину вместе с вами и объясняет, что видит.</p></div></div>
+      <div class="step"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1791508725103-c0c3c4185721?w=700&q=70&fm=jpg&fit=crop)"></div><div class="in"><span class="n">02</span><h3 data-kk="WhatsApp-та смета">Смета в WhatsApp</h3><p data-kk="Не міндетті, нені күтуге болады — бөлек жазамыз. Сіз таңдайсыз.">Отдельно: что срочно, а что может подождать. Решаете вы.</p></div></div>
+      <div class="step"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1643701079732-3b1c7a797e3d?w=700&q=70&fm=jpg&fit=crop)"></div><div class="in"><span class="n">03</span><h3 data-kk="Фотомен жөндеу">Ремонт с фото</h3><p data-kk="Әр кезеңнің суреті мен бейнесі келеді: болғаны және болды.">Фото и видео каждого этапа: как было и как стало.</p></div></div>
+      <div class="step"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1792792944402-5e94ce198dce?w=700&q=70&fm=jpg&fit=crop)"></div><div class="in"><span class="n">04</span><h3 data-kk="Ескі бөлшектер — сізге">Старые детали — вам</h3><p data-kk="Ауыстырылған бөлшектерді қолыңызға береміз, тексеру жүргізу — тегін.">Отдаём снятые детали в руки, контрольная поездка — бесплатно.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="sh"><h2 data-kk="Цех">Цех</h2><p data-kk="4 көтергіш, компьютерлік диагностика, развал-схождение стенді. Көлікті күту аймағынан көріп отырасыз.">4 подъёмника, компьютерная диагностика, стенд развал-схождения. Машину видно из зоны ожидания.</p></div>
+    <div class="gal">
+      <div style="background-image:url(https://images.unsplash.com/photo-1792792729268-259f15df376d?w=1200&q=70&fm=jpg&fit=crop)" role="img" aria-label="Цех с подъёмниками"></div>
+      <div style="background-image:url(https://images.unsplash.com/photo-1760317890314-e964ffd7e6a6?w=600&q=70&fm=jpg&fit=crop)" role="img" aria-label="Тормозной диск и суппорт"></div>
+      <div style="background-image:url(https://images.unsplash.com/photo-1795575634606-81cb6cdd11fb?w=600&q=70&fm=jpg&fit=crop)" role="img" aria-label="Проверка уровня масла"></div>
+      <div style="background-image:url(https://images.unsplash.com/photo-1792793176006-a7b35e29c7e1?w=600&q=70&fm=jpg&fit=crop)" role="img" aria-label="Подъёмники в цехе"></div>
+      <div style="background-image:url(https://images.unsplash.com/photo-1771340742493-52fbd5476ccb?w=600&q=70&fm=jpg&fit=crop)" role="img" aria-label="Заливка масла"></div>
+    </div>
+    <div class="why">
+      <div><h3 data-kk="Бөлшекті өзіңіз әкелсеңіз болады">Можно со своими запчастями</h3><p data-kk="Жұмысқа кепілдік сонда да сақталады. Сапасы күмәнді болса, орнатпас бұрын айтамыз.">Гарантия на работу сохраняется. Если деталь сомнительная — скажем до установки.</p></div>
+      <div><h3 data-kk="Қажеті жоқты сатпаймыз">Не продаём лишнее</h3><p data-kk="Сметада «қазір міндетті» және «әзірге күтеді» деп бөлек жазылады.">В смете отдельно: «надо сейчас» и «можно подождать».</p></div>
+      <div><h3 data-kk="Kaspi, қолма-қол, бөліп төлеу">Kaspi, наличные, рассрочка</h3><p data-kk="Төлем — жұмыс біткен соң, тексеру жүргізуден кейін.">Оплата — после работы и контрольной поездки.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <h2 data-kk="Жиі сұрайды">Часто спрашивают</h2>
+    <div>
+      <details><summary data-kk="Жөндеу қанша уақыт алады?">Сколько займёт ремонт?</summary><p data-kk="ТО мен колодкалар — 1–2 сағат, сол күні күтіп отырсаңыз болады. Жүріс бөлігі — көбіне бір күнде. Ұзағырақ болса, алдын ала айтамыз.">ТО и колодки — 1–2 часа, можно подождать у нас. Ходовая — обычно за день. Если дольше — скажем заранее.</p></details>
+      <details><summary data-kk="Жөндеу кезінде баға өсе ме?">Может ли цена вырасти по ходу?</summary><p data-kk="Жоқ. Жаңа ақау табылса, суретін жіберіп, сұраймыз. Келісіміңізсіз ештеңе жасамаймыз.">Нет. Если найдём что-то ещё — пришлём фото и спросим. Без вашего «да» ничего не делаем.</p></details>
+      <details><summary data-kk="Диагностика тегін бе?">Диагностика бесплатная?</summary><p data-kk="Жүріс бөлігін қарау — жөндеуді бізде жасасаңыз тегін. Компьютерлік диагностика — 5 000 ₸.">Осмотр ходовой — бесплатно, если ремонт делаете у нас. Компьютерная диагностика — 5 000 ₸.</p></details>
+      <details><summary data-kk="Кепілдік қалай жұмыс істейді?">Как работает гарантия?</summary><p data-kk="Жұмыс пен біз қойған бөлшекке 6 ай немесе 10 000 км. Заказ-нарядтың нөмірін айтсаңыз жеткілікті.">6 месяцев или 10 000 км на работу и наши детали. Достаточно назвать номер заказ-наряда.</p></details>
+      <details><summary data-kk="Көлікті алып кетіп, әкеліп бересіздер ме?">Заберёте и привезёте машину?</summary><p data-kk="Иә, қала ішінде эвакуатор немесе жүргізуші — 5 000 ₸-ден.">Да, по городу эвакуатор или водитель — от 5 000 ₸.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="book" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2 data-kk="Жөндеуге жазылу">Запись на ремонт</h2><p data-kk="Өтінім WhatsApp-қа кетеді, шебер 15 минутта жауап береді.">Заявка уйдёт в WhatsApp, мастер ответит в течение 15 минут.</p></div>
+    <div class="book">
+      <form class="form" id="form" novalidate>
+        <div class="row2">
+          <label><span data-kk="Атыңыз">Имя</span><input id="fName" autocomplete="name" required></label>
+          <label><span data-kk="Телефон">Телефон</span><input id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" required></label>
+        </div>
+        <div class="row2">
+          <label><span data-kk="Маркасы мен моделі">Марка и модель</span><input id="fCar" placeholder="Toyota Camry 50"></label>
+          <label><span data-kk="Шыққан жылы">Год выпуска</span><input id="fYear" inputmode="numeric" maxlength="4" placeholder="2015"></label>
+        </div>
+        <label><span data-kk="Не істеу керек">Что нужно сделать</span><select id="fSvc"></select></label>
+        <div><span style="font-weight:700;font-size:14px" data-kk="Ыңғайлы уақыт">Удобное время</span><div class="slots" id="slots" style="margin-top:8px" role="group"></div></div>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn btn-sig" type="submit" data-kk="WhatsApp арқылы жіберу">Отправить в WhatsApp</button>
+      </form>
+      <div class="info">
+        <div class="card"><h3 data-kk="Мекенжай">Адрес</h3><p data-kk="Тараз, Төле би даңғылы, 1 (демо мекенжай)">Тараз, пр. Толе би, 1 (демо-адрес)</p><p style="margin-top:10px" class="mono" data-kk="Дс–Сб 9:00–20:00 · Жс 10:00–16:00">Пн–Сб 9:00–20:00 · Вс 10:00–16:00</p></div>
+        <div class="map" aria-hidden="true"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#dcd9d2"/><path d="M-10 170 L410 120" stroke="#fff" stroke-width="16"/><path d="M120 -10 L170 260" stroke="#fff" stroke-width="12"/><path d="M290 -10 L250 260" stroke="#fff" stroke-width="9"/><path d="M-10 60 L410 80" stroke="#fff" stroke-width="7"/><rect x="185" y="88" width="46" height="30" rx="6" fill="#c9c5bc"/><circle cx="208" cy="132" r="13" fill="#ff5a1f"/><circle cx="208" cy="132" r="5" fill="#fff"/></svg></div>
+        <div class="card"><h3 data-kk="Телефон">Телефон</h3><a class="big" href="tel:+77066979772">+7 706 697 97 72</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© KILT · <span data-kk="автосервис сайтының демосы, бренд ойдан шығарылған">демо-сайт автосервиса, бренд вымышленный</span></span><span data-kk="Жасаған <a href='https://nn16nn.github.io/demo/uslugi/'>Nurbol Dev</a> · сіздің бизнесіңізге де осындай сайт">Сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a> · такой сайт и для вашего бизнеса</span></div></footer>
+<div class="mbar"><a class="btn btn-ghost" href="tel:+77066979772" data-kk="Қоңырау">Позвонить</a><a class="btn btn-sig" href="#book" data-kk="Жазылу">Записаться</a></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const U = (id, w = 900) => `https://images.unsplash.com/photo-${id}?w=${w}&q=70&fm=jpg&fit=crop`;
+const WA = '77066979772';
+let L = 'ru'; try { L = localStorage.getItem('kilt-lang') || 'ru'; } catch (e) {}
+const t = o => o[L] || o.ru;
+const IC = {
+  brake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M5 7a9 9 0 0 1 5-3.5"/></svg>',
+  knock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18h16M7 18V9l5-3 5 3v9"/><path d="M10 13h4"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 14V9a2 2 0 0 1 2-2h3l2-2h3v4h2l2 2v5h-2l-1 2H8l-1-2z"/></svg>',
+  start: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="11" rx="2"/><path d="M7 8V5h3v3M14 8V5h3v3M8 13h3M16 12v3M14.5 13.5h3"/></svg>',
+  oil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 4 5 6.6 5 9.5A5 5 0 0 1 7 12.5C7 9.6 9 7 12 3z"/></svg>',
+  ac: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>',
+};
+const SYM = [
+  { k: 'brake', ph: '1760317890314-e964ffd7e6a6', t: { ru: 'Скрипят или «бьют» тормоза', kk: 'Тежегіш шиқылдайды не соғады' }, s: { ru: 'скрип, вибрация в руль', kk: 'шиқыл, рульге діріл' },
+    c: { ru: ['Колодки стёрлись до сигнализатора', 'Диск повело от перегрева', 'Закис направляющий суппорта'], kk: ['Колодка белгісіне дейін тозған', 'Диск қызып, қисайған', 'Суппорт бағыттауышы тот басқан'] },
+    x: { ru: ['Толщину колодок и дисков', 'Биение диска', 'Ход суппортов, тормозную жидкость'], kk: ['Колодка мен дисктің қалыңдығы', 'Дисктің соғуы', 'Суппорт жүрісі, тежегіш сұйықтығы'] }, d: { ru: '0 ₸', kk: '0 ₸' }, p: '6 000–14 000 ₸', tm: { ru: '1–2 ч', kk: '1–2 сағ' } },
+  { k: 'knock', ph: '1643701079732-3b1c7a797e3d', t: { ru: 'Стучит подвеска на кочках', kk: 'Шұңқырда аспа тықылдайды' }, s: { ru: 'глухой стук, скрип', kk: 'күңгірт тықыл, шиқыл' },
+    c: { ru: ['Стойки стабилизатора', 'Сайлентблоки рычагов', 'Опорный подшипник или амортизатор'], kk: ['Стабилизатор тіреуі', 'Иінтірек сайлентблоктары', 'Тірек подшипнигі не амортизатор'] },
+    x: { ru: ['Люфты на подъёмнике', 'Пыльники и шаровые', 'Амортизаторы на течь'], kk: ['Көтергіште саңылауларды', 'Шаңқап пен шарлы тіректер', 'Амортизатор ағуын'] }, d: { ru: '0 ₸ при ремонте', kk: 'жөндесеңіз 0 ₸' }, p: '4 000–25 000 ₸', tm: { ru: '2–5 ч', kk: '2–5 сағ' } },
+  { k: 'check', ph: '1791508725103-c0c3c4185721', t: { ru: 'Горит Check Engine', kk: 'Check Engine жанып тұр' }, s: { ru: 'ошибка на панели', kk: 'панельде қате' },
+    c: { ru: ['Датчик кислорода или массового расхода', 'Пропуски зажигания: свечи, катушки', 'Подсос воздуха'], kk: ['Оттегі не ауа шығыны датчигі', 'От алмау: шам, катушка', 'Артық ауа сорылуы'] },
+    x: { ru: ['Считаем коды ошибок сканером', 'Живые параметры двигателя', 'Свечи и катушки'], kk: ['Сканермен қате кодтарын', 'Қозғалтқыштың нақты көрсеткіштерін', 'Шамдар мен катушкаларды'] }, d: { ru: '5 000 ₸', kk: '5 000 ₸' }, p: { ru: 'по итогам', kk: 'нәтижесіне қарай' }, tm: { ru: '30–60 мин', kk: '30–60 мин' } },
+  { k: 'start', ph: '1771340012378-3c86cb649193', t: { ru: 'Плохо заводится утром', kk: 'Таңертең әрең оталады' }, s: { ru: 'долго крутит стартер', kk: 'стартер ұзақ айналады' },
+    c: { ru: ['Аккумулятор потерял ёмкость', 'Свечи или топливный насос', 'Утечка тока на стоянке'], kk: ['Аккумулятор сыйымдылығы азайған', 'Шам не жанармай сорғысы', 'Тұрақта ток ағып кетеді'] },
+    x: { ru: ['Нагрузочная проба АКБ', 'Генератор и стартер', 'Давление топлива'], kk: ['АКБ-ны жүктемемен тексеру', 'Генератор мен стартер', 'Жанармай қысымы'] }, d: { ru: '0 ₸ АКБ · 5 000 ₸ полная', kk: 'АКБ 0 ₸ · толық 5 000 ₸' }, p: '3 000–15 000 ₸', tm: { ru: '1 ч', kk: '1 сағ' } },
+  { k: 'oil', ph: '1795575634606-81cb6cdd11fb', t: { ru: 'Пятна масла под машиной', kk: 'Көлік астында май дағы' }, s: { ru: 'уходит масло, запах', kk: 'май азаяды, иіс' },
+    c: { ru: ['Прокладка клапанной крышки', 'Сальник коленвала', 'Поддон или фильтр'], kk: ['Клапан қақпағының төсемі', 'Иінді біліктің тығыздағышы', 'Май табағы не сүзгі'] },
+    x: { ru: ['Моем двигатель и ищем источник', 'Уровень и состояние масла', 'Сапуны и шланги'], kk: ['Қозғалтқышты жуып, көзін табамыз', 'Майдың деңгейі мен күйі', 'Сапун мен шлангілер'] }, d: { ru: '3 000 ₸', kk: '3 000 ₸' }, p: '5 000–30 000 ₸', tm: { ru: '2–6 ч', kk: '2–6 сағ' } },
+  { k: 'ac', ph: '1792793176006-a7b35e29c7e1', t: { ru: 'Кондиционер не холодит', kk: 'Кондиционер суытпайды' }, s: { ru: 'дует тёплым', kk: 'жылы ауа соғады' },
+    c: { ru: ['Мало фреона — утечка', 'Забит радиатор кондиционера', 'Муфта компрессора'], kk: ['Фреон аз — ағып жатыр', 'Кондиционер радиаторы бітелген', 'Компрессор муфтасы'] },
+    x: { ru: ['Давление в системе', 'Утечку ультрафиолетом', 'Салонный фильтр'], kk: ['Жүйедегі қысымды', 'Ультракүлгінмен ағуды', 'Салон сүзгісін'] }, d: { ru: '0 ₸ при заправке', kk: 'толтырсаңыз 0 ₸' }, p: '12 000–20 000 ₸', tm: { ru: '1 ч', kk: '1 сағ' } },
+];
+const PRICES = [
+  { n: { ru: 'ТО', kk: 'ТО' }, r: [
+    [{ ru: 'Замена масла и фильтра', kk: 'Май мен сүзгіні ауыстыру' }, { ru: 'сливаем при вас', kk: 'көзіңізше төгеміз' }, '30 мин', '3 000 ₸'],
+    [{ ru: 'Замена воздушного и салонного фильтра', kk: 'Ауа және салон сүзгісін ауыстыру' }, null, '15 мин', '1 500 ₸'],
+    [{ ru: 'Замена свечей зажигания', kk: 'От алдыру шамдарын ауыстыру' }, { ru: '4 цилиндра', kk: '4 цилиндр' }, '30 мин', '4 000 ₸'],
+    [{ ru: 'Замена антифриза', kk: 'Антифризді ауыстыру' }, { ru: 'с промывкой', kk: 'жуумен' }, '1 ч', '6 000 ₸']] },
+  { n: { ru: 'Ходовая', kk: 'Жүріс бөлігі' }, r: [
+    [{ ru: 'Диагностика ходовой', kk: 'Жүріс бөлігінің диагностикасы' }, { ru: 'бесплатно при ремонте', kk: 'жөндесеңіз тегін' }, '20 мин', '3 000 ₸'],
+    [{ ru: 'Стойки стабилизатора', kk: 'Стабилизатор тіреуі' }, { ru: 'пара', kk: 'жұбы' }, '40 мин', '4 000 ₸'],
+    [{ ru: 'Амортизатор передний', kk: 'Алдыңғы амортизатор' }, { ru: 'одна сторона', kk: 'бір жағы' }, '1 ч', '7 000 ₸'],
+    [{ ru: 'Развал-схождение', kk: 'Развал-схождение' }, { ru: '3D-стенд', kk: '3D стенд' }, '40 мин', '8 000 ₸']] },
+  { n: { ru: 'Тормоза', kk: 'Тежегіш' }, r: [
+    [{ ru: 'Колодки, одна ось', kk: 'Колодка, бір ось' }, null, '40 мин', '6 000 ₸'],
+    [{ ru: 'Диски и колодки, одна ось', kk: 'Диск пен колодка, бір ось' }, null, '1,5 ч', '12 000 ₸'],
+    [{ ru: 'Замена тормозной жидкости', kk: 'Тежегіш сұйықтығын ауыстыру' }, null, '40 мин', '5 000 ₸']] },
+  { n: { ru: 'Двигатель', kk: 'Қозғалтқыш' }, r: [
+    [{ ru: 'Компьютерная диагностика', kk: 'Компьютерлік диагностика' }, null, '30 мин', '5 000 ₸'],
+    [{ ru: 'Замена ремня ГРМ с роликами', kk: 'ГРМ белдігін роликтерімен ауыстыру' }, null, { ru: 'от 4 ч', kk: '4 сағ-тан' }, { ru: 'от 35 000 ₸', kk: '35 000 ₸-ден' }],
+    [{ ru: 'Прокладка клапанной крышки', kk: 'Клапан қақпағының төсемі' }, null, '1,5 ч', '10 000 ₸']] },
+  { n: { ru: 'Шины', kk: 'Дөңгелек' }, r: [
+    [{ ru: 'Шиномонтаж комплекта R13–R16', kk: 'R13–R16 жинағын шиномонтаж' }, { ru: 'с балансировкой', kk: 'теңестірумен' }, '40 мин', '8 000 ₸'],
+    [{ ru: 'Шиномонтаж R17–R20', kk: 'R17–R20 шиномонтаж' }, { ru: 'с балансировкой', kk: 'теңестірумен' }, '1 ч', '12 000 ₸'],
+    [{ ru: 'Ремонт прокола', kk: 'Тесікті жамау' }, null, '20 мин', '2 500 ₸']] },
+  { n: { ru: 'Электрика', kk: 'Электрика' }, r: [
+    [{ ru: 'Проверка АКБ и генератора', kk: 'АКБ мен генераторды тексеру' }, null, '15 мин', { ru: 'бесплатно', kk: 'тегін' }],
+    [{ ru: 'Заправка кондиционера', kk: 'Кондиционерді толтыру' }, { ru: 'с проверкой утечки', kk: 'ағуды тексерумен' }, '1 ч', '12 000 ₸'],
+    [{ ru: 'Поиск утечки тока', kk: 'Ток ағуын іздеу' }, null, { ru: 'от 1 ч', kk: '1 сағ-тан' }, { ru: 'от 6 000 ₸', kk: '6 000 ₸-ден' }]] },
+];
+const SLOTS = [{ ru: 'Сегодня 15:00', kk: 'Бүгін 15:00' }, { ru: 'Сегодня 18:00', kk: 'Бүгін 18:00' }, { ru: 'Завтра 10:00', kk: 'Ертең 10:00' }, { ru: 'Завтра 14:00', kk: 'Ертең 14:00' }, { ru: 'Другое время', kk: 'Басқа уақыт' }];
+let cur = 0, tab = 0, slot = 0;
+const v = x => x == null ? '' : (typeof x === 'object' ? t(x) : x);
+
+function renderChips() {
+  $('#chips').innerHTML = SYM.map((s, i) => `<button class="chip" aria-pressed="${i === cur}" data-i="${i}"><span class="ic">${IC[s.k]}</span><span>${t(s.t)}<small>${t(s.s)}</small></span></button>`).join('');
+}
+function renderDiag(anim) {
+  const s = SYM[cur];
+  $('#dPh').style.backgroundImage = `url(${U(s.ph, 900)})`;
+  $('#dT').textContent = t(s.t);
+  $('#dCause').innerHTML = t(s.c).map(x => `<li>${x}</li>`).join('');
+  $('#dCheck').innerHTML = t(s.x).map(x => `<li>${x}</li>`).join('');
+  $('#dDiag').textContent = v(s.d); $('#dPrice').textContent = v(s.p); $('#dTime').textContent = v(s.tm);
+  if (anim) { const d = $('#diag'); d.classList.remove('swap'); void d.offsetWidth; d.classList.add('swap'); }
+}
+$('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cur = +b.dataset.i; renderChips(); renderDiag(true); if (innerWidth < 980) $('#diag').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('#dBook').addEventListener('click', () => { $('#fSvc').value = 's' + cur; });
+
+function renderTabs() {
+  $('#tabs').innerHTML = PRICES.map((p, i) => `<button role="tab" aria-selected="${i === tab}" data-i="${i}">${t(p.n)}</button>`).join('');
+  $('#plist').innerHTML = PRICES[tab].r.map(r => `<div class="prow"><span><b>${v(r[0])}</b>${r[1] ? `<small>${v(r[1])}</small>` : ''}</span><span class="t">${v(r[2])}</span><span class="p">${v(r[3])}</span></div>`).join('');
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tab = +b.dataset.i; renderTabs(); });
+$('#tabs').addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; tab = (tab + (e.key === 'ArrowRight' ? 1 : -1) + PRICES.length) % PRICES.length; renderTabs(); $$('#tabs button')[tab].focus(); });
+
+function renderForm() {
+  const keep = $('#fSvc').value;
+  $('#fSvc').innerHTML = SYM.map((s, i) => `<option value="s${i}">${t(s.t)}</option>`).join('') +
+    [{ ru: 'Плановое ТО', kk: 'Жоспарлы ТО' }, { ru: 'Шиномонтаж', kk: 'Шиномонтаж' }, { ru: 'Развал-схождение', kk: 'Развал-схождение' }, { ru: 'Другое', kk: 'Басқа' }].map((o, i) => `<option value="o${i}">${t(o)}</option>`).join('');
+  if (keep) $('#fSvc').value = keep;
+  $('#slots').innerHTML = SLOTS.map((s, i) => `<button type="button" aria-pressed="${i === slot}" data-i="${i}">${t(s)}</button>`).join('');
+}
+$('#slots').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; slot = +b.dataset.i; renderForm(); });
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#fName').value.trim(), tel = $('#fTel').value.replace(/\D/g, '');
+  if (!name || tel.length < 10) { $('#err').textContent = L === 'kk' ? 'Атыңыз бен телефоныңызды жазыңыз' : 'Укажите имя и телефон'; (!name ? $('#fName') : $('#fTel')).focus(); return; }
+  $('#err').textContent = '';
+  const svc = $('#fSvc').selectedOptions[0].textContent;
+  const msg = `KILT (демо). Запись на ремонт\nИмя: ${name}\nТелефон: ${$('#fTel').value}\nАвто: ${$('#fCar').value || '—'} ${$('#fYear').value || ''}\nПроблема: ${svc}\nВремя: ${SLOTS[slot].ru}`;
+  open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+});
+
+/* language */
+const RU = new Map();
+function setLang(l) {
+  L = l; try { localStorage.setItem('kilt-lang', l); } catch (e) {}
+  document.documentElement.lang = l === 'kk' ? 'kk' : 'ru';
+  $$('[data-kk]').forEach(el => { if (!RU.has(el)) RU.set(el, el.innerHTML); el.innerHTML = l === 'kk' ? el.dataset.kk : RU.get(el); });
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  renderChips(); renderDiag(false); renderTabs(); renderForm();
+}
+$$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+setLang(L);
+</script>
+</body>
+</html>
