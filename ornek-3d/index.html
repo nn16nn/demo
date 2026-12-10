@@ -159,7 +159,7 @@ footer a{color:var(--apri);font-weight:700}
 .dlg.on{opacity:1;pointer-events:auto}
 .dlg .box{width:min(420px,100%);background:var(--night2);border:1px solid var(--line);border-radius:28px;overflow:hidden;transform:translateY(30px) rotateX(18deg) scale(.94);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .dlg.on .box{transform:none}
-.dlg img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 20%}
+.dlg img{background:#1f1b18;transition:opacity .25s;width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 20%}
 .sizes{display:flex;gap:8px;margin-top:16px}.sizes button{min-width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:14px}.sizes button.on{background:var(--cream);color:#0f0e0e;border-color:var(--cream)}
 .dlg .bd{padding:22px 24px 24px}
 .dlg h3{font-weight:800;font-size:22px;line-height:1.2}
@@ -272,7 +272,7 @@ footer a{color:var(--apri);font-weight:700}
 <footer><div class="wrap"><div data-kk="<b>ÖRNEK atelier</b> · көрсетуге арналған ойдан шығарылған бренд · фото: Unsplash"><b>ÖRNEK atelier</b> · вымышленный бренд для демонстрации · фото: Unsplash</div><div>3D-сайт: <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></div></div></footer>
 
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-  <div class="box"><button class="x" id="dlgX" aria-label="Закрыть">×</button><img id="dlgI" alt=""><div class="bd"><h3 id="dlgT"></h3><p id="dlgD"></p><div class="sizes" id="sizes" role="radiogroup" aria-label="Размер"><button type="button" role="radio" aria-checked="false">XS</button><button type="button" role="radio" aria-checked="true" class="on">S</button><button type="button" role="radio" aria-checked="false">M</button><button type="button" role="radio" aria-checked="false">L</button><button type="button" role="radio" aria-checked="false">XL</button></div><div class="row"><span class="pr" id="dlgP"></span><a class="btn a" id="dlgBuy" href="#" target="_blank" rel="noopener" data-kk="Тапсырыс беру">Заказать</a></div></div></div>
+  <div class="box"><button class="x" id="dlgX" aria-label="Закрыть">×</button><img id="dlgI" alt="" crossorigin="anonymous"><div class="bd"><h3 id="dlgT"></h3><p id="dlgD"></p><div class="sizes" id="sizes" role="radiogroup" aria-label="Размер"><button type="button" role="radio" aria-checked="false">XS</button><button type="button" role="radio" aria-checked="true" class="on">S</button><button type="button" role="radio" aria-checked="false">M</button><button type="button" role="radio" aria-checked="false">L</button><button type="button" role="radio" aria-checked="false">XL</button></div><div class="row"><span class="pr" id="dlgP"></span><a class="btn a" id="dlgBuy" href="#" target="_blank" rel="noopener" data-kk="Тапсырыс беру">Заказать</a></div></div></div>
 </div>
 
 <script>
@@ -329,7 +329,12 @@ splitAll(); render(); bindCards();
 /* ---------- dish dialog ---------- */
 const dlg = $('#dlg');
 function openDish(k) {
-  curK = k; const d = D[k]; $('#dlgI').src = SRC(d, 900); $('#dlgI').alt = NM(k);
+  curK = k; const d = D[k]; const im = $('#dlgI');
+  im.style.opacity = 0; im.removeAttribute('src'); im.alt = NM(k);
+  const lo = SRC(d, MOB ? 520 : 720), hi = SRC(d, 900);
+  im.onload = () => { if (curK === k) im.style.opacity = 1; };
+  im.src = lo;
+  const pre = new Image(); pre.crossOrigin = 'anonymous'; pre.onload = () => { if (curK === k && dlg.classList.contains('on')) im.src = hi; }; pre.src = hi;
   $('#dlgT').textContent = NM(k); $('#dlgD').textContent = DS(k) || CT(k); $('#dlgP').textContent = fmt(d[2]);
   const sz = $('#sizes .on').textContent;
   $('#dlgBuy').href = 'https://wa.me/77066979772?text=' + encodeURIComponent('ÖRNEK (демо): ' + NM(k) + (LANG === 'kk' ? ', өлшемі ' : ', размер ') + sz);
