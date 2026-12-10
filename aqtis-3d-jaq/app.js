@@ -193,25 +193,79 @@ function rootGeo(len = 1.25, r0 = .2) {
 const part = (geo, mat) => { const g = new THREE.Group(); g.add(new THREE.Mesh(geo, mat)); g.add(new THREE.Mesh(geo, M.inside)); return g; };
 const root = new THREE.Group(); scene.add(root);
 const tooth = new THREE.Group(); root.add(tooth);
-tooth.add(part(crownGeo(), M.enamel));
-const neck = part(new THREE.CylinderGeometry(.40, .34, .32, 48, 1, true), M.cement); neck.position.y = -.16; tooth.add(neck);
-for (const [x, tilt] of [[-.19, -.12], [.19, .12]]) { const r = part(rootGeo(), M.cement); r.position.set(x, -.24, 0); r.rotation.z = tilt; tooth.add(r); }
+/* ---- lifelike lower first molar (featured) ---- */
+const FA = .6, FB = .5, FH = .86;
+const gq = (x, z, cx, cz, s) => Math.exp(-((x - cx) ** 2 + (z - cz) ** 2) / (s * s));
+function realCrown({ umin = -.45, sx = 1, sy = 1, noise = 1 } = {}) {
+  const NT = MOB ? 72 : 110, NY = MOB ? 44 : 64, ud = .76, sq = 2.7;
+  const pos = [], col = [], idx = [], c = new THREE.Color();
+  const cCem = new THREE.Color(0xe2cd9f), cNeck = new THREE.Color(0xeadfc6), cBody = new THREE.Color(0xf5f1e8), cTip = new THREE.Color(0xe6ecef);
+  const rows = NY + 2;
+  for (let j = 0; j < rows; j++) {
+    const jj = Math.max(0, j - 1), u = umin + (1 - umin) * jj / NY;
+    let f;
+    if (u < 0) f = .76 - .12 * (u / Math.min(-.001, umin));
+    else if (u < .42) f = .76 + .24 * Math.sin(cl(u / .42) * Math.PI / 2);
+    else f = 1 - .07 * ((u - .42) / .58) ** 2;
+    if (u > ud) { const t = (u - ud) / (1 - ud); f *= Math.pow(Math.max(0, 1 - Math.pow(t, 2.4)), .42); }
+    if (j === 0) f = 0; // close the bottom
+    const topK = sm(cl((u - ud + .16) / .28));
+    for (let i = 0; i <= NT; i++) {
+      const th = i / NT * Math.PI * 2, ct = Math.cos(th), st = Math.sin(th);
+      let x = FA * f * Math.sign(ct) * Math.pow(Math.abs(ct), 2 / sq);
+      let z = FB * f * Math.sign(st) * Math.pow(Math.abs(st), 2 / sq) * (st > 0 ? 1.05 : .97);
+      let y = u * FH;
+      if (topK > 0) {
+        const cusp = .2 * (gq(x, z, -FA * .45, FB * .42, FA * .42) + gq(x, z, FA * .43, FB * .42, FA * .4) + gq(x, z, -FA * .42, -FB * .45, FA * .42) + gq(x, z, FA * .42, -FB * .45, FA * .4)) + .1 * gq(x, z, FA * .78, FB * .05, FA * .25);
+        const fis = -.13 * Math.exp(-(z * z) / (FB * FB * .045)) * (1 - .45 * Math.abs(x) / FA) - .07 * Math.exp(-(x * x) / (FA * FA * .02)) * sm(cl(Math.abs(z) / FB));
+        y += topK * FH * (cusp + fis);
+      }
+      if (noise) y += (Math.sin(x * 37 + z * 23) * Math.sin(z * 41 - x * 17)) * .0025 * topK;
+      pos.push(x * sx, y * sy, z * sx);
+      if (u < 0) c.copy(cCem).lerp(cNeck, sm(cl((u + .12) / .12))); else c.copy(cNeck).lerp(cBody, sm(cl(u / .5)));
+      c.lerp(cTip, topK * .35 * sm(cl((y / FH - .8) / .2)));
+      col.push(c.r, c.g, c.b);
+    }
+  }
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < NT; i++) { const A = j * (NT + 1) + i, B = A + NT + 1; idx.push(A, B, A + 1, B, B + 1, A + 1); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+  g.computeVertexNormals(); return g;
+}
+function rootTube(p0, p1, p2, rx0, rz0) {
+  const NY = 40, NT = 32, pos = [], col = [], idx = [], c0 = new THREE.Color(0xe2cd9f), c1 = new THREE.Color(0xd8bf8c), c = new THREE.Color();
+  const B = (a, b, d, t) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * b + t * t * d;
+  for (let j = 0; j <= NY; j++) {
+    const t = j / NY, cx = B(p0[0], p1[0], p2[0], t), cy = B(p0[1], p1[1], p2[1], t), cz = B(p0[2], p1[2], p2[2], t);
+    const k = j === NY ? 0 : Math.pow(1 - t, .5) * (1 - .18 * t) + .02;
+    for (let i = 0; i <= NT; i++) { const th = i / NT * Math.PI * 2; pos.push(cx + Math.cos(th) * rx0 * k, cy, cz + Math.sin(th) * rz0 * k * (1 - .25 * Math.max(0, Math.sin(th)) * 0)); c.copy(c0).lerp(c1, t); col.push(c.r, c.g, c.b); }
+  }
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NT; i++) { const A = j * (NT + 1) + i, Bq = A + NT + 1; idx.push(A, Bq, A + 1, Bq, Bq + 1, A + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+M.enamel.vertexColors = true; M.enamel.color.set(0xffffff);
+M.cement.vertexColors = true; M.cement.color.set(0xffffff);
+const crownMesh = new THREE.Mesh(realCrown(), M.enamel);
+{ const g = new THREE.Group(); g.add(crownMesh); g.add(new THREE.Mesh(crownMesh.geometry, M.inside)); tooth.add(g); }
+const ROOTS = [[[-.24, -.12, 0], [-.33, -.78, 0], [-.13, -1.42, 0], .19, .34], [[.25, -.12, 0], [.31, -.72, 0], [.27, -1.3, 0], .18, .32]];
+for (const [a, b, d, rx, rz] of ROOTS) tooth.add(part(rootTube(a, b, d, rx, rz), M.cement));
 const pulp = new THREE.Group(); tooth.add(pulp);
-{ const ch = new THREE.Mesh(crownGeo(.42, .5), M.pulp); ch.position.y = .12; pulp.add(ch);
-  const n = new THREE.Mesh(new THREE.CylinderGeometry(.17, .12, .5, 24), M.pulp); n.position.y = -.05; pulp.add(n);
-  for (const [x, tilt] of [[-.19, -.12], [.19, .12]]) { const c = new THREE.Mesh(rootGeo(1.1, .055), M.pulp); c.position.set(x, -.26, 0); c.rotation.z = tilt; pulp.add(c); } }
-const decay = new THREE.Mesh(new THREE.SphereGeometry(.1, 24, 16), M.decay); decay.position.set(.25, .78, .22); decay.scale.set(1, .55, 1); tooth.add(decay);
-const plaque = new THREE.Mesh(crownGeo(1.035, 1.03), M.plaque); plaque.position.y = -.01; tooth.add(plaque);
-const plaqueNeck = new THREE.Mesh(new THREE.CylinderGeometry(.42, .37, .2, 48, 1, true), M.plaque); plaqueNeck.position.y = -.05; tooth.add(plaqueNeck);
+{ const ch = new THREE.Mesh(realCrown({ umin: -.5, sx: .42, sy: .44, noise: 0 }), M.pulp); ch.position.y = .1; pulp.add(ch);
+  for (const [a, b, d] of ROOTS) pulp.add(new THREE.Mesh(rootTube([a[0] * .8, -.05, 0], b, [d[0], d[1] + .04, 0], .05, .065), M.pulp)); }
+/* decay sits on the real occlusal surface */
+const decay = new THREE.Mesh(new THREE.SphereGeometry(.09, 24, 16), M.decay); decay.scale.set(1, .5, 1); tooth.add(decay);
+{ crownMesh.updateMatrixWorld(); const rc = new THREE.Raycaster(new THREE.Vector3(.24, 3, .2), new THREE.Vector3(0, -1, 0)); const h = rc.intersectObject(crownMesh)[0]; decay.position.set(.24, h ? h.point.y - .015 : .8, .2); }
+const plaque = new THREE.Mesh(realCrown({ umin: -.06, sx: 1.035, sy: 1.03, noise: 0 }), M.plaque); plaque.position.y = -.005; tooth.add(plaque);
+const plaqueNeck = new THREE.Object3D();
 /* gum line: thin ring + soft disc */
 const gumC = 0xc8606e;
-const gum = new THREE.Mesh(new THREE.TorusGeometry(.6, .009, 10, 120), new THREE.MeshBasicMaterial({ color: gumC })); gum.rotation.x = Math.PI / 2; gum.scale.set(1.1, 1, 1); gum.position.y = -.14; root.add(gum);
-const gum2 = new THREE.Mesh(new THREE.RingGeometry(.4, .6, 120), new THREE.MeshBasicMaterial({ color: gumC, transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false })); gum2.rotation.x = -Math.PI / 2; gum2.scale.set(1.1, 1, 1); gum2.position.y = -.14; root.add(gum2);
+const gum = new THREE.Mesh(new THREE.TorusGeometry(.8, .009, 10, 120), new THREE.MeshBasicMaterial({ color: gumC })); gum.rotation.x = Math.PI / 2; gum.scale.set(1.1, 1, 1); gum.position.y = -.14; root.add(gum);
+const gum2 = new THREE.Mesh(new THREE.RingGeometry(.66, .8, 120), new THREE.MeshBasicMaterial({ color: gumC, transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false })); gum2.rotation.x = -Math.PI / 2; gum2.scale.set(1.1, 1, 1); gum2.position.y = -.14; root.add(gum2);
 /* orbit lines (signature: instrument tracing) */
 const orbitM = new THREE.LineBasicMaterial({ color: 0x8ebdd3, transparent: true, opacity: .22 });
 const orbits = [];
 for (let k = 0; k < 3; k++) { const pts = []; for (let i = 0; i <= 160; i++) { const a = i / 160 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * (1.3 + k * .32), 0, Math.sin(a) * (1.3 + k * .32))); } const l = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), orbitM); l.rotation.set(.35 + k * .25, 0, .2 - k * .3); l.position.y = -.15; root.add(l); orbits.push(l); }
-const cap = new THREE.Mesh(crownGeo(1.06, 1.04), M.zirc); root.add(cap);
+const cap = new THREE.Mesh(realCrown({ umin: -.03, sx: 1.06, sy: 1.05, noise: 0 }), M.zirc); root.add(cap);
 const implant = new THREE.Group(); root.add(implant);
 const screw = new THREE.Group(); implant.add(screw);
 { const prof = [V2(.001, -1.25), V2(.06, -1.24), V2(.1, -1.18), V2(.13, -.9), V2(.155, -.4), V2(.165, -.02), V2(.15, 0)];
