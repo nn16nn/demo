@@ -108,9 +108,9 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .cat .pr{flex:none;background:#fff;color:var(--ink);font-weight:800;font-size:13.5px;padding:7px 12px;border-radius:99px}
 /* materials */
 .mat{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
-.front{background:var(--card);border-radius:24px;padding:30px;display:grid;place-items:center;min-height:380px}
-.front svg{width:min(100%,420px);height:auto}
-.front rect.fc{transition:fill .5s}
+.front{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/2;background:#2c443b}
+.front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.front img.on{opacity:1}
 .swl{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .swl button{width:56px;height:56px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .25s}
 .swl button[aria-pressed=true]{transform:scale(1.1);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
@@ -238,9 +238,9 @@ footer a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </div></section>
 
 <section id="mat"><div class="w">
-  <div class="sh"><p class="ix" data-kk="03 · материалдар">03 · материалы</p><div><h2 data-kk="Түсін басып <em>көріңіз</em>">Нажмите на цвет — <em>примерьте</em></h2><p data-kk="Шоурумда барлық үлгіні ұстап көруге болады.">Все образцы можно потрогать в шоуруме.</p></div></div>
+  <div class="sh"><p class="ix" data-kk="03 · материалдар">03 · материалы</p><div><h2 data-kk="Түсін басып <em>көріңіз</em>">Нажмите на цвет — <em>примерьте</em></h2><p data-kk="Түсін басыңыз — сол түстегі ас үйдің 3D визуализациясы шығады. Үлгілерді шоурумда ұстап көруге болады.">Нажмите на цвет — покажем 3D-визуализацию кухни в этом цвете. Образцы можно потрогать в шоуруме.</p></div></div>
   <div class="mat">
-    <div class="front" aria-hidden="true"><svg viewBox="0 0 420 300" id="frontSvg"></svg></div>
+    <div class="front" id="front"><img class="on" src="img/face-sage.jpg" alt="Кухня, фасады «Шалфей», 3D-визуализация" width="1200" height="800"><img alt="" width="1200" height="800"><span class="viz" data-kk="3D визуализация">3D-визуализация</span></div>
     <div>
       <div class="swl" id="swl" role="group" aria-label="Цвет фасада"></div>
       <div class="mi"><div><span data-kk="түсі">цвет</span><b id="mName"></b></div><div><span data-kk="материалы">материал</span><b id="mType"></b></div><div><span data-kk="бағасы">цена</span><b id="mPrice"></b></div></div>
@@ -343,17 +343,13 @@ let lt=0;$('#len').addEventListener('input',e=>{C.len=+e.target.value;renderCalc
 $('#fac').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;C.fac=+b.dataset.i;renderCalc();drawPlan()});
 $('#ext').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;C[v]=!C[v];b.setAttribute('aria-pressed',C[v]);renderCalc()});
 /* categories */
-const CATS=[['1748551204316-3b1106b827f3','Кухни','Ас үй','Прямые, угловые, П-образные','Тура, бұрыштық, П-тәрізді',85000,['/м','/м']],['1784651858840-0f077fad4e1e','Шкафы-купе','Купе шкаф','Зеркало, стекло, ЛДСП','Айна, шыны, ЛДСП',180000,['','']],['1791140842017-ff731195de5c','Гардеробные','Киім бөлмесі','С подсветкой','Жарығымен',300000,['','']],['1766245456954-4822cabf63ff','Прихожие','Дәліз жиһазы','Шкаф, обувница, зеркало','Шкаф, аяқ киім сөресі, айна',150000,['','']],['1757344454333-cc666252e596','Спальни','Жатын бөлме','Кровать, тумбы, комод','Төсек, тумба, комод',260000,['','']],['1622372738946-62e02505feb3','Под нишу','Қуысқа','Встроенная мебель любой формы','Кез келген пішіндегі кіріктірме жиһаз',120000,['','']]];
-function renderCats(){$('#catsG').innerHTML=CATS.map(c=>`<a class="cat" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(T('Здравствуйте! TÖR (демо): интересует — '+c[1].toLowerCase()+'.','Сәлеметсіз бе! TÖR (демо): қызықтырады — '+c[2].toLowerCase()+'.'))}"><img loading="lazy" src="${U(c[0],600)}" alt="${T(c[1],c[2])}"><div><span><b>${T(c[1],c[2])}</b><small>${T(c[3],c[4])}</small></span><span class="pr">${T('от '+fmt(c[5]),fmt(c[5])+' бастап')}${T(c[6][0],c[6][1])}</span></div></a>`).join('')}
+const CATS=[['img/kitchen-3d-600.jpg','Кухни','Ас үй','Прямые, угловые, П-образные','Тура, бұрыштық, П-тәрізді',85000,['/м','/м']],['img/wardrobe.jpg','Шкафы-купе','Купе шкаф','Зеркало, стекло, ЛДСП','Айна, шыны, ЛДСП',180000,['','']],['img/walkin.jpg','Гардеробные','Киім бөлмесі','С подсветкой','Жарығымен',300000,['','']],['1766245456954-4822cabf63ff','Прихожие','Дәліз жиһазы','Шкаф, обувница, зеркало','Шкаф, аяқ киім сөресі, айна',150000,['','']],['1757344454333-cc666252e596','Спальни','Жатын бөлме','Кровать, тумбы, комод','Төсек, тумба, комод',260000,['','']],['1622372738946-62e02505feb3','Под нишу','Қуысқа','Встроенная мебель любой формы','Кез келген пішіндегі кіріктірме жиһаз',120000,['','']]];
+function renderCats(){$('#catsG').innerHTML=CATS.map(c=>`<a class="cat" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(T('Здравствуйте! TÖR (демо): интересует — '+c[1].toLowerCase()+'.','Сәлеметсіз бе! TÖR (демо): қызықтырады — '+c[2].toLowerCase()+'.'))}"><img loading="lazy" src="${c[0].startsWith('img/')?c[0]:U(c[0],600)}" alt="${T(c[1],c[2])}"><div><span><b>${T(c[1],c[2])}</b><small>${T(c[3],c[4])}</small></span><span class="pr">${T('от '+fmt(c[5]),fmt(c[5])+' бастап')}${T(c[6][0],c[6][1])}</span></div></a>`).join('')}
 /* materials */
-const SW=[['#849e93','Шалфей','Шалфей','МДФ эмаль','МДФ эмаль','160 000 ₸/м'],['#3b5b4e','Хвоя','Қылқан','МДФ эмаль','МДФ эмаль','160 000 ₸/м'],['#ece7d8','Слоновая кость','Піл сүйегі','ЛДСП Egger','ЛДСП Egger','85 000 ₸/м'],['#3a3d3f','Графит','Графит','МДФ плёнка','МДФ пленка','110 000 ₸/м'],['#b85c28','Терракота','Терракота','МДФ эмаль','МДФ эмаль','160 000 ₸/м'],['url(#oak)','Дуб','Емен','Шпон дуба','Емен шпоны','210 000 ₸/м'],['#885a18','Орех','Жаңғақ','ЛДСП Egger','ЛДСП Egger','85 000 ₸/м']];
+const SW=[['#849e93','Шалфей','Шалфей','МДФ эмаль','МДФ эмаль','160 000 ₸/м','sage'],['#3b5b4e','Хвоя','Қылқан','МДФ эмаль','МДФ эмаль','160 000 ₸/м','forest'],['#ece7d8','Слоновая кость','Піл сүйегі','ЛДСП Egger','ЛДСП Egger','85 000 ₸/м','ivory'],['#3a3d3f','Графит','Графит','МДФ плёнка','МДФ пленка','110 000 ₸/м','graphite'],['#b85c28','Терракота','Терракота','МДФ эмаль','МДФ эмаль','160 000 ₸/м','terra']];
 let si=0;
-function drawFront(){const c=SW[si][0];let h=`<defs><linearGradient id="oak" x1="0" x2="1"><stop offset="0" stop-color="#c9a46a"/><stop offset=".5" stop-color="#b48a52"/><stop offset="1" stop-color="#c9a46a"/></linearGradient><pattern id="grain" width="420" height="8" patternUnits="userSpaceOnUse"><path d="M0 4 Q105 1 210 4 T420 4" fill="none" stroke="rgba(80,50,20,.18)"/></pattern></defs>`;
- h+=`<rect x="10" y="20" width="400" height="16" rx="3" fill="#9a6a2e"/>`;
- const cols=[[10,95],[110,95],[210,95],[310,100]];
- cols.forEach(([x,w],i)=>{if(i===1){[[44,60],[108,80],[192,82]].forEach(([y,hh])=>{h+=`<rect class="fc" x="${x+2}" y="${y}" width="${w-4}" height="${hh-4}" rx="3" fill="${c}"/>`;if(c==='url(#oak)')h+=`<rect x="${x+2}" y="${y}" width="${w-4}" height="${hh-4}" fill="url(#grain)"/>`;h+=`<rect x="${x+w/2-18}" y="${y+8}" width="36" height="4" rx="2" fill="#2a2c2d"/>`})}
-  else{h+=`<rect class="fc" x="${x+2}" y="44" width="${w-4}" height="226" rx="3" fill="${c}"/>`;if(c==='url(#oak)')h+=`<rect x="${x+2}" y="44" width="${w-4}" height="226" fill="url(#grain)"/>`;h+=`<rect x="${i===3?x+12:x+w-14}" y="56" width="4" height="40" rx="2" fill="#2a2c2d"/>`}});
- h+=`<rect x="10" y="272" width="400" height="16" fill="#1f2a26"/>`;$('#frontSvg').innerHTML=h;
+let fTop=0;
+function drawFront(){const imgs=$$('#front img');const nxt=imgs[1-fTop];nxt.onload=()=>{nxt.classList.add('on');imgs[fTop].classList.remove('on');fTop=1-fTop};nxt.src='img/face-'+SW[si][6]+'.jpg';nxt.alt=T('Кухня, фасады «'+SW[si][1]+'», 3D-визуализация','Ас үй, «'+SW[si][2]+'» фасадтары, 3D визуализация');
  $('#mName').textContent=T(SW[si][1],SW[si][2]);$('#mType').textContent=T(SW[si][3],SW[si][4]);$('#mPrice').textContent=T('от '+SW[si][5],SW[si][5]+' бастап');
  $$('#swl button').forEach((b,k)=>b.setAttribute('aria-pressed',k===si));}
 function renderSw(){$('#swl').innerHTML=SW.map((s,i)=>`<button style="--c:${s[0]==='url(#oak)'?'linear-gradient(90deg,#c9a46a,#b48a52)':s[0]}" aria-label="${T(s[1],s[2])}"></button>`).join('');drawFront()}
