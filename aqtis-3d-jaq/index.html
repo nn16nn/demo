@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AQTIS — стоматология в Таразе · 3D</title>
+<meta name="description" content="AQTIS — стоматология в Таразе. Покажем зуб насквозь: чистка, лечение, коронка, имплант — цена до лечения, осмотр бесплатно.">
+<meta name="theme-color" content="#081012">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<style>
+@font-face{font-family:M1;font-weight:500;font-display:swap;src:url(fonts/m-latin-500.woff2) format('woff2')}
+@font-face{font-family:M1;font-weight:700;font-display:swap;src:url(fonts/m-latin-700.woff2) format('woff2')}
+@font-face{font-family:M1;font-weight:800;font-display:swap;src:url(fonts/m-latin-800.woff2) format('woff2')}
+@font-face{font-family:M2;font-weight:500;font-display:swap;src:url(fonts/m-cyrillic-500.woff2) format('woff2')}
+@font-face{font-family:M2;font-weight:700;font-display:swap;src:url(fonts/m-cyrillic-700.woff2) format('woff2')}
+@font-face{font-family:M2;font-weight:800;font-display:swap;src:url(fonts/m-cyrillic-800.woff2) format('woff2')}
+@font-face{font-family:M3;font-weight:500;font-display:swap;src:url(fonts/m-cyrillic-ext-500.woff2) format('woff2')}
+@font-face{font-family:M3;font-weight:700;font-display:swap;src:url(fonts/m-cyrillic-ext-700.woff2) format('woff2')}
+@font-face{font-family:M3;font-weight:800;font-display:swap;src:url(fonts/m-cyrillic-ext-800.woff2) format('woff2')}
+
+:root{--night:#081012;--night2:#111c1f;--ivory:#eef3f1;--mut:#8fa09e;--mint:#7fe3cc;--deep:#0d6b5c;--gum:#f08a9a;--line:rgba(238,243,241,.12);--f:M2,M3,M1,system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{font:500 17px/1.55 var(--f);color:var(--ivory);background:var(--night);overflow-x:clip}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:8px}
+::selection{background:#7fe3cc44}
+/* preloader */
+.pre{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none}
+.pre .half{position:absolute;left:0;right:0;height:50.5%;background:var(--night);transition:transform 1.25s cubic-bezier(.76,0,.24,1)}
+.pre .t{top:0}.pre .b{bottom:0}
+.pre.out .t{transform:translateY(-100%)}.pre.out .b{transform:translateY(100%)}
+.pre .c{position:relative;z-index:2;display:grid;justify-items:center;gap:22px;transition:opacity .5s ease,transform 1s cubic-bezier(.76,0,.24,1)}
+.pre.out .c{opacity:0;transform:scale(1.15)}
+.pre .logo{width:110px;aspect-ratio:1;position:relative}
+.pre .logo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pre .logo path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+.pre .logo .g path{stroke:rgba(238,243,241,.12)}
+.pre .logo .f path{stroke:var(--mint);stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0)/100);transition:stroke-dashoffset .3s linear}
+.pre .word{font-weight:800;letter-spacing:.5em;margin-right:-.5em;font-size:14px}
+.pre .num{font-weight:800;font-size:13px;letter-spacing:.3em;color:var(--mut);font-variant-numeric:tabular-nums}
+/* canvas */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;transition:opacity .6s ease}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,16,18,.6),transparent 20%,transparent 75%,rgba(8,16,18,.85));transition:opacity .6s}
+#fallback{position:fixed;inset:0;z-index:0;display:none;background:#081012 url(https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600&q=70&fm=jpg&fit=crop) center/cover}
+#fallback::after{content:"";position:absolute;inset:0;background:rgba(8,16,18,.7)}
+/* nav */
+.ribbon{position:relative;z-index:6;text-align:center;font-size:12px;padding:8px 14px;background:#000;color:var(--mut)}
+.ribbon a{color:var(--mint);font-weight:700}
+.nav{position:fixed;left:0;right:0;top:34px;z-index:5;display:flex;align-items:center;gap:14px;padding:14px max(4vw,18px);transition:top .4s ease,background .4s ease}
+.nav.s{top:0;background:rgba(8,16,18,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.24em;font-size:15px}
+.brand svg{width:26px;height:30px;overflow:visible}
+.nav .sp{flex:1}
+.links{display:flex;gap:26px;font-size:14px;color:var(--mut)}
+.links a:hover{color:var(--ivory)}
+.lsw{display:flex;padding:3px;border-radius:99px;border:1px solid var(--line);background:rgba(8,16,18,.5)}
+.lsw button{min-width:46px;height:38px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--mut)}
+.lsw button[aria-pressed=true]{background:var(--ivory);color:var(--night)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;font-weight:700;font-size:15px;transition:transform .35s var(--ease),background .3s,color .3s,border-color .3s}
+.btn.a{background:var(--ivory);color:var(--night)}
+.btn.a:hover{background:#fff}
+.btn.m{background:var(--mint);color:#062520}
+.btn.o{border:1.5px solid var(--line)}
+.btn.o:hover{border-color:var(--ivory)}
+.btn:active{transform:scale(.97)}
+/* story */
+.story{position:relative;z-index:2;height:720vh}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.beat{position:absolute;inset:0;display:grid;align-content:center;padding:100px max(6vw,22px) 70px;pointer-events:none}
+.beat.c{justify-items:center;text-align:center}
+.beat.l{justify-items:start}
+.beat.r{justify-items:end}
+.beat.r>*{width:min(560px,100%)}
+.beat.l>*{width:min(560px,100%)}
+.beat.on{pointer-events:auto}
+.beat.last{align-content:end;padding-bottom:12vh}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w>i{display:inline-block;font-style:normal;transform:translateY(140%);transition:transform .9s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.beat.on .w>i{transform:none}
+.beat .fx{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .9s var(--ease);transition-delay:.35s}
+.beat.on .fx{opacity:1;transform:none}
+.mega{font-weight:800;font-size:clamp(70px,20vw,310px);line-height:.82;letter-spacing:.08em;margin-right:-.08em;text-shadow:0 20px 60px rgba(0,0,0,.45)}
+.mega .w{padding-top:.2em;margin-top:-.2em}
+.kz{font-weight:700;letter-spacing:.38em;text-transform:lowercase;color:var(--mint);font-size:clamp(13px,1.6vw,18px);margin-top:18px}
+.lead{max-width:36ch;margin-top:18px;color:#dbe5e2;font-size:clamp(16px,1.8vw,20px)}
+.beat.c .lead{margin-left:auto;margin-right:auto}
+.beat.c .lead,.kz{text-shadow:0 2px 14px rgba(8,16,18,.95),0 0 30px rgba(8,16,18,.9)}
+.h2{font-weight:800;font-size:clamp(38px,6.2vw,92px);line-height:.95;letter-spacing:-.035em}
+.h2 em{font-style:normal;color:var(--mint)}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--mint);margin-bottom:18px}
+.tag::before{content:"";width:22px;height:2px;background:currentColor}
+.chip{display:inline-flex;align-items:baseline;gap:10px;margin-top:22px;padding:12px 18px;border-radius:99px;background:rgba(17,28,31,.72);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:14px;color:var(--mut)}
+.chip b{font-weight:800;font-size:20px;color:var(--ivory);font-variant-numeric:tabular-nums}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.beat.c .ctas{justify-content:center}
+.hint{position:absolute;bottom:26px;left:50%;translate:-50% 0;font-size:12px;letter-spacing:.24em;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .4s}
+.hint i{width:1px;height:42px;background:linear-gradient(var(--ivory),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.prog{position:absolute;right:max(3vw,14px);top:50%;translate:0 -50%;display:grid;gap:10px}
+.prog b{width:3px;height:22px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+.prog b::after{content:"";position:absolute;inset:0;background:var(--mint);transform:scaleY(var(--f,0));transform-origin:top}
+/* sections */
+.sec{position:relative;z-index:2;background:var(--night);padding:clamp(90px,12vw,170px) max(5vw,18px)}
+.edge{position:absolute;left:0;right:0;top:-1px;height:160px;transform:translateY(-100%);background:linear-gradient(transparent,var(--night));pointer-events:none}
+.wrap{max-width:1240px;margin:0 auto}
+.lab{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--mint);margin-bottom:22px}
+.lab::before{content:"";width:22px;height:2px;background:currentColor}
+.sec h2{font-weight:800;font-size:clamp(36px,5.4vw,78px);line-height:.98;letter-spacing:-.035em;max-width:15ch}
+.sec h2 em{font-style:normal;color:var(--mint)}
+.sub{color:var(--mut);max-width:46ch;margin-top:18px}
+/* tilt cards */
+.tilts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(44px,6vw,80px);perspective:1200px}
+.tc{position:relative;border-radius:26px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease);cursor:pointer;outline-offset:6px}
+.tc.live{transition:transform .12s linear}
+.tc .face{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:3/4;background:var(--night2);box-shadow:0 40px 70px -40px rgba(0,0,0,.85)}
+.tc img{width:100%;height:100%;object-fit:cover;transform:scale(1.12) translate(calc(var(--ry,0deg)/-1.2 * 1px * 4),calc(var(--rx,0deg)/1.2 * 1px * 4));transition:transform .6s var(--ease)}
+.tc .shine{position:absolute;inset:0;background:radial-gradient(60% 50% at var(--mx,50%) var(--my,30%),rgba(220,255,245,.28),transparent 60%);mix-blend-mode:soft-light;opacity:0;transition:opacity .4s}
+.tc:hover .shine,.tc.live .shine{opacity:1}
+.tc .grad{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,12,14,.94))}
+.tc .info{position:absolute;left:0;right:0;bottom:0;padding:22px;transform:translateZ(60px);display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.tc .info b{display:block;font-weight:800;font-size:clamp(18px,1.6vw,22px);line-height:1.15}
+.tc .info small{display:block;color:var(--mut);font-size:13px;margin-top:6px;line-height:1.4}
+.tc .price{flex:none;background:var(--ivory);color:var(--night);font-weight:800;font-size:14px;padding:8px 12px;border-radius:99px;transform:translateZ(30px);white-space:nowrap}
+.tc .cat{position:absolute;left:18px;top:18px;transform:translateZ(50px);font-size:12px;font-weight:700;background:rgba(8,16,18,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:6px 11px;border-radius:99px}
+.tc:nth-child(3n+2){margin-top:60px}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:26px;overflow:hidden;margin-top:clamp(44px,6vw,80px)}
+.facts div{background:var(--night);padding:clamp(24px,3vw,40px)}
+.facts b{display:block;font-weight:800;font-size:clamp(34px,4.4vw,62px);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.facts span{display:block;color:var(--mut);margin-top:10px;font-size:15px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+/* final */
+.final{text-align:center;overflow:hidden}
+.final h2{margin:0 auto}
+.final .sub{margin-left:auto;margin-right:auto}
+.final .ctas{justify-content:center;margin-top:36px}
+.orbit{position:relative;height:clamp(260px,34vw,420px);perspective:1000px;margin-top:clamp(40px,6vw,70px)}
+.ring{position:absolute;left:50%;top:50%;transform-style:preserve-3d;animation:spin 46s linear infinite}
+.ring div{position:absolute;width:150px;height:200px;left:-75px;top:-100px;border-radius:18px;overflow:hidden;transform:rotateY(calc(var(--k)*30deg)) translateZ(clamp(300px,34vw,520px));backface-visibility:hidden;box-shadow:0 30px 50px -30px #000;background:var(--night2)}
+.ring img{width:100%;height:100%;object-fit:cover}
+@keyframes spin{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(-360deg)}}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:28px;color:var(--mut);font-size:15px}
+.meta b{color:var(--ivory)}
+footer{position:relative;z-index:2;background:#040809;padding:50px max(5vw,18px) calc(40px + env(safe-area-inset-bottom));color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+footer b{color:var(--ivory)}
+footer a{color:var(--mint);font-weight:700}
+/* dialog */
+.dlg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(3,8,10,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s}
+.dlg.on{opacity:1;pointer-events:auto}
+.dlg .box{position:relative;width:min(440px,100%);max-height:calc(100svh - 40px);overflow:auto;background:var(--night2);border:1px solid var(--line);border-radius:28px;transform:translateY(30px) rotateX(18deg) scale(.94);transform-origin:50% 100%;transition:transform .6s var(--ease)}
+.dlg.on .box{transform:none}
+.dlg img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#16252a}
+.dlg .bd{padding:22px 24px 24px}
+.dlg h3{font-weight:800;font-size:24px;line-height:1.15}
+.dlg p{color:var(--mut);font-size:15px;margin-top:8px}
+.dlg ul{list-style:none;margin-top:14px;border-top:1px solid var(--line)}
+.dlg li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dlg li b{white-space:nowrap}
+.dlg .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px;flex-wrap:wrap}
+.dlg .pr{font-weight:800;font-size:22px;color:var(--mint)}
+.dlg .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:rgba(8,16,18,.75);font-size:22px;line-height:1;z-index:2}
+@media (max-width:860px){
+ .links{display:none}.nav .btn{display:none}
+ .beat{align-content:end;padding:90px 20px calc(64px + env(safe-area-inset-bottom))}
+ .beat.c{align-content:center}
+ .beat.l,.beat.r{justify-items:start}
+ .stick::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(8,16,18,.9) 72%);opacity:var(--sg,1);transition:opacity .5s;pointer-events:none}
+ .beat.last{align-content:end}
+ .h2{font-size:clamp(34px,10vw,48px)}
+ .tilts{grid-template-columns:1fr 1fr}
+ .tc:nth-child(3n+2){margin-top:0}.tc:nth-child(2n){margin-top:40px}
+ .facts{grid-template-columns:1fr 1fr}
+ .prog{display:none}
+}
+@media (max-width:520px){.tc .info{flex-direction:column;align-items:flex-start;padding:16px}.tc .info b{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.w>i{transform:none}.beat .fx,.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="lock">
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="half t"></div><div class="half b"></div>
+  <div class="c"><div class="logo" id="plogo"><svg class="g" viewBox="0 0 120 120"><path pathLength="1" d="M34 30c0-14 13-19 22-11 3 3 5 3 8 0 9-8 22-3 22 11 0 13-5 21-7 31l-3 26c-1 9-10 10-11 0l-3-19c-1-5-7-5-8 0l-3 19c-1 10-10 9-11 0l-3-26c-2-10-7-18-7-31z"/></svg><svg class="f" viewBox="0 0 120 120"><path pathLength="1" d="M34 30c0-14 13-19 22-11 3 3 5 3 8 0 9-8 22-3 22 11 0 13-5 21-7 31l-3 26c-1 9-10 10-11 0l-3-19c-1-5-7-5-8 0l-3 19c-1 10-10 9-11 0l-3-26c-2-10-7-18-7-31z"/></svg></div><div class="word">AQTIS</div><div class="num" id="num">000</div></div>
+</div>
+<canvas id="gl" aria-hidden="true"></canvas><div id="fallback"></div>
+<div class="veil" id="veil"></div>
+<div class="ribbon" data-kk="Стоматологияға арналған 3D-сайт концепті · бренд ойдан шығарылған · жасаған &lt;a href=&quot;https://nn16nn.github.io/demo/uslugi/&quot;&gt;Nurbol Dev ↗&lt;/a&gt;">3D-концепт сайта для стоматологии · бренд вымышленный · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev ↗</a></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="AQTIS"><svg viewBox="0 0 120 120" style="fill:none;stroke:var(--mint);stroke-width:7;stroke-linecap:round;stroke-linejoin:round"><path d="M34 30c0-14 13-19 22-11 3 3 5 3 8 0 9-8 22-3 22 11 0 13-5 21-7 31l-3 26c-1 9-10 10-11 0l-3-19c-1-5-7-5-8 0l-3 19c-1 10-10 9-11 0l-3-26c-2-10-7-18-7-31z"/></svg>AQTIS</a>
+  <span class="sp"></span>
+  <nav class="links" aria-label="Разделы"><a href="#care" data-kk="Қызметтер">Услуги</a><a href="#facts" data-kk="Кепілдік">Гарантии</a><a href="#visit" data-kk="Мекенжай">Адрес</a></nav>
+  <div class="lsw" role="group" aria-label="Язык / Тіл"><button type="button" data-l="ru" aria-pressed="true">РУС</button><button type="button" data-l="kk" aria-pressed="false">ҚАЗ</button></div>
+  <a class="btn a" href="#visit" data-kk="Жазылу">Записаться</a>
+</header>
+
+<main id="top">
+<section class="story" id="story" aria-label="AQTIS">
+  <div class="stick">
+    <div class="beat c on">
+      <h1 class="mega" aria-label="AQTIS"><span class="w"><i style="--i:0">AQTIS</i></span></h1>
+      <div class="kz fx" data-kk="стоматология · тараз">стоматология · тараз</div>
+      <p class="lead fx" data-kk="Тісіңізді ішінен көрсетеміз — емдеуді бастамай тұрып.">Покажем ваш зуб изнутри — до того, как начнём лечить.</p>
+    </div>
+    <div class="beat l">
+      <span class="tag fx" data-kk="01 · сурет">01 · снимок</span>
+      <h2 class="h2" data-split data-kk="Алдымен <em>ішін</em> көрсетеміз">Сначала покажем <em>насквозь</em></h2>
+      <p class="lead fx" data-kk="Кіреуке, дентин, жүйке — суретте не көргенімізді экраннан бірге қараймыз.">Эмаль, дентин, нерв — что видим на снимке, разбираем вместе на экране.</p>
+      <div class="chip fx"><span data-kk="тексеру">осмотр</span><b>0 ₸</b></div>
+    </div>
+    <div class="beat r">
+      <span class="tag fx" data-kk="02 · гигиена">02 · гигиена</span>
+      <h2 class="h2" data-split data-kk="Тас пен дақ <em>бір сағатта</em> кетеді">Налёт уходит <em>за час</em></h2>
+      <p class="lead fx" data-kk="Ультрадыбыс пен Air Flow. Шай мен кофенің ізі де қалмайды.">Ультразвук и Air Flow. Следы чая и кофе тоже уходят.</p>
+      <div class="chip fx"><span data-kk="кәсіби тазалау">профчистка</span><b>15 000 ₸</b></div>
+    </div>
+    <div class="beat l">
+      <span class="tag fx" data-kk="03 · емдеу">03 · лечение</span>
+      <h2 class="h2" data-split data-kk="Кариесті <em>кішкентай</em> кезінде ұстаймыз">Кариес ловим, <em>пока он мал</em></h2>
+      <p class="lead fx" data-kk="Пломба тістің түсіне сай. Жансыздандырумен, кепілдік 1 жыл.">Пломба в цвет зуба. С анестезией, гарантия 1 год.</p>
+      <div class="chip fx"><span data-kk="пломба">пломба</span><b data-kk="12 000 ₸ бастап">от 12 000 ₸</b></div>
+    </div>
+    <div class="beat r">
+      <span class="tag fx" data-kk="04 · ортопедия">04 · ортопедия</span>
+      <h2 class="h2" data-split data-kk="Тәж — өз тісіңізден <em>айырмасыз</em>">Коронка, которую <em>не отличить</em></h2>
+      <p class="lead fx" data-kk="Цирконий. Түсін көрші тістерге қарай таңдаймыз. Кепілдік 3 жыл.">Цирконий. Цвет подбираем по соседним зубам. Гарантия 3 года.</p>
+      <div class="chip fx"><span data-kk="цирконий">цирконий</span><b data-kk="90 000 ₸ бастап">от 90 000 ₸</b></div>
+    </div>
+    <div class="beat l">
+      <span class="tag fx" data-kk="05 · имплантация">05 · имплантация</span>
+      <h2 class="h2" data-split data-kk="Тіс жоқ па? <em>Имплант</em>">Нет зуба? <em>Имплант</em></h2>
+      <p class="lead fx" data-kk="Титан бұранда, абатмент, тәж. Көрші тістерге тимейміз. Бөліп төлеу 12 айға.">Титановый винт, абатмент, коронка. Соседние зубы не трогаем. Рассрочка на 12 месяцев.</p>
+      <div class="chip fx"><span data-kk="толық, тәжімен">под ключ</span><b data-kk="180 000 ₸ бастап">от 180 000 ₸</b></div>
+    </div>
+    <div class="beat c last">
+      <h2 class="h2" data-split data-kk="Бағасы — <em>емге дейін</em>">Цена — <em>до лечения</em></h2>
+      <p class="lead fx" data-kk="Тексеру тегін. Сіз «иә» демейінше ештеңе бастамаймыз.">Осмотр бесплатно. Без вашего «да» ничего не начинаем.</p>
+      <div class="ctas fx"><a class="btn m wa" href="#" target="_blank" rel="noopener" data-kk="WhatsApp арқылы жазылу">Записаться в WhatsApp</a><a class="btn o" href="#care" data-kk="Барлық қызметтер">Все услуги</a></div>
+    </div>
+    <div class="hint" id="hint"><span data-kk="АЙНАЛДЫРЫҢЫЗ">ЛИСТАЙТЕ</span><i></i></div>
+    <div class="prog" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+  </div>
+</section>
+
+<section class="sec" id="care">
+  <div class="edge"></div>
+  <div class="wrap">
+    <span class="lab rv" data-kk="Қызметтер">Услуги</span>
+    <h2 class="rv" data-kk="Карточканы басыңыз — <em>не істейтінімізді</em> көресіз">Нажмите на карточку — увидите, <em>что именно</em> сделаем</h2>
+    <p class="sub rv" data-kk="Бағалар мысал ретінде берілген. Нақты жоспарды дәрігер тексергеннен кейін береді.">Цены указаны для примера. Точный план врач даст после осмотра.</p>
+    <div class="tilts" id="tilts"></div>
+  </div>
+</section>
+
+<section class="sec" id="facts">
+  <div class="wrap">
+    <span class="lab rv" data-kk="Кепілдік">Гарантии</span>
+    <h2 class="rv" data-kk="Уәдені <em>жазып</em> береміз">Обещания даём <em>на бумаге</em></h2>
+    <div class="facts rv">
+      <div><b><i data-count="0" style="font-style:normal">0</i> ₸</b><span data-kk="тексеру мен кеңес">осмотр и консультация</span></div>
+      <div><b data-count="12">0</b><span data-kk="ай бөліп төлеу">месяцев рассрочки</span></div>
+      <div><b data-count="1">0</b><span data-kk="жыл пломбаға кепілдік">год гарантии на пломбу</span></div>
+      <div><b data-count="3">0</b><span data-kk="жыл тәжге кепілдік">года гарантии на коронку</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec final" id="visit">
+  <div class="wrap">
+    <span class="lab rv" data-kk="Мекенжай">Адрес</span>
+    <h2 class="rv" data-kk="Келіңіз, <em>алдымен</em> сөйлесейік">Приходите <em>сначала</em> просто поговорить</h2>
+    <p class="sub rv" data-kk="Тараз, Төле би, 50 (демо). Әкімші уақытты 15 минутта растайды.">Тараз, Толе би, 50 (демо). Администратор подтвердит время за 15 минут.</p>
+    <div class="ctas rv"><a class="btn m wa" href="#" target="_blank" rel="noopener" data-kk="WhatsApp арқылы жазылу">Записаться в WhatsApp</a><a class="btn o" href="tel:+77066979772">+7 706 697 97 72</a></div>
+    <div class="meta rv"><span data-kk="Дс–Сб <b>9:00–20:00</b>">Пн–Сб <b>9:00–20:00</b></span><span data-kk="Жс <b>10:00–15:00</b>">Вс <b>10:00–15:00</b></span><span data-kk="Kaspi · қолма-қол · бөліп төлеу">Kaspi · наличные · рассрочка</span></div>
+  </div>
+  <div class="orbit" aria-hidden="true"><div class="ring" id="ring"></div></div>
+</section>
+</main>
+<footer><div class="wrap"><span><b>AQTIS</b> · <span data-kk="ойдан шығарылған бренд, демо-сайт">вымышленный бренд, демо-сайт</span></span><span><a href="../aqtis/" data-kk="Толық сайт">Полный сайт</a> · <a href="../aqtis-vizitka/" data-kk="Визитка">Визитка</a></span><span data-kk="Жасаған <a href='https://nn16nn.github.io/demo/uslugi/'>Nurbol Dev</a>">Сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></span></div></footer>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="box"><button class="x" id="dX" aria-label="Закрыть">×</button><img id="dI" alt=""><div class="bd"><h3 id="dT"></h3><p id="dP"></p><ul id="dL"></ul><div class="row"><span class="pr" id="dPr"></span><a class="btn m" id="dW" href="#" target="_blank" rel="noopener"></a></div></div></div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
