@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { GLTFLoader } from './vendor/loaders/GLTFLoader.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), cl = x => clamp(x, 0, 1), sm = x => x * x * (3 - 2 * x);
 const ease = k => 1 - Math.pow(1 - k, 3);
@@ -246,9 +247,10 @@ function rootTube(p0, p1, p2, rx0, rz0) {
 M.enamel.vertexColors = true; M.enamel.color.set(0xffffff);
 M.cement.vertexColors = true; M.cement.color.set(0xffffff);
 const crownMesh = new THREE.Mesh(realCrown(), M.enamel);
-{ const g = new THREE.Group(); g.add(crownMesh); g.add(new THREE.Mesh(crownMesh.geometry, M.inside)); tooth.add(g); }
-const ROOTS = [[[-.24, -.12, 0], [-.33, -.78, 0], [-.13, -1.42, 0], .19, .34], [[.25, -.12, 0], [.31, -.72, 0], [.27, -1.3, 0], .18, .32]];
-for (const [a, b, d, rx, rz] of ROOTS) tooth.add(part(rootTube(a, b, d, rx, rz), M.cement));
+const procParts = [];
+{ const g = new THREE.Group(); g.add(crownMesh); g.add(new THREE.Mesh(crownMesh.geometry, M.inside)); tooth.add(g); procParts.push(g); }
+const ROOTS = [[[-.2, .02, 0], [-.34, -.72, 0], [-.13, -1.42, 0], .25, .37], [[.21, .02, 0], [.32, -.68, 0], [.27, -1.3, 0], .24, .35]];
+for (const [a, b, d, rx, rz] of ROOTS) { const r = part(rootTube(a, b, d, rx, rz), M.cement); tooth.add(r); procParts.push(r); }
 const pulp = new THREE.Group(); tooth.add(pulp);
 { const ch = new THREE.Mesh(realCrown({ umin: -.5, sx: .42, sy: .44, noise: 0 }), M.pulp); ch.position.y = .1; pulp.add(ch);
   for (const [a, b, d] of ROOTS) pulp.add(new THREE.Mesh(rootTube([a[0] * .8, -.05, 0], b, [d[0], d[1] + .04, 0], .05, .065), M.pulp)); }
@@ -257,6 +259,25 @@ const decay = new THREE.Mesh(new THREE.SphereGeometry(.09, 24, 16), M.decay); de
 { crownMesh.updateMatrixWorld(); const rc = new THREE.Raycaster(new THREE.Vector3(.24, 3, .2), new THREE.Vector3(0, -1, 0)); const h = rc.intersectObject(crownMesh)[0]; decay.position.set(.24, h ? h.point.y - .015 : .8, .2); }
 const plaque = new THREE.Mesh(realCrown({ umin: -.06, sx: 1.035, sy: 1.03, noise: 0 }), M.plaque); plaque.position.y = -.005; tooth.add(plaque);
 const plaqueNeck = new THREE.Object3D();
+/* Blender model (seamless crown + roots); procedural tooth stays as fallback */
+let glbReady = false;
+{
+  const ramp = [[0, [.78, .63, .38]], [.36, [.86, .77, .6]], [.46, [.93, .9, .83]], [.75, [.96, .95, .91]], [.98, [.9, .93, .95]]];
+  const rampAt = t => { for (let i = 1; i < ramp.length; i++) if (t <= ramp[i][0]) { const [a, ca] = ramp[i - 1], [b, cb] = ramp[i], k = (t - a) / (b - a); return ca.map((v, j) => v + (cb[j] - v) * k); } return ramp[ramp.length - 1][1]; };
+  new GLTFLoader().load('models/molar.glb', g => {
+    let mesh = null; g.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
+    if (!mesh) return;
+    const geo = mesh.geometry.clone(); mesh.updateMatrixWorld(); geo.applyMatrix4(mesh.matrixWorld); geo.translate(0, -.3, 0);
+    const p = geo.attributes.position, col = new Float32Array(p.count * 3), lin = new THREE.Color();
+    for (let i = 0; i < p.count; i++) { const zb = p.getY(i) + .3, t = cl((zb + .15) / 1.4), c = rampAt(t); lin.setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace); col[i * 3] = lin.r; col[i * 3 + 1] = lin.g; col[i * 3 + 2] = lin.b; }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
+    const real = new THREE.Group(); real.add(new THREE.Mesh(geo, M.enamel)); real.add(new THREE.Mesh(geo, M.inside));
+    tooth.add(real); procParts.forEach(o => { o.visible = false; });
+    const probe = new THREE.Mesh(geo); probe.updateMatrixWorld(true);
+    const h = new THREE.Raycaster(new THREE.Vector3(.24, 3, .2), new THREE.Vector3(0, -1, 0)).intersectObject(probe)[0]; if (h) decay.position.set(.24, h.point.y - .012, .2);
+    glbReady = true;
+  }, undefined, () => {});
+}
 /* gum line: thin ring + soft disc */
 const gumC = 0xc8606e;
 const gum = new THREE.Mesh(new THREE.TorusGeometry(.8, .009, 10, 120), new THREE.MeshBasicMaterial({ color: gumC })); gum.rotation.x = Math.PI / 2; gum.scale.set(1.1, 1, 1); gum.position.y = -.14; root.add(gum);
@@ -461,6 +482,6 @@ function frame() {
   renderer.render(scene, cam);
 }
 renderer.compile(scene, cam);
-ready = true;
+(function waitGlb(t0) { if (glbReady || performance.now() - t0 > 4000) ready = true; else setTimeout(() => waitGlb(t0), 100); })(performance.now());
 requestAnimationFrame(frame);
 }
