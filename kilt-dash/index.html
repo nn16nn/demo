@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KILT · что значит лампочка на панели — автосервис в Таразе</title>
+<meta name="description" content="Нажмите на лампочку приборной панели — расскажем, что она значит, можно ли ехать и сколько стоит проверка.">
+<meta name="theme-color" content="#0b0c0f">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<style>
+@font-face{font-family:H1;font-weight:800;font-display:swap;src:url(fonts/manrope-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:H2;font-weight:800;font-display:swap;src:url(fonts/manrope-cyrillic-800-normal.woff2) format('woff2')}
+@font-face{font-family:H3;font-weight:800;font-display:swap;src:url(fonts/manrope-cyrillic-ext-800-normal.woff2) format('woff2')}
+@font-face{font-family:B1;font-weight:500;font-display:swap;src:url(fonts/o-latin-500.woff2) format('woff2')}@font-face{font-family:B1;font-weight:700;font-display:swap;src:url(fonts/o-latin-700.woff2) format('woff2')}
+@font-face{font-family:B2;font-weight:500;font-display:swap;src:url(fonts/o-cyrillic-500.woff2) format('woff2')}@font-face{font-family:B2;font-weight:700;font-display:swap;src:url(fonts/o-cyrillic-700.woff2) format('woff2')}
+@font-face{font-family:B3;font-weight:500;font-display:swap;src:url(fonts/o-cyrillic-ext-500.woff2) format('woff2')}@font-face{font-family:B3;font-weight:700;font-display:swap;src:url(fonts/o-cyrillic-ext-700.woff2) format('woff2')}
+@font-face{font-family:Mo1;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Mo2;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-500-normal.woff2) format('woff2')}
+:root{--ink:#0b0c0f;--fg:#f2f1ee;--mut:#9a9da3;--line:rgba(242,241,238,.12);--sig:#ff5a1f;--amb:#ffb020;--red:#ff3b30;--h:H2,H3,H1,system-ui,sans-serif;--b:B2,B3,B1,system-ui,sans-serif;--m:Mo2,Mo1,ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--ink)}
+body{font:500 16px/1.55 var(--b);color:var(--fg);background:var(--ink);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--sig);outline-offset:2px;border-radius:6px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(110% 80% at 62% 48%,transparent 45%,rgba(11,12,15,.8))}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:16px;height:68px;padding:0 max(20px,4vw)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--h);font-weight:800;font-size:24px;letter-spacing:.06em}
+.logo svg{width:34px;height:34px}
+header .sp{flex:1}
+.lang{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:rgba(11,12,15,.5)}
+.lang button{min-width:44px;min-height:36px;font:500 12.5px var(--m);color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--fg);color:var(--ink)}
+.hbtn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:11px;background:var(--sig);color:#fff;font-weight:700;font-size:14.5px}
+main{position:relative;z-index:10}
+.st{min-height:100svh;display:flex;align-items:center;padding:96px max(20px,4vw) 64px;pointer-events:none}
+.st>*{pointer-events:auto}
+.panel{width:min(450px,100%);background:rgba(11,12,15,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:24px}
+.k{font:500 12.5px var(--m);color:#ffb08f}
+.panel h2{font-family:var(--h);font-weight:800;font-size:clamp(30px,3.2vw,42px);line-height:1.03;letter-spacing:-.025em;margin:10px 0}
+.panel p{color:#c9cbcf}
+.hero{align-items:flex-end;padding-bottom:9svh}
+.hero .panel{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;width:min(620px,100%)}
+.hero h1{font-family:var(--h);font-weight:800;font-size:clamp(42px,5.6vw,86px);line-height:.98;letter-spacing:-.035em;margin:14px 0 16px;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.hero h1 span{color:var(--amb)}
+.hero p{font-size:18px;max-width:44ch;color:#d4d6da}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:13px;font-weight:700}
+.btn-sig{background:var(--sig);color:#fff}
+.btn-gh{border:1.5px solid rgba(242,241,238,.3)}
+.lamps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.lamps button{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.05);border:1.5px solid transparent;font-size:11.5px;line-height:1.2;color:var(--mut);min-height:72px}
+.lamps button canvas{width:30px;height:30px}
+.lamps button[aria-pressed=true]{border-color:var(--fg);background:rgba(255,255,255,.1);color:var(--fg)}
+.verdict{display:inline-flex;align-items:center;gap:8px;border-radius:20px;padding:5px 12px;font:500 13px var(--m);margin-bottom:8px}
+.verdict.go{background:rgba(255,176,32,.14);color:var(--amb)}
+.verdict.stop{background:rgba(255,59,48,.16);color:#ff6b62}
+.verdict i{width:8px;height:8px;border-radius:50%;background:currentColor}
+#lName{font-family:var(--h);font-weight:800;font-size:24px;line-height:1.1;margin-bottom:6px}
+.rows{margin-top:14px;border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;transition:color .3s,opacity .3s}
+.rows b{font:500 14.5px var(--m);white-space:nowrap}
+.rows .now{color:var(--amb)}
+.rows .later{opacity:.45}
+.km{font:500 34px var(--m);color:var(--amb);margin-top:6px}
+.end{justify-content:center;text-align:center}
+.end .panel{width:min(560px,100%)}
+.end .cta{justify-content:center}
+.ribbon{position:relative;z-index:10;text-align:center;font-size:12.5px;color:var(--mut);padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+.ribbon a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.hint{font:500 12.5px var(--m);color:var(--mut);margin-top:10px}
+@media (max-width:820px){
+  header .hbtn{display:none}
+  .st{align-items:flex-end;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .panel{padding:18px}
+  .panel h2{font-size:27px}
+  .hero h1{font-size:42px}
+  .hero p{font-size:16px}
+  .lamps button{font-size:11px;min-height:66px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas><div class="vig"></div>
+<header>
+  <a class="logo" href="#s0" aria-label="KILT"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#ff5a1f"/><path d="M25.5 9a6.5 6.5 0 0 0-6.2 8.5L10 26.8a2.6 2.6 0 0 0 3.7 3.7l9.3-9.3A6.5 6.5 0 0 0 31 15l-3.6 3.6-3.6-.9-.9-3.6L26.5 10.5c-.3-1-.7-1.5-1-1.5z" fill="#fff"/></svg>KILT</a>
+  <span class="sp"></span>
+  <div class="lang" role="group" aria-label="Язык"><button data-l="ru" aria-pressed="true">РУС</button><button data-l="kk" aria-pressed="false">ҚАЗ</button></div>
+  <a class="hbtn" href="#s3" data-kk="Жазылу">Записаться</a>
+</header>
+<main>
+  <section class="st hero" id="s0"><div class="panel">
+    <div class="k" data-kk="Тараздағы автосервис">автосервис в Таразе</div>
+    <h1 data-kk="Панельде <span>шам жанды</span> ма?">На панели <span>загорелась лампочка?</span></h1>
+    <p data-kk="Оны басыңыз: нені білдіретінін, көлікпен жүруге бола ма, жоқ па, және тексеру қанша тұратынын айтамыз.">Нажмите на неё — расскажем, что она значит, можно ли ехать дальше и сколько стоит проверка.</p>
+    <div class="cta"><a class="btn btn-sig" href="#s1" data-kk="Шамды таңдау ↓">Выбрать лампочку ↓</a><a class="btn btn-gh" href="#s3" data-kk="Жазылу">Записаться</a></div>
+  </div></section>
+  <section class="st" id="s1"><div class="panel">
+    <div class="k" data-kk="01 · Шамдар">01 · Лампочки</div>
+    <h2 data-kk="Қайсысы жанып тұр?">Какая горит у вас?</h2>
+    <div class="lamps" id="lampBtns" role="group" aria-label="Лампочки"></div>
+    <div class="verdict" id="lVer"><i></i><span></span></div>
+    <div id="lName"></div>
+    <p id="lText"></p>
+    <div class="rows"><div><span data-kk="Не істейміз">Что сделаем</span><b id="lDo"></b></div><div><span data-kk="Бағасы">Стоимость</span><b id="lPrice"></b></div></div>
+    <p class="hint" data-kk="Панельдегі шамды да басуға болады">Можно нажимать и на саму панель</p>
+  </div></section>
+  <section class="st" id="s2" style="min-height:160svh;align-items:flex-start"><div class="panel" style="position:sticky;top:96px">
+    <div class="k" data-kk="02 · Жүрген жол бойынша ТО">02 · ТО по пробегу</div>
+    <h2 data-kk="Жүрген жолыңызға қарай не ауыстыру керек">Что менять на вашем пробеге</h2>
+    <p data-kk="Скроллдаңыз — спидометр жүріп отырады.">Прокручивайте — одометр мотает километры.</p>
+    <div class="km" id="km">10 000 км</div>
+    <div class="rows" id="sched"></div>
+  </div></section>
+  <section class="st end" id="s3"><div class="panel">
+    <div class="k" data-kk="03 · Жазылу">03 · Запись</div>
+    <h2 data-kk="Шам жанса — күтпеңіз">Лампочка горит — не ждите</h2>
+    <p data-kk="Қате кодын 30 минутта оқып, себебін түсіндіреміз. Сіз «иә» демейінше жөндеу басталмайды.">Считаем ошибку за 30 минут и объясним причину. Без вашего «да» ремонт не начнётся.</p>
+    <div class="cta"><a class="btn btn-sig" id="wa" href="#" target="_blank" rel="noopener" data-kk="WhatsApp арқылы жазылу">Записаться в WhatsApp</a><a class="btn btn-gh" href="tel:+77066979772">+7 706 697 97 72</a></div>
+  </div></section>
+</main>
+<p class="ribbon" data-kk="3D демо-сайт · бренд ойдан шығарылған · панель кодпен салынған · жасаған <a href='https://nn16nn.github.io/demo/uslugi/'>Nurbol Dev</a>">3D демо-сайт · бренд вымышленный · панель нарисована кодом · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></p>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, MOB = innerWidth < 820;
+let L = 'ru'; try { L = localStorage.getItem('kilt-lang') || 'ru'; } catch (e) {}
+const t = o => o[L] || o.ru;
+const AMB = '#ffb020', RED = '#ff3b30';
+/* ---------- data ---------- */
+const LAMPS = [
+  { id: 'eng', c: AMB, go: 1, n: { ru: 'Check Engine', kk: 'Check Engine' }, s: { ru: 'Двигатель', kk: 'Қозғалтқыш' },
+    x: { ru: 'Блок управления нашёл ошибку: датчик, свечи, катушка или подсос воздуха. Если горит ровно — можно аккуратно доехать. Если мигает — остановитесь: пропуски зажигания губят катализатор.', kk: 'Басқару блогы қате тапты: датчик, шам, катушка не артық ауа. Тұрақты жанса — абайлап жетуге болады. Жыпылықтаса — тоқтаңыз: катализаторды бүлдіреді.' },
+    d: { ru: 'считаем коды', kk: 'кодтарды оқимыз' }, p: '5 000 ₸' },
+  { id: 'oil', c: RED, go: 0, n: { ru: 'Давление масла', kk: 'Май қысымы' }, s: { ru: 'Масло', kk: 'Май' },
+    x: { ru: 'Двигателю не хватает масла. Остановитесь и заглушите мотор сразу: несколько минут без давления — и ремонт двигателя. Проверьте щуп, дальше — только эвакуатор.', kk: 'Қозғалтқышқа май жетпей тұр. Бірден тоқтап, сөндіріңіз: қысымсыз бірнеше минут — қозғалтқышты жөндеу. Щупты тексеріңіз, әрі қарай тек эвакуатор.' },
+    d: { ru: 'эвакуатор + проверка', kk: 'эвакуатор + тексеру' }, p: '5 000 ₸' },
+  { id: 'bat', c: RED, go: 1, n: { ru: 'Заряд аккумулятора', kk: 'Аккумулятор заряды' }, s: { ru: 'АКБ', kk: 'АКБ' },
+    x: { ru: 'Генератор не заряжает аккумулятор. Машина поедет на запасе батареи 20–40 минут — выключите кондиционер и магнитолу и сразу к нам.', kk: 'Генератор аккумуляторды зарядтамайды. Көлік батарея қорымен 20–40 минут жүреді — кондиционер мен магнитоланы өшіріп, бірден бізге келіңіз.' },
+    d: { ru: 'проверка генератора', kk: 'генераторды тексеру' }, p: { ru: 'бесплатно', kk: 'тегін' } },
+  { id: 'brk', c: RED, go: 0, n: { ru: 'Тормозная система', kk: 'Тежегіш жүйесі' }, s: { ru: 'Тормоза', kk: 'Тежегіш' },
+    x: { ru: 'Упал уровень тормозной жидкости или стёрлись колодки. Сначала проверьте ручник. Если он опущен, а лампа горит — ехать опасно.', kk: 'Тежегіш сұйықтығы азайған не колодка тозған. Алдымен қол тежегішін тексеріңіз. Ол түсірулі болып, шам жанса — жүру қауіпті.' },
+    d: { ru: 'осмотр тормозов', kk: 'тежегішті қарау' }, p: '0 ₸' },
+  { id: 'abs', c: AMB, go: 1, n: { ru: 'ABS', kk: 'ABS' }, s: { ru: 'ABS', kk: 'ABS' },
+    x: { ru: 'Обычно это датчик колеса или проводка. Тормоза работают, но без ABS — на льду колёса будут блокироваться. Доехать можно, не откладывайте.', kk: 'Көбіне дөңгелек датчигі не сым. Тежегіш істейді, бірақ ABS-сыз — мұзда дөңгелек құлыптанады. Жетуге болады, кейінге қалдырмаңыз.' },
+    d: { ru: 'диагностика ABS', kk: 'ABS диагностикасы' }, p: '5 000 ₸' },
+  { id: 'tmp', c: RED, go: 0, n: { ru: 'Перегрев двигателя', kk: 'Қозғалтқыш қызып кетті' }, s: { ru: 'Перегрев', kk: 'Қызу' },
+    x: { ru: 'Остановитесь и заглушите двигатель. Не открывайте крышку расширительного бачка на горячем — ошпарит. Причина: утечка антифриза, термостат или вентилятор.', kk: 'Тоқтап, қозғалтқышты сөндіріңіз. Ыстық кезде бачоктың қақпағын ашпаңыз — күйдіреді. Себебі: антифриз ағуы, термостат не желдеткіш.' },
+    d: { ru: 'поиск утечки', kk: 'ағуды іздеу' }, p: '3 000 ₸' },
+  { id: 'tpm', c: AMB, go: 1, n: { ru: 'Давление в шинах', kk: 'Шинадағы қысым' }, s: { ru: 'Шины', kk: 'Шина' },
+    x: { ru: 'В одном колесе упало давление: прокол или холод. Подкачайте на ближайшей заправке и проверьте через день. Падает снова — это прокол.', kk: 'Бір дөңгелекте қысым түсті: тесік не суық. Жақын жанармай бекетінде үрлеп, бір күннен кейін тексеріңіз. Қайта түссе — тесік.' },
+    d: { ru: 'ремонт прокола', kk: 'тесікті жамау' }, p: '2 500 ₸' },
+];
+const SCHED = [
+  [10, { ru: 'Масло и масляный фильтр', kk: 'Май және май сүзгісі' }, '3 000 ₸'],
+  [30, { ru: '+ воздушный и салонный фильтр', kk: '+ ауа және салон сүзгісі' }, '4 500 ₸'],
+  [60, { ru: '+ свечи и тормозная жидкость', kk: '+ шам және тежегіш сұйықтығы' }, '9 000 ₸'],
+  [90, { ru: '+ ремень ГРМ с роликами', kk: '+ ГРМ белдігі роликтерімен' }, { ru: 'от 35 000 ₸', kk: '35 000 ₸-ден' }],
+  [120, { ru: '+ антифриз и масло в КПП', kk: '+ антифриз және КПП майы' }, '12 000 ₸'],
+];
+/* ---------- icons (canvas) ---------- */
+function icon(ctx, id, col, S) {
+  ctx.save(); ctx.scale(S / 100, S / 100); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 6; ctx.lineJoin = ctx.lineCap = 'round';
+  const P = d => { const p = new Path2D(d); ctx.stroke(p); };
+  if (id === 'eng') { P('M18 42h8v-8h14v-6h16v6h10l8 8h6v-6h6v34h-6v-6h-6l-8 8H30l-4-8h-8z'); P('M8 46v18M8 55h10'); }
+  if (id === 'oil') { P('M10 40l14 6h30l20-12 10 4-26 24H24L10 54z'); P('M24 46v-6h10v6'); ctx.beginPath(); ctx.moveTo(86, 46); ctx.quadraticCurveTo(80, 56, 86, 60); ctx.quadraticCurveTo(92, 56, 86, 46); ctx.fill(); }
+  if (id === 'bat') { P('M14 30h72v44H14z'); P('M24 30v-8h12v8M64 30v-8h12v8'); P('M26 52h14M70 45v14M63 52h14'); }
+  if (id === 'brk') { ctx.beginPath(); ctx.arc(50, 50, 24, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(50, 50, 36, Math.PI * .72, Math.PI * 1.28); ctx.stroke(); ctx.beginPath(); ctx.arc(50, 50, 36, -Math.PI * .28, Math.PI * .28); ctx.stroke(); ctx.font = '800 34px H1,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', 50, 52); }
+  if (id === 'abs') { ctx.beginPath(); ctx.arc(50, 50, 26, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(50, 50, 38, Math.PI * .72, Math.PI * 1.28); ctx.stroke(); ctx.beginPath(); ctx.arc(50, 50, 38, -Math.PI * .28, Math.PI * .28); ctx.stroke(); ctx.font = '800 19px H1,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('ABS', 50, 52); }
+  if (id === 'tmp') { P('M50 16v40'); ctx.beginPath(); ctx.arc(50, 64, 10, 0, 7); ctx.fill(); P('M50 22h12M50 34h12M50 46h12'); P('M16 82q8-6 17 0t17 0 17 0 17 0'); }
+  if (id === 'tpm') { P('M26 28q-14 22 0 46h48q14-24 0-46'); P('M20 80h60'); ctx.font = '800 30px H1,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', 50, 54); }
+  ctx.restore();
+}
+/* ---------- language ---------- */
+const RU = new Map();
+let sel = 0, km = 10;
+function renderLamp() {
+  const l = LAMPS[sel];
+  $$('#lampBtns button').forEach((b, i) => b.setAttribute('aria-pressed', i === sel));
+  $('#lVer').className = 'verdict ' + (l.go ? 'go' : 'stop');
+  $('#lVer span').textContent = l.go ? (L === 'kk' ? 'Жетуге болады' : 'Можно доехать') : (L === 'kk' ? 'Тоқтаңыз' : 'Остановитесь');
+  $('#lName').textContent = t(l.n); $('#lText').textContent = t(l.x); $('#lDo').textContent = t(l.d); $('#lPrice').textContent = typeof l.p === 'object' ? t(l.p) : l.p;
+  if (window.__screen) window.__screen();
+}
+function renderSched() {
+  $('#km').textContent = (Math.round(km) * 1000).toLocaleString('ru-RU').replace(/ |,/g, ' ') + ' км';
+  $('#sched').innerHTML = SCHED.map(r => `<div class="${km >= r[0] ? (km < r[0] + 30 ? 'now' : '') : 'later'}"><span>${r[0]} 000 км ${t(r[1])}</span><b>${typeof r[2] === 'object' ? t(r[2]) : r[2]}</b></div>`).join('');
+}
+function setLang(l) {
+  L = l; try { localStorage.setItem('kilt-lang', l); } catch (e) {}
+  document.documentElement.lang = l === 'kk' ? 'kk' : 'ru';
+  $$('[data-kk]').forEach(el => { if (!RU.has(el)) RU.set(el, el.innerHTML); el.innerHTML = l === 'kk' ? el.dataset.kk : RU.get(el); });
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  $('#lampBtns').innerHTML = LAMPS.map((x, i) => `<button data-i="${i}" aria-pressed="${i === sel}"><canvas width="60" height="60"></canvas>${t(x.s)}</button>`).join('');
+  $$('#lampBtns canvas').forEach((c, i) => icon(c.getContext('2d'), LAMPS[i].id, LAMPS[i].c, 60));
+  $('#wa').href = 'https://wa.me/77066979772?text=' + encodeURIComponent(l === 'kk' ? 'Сәлеметсіз бе! KILT (демо): панельде шам жанып тұр, тексеруге жазылғым келеді.' : 'Здравствуйте! KILT (демо): горит лампочка на панели, хочу записаться на проверку.');
+  renderLamp(); renderSched();
+}
+$('#lampBtns').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel = +b.dataset.i; renderLamp(); });
+$$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+await document.fonts.ready.catch(() => {});
+setLang(L);
+/* ---------- three ---------- */
+const ST = $$('.st');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true }); } catch (e) { $('#gl').style.background = 'radial-gradient(#22242a,#0b0c0f)'; }
+if (renderer) {
+renderer.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.6 : 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0c0f);
+const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .55;
+const cam = new THREE.PerspectiveCamera(MOB ? 42 : 30, 1, .05, 60);
+const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(-2, 3, 4); scene.add(key);
+const warm = new THREE.PointLight(0xff7a3a, 6, 6); warm.position.set(0, -1.2, 1.4); scene.add(warm);
+const tex = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; return { c, x: c.getContext('2d'), tx }; };
+const cluster = new THREE.Group(); scene.add(cluster);
+/* housing */
+const dark = new THREE.MeshStandardMaterial({ color: 0x15161a, roughness: .7, metalness: .2 });
+const soft = new THREE.MeshStandardMaterial({ color: 0x1c1d21, roughness: .95, metalness: 0 });
+const chrome = new THREE.MeshStandardMaterial({ color: 0xdfe2e6, roughness: .16, metalness: 1 });
+const housing = new THREE.Mesh(new RoundedBoxGeometry(4.5, 2.1, .3, 6, .14), dark); housing.position.z = -.2; cluster.add(housing);
+const visor = new THREE.Mesh(new RoundedBoxGeometry(4.9, .32, 1.0, 6, .14), soft); visor.position.set(0, 1.2, .25); visor.rotation.x = .28; cluster.add(visor);
+const dash = new THREE.Mesh(new RoundedBoxGeometry(9, .5, 2.6, 6, .2), soft); dash.position.set(0, -1.38, .7); cluster.add(dash);
+/* gauges */
+function gauge(x, max, step, unit, red) {
+  const g = new THREE.Group(); g.position.x = x; cluster.add(g);
+  const T = tex(1024, 1024), c = T.x, C = 512, R = 470;
+  const grd = c.createRadialGradient(C, C, 60, C, C, R); grd.addColorStop(0, '#16171b'); grd.addColorStop(1, '#0a0a0c'); c.fillStyle = grd; c.beginPath(); c.arc(C, C, R + 40, 0, 7); c.fill();
+  const A0 = Math.PI * 1.25, SW = Math.PI * 1.5, ang = v => A0 - v / max * SW;
+  for (let v = 0; v <= max + 1e-6; v += step / 5) {
+    const a = ang(v), major = Math.abs(v / step - Math.round(v / step)) < 1e-6, r1 = major ? R - 70 : R - 40;
+    c.strokeStyle = red && v >= red ? '#ff3b30' : '#e9eaec'; c.lineWidth = major ? 9 : 4;
+    c.beginPath(); c.moveTo(C + Math.cos(a) * r1, C - Math.sin(a) * r1); c.lineTo(C + Math.cos(a) * (R - 8), C - Math.sin(a) * (R - 8)); c.stroke();
+    if (major) { c.fillStyle = red && v >= red ? '#ff3b30' : '#f2f1ee'; c.font = '700 64px B1,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(Math.round(v / (max > 100 ? 1 : 1))), C + Math.cos(a) * (R - 135), C - Math.sin(a) * (R - 135)); }
+  }
+  if (red) { c.strokeStyle = 'rgba(255,59,48,.55)'; c.lineWidth = 22; c.beginPath(); c.arc(C, C, R - 22, -ang(red), -ang(max), false); c.stroke(); }
+  c.fillStyle = '#8d9096'; c.font = '500 40px Mo1,monospace'; c.textAlign = 'center'; c.fillText(unit, C, C + 200);
+  T.tx.needsUpdate = true;
+  const face = new THREE.Mesh(new THREE.CircleGeometry(.86, 96), new THREE.MeshBasicMaterial({ map: T.tx, toneMapped: false })); g.add(face);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.885, .035, 24, 128), chrome); g.add(ring);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(.93, .022, 16, 128), dark); ring2.position.z = -.02; g.add(ring2);
+  const pivot = new THREE.Group(); pivot.position.z = .03; g.add(pivot);
+  const nm = new THREE.MeshStandardMaterial({ color: 0xff5a1f, emissive: 0xff5a1f, emissiveIntensity: 1.6 });
+  const needle = new THREE.Mesh(new THREE.BoxGeometry(.74, .022, .01), nm); needle.position.x = .3; pivot.add(needle);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .04, 32), chrome); hub.rotation.x = Math.PI / 2; hub.position.z = .04; g.add(hub);
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(.87, 64), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .06, roughness: 0, metalness: 0, clearcoat: 1 })); glass.position.z = .08; g.add(glass);
+  return { set: v => { pivot.rotation.z = A0 - Math.min(max, Math.max(0, v)) / max * SW; } };
+}
+const speedo = gauge(-1.32, 220, 20, 'km/h'), tacho = gauge(1.32, 8, 1, 'x1000 rpm', 6.5);
+/* center screen */
+const S = tex(1024, 640);
+const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .75), new THREE.MeshBasicMaterial({ map: S.tx, toneMapped: false })); scr.position.set(0, .2, .02); cluster.add(scr);
+const bez = new THREE.Mesh(new RoundedBoxGeometry(1.3, .85, .05, 4, .05), chrome); bez.position.set(0, .2, -.02); cluster.add(bez);
+let mode = 'lamp';
+function drawScreen() {
+  const c = S.x; c.fillStyle = '#07080a'; c.fillRect(0, 0, 1024, 640);
+  c.textAlign = 'center';
+  if (mode === 'km') {
+    c.fillStyle = '#8d9096'; c.font = '500 40px Mo2,Mo1,monospace'; c.fillText(L === 'kk' ? 'ЖҮРГЕН ЖОЛ' : 'ПРОБЕГ', 512, 150);
+    c.fillStyle = '#ffb020'; c.font = '500 130px Mo1,monospace'; c.fillText((Math.round(km) * 1000).toLocaleString('ru-RU').replace(/ |,/g, ' '), 512, 310);
+    const r = [...SCHED].reverse().find(r => km >= r[0]) || SCHED[0];
+    c.fillStyle = '#f2f1ee'; c.font = '700 46px B2,B3,B1,sans-serif'; c.fillText((L === 'kk' ? 'ТО: ' : 'ТО: ') + t(r[1]).replace('+ ', ''), 512, 440, 940);
+  } else {
+    const l = LAMPS[sel]; c.save(); c.translate(512 - 90, 60); icon(c, l.id, l.c, 180); c.restore();
+    c.fillStyle = '#f2f1ee'; c.font = '800 66px H2,H3,H1,sans-serif'; c.fillText(t(l.n), 512, 330, 960);
+    c.fillStyle = l.go ? '#ffb020' : '#ff3b30'; c.font = '700 46px B2,B3,B1,sans-serif'; c.fillText(l.go ? (L === 'kk' ? 'Жетуге болады' : 'Можно доехать') : (L === 'kk' ? 'ТОҚТАҢЫЗ' : 'ОСТАНОВИТЕСЬ'), 512, 420);
+    c.fillStyle = '#8d9096'; c.font = '500 36px Mo2,Mo1,monospace'; c.fillText('KILT · ' + t(l.d), 512, 520, 960);
+  }
+  S.tx.needsUpdate = true;
+}
+window.__screen = drawScreen; drawScreen();
+/* lamp row */
+const lampMeshes = LAMPS.map((l, i) => {
+  const T = tex(128, 128); icon(T.x, l.id, l.c, 128); T.tx.needsUpdate = true;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(.2, .2), new THREE.MeshBasicMaterial({ map: T.tx, transparent: true, toneMapped: false }));
+  m.position.set(-.78 + i * .26, -.52, .03); m.userData.i = i; cluster.add(m);
+  const back = new THREE.Mesh(new RoundedBoxGeometry(.23, .23, .02, 3, .04), new THREE.MeshStandardMaterial({ color: 0x0d0e10, roughness: .5 })); back.position.set(m.position.x, -.52, .005); back.userData.i = i; cluster.add(back);
+  return m;
+});
+/* odometer strip on speedo */
+/* raycast */
+const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
+$('#gl').addEventListener('click', e => { pt.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(pt, cam); const h = ray.intersectObjects(cluster.children, false).find(h => h.object.userData.i != null); if (h) { sel = h.object.userData.i; renderLamp(); if (prog < .6) ST[1].scrollIntoView({ behavior: 'smooth' }); } });
+$('#gl').addEventListener('pointermove', e => { pt.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(pt, cam); const h = ray.intersectObjects(lampMeshes, false)[0]; $('#gl').style.cursor = h ? 'pointer' : ''; mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+/* camera choreography */
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const K = [{ p: V(-.3, -.5, 7.4), t: V(0, 0, 0) }, { p: V(.3, -.45, 4.3), t: V(.1, -.08, 0) }, { p: V(-.55, -.1, 3.7), t: V(-.6, .05, 0) }, { p: V(.4, .3, 7.2), t: V(0, 0, 0) }];
+if (MOB) K.forEach((k, i) => { const d = k.p.clone().sub(k.t); k.p.copy(k.t).add(d.multiplyScalar(i === 0 || i === 3 ? 1.7 : 1.45)); });
+const sm = x => x * x * (3 - 2 * x), cl = x => Math.max(0, Math.min(1, x));
+let prog = 0, target = 0, mx = 0, my = 0, s2p = 0;
+function measure() { const last = ST[ST.length - 1].offsetTop; const p = cl(scrollY / Math.max(1, last)); const tops = ST.map(s => s.offsetTop / last); let i = 0; while (i < tops.length - 2 && p >= tops[i + 1]) i++; return i + cl((p - tops[i]) / (tops[i + 1] - tops[i])); }
+addEventListener('scroll', () => { target = measure(); }, { passive: true });
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; if (w >= 820) cam.setViewOffset(w, h, -w * .22, 0, w, h); else cam.setViewOffset(w, h, 0, h * .24, w, h); cam.updateProjectionMatrix(); target = measure(); }
+addEventListener('resize', resize); resize();
+const tp = new THREE.Vector3(), tt = new THREE.Vector3(), clock = new THREE.Clock();
+let lastKm = -1, lastMode = '';
+function frame() {
+  const dt = Math.min(clock.getDelta(), .05), now = clock.elapsedTime;
+  prog += (target - prog) * (RM ? 1 : 1 - Math.pow(.001, dt));
+  const i = Math.min(K.length - 2, Math.floor(prog)), f = sm(cl(prog - i));
+  tp.lerpVectors(K[i].p, K[i + 1].p, f); tt.lerpVectors(K[i].t, K[i + 1].t, f);
+  tp.x += mx * .4; tp.y -= my * .25; cam.position.copy(tp); cam.lookAt(tt);
+  /* ignition sweep in the first 2.6 s */
+  const ign = RM ? 1 : cl(now / 2.6), sweep = ign < 1 ? Math.sin(ign * Math.PI) : 0;
+  s2p = cl(prog - 1.5) ; const drive = sm(cl((prog - 1.3) / 1.2)) * (1 - sm(cl((prog - 2.6) * 2)));
+  km = 10 + cl((prog - 1.6) / .9) * 140;
+  speedo.set(sweep * 220 + drive * (60 + Math.sin(now * .9) * 6 + km * .25));
+  tacho.set(sweep * 8 + .8 + drive * (2.1 + Math.sin(now * 1.7) * .25) + (1 - drive) * Math.sin(now * 2.3) * .04);
+  const m = prog > 1.55 && prog < 2.7 ? 'km' : 'lamp';
+  if (m !== lastMode || (m === 'km' && Math.round(km) !== lastKm)) { mode = m; lastMode = m; lastKm = Math.round(km); drawScreen(); renderSched(); }
+  lampMeshes.forEach((lm, k) => { const on = ign < .85 || k === sel; lm.material.opacity = on ? (k === sel && !LAMPS[k].go ? .75 + Math.sin(now * 6) * .25 : 1) : .12; });
+  warm.intensity = 4 + (ign < 1 ? (1 - ign) * 8 : 0);
+  renderer.render(scene, cam);
+  requestAnimationFrame(frame);
+}
+frame();
+}
+</script>
+</body>
+</html>
