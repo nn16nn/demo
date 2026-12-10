@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TÖR — мебель на заказ · визитка</title>
+<meta name="description" content="TÖR — мебель на заказ в Таразе. Бесплатный замер, цены, адрес и часы работы.">
+<meta name="theme-color" content="#f5f5ed">
+<style>
+@font-face{font-family:M1;font-weight:500;font-display:swap;src:url(fonts/m-latin-500.woff2) format('woff2')}
+@font-face{font-family:M1;font-weight:700;font-display:swap;src:url(fonts/m-latin-700.woff2) format('woff2')}
+@font-face{font-family:M1;font-weight:800;font-display:swap;src:url(fonts/m-latin-800.woff2) format('woff2')}
+@font-face{font-family:M2;font-weight:500;font-display:swap;src:url(fonts/m-cyrillic-500.woff2) format('woff2')}
+@font-face{font-family:M2;font-weight:700;font-display:swap;src:url(fonts/m-cyrillic-700.woff2) format('woff2')}
+@font-face{font-family:M2;font-weight:800;font-display:swap;src:url(fonts/m-cyrillic-800.woff2) format('woff2')}
+@font-face{font-family:M3;font-weight:500;font-display:swap;src:url(fonts/m-cyrillic-ext-500.woff2) format('woff2')}
+@font-face{font-family:M3;font-weight:700;font-display:swap;src:url(fonts/m-cyrillic-ext-700.woff2) format('woff2')}
+@font-face{font-family:M3;font-weight:800;font-display:swap;src:url(fonts/m-cyrillic-ext-800.woff2) format('woff2')}
+
+:root{--ink:#22362f;--bg:#f5f5ed;--card:#fff;--mut:#5b6a62;--line:rgba(34,54,47,.12);--acc:#885a18;--mint:#c9a46a;--h:M2,M3,M1,system-ui,sans-serif;--b:M2,M3,M1,system-ui,sans-serif;--m:M2,M3,M1,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{font:500 15.5px/1.5 var(--b);color:var(--ink);background:var(--bg);-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+.page{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px)}
+/* Swiss grid panel with self-drawing tooth */
+.art{position:relative;overflow:hidden;background:#2c443b;color:#f5f5ed;
+ background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
+.art svg{position:absolute;left:50%;top:50%;width:min(76%,640px);height:auto;transform:translate(-50%,-52%)}
+.art .q{position:absolute;left:48px;bottom:44px;font-family:var(--h);font-weight:800;font-size:clamp(30px,3.2vw,50px);line-height:1.04;letter-spacing:-.025em;max-width:15ch;color:#fff}
+.art .q span{color:var(--mint)}
+.art .cap{position:absolute;left:48px;top:40px;font:500 12px var(--m);color:rgba(223,233,238,.6)}
+.dr{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s cubic-bezier(.6,0,.2,1) forwards}
+.lb{opacity:0;animation:fade .5s ease forwards}
+.lb text{font:800 11px var(--m);fill:#f5f5ed}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dr{animation:none;stroke-dashoffset:0}.lb{animation:none;opacity:1}}
+.card{padding:28px 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--h);font-weight:800;font-size:22px;letter-spacing:.22em}
+.logo svg{width:38px;height:38px}
+.lang{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.lang button{min-width:44px;min-height:36px;font:500 12.5px var(--m);color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.mob{display:none;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#2c443b;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:32px 32px}
+.mob svg{position:absolute;inset:8% 0;width:100%;height:84%}
+h1{font-family:var(--h);font-weight:800;font-size:30px;line-height:1.08;letter-spacing:-.02em}
+.sub{color:var(--mut);margin-top:6px}
+.open{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--m);margin-top:10px}
+.open i{width:8px;height:8px;border-radius:50%;background:#1f9d6b;box-shadow:0 0 0 4px rgba(31,157,107,.16)}
+.open.closed i{background:#c0392b;box-shadow:0 0 0 4px rgba(192,57,43,.14)}
+.btns{display:grid;gap:10px}
+.b{display:flex;align-items:center;gap:14px;min-height:58px;padding:0 18px;border-radius:14px;background:var(--card);font-weight:700;font-size:16.5px;transition:transform .15s}
+.b:active{transform:scale(.985)}
+.b svg{flex:none;width:24px;height:24px}
+.b small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.b .ar{margin-left:auto;color:var(--mut)}
+.b.main{background:var(--acc);color:#fff}
+.b.main small,.b.main .ar{color:rgba(255,255,255,.82)}
+.pr{background:var(--card);border-radius:14px;padding:6px 18px}
+.pr div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.pr div:first-child{border-top:0}
+.pr b{font:500 14px var(--m);white-space:nowrap;font-variant-numeric:tabular-nums}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.meta div{background:var(--card);border-radius:14px;padding:14px 16px;font-size:14px}
+.meta span{display:block;font:500 11.5px var(--m);color:var(--mut);margin-bottom:4px}
+.foot{font-size:12px;color:var(--mut);text-align:center;margin-top:auto}
+.foot a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.page{grid-template-columns:1fr}.art{display:none}.mob{display:block}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="art" aria-hidden="true">
+    <p class="cap" data-kk="TÖR / ас үй, алдынан">TÖR / кухня, вид спереди</p>
+    <svg viewBox="0 0 390 270" xmlns="http://www.w3.org/2000/svg"><path class="dr" pathLength="1" d="M10,226 L226,226" stroke="rgba(245,245,237,.3)" stroke-width="1.2" fill="none" style="animation-delay:0.00s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M24,176 L62,176 L62,218 L24,218 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:0.15s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M56,182 L56,190" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.20s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M62,176 L100,176 L100,218 L62,218 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:0.27s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M62,190 L100,190" stroke="#f5f5ed" stroke-width="1.2" fill="none" style="animation-delay:0.70s;animation-duration:0.6s"/><path class="dr" pathLength="1" d="M62,204 L100,204" stroke="#f5f5ed" stroke-width="1.2" fill="none" style="animation-delay:0.70s;animation-duration:0.6s"/><path class="dr" pathLength="1" d="M75.0,183 L87.0,183" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.20s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M100,176 L138,176 L138,218 L100,218 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:0.39s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M100,190 L138,190" stroke="#f5f5ed" stroke-width="1.2" fill="none" style="animation-delay:0.80s;animation-duration:0.6s"/><path class="dr" pathLength="1" d="M100,204 L138,204" stroke="#f5f5ed" stroke-width="1.2" fill="none" style="animation-delay:0.80s;animation-duration:0.6s"/><path class="dr" pathLength="1" d="M113.0,183 L125.0,183" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.20s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M138,176 L176,176 L176,218 L138,218 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:0.51s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M170,182 L170,190" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.20s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M176,176 L214,176 L214,218 L176,218 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:0.63s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M208,182 L208,190" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.20s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M22,170 L216,170 L216,176 L22,176 Z" stroke="#c9a46a" stroke-width="1.6" fill="none" style="animation-delay:0.90s;animation-duration:1.0s"/><path class="dr" pathLength="1" d="M24,218 L214,218 L214,226 L24,226" stroke="rgba(245,245,237,.5)" stroke-width="1.2" fill="none" style="animation-delay:1.00s;animation-duration:0.6s"/><path class="dr" pathLength="1" d="M24,70 L62,70 L62,116 L24,116 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:1.10s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M56,104 L56,111" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.80s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M62,70 L100,70 L100,116 L62,116 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:1.20s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M94,104 L94,111" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.80s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M104,84 L134,84 L130,110 L108,110 Z" stroke="#a7b1b5" stroke-width="1.6" fill="none" style="animation-delay:1.30s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M138,70 L176,70 L176,116 L138,116 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:1.40s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M170,104 L170,111" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.80s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M176,70 L214,70 L214,116 L176,116 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:1.50s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M208,104 L208,111" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.80s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M14,70 L14,226" stroke="#c9a46a" stroke-width="1" fill="none" style="animation-delay:2.00s;animation-duration:0.8s"/><path class="dr" pathLength="1" d="M10,70 L18,70 M10,226 L18,226" stroke="#c9a46a" stroke-width="1" fill="none" style="animation-delay:2.20s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M24,240 L214,240" stroke="#c9a46a" stroke-width="1" fill="none" style="animation-delay:2.00s;animation-duration:0.8s"/><path class="dr" pathLength="1" d="M24,236 L24,244 M214,236 L214,244" stroke="#c9a46a" stroke-width="1" fill="none" style="animation-delay:2.20s;animation-duration:0.4s"/><g class="lb" style="animation-delay:2.40s"><text x="119.0" y="256" text-anchor="middle">3 000 мм</text><text x="20" y="64">2 140 мм</text></g><g class="lb" style="animation-delay:2.50s"><circle cx="210" cy="73" r="2.6" fill="#c9a46a"/><path d="M210,73 L262,70 L270,70" fill="none" stroke="rgba(245,245,237,.45)" stroke-width="1"/><text x="275" y="74" data-kk="жоғарғы шкаф">верхние шкафы</text></g><g class="lb" style="animation-delay:2.70s"><circle cx="214" cy="172" r="2.6" fill="#c9a46a"/><path d="M214,172 L262,150 L270,150" fill="none" stroke="rgba(245,245,237,.45)" stroke-width="1"/><text x="275" y="154" data-kk="үстел беті">столешница</text></g><g class="lb" style="animation-delay:2.90s"><circle cx="214" cy="197" r="2.6" fill="#c9a46a"/><path d="M214,197 L262,196 L270,196" fill="none" stroke="rgba(245,245,237,.45)" stroke-width="1"/><text x="275" y="200" data-kk="МДФ фасад">фасады МДФ</text></g><g class="lb" style="animation-delay:3.10s"><circle cx="214" cy="222" r="2.6" fill="#c9a46a"/><path d="M214,222 L262,226 L270,226" fill="none" stroke="rgba(245,245,237,.45)" stroke-width="1"/><text x="275" y="230" data-kk="цоколь">цоколь</text></g></svg>
+    <p class="q" data-kk="Алдымен <span>өлшейміз</span>, сосын жасаймыз">Сначала <span>измеряем</span>, потом делаем</p>
+  </div>
+  <main class="card">
+    <div class="top">
+      <div class="logo"><svg viewBox="0 0 120 120" aria-hidden="true" style="fill:none;stroke:#885a18;stroke-width:8;stroke-linecap:round;stroke-linejoin:round"><path d="M30 22H90A8 8 0 0 1 98 30V90A8 8 0 0 1 90 98H30A8 8 0 0 1 22 90V30A8 8 0 0 1 30 22ZM60 22V98M51 54V66M69 54V66"/></svg>TÖR</div>
+      <div class="lang" role="group" aria-label="Язык"><button data-l="ru" aria-pressed="true">РУС</button><button data-l="kk" aria-pressed="false">ҚАЗ</button></div>
+    </div>
+    <div class="mob" aria-hidden="true"><svg viewBox="0 0 390 270" xmlns="http://www.w3.org/2000/svg"><path class="dr" pathLength="1" d="M10,226 L226,226" stroke="rgba(245,245,237,.3)" stroke-width="1.2" fill="none" style="animation-delay:0.00s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M24,176 L62,176 L62,218 L24,218 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:0.15s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M56,182 L56,190" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.20s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M62,176 L100,176 L100,218 L62,218 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:0.27s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M62,190 L100,190" stroke="#f5f5ed" stroke-width="1.2" fill="none" style="animation-delay:0.70s;animation-duration:0.6s"/><path class="dr" pathLength="1" d="M62,204 L100,204" stroke="#f5f5ed" stroke-width="1.2" fill="none" style="animation-delay:0.70s;animation-duration:0.6s"/><path class="dr" pathLength="1" d="M75.0,183 L87.0,183" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.20s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M100,176 L138,176 L138,218 L100,218 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:0.39s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M100,190 L138,190" stroke="#f5f5ed" stroke-width="1.2" fill="none" style="animation-delay:0.80s;animation-duration:0.6s"/><path class="dr" pathLength="1" d="M100,204 L138,204" stroke="#f5f5ed" stroke-width="1.2" fill="none" style="animation-delay:0.80s;animation-duration:0.6s"/><path class="dr" pathLength="1" d="M113.0,183 L125.0,183" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.20s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M138,176 L176,176 L176,218 L138,218 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:0.51s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M170,182 L170,190" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.20s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M176,176 L214,176 L214,218 L176,218 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:0.63s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M208,182 L208,190" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.20s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M22,170 L216,170 L216,176 L22,176 Z" stroke="#c9a46a" stroke-width="1.6" fill="none" style="animation-delay:0.90s;animation-duration:1.0s"/><path class="dr" pathLength="1" d="M24,218 L214,218 L214,226 L24,226" stroke="rgba(245,245,237,.5)" stroke-width="1.2" fill="none" style="animation-delay:1.00s;animation-duration:0.6s"/><path class="dr" pathLength="1" d="M24,70 L62,70 L62,116 L24,116 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:1.10s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M56,104 L56,111" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.80s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M62,70 L100,70 L100,116 L62,116 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:1.20s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M94,104 L94,111" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.80s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M104,84 L134,84 L130,110 L108,110 Z" stroke="#a7b1b5" stroke-width="1.6" fill="none" style="animation-delay:1.30s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M138,70 L176,70 L176,116 L138,116 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:1.40s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M170,104 L170,111" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.80s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M176,70 L214,70 L214,116 L176,116 Z" stroke="#f5f5ed" stroke-width="1.8" fill="none" style="animation-delay:1.50s;animation-duration:1.4s"/><path class="dr" pathLength="1" d="M208,104 L208,111" stroke="#c9a46a" stroke-width="2" fill="none" style="animation-delay:1.80s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M14,70 L14,226" stroke="#c9a46a" stroke-width="1" fill="none" style="animation-delay:2.00s;animation-duration:0.8s"/><path class="dr" pathLength="1" d="M10,70 L18,70 M10,226 L18,226" stroke="#c9a46a" stroke-width="1" fill="none" style="animation-delay:2.20s;animation-duration:0.4s"/><path class="dr" pathLength="1" d="M24,240 L214,240" stroke="#c9a46a" stroke-width="1" fill="none" style="animation-delay:2.00s;animation-duration:0.8s"/><path class="dr" pathLength="1" d="M24,236 L24,244 M214,236 L214,244" stroke="#c9a46a" stroke-width="1" fill="none" style="animation-delay:2.20s;animation-duration:0.4s"/><g class="lb" style="animation-delay:2.40s"><text x="119.0" y="256" text-anchor="middle">3 000 мм</text><text x="20" y="64">2 140 мм</text></g><g class="lb" style="animation-delay:2.50s"><circle cx="210" cy="73" r="2.6" fill="#c9a46a"/><path d="M210,73 L262,70 L270,70" fill="none" stroke="rgba(245,245,237,.45)" stroke-width="1"/><text x="275" y="74" data-kk="жоғарғы шкаф">верхние шкафы</text></g><g class="lb" style="animation-delay:2.70s"><circle cx="214" cy="172" r="2.6" fill="#c9a46a"/><path d="M214,172 L262,150 L270,150" fill="none" stroke="rgba(245,245,237,.45)" stroke-width="1"/><text x="275" y="154" data-kk="үстел беті">столешница</text></g><g class="lb" style="animation-delay:2.90s"><circle cx="214" cy="197" r="2.6" fill="#c9a46a"/><path d="M214,197 L262,196 L270,196" fill="none" stroke="rgba(245,245,237,.45)" stroke-width="1"/><text x="275" y="200" data-kk="МДФ фасад">фасады МДФ</text></g><g class="lb" style="animation-delay:3.10s"><circle cx="214" cy="222" r="2.6" fill="#c9a46a"/><path d="M214,222 L262,226 L270,226" fill="none" stroke="rgba(245,245,237,.45)" stroke-width="1"/><text x="275" y="230" data-kk="цоколь">цоколь</text></g></svg></div>
+    <div>
+      <h1 data-kk="Тапсырыспен жиһаз, Тараз">Мебель на заказ в Таразе</h1>
+      <p class="sub" data-kk="Ас үй, купе шкаф, киім бөлмесі. Өлшеу мен 3D жоба тегін, өз цехымыз, 14–21 күн.">Кухни, шкафы-купе, гардеробные. Замер и 3D-проект бесплатно, своё производство, 14–21 день.</p>
+      <div class="open" id="open"><i></i><span id="openT"></span></div>
+    </div>
+    <div class="btns">
+      <a class="b main" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.6-4.1c-.3-.5-1.1-1.6-1.1-3s.8-2.1 1-2.4.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c0 .2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6a8.7 8.7 0 0 0 1.6 2 7.9 7.9 0 0 0 2.3 1.4c.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3s0 .7-.2 1.2z"/></svg><span><span data-kk="Тегін өлшеуге жазылу">Записаться на замер</span><small data-kk="өлшеу мен 3D жоба тегін">замер и 3D-проект бесплатно</small></span><span class="ar">→</span></a>
+      <a class="b" href="tel:+77066979772"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><span data-kk="Қоңырау шалу">Позвонить</span><small>+7 706 697 97 72</small></span><span class="ar">→</span></a>
+      <a class="b" href="https://2gis.kz/taraz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><span data-kk="2GIS-те бағыт">Маршрут в 2GIS</span><small data-kk="Тараз, Жамбыл даңғылы, 120 (демо)">Тараз, пр. Жамбыла, 120 (демо)</small></span><span class="ar">→</span></a>
+      <a class="b" href="../tor/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><span data-kk="Калькулятор және бағалар">Калькулятор и цены</span><small data-kk="толық сайт">полный сайт</small></span><span class="ar">→</span></a>
+    </div>
+    <div class="pr" aria-label="Цены">
+      <div><span data-kk="Ас үй, ЛДСП">Кухня, ЛДСП</span><b data-kk="85 000 ₸/м бастап">от 85 000 ₸/м</b></div>
+      <div><span data-kk="Ас үй, МДФ эмаль">Кухня, МДФ эмаль</span><b data-kk="160 000 ₸/м бастап">от 160 000 ₸/м</b></div>
+      <div><span data-kk="Купе шкаф, 2 м">Шкаф-купе, 2 м</span><b data-kk="180 000 ₸ бастап">от 180 000 ₸</b></div>
+      <div><span data-kk="Киім бөлмесі, 3 м">Гардеробная, 3 м</span><b data-kk="300 000 ₸ бастап">от 300 000 ₸</b></div>
+    </div>
+    <div class="meta">
+      <div><span data-kk="жұмыс уақыты">часы работы</span><b data-kk="Дс–Сб 9–19<br>Жс — өлшеу">Пн–Сб 9–19<br>Вс — замеры</b></div>
+      <div><span data-kk="төлем">оплата</span><b data-kk="Kaspi, қолма-қол, бөліп төлеу">Kaspi, наличные, рассрочка</b></div>
+    </div>
+    <p class="foot" data-kk="Демо-визитка · бренд ойдан шығарылған · жасаған <a href='https://nn16nn.github.io/demo/uslugi/'>Nurbol Dev</a>">Демо-визитка · бренд вымышленный · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></p>
+  </main>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L='ru';try{L=localStorage.getItem('tor-lang')||'ru'}catch(e){}
+const RU=new Map();
+function openNow(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Almaty'}));const h=d.getHours()+d.getMinutes()/60,w=d.getDay();return w===0?false:(h>=9&&h<19)}
+function setLang(l){L=l;try{localStorage.setItem('tor-lang',l)}catch(e){}document.documentElement.lang=l==='kk'?'kk':'ru';
+ $$('[data-kk]').forEach(el=>{if(!RU.has(el))RU.set(el,el.innerHTML);el.innerHTML=l==='kk'?el.dataset.kk:RU.get(el)});
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ const o=openNow();$('#open').classList.toggle('closed',!o);$('#openT').textContent=o?(l==='kk'?'Қазір ашық':'Сейчас открыто'):(l==='kk'?'Қазір жабық · WhatsApp-қа жазыңыз':'Сейчас закрыто · пишите в WhatsApp');
+ $('#wa').href='https://wa.me/77066979772?text='+encodeURIComponent(l==='kk'?'Сәлеметсіз бе! TÖR (демо): тегін өлшеуге жазылғым келеді.':'Здравствуйте! TÖR (демо): хочу бесплатный замер.');}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));setLang(L);
+</script>
+</body>
+</html>
