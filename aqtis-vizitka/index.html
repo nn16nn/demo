@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AQTIS — стоматология · визитка</title>
+<meta name="description" content="AQTIS — стоматология в Таразе. Запись в WhatsApp, цены, адрес и часы работы.">
+<meta name="theme-color" content="#eef2f4">
+<style>
+@font-face{font-family:H1;font-weight:800;font-display:swap;src:url(fonts/manrope-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:H2;font-weight:800;font-display:swap;src:url(fonts/manrope-cyrillic-800-normal.woff2) format('woff2')}
+@font-face{font-family:H3;font-weight:800;font-display:swap;src:url(fonts/manrope-cyrillic-ext-800-normal.woff2) format('woff2')}
+@font-face{font-family:B1;font-weight:500;font-display:swap;src:url(fonts/o-latin-500.woff2) format('woff2')}@font-face{font-family:B1;font-weight:700;font-display:swap;src:url(fonts/o-latin-700.woff2) format('woff2')}
+@font-face{font-family:B2;font-weight:500;font-display:swap;src:url(fonts/o-cyrillic-500.woff2) format('woff2')}@font-face{font-family:B2;font-weight:700;font-display:swap;src:url(fonts/o-cyrillic-700.woff2) format('woff2')}
+@font-face{font-family:B3;font-weight:500;font-display:swap;src:url(fonts/o-cyrillic-ext-500.woff2) format('woff2')}@font-face{font-family:B3;font-weight:700;font-display:swap;src:url(fonts/o-cyrillic-ext-700.woff2) format('woff2')}
+@font-face{font-family:Mo1;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Mo2;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-500-normal.woff2) format('woff2')}
+
+:root{--ink:#0b1e2a;--bg:#eef2f4;--card:#fff;--mut:#56656f;--line:rgba(11,30,42,.1);--acc:#007f6c;--mint:#2fd1b0;--h:H2,H3,H1,system-ui,sans-serif;--b:B2,B3,B1,system-ui,sans-serif;--m:Mo2,Mo1,ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{font:500 15.5px/1.5 var(--b);color:var(--ink);background:var(--bg);-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+.page{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px)}
+/* Swiss grid panel with self-drawing tooth */
+.art{position:relative;overflow:hidden;background:var(--ink);color:#dfe9ee;
+ background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
+.art svg{position:absolute;left:50%;top:50%;width:min(62%,520px);height:auto;transform:translate(-50%,-52%)}
+.art .q{position:absolute;left:48px;bottom:44px;font-family:var(--h);font-weight:800;font-size:clamp(30px,3.2vw,50px);line-height:1.04;letter-spacing:-.025em;max-width:15ch;color:#fff}
+.art .q span{color:var(--mint)}
+.art .cap{position:absolute;left:48px;top:40px;font:500 12px var(--m);color:rgba(223,233,238,.6)}
+.dr{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s cubic-bezier(.6,0,.2,1) forwards}
+.lb{opacity:0;animation:fade .5s ease forwards}
+.lb text{font:500 11px var(--m);fill:#dfe9ee}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dr{animation:none;stroke-dashoffset:0}.lb{animation:none;opacity:1}}
+.card{padding:28px 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--h);font-weight:800;font-size:24px;letter-spacing:.04em}
+.logo svg{width:38px;height:38px}
+.lang{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.lang button{min-width:44px;min-height:36px;font:500 12.5px var(--m);color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.mob{display:none;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--ink);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:32px 32px}
+.mob svg{position:absolute;inset:8% 0;width:100%;height:84%}
+h1{font-family:var(--h);font-weight:800;font-size:30px;line-height:1.08;letter-spacing:-.02em}
+.sub{color:var(--mut);margin-top:6px}
+.open{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--m);margin-top:10px}
+.open i{width:8px;height:8px;border-radius:50%;background:#1f9d6b;box-shadow:0 0 0 4px rgba(31,157,107,.16)}
+.open.closed i{background:#c0392b;box-shadow:0 0 0 4px rgba(192,57,43,.14)}
+.btns{display:grid;gap:10px}
+.b{display:flex;align-items:center;gap:14px;min-height:58px;padding:0 18px;border-radius:14px;background:var(--card);font-weight:700;font-size:16.5px;transition:transform .15s}
+.b:active{transform:scale(.985)}
+.b svg{flex:none;width:24px;height:24px}
+.b small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.b .ar{margin-left:auto;color:var(--mut)}
+.b.main{background:var(--acc);color:#fff}
+.b.main small,.b.main .ar{color:rgba(255,255,255,.82)}
+.pr{background:var(--card);border-radius:14px;padding:6px 18px}
+.pr div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.pr div:first-child{border-top:0}
+.pr b{font:500 14px var(--m);white-space:nowrap;font-variant-numeric:tabular-nums}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.meta div{background:var(--card);border-radius:14px;padding:14px 16px;font-size:14px}
+.meta span{display:block;font:500 11.5px var(--m);color:var(--mut);margin-bottom:4px}
+.foot{font-size:12px;color:var(--mut);text-align:center;margin-top:auto}
+.foot a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.page{grid-template-columns:1fr}.art{display:none}.mob{display:block}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="art" aria-hidden="true">
+    <p class="cap">AQTIS / моляр в разрезе</p>
+    <svg viewBox="0 0 360 270" xmlns="http://www.w3.org/2000/svg"><path class="dr" pathLength="1" d="M8,172 C60,160 140,160 192,172" stroke="rgba(223,233,238,.25)" stroke-width="1.2" style="animation-delay:0.00s;animation-duration:1.2s" stroke-dasharray="1"/><path class="dr" pathLength="1" d="M6,132 C50,118 150,118 194,132" stroke="#e9798d" stroke-width="2" style="animation-delay:0.15s;animation-duration:1.2s" /><path class="dr" pathLength="1" d="M40,44 C40,20 62,10 77,23 C89,33 111,33 123,23 C138,10 160,20 160,44 C162,72 157,96 150,112 L146,152 C143,192 138,226 128,241 C120,252 111,241 109,216 L105,172 C103,160 97,160 95,172 L91,216 C89,241 80,252 72,241 C62,226 57,192 54,152 L50,112 C43,96 38,72 40,44 Z" stroke="#ffffff" stroke-width="2.4" style="animation-delay:0.30s;animation-duration:2.0s" /><path class="dr" pathLength="1" d="M52,50 C54,34 66,29 77,37 C89,46 111,46 123,37 C134,29 146,34 148,50 C150,74 145,94 139,108" stroke="#2fd1b0" stroke-width="1.6" style="animation-delay:1.20s;animation-duration:1.2s" /><path class="dr" pathLength="1" d="M52,50 C50,74 55,94 61,108" stroke="#2fd1b0" stroke-width="1.6" style="animation-delay:1.30s;animation-duration:0.8s" /><path class="dr" pathLength="1" d="M84,86 C84,73 93,75 100,81 C107,75 116,73 116,86 L114,114 C112,122 110,126 110,134 L117,226 L113,226 L105,140 C103,132 97,132 95,140 L87,226 L83,226 L90,134 C90,126 88,122 86,114 Z" stroke="#f2a65a" stroke-width="1.6" style="animation-delay:1.60s;animation-duration:1.6s" /><g class="lb" style="animation-delay:2.40s"><circle cx="118" cy="30" r="3" fill="#2fd1b0"/><path d="M118,30 L180,34 L232,34" fill="none" stroke="rgba(223,233,238,.45)" stroke-width="1"/><text x="238" y="38" data-kk="эмаль">эмаль</text></g><g class="lb" style="animation-delay:2.60s"><circle cx="136" cy="90" r="3" fill="#2fd1b0"/><path d="M136,90 L188,78 L232,78" fill="none" stroke="rgba(223,233,238,.45)" stroke-width="1"/><text x="238" y="82" data-kk="дентин">дентин</text></g><g class="lb" style="animation-delay:2.80s"><circle cx="110" cy="100" r="3" fill="#2fd1b0"/><path d="M110,100 L176,122 L232,122" fill="none" stroke="rgba(223,233,238,.45)" stroke-width="1"/><text x="238" y="126" data-kk="пульпа">пульпа</text></g><g class="lb" style="animation-delay:3.00s"><circle cx="176" cy="127" r="3" fill="#2fd1b0"/><path d="M176,127 L206,166 L232,166" fill="none" stroke="rgba(223,233,238,.45)" stroke-width="1"/><text x="238" y="170" data-kk="қызыл иек">десна</text></g><g class="lb" style="animation-delay:3.20s"><circle cx="130" cy="200" r="3" fill="#2fd1b0"/><path d="M130,200 L185,210 L232,210" fill="none" stroke="rgba(223,233,238,.45)" stroke-width="1"/><text x="238" y="214" data-kk="түбір">корень</text></g></svg>
+    <p class="q" data-kk="Алдымен <span>түсіндіреміз</span>, сосын емдейміз">Сначала <span>объясняем</span>, потом лечим</p>
+  </div>
+  <main class="card">
+    <div class="top">
+      <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b1e2a"/><path d="M12 14c0-4 3.5-5.5 6-3.6 1.3 1 2.7 1 4 0 2.5-1.9 6-.4 6 3.6 0 4-1.6 6.4-2.2 9.4l-.8 5.6c-.3 1.9-2.3 2-2.6 0l-.8-4.6c-.2-1.3-1.8-1.3-2 0l-.8 4.6c-.3 2-2.3 1.9-2.6 0l-.8-5.6C13.6 20.4 12 18 12 14z" fill="none" stroke="#2fd1b0" stroke-width="2" stroke-linejoin="round"/></svg>AQTIS</div>
+      <div class="lang" role="group" aria-label="Язык"><button data-l="ru" aria-pressed="true">РУС</button><button data-l="kk" aria-pressed="false">ҚАЗ</button></div>
+    </div>
+    <div class="mob" aria-hidden="true"><svg viewBox="0 0 360 270" xmlns="http://www.w3.org/2000/svg"><path class="dr" pathLength="1" d="M8,172 C60,160 140,160 192,172" stroke="rgba(223,233,238,.25)" stroke-width="1.2" style="animation-delay:0.00s;animation-duration:1.2s" stroke-dasharray="1"/><path class="dr" pathLength="1" d="M6,132 C50,118 150,118 194,132" stroke="#e9798d" stroke-width="2" style="animation-delay:0.15s;animation-duration:1.2s" /><path class="dr" pathLength="1" d="M40,44 C40,20 62,10 77,23 C89,33 111,33 123,23 C138,10 160,20 160,44 C162,72 157,96 150,112 L146,152 C143,192 138,226 128,241 C120,252 111,241 109,216 L105,172 C103,160 97,160 95,172 L91,216 C89,241 80,252 72,241 C62,226 57,192 54,152 L50,112 C43,96 38,72 40,44 Z" stroke="#ffffff" stroke-width="2.4" style="animation-delay:0.30s;animation-duration:2.0s" /><path class="dr" pathLength="1" d="M52,50 C54,34 66,29 77,37 C89,46 111,46 123,37 C134,29 146,34 148,50 C150,74 145,94 139,108" stroke="#2fd1b0" stroke-width="1.6" style="animation-delay:1.20s;animation-duration:1.2s" /><path class="dr" pathLength="1" d="M52,50 C50,74 55,94 61,108" stroke="#2fd1b0" stroke-width="1.6" style="animation-delay:1.30s;animation-duration:0.8s" /><path class="dr" pathLength="1" d="M84,86 C84,73 93,75 100,81 C107,75 116,73 116,86 L114,114 C112,122 110,126 110,134 L117,226 L113,226 L105,140 C103,132 97,132 95,140 L87,226 L83,226 L90,134 C90,126 88,122 86,114 Z" stroke="#f2a65a" stroke-width="1.6" style="animation-delay:1.60s;animation-duration:1.6s" /><g class="lb" style="animation-delay:2.40s"><circle cx="118" cy="30" r="3" fill="#2fd1b0"/><path d="M118,30 L180,34 L232,34" fill="none" stroke="rgba(223,233,238,.45)" stroke-width="1"/><text x="238" y="38" data-kk="эмаль">эмаль</text></g><g class="lb" style="animation-delay:2.60s"><circle cx="136" cy="90" r="3" fill="#2fd1b0"/><path d="M136,90 L188,78 L232,78" fill="none" stroke="rgba(223,233,238,.45)" stroke-width="1"/><text x="238" y="82" data-kk="дентин">дентин</text></g><g class="lb" style="animation-delay:2.80s"><circle cx="110" cy="100" r="3" fill="#2fd1b0"/><path d="M110,100 L176,122 L232,122" fill="none" stroke="rgba(223,233,238,.45)" stroke-width="1"/><text x="238" y="126" data-kk="пульпа">пульпа</text></g><g class="lb" style="animation-delay:3.00s"><circle cx="176" cy="127" r="3" fill="#2fd1b0"/><path d="M176,127 L206,166 L232,166" fill="none" stroke="rgba(223,233,238,.45)" stroke-width="1"/><text x="238" y="170" data-kk="қызыл иек">десна</text></g><g class="lb" style="animation-delay:3.20s"><circle cx="130" cy="200" r="3" fill="#2fd1b0"/><path d="M130,200 L185,210 L232,210" fill="none" stroke="rgba(223,233,238,.45)" stroke-width="1"/><text x="238" y="214" data-kk="түбір">корень</text></g></svg></div>
+    <div>
+      <h1 data-kk="Тараздағы стоматология">Стоматология в Таразе</h1>
+      <p class="sub" data-kk="Емдеу, тазалау, имплант, тәж. Бағасы — емге дейін, суретпен түсіндіреміз.">Лечение, чистка, импланты, коронки. Цену называем до лечения и показываем на снимке.</p>
+      <div class="open" id="open"><i></i><span id="openT"></span></div>
+    </div>
+    <div class="btns">
+      <a class="b main" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.6-4.1c-.3-.5-1.1-1.6-1.1-3s.8-2.1 1-2.4.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c0 .2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6a8.7 8.7 0 0 0 1.6 2 7.9 7.9 0 0 0 2.3 1.4c.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3s0 .7-.2 1.2z"/></svg><span><span data-kk="WhatsApp арқылы жазылу">Записаться в WhatsApp</span><small data-kk="тексеру мен кеңес тегін">осмотр и консультация бесплатно</small></span><span class="ar">→</span></a>
+      <a class="b" href="tel:+77066979772"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><span data-kk="Қоңырау шалу">Позвонить</span><small>+7 706 697 97 72</small></span><span class="ar">→</span></a>
+      <a class="b" href="https://2gis.kz/taraz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><span data-kk="2GIS-те бағыт">Маршрут в 2GIS</span><small data-kk="Тараз, Төле би, 50 (демо)">Тараз, Толе би, 50 (демо)</small></span><span class="ar">→</span></a>
+      <a class="b" href="../aqtis/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><span data-kk="Барлық қызметтер мен бағалар">Все услуги и цены</span><small data-kk="толық сайт">полный сайт</small></span><span class="ar">→</span></a>
+    </div>
+    <div class="pr" aria-label="Цены">
+      <div><span data-kk="Кәсіби тазалау (ультрадыбыс + Air Flow)">Профчистка (ультразвук + Air Flow)</span><b>15 000 ₸</b></div>
+      <div><span data-kk="Кариесті емдеу, пломба">Лечение кариеса, пломба</span><b data-kk="12 000 ₸ бастап">от 12 000 ₸</b></div>
+      <div><span data-kk="Тіс жұлу">Удаление зуба</span><b data-kk="7 000 ₸ бастап">от 7 000 ₸</b></div>
+      <div><span data-kk="Имплант толық, тәжімен">Имплант под ключ, с коронкой</span><b data-kk="180 000 ₸ бастап">от 180 000 ₸</b></div>
+    </div>
+    <div class="meta">
+      <div><span data-kk="жұмыс уақыты">часы работы</span><b data-kk="Дс–Сб 9–20<br>Жс 10–15">Пн–Сб 9–20<br>Вс 10–15</b></div>
+      <div><span data-kk="төлем">оплата</span><b data-kk="Kaspi, қолма-қол, бөліп төлеу">Kaspi, наличные, рассрочка</b></div>
+    </div>
+    <p class="foot" data-kk="Демо-визитка · бренд ойдан шығарылған · жасаған <a href='https://nn16nn.github.io/demo/uslugi/'>Nurbol Dev</a>">Демо-визитка · бренд вымышленный · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></p>
+  </main>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L='ru';try{L=localStorage.getItem('aqtis-lang')||'ru'}catch(e){}
+const RU=new Map();
+function openNow(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Almaty'}));const h=d.getHours()+d.getMinutes()/60,w=d.getDay();return w===0?(h>=10&&h<15):(h>=9&&h<20)}
+function setLang(l){L=l;try{localStorage.setItem('aqtis-lang',l)}catch(e){}document.documentElement.lang=l==='kk'?'kk':'ru';
+ $$('[data-kk]').forEach(el=>{if(!RU.has(el))RU.set(el,el.innerHTML);el.innerHTML=l==='kk'?el.dataset.kk:RU.get(el)});
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ const o=openNow();$('#open').classList.toggle('closed',!o);$('#openT').textContent=o?(l==='kk'?'Қазір ашық':'Сейчас открыто'):(l==='kk'?'Қазір жабық · WhatsApp-қа жазыңыз':'Сейчас закрыто · пишите в WhatsApp');
+ $('#wa').href='https://wa.me/77066979772?text='+encodeURIComponent(l==='kk'?'Сәлеметсіз бе! AQTIS (демо): тексеруге жазылғым келеді.':'Здравствуйте! AQTIS (демо): хочу записаться на осмотр.');}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));setLang(L);
+</script>
+</body>
+</html>

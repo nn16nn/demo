@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AQTIS 3D — стоматология в Таразе</title>
+<meta name="description" content="AQTIS — стоматология в Таразе. Покажем зуб насквозь: чистка, лечение, коронка, имплант — с ценами до начала лечения.">
+<meta name="theme-color" content="#0b1e2a">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<style>
+
+@font-face{font-family:H1;font-weight:800;font-display:swap;src:url(fonts/manrope-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:H2;font-weight:800;font-display:swap;src:url(fonts/manrope-cyrillic-800-normal.woff2) format('woff2')}
+@font-face{font-family:H3;font-weight:800;font-display:swap;src:url(fonts/manrope-cyrillic-ext-800-normal.woff2) format('woff2')}
+@font-face{font-family:B1;font-weight:500;font-display:swap;src:url(fonts/o-latin-500.woff2) format('woff2')}@font-face{font-family:B1;font-weight:700;font-display:swap;src:url(fonts/o-latin-700.woff2) format('woff2')}
+@font-face{font-family:B2;font-weight:500;font-display:swap;src:url(fonts/o-cyrillic-500.woff2) format('woff2')}@font-face{font-family:B2;font-weight:700;font-display:swap;src:url(fonts/o-cyrillic-700.woff2) format('woff2')}
+@font-face{font-family:B3;font-weight:500;font-display:swap;src:url(fonts/o-cyrillic-ext-500.woff2) format('woff2')}@font-face{font-family:B3;font-weight:700;font-display:swap;src:url(fonts/o-cyrillic-ext-700.woff2) format('woff2')}
+@font-face{font-family:Mo1;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Mo2;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-500-normal.woff2) format('woff2')}
+
+:root{--ink:#0b1e2a;--fg:#eef4f6;--mut:#93a4ad;--line:rgba(238,244,246,.13);--mint:#2fd1b0;--acc:#007f6c;--h:H2,H3,H1,system-ui,sans-serif;--b:B2,B3,B1,system-ui,sans-serif;--m:Mo2,Mo1,ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--ink)}
+body{font:500 16px/1.55 var(--b);color:var(--fg);background:var(--ink);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px;border-radius:6px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#fallback{position:fixed;inset:0;z-index:0;background:#0b1e2a url(https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600&q=70&fm=jpg&fit=crop) center/cover;display:none}
+#fallback::after{content:"";position:absolute;inset:0;background:rgba(11,30,42,.66)}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 65% 50%,transparent 45%,rgba(11,30,42,.8))}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:18px;height:68px;padding:0 max(20px,4vw)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--h);font-weight:800;font-size:22px;letter-spacing:.04em}
+.logo svg{width:34px;height:34px}
+header .sp{flex:1}
+.lang{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:rgba(11,30,42,.55)}
+.lang button{min-width:44px;min-height:36px;font:500 12.5px var(--m);color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--fg);color:var(--ink)}
+.hbtn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:11px;background:var(--acc);color:#fff;font-weight:700;font-size:14.5px}
+.rail{position:fixed;right:max(20px,4vw);top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:10px}
+.rail button{width:10px;height:10px;border-radius:50%;background:rgba(238,244,246,.25);transition:background .3s,transform .3s}
+.rail button[aria-current=true]{background:var(--mint);transform:scale(1.4)}
+main{position:relative;z-index:10}
+.st{min-height:100svh;display:flex;align-items:center;padding:96px max(20px,4vw) 64px;pointer-events:none}
+.st > *{pointer-events:auto}
+.panel{max-width:440px;background:rgba(11,30,42,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:24px;opacity:.25;transform:translateY(24px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.st.on .panel{opacity:1;transform:none}
+.k{font:500 12.5px var(--m);color:var(--mut);display:flex;gap:10px;align-items:center}
+.k b{color:var(--mint);font-weight:500}
+.panel h2{font-family:var(--h);font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.02;letter-spacing:-.025em;margin:10px 0 10px}
+.panel p{color:#c3d0d6}
+.rows{margin-top:16px;border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows b{font:500 14.5px var(--m);white-space:nowrap}
+.layers{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font:500 12.5px var(--m);color:#c3d0d6}
+.layers i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.thumb{margin-top:16px;display:flex;gap:12px;align-items:center;font-size:13.5px;color:var(--mut)}
+.thumb i{flex:none;width:72px;height:52px;border-radius:10px;background:#1a2c37 center/cover no-repeat}
+.hero{align-items:flex-end;padding-bottom:9svh}
+.hero .panel{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;max-width:620px}
+.hero h1{font-family:var(--h);font-weight:800;font-size:clamp(44px,6vw,90px);line-height:.98;letter-spacing:-.035em;margin:14px 0 16px;text-shadow:0 10px 40px rgba(0,0,0,.45)}
+.hero h1 span{color:var(--mint)}
+.hero p{font-size:18px;max-width:42ch;color:#d2dde2}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:13px;font-weight:700}
+.btn-p{background:var(--acc);color:#fff}
+.btn-gh{border:1.5px solid rgba(238,244,246,.3)}
+.scroll{margin-top:28px;font:500 12.5px var(--m);color:var(--mut);display:flex;align-items:center;gap:10px}
+.scroll i{width:1.5px;height:34px;background:linear-gradient(var(--mint),transparent);animation:sc 1.8s ease-in-out infinite}
+@keyframes sc{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(.2);transform-origin:bottom}}
+.end{justify-content:center;text-align:center}
+.end .panel{max-width:560px}
+.end h2{font-size:clamp(34px,4vw,56px)}
+.end .cta{justify-content:center}
+.ribbon{position:relative;z-index:10;text-align:center;font-size:12.5px;color:var(--mut);padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+.ribbon a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.loader{position:fixed;inset:0;z-index:50;background:var(--ink);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+.loader.done{opacity:0;visibility:hidden}
+.loader div{font:500 13px var(--m);color:var(--mut);display:grid;gap:12px;justify-items:center}
+.loader span{display:block;width:140px;height:2px;background:var(--line);overflow:hidden;border-radius:2px}
+.loader span::after{content:"";display:block;height:100%;width:40%;background:var(--mint);animation:ld 1s ease-in-out infinite}
+@keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (max-width:820px){
+  header .hbtn{display:none}
+  .rail{display:none}
+  .st{align-items:flex-end;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  .panel{max-width:none;width:100%;padding:18px}
+  .panel h2{font-size:28px}
+  .thumb{display:none}
+  .hero h1{font-size:46px}
+  .hero p{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div><span></span>AQTIS · <span style="width:auto;height:auto;background:none" data-kk="тіс жасалып жатыр">готовим модель зуба</span></div></div>
+<canvas id="gl" aria-hidden="true"></canvas><div id="fallback"></div><div class="vig"></div>
+<header>
+  <a class="logo" href="#s0" aria-label="AQTIS"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#eef4f6"/><path d="M12 14c0-4 3.5-5.5 6-3.6 1.3 1 2.7 1 4 0 2.5-1.9 6-.4 6 3.6 0 4-1.6 6.4-2.2 9.4l-.8 5.6c-.3 1.9-2.3 2-2.6 0l-.8-4.6c-.2-1.3-1.8-1.3-2 0l-.8 4.6c-.3 2-2.3 1.9-2.6 0l-.8-5.6C13.6 20.4 12 18 12 14z" fill="none" stroke="#007f6c" stroke-width="2" stroke-linejoin="round"/></svg>AQTIS</a>
+  <span class="sp"></span>
+  <div class="lang" role="group" aria-label="Язык"><button data-l="ru" aria-pressed="true">РУС</button><button data-l="kk" aria-pressed="false">ҚАЗ</button></div>
+  <a class="hbtn" href="#s6" data-kk="Жазылу">Записаться</a>
+</header>
+<nav class="rail" id="rail" aria-label="Этапы"></nav>
+<main>
+  <section class="st hero on" id="s0"><div class="panel">
+    <div class="k"><b>●</b><span data-kk="Тараздағы стоматология">стоматология в Таразе</span></div>
+    <h1 data-kk="Тісті <span>ішінен</span> көрсетеміз">Покажем зуб <span>насквозь</span></h1>
+    <p data-kk="Не болып жатқанын, не істейтінімізді және қанша тұратынын емге дейін түсіндіреміз. Тексеру тегін.">Что происходит, что будем делать и сколько это стоит — объясняем до лечения. Осмотр бесплатно.</p>
+    <div class="cta"><a class="btn btn-p" href="#s6" data-kk="Тексеруге жазылу">Записаться на осмотр</a><a class="btn btn-gh" href="#s1" data-kk="Қадам бойынша ↓">Смотреть по шагам ↓</a></div>
+    <div class="scroll"><i></i><span data-kk="төмен айналдырыңыз">прокрутите вниз</span></div>
+  </div></section>
+  <section class="st" id="s1"><div class="panel">
+    <div class="k"><b>01</b><span data-kk="Кәсіби тазалау">Профчистка</span></div>
+    <h2 data-kk="Тас пен дақ — 60 минутта">Камень и налёт — за 60 минут</h2>
+    <p data-kk="Ультрадыбыс тасты кетіреді, Air Flow шай мен кофе дағын жуады. Қызыл иек 1–2 аптада басылады.">Ультразвук снимает камень, Air Flow смывает налёт от чая и кофе. Дёсны успокаиваются за 1–2 недели.</p>
+    <div class="rows"><div><span data-kk="Кәсіби тазалау">Профчистка</span><b>15 000 ₸</b></div><div><span data-kk="Клиникада ағарту">Отбеливание в клинике</span><b>45 000 ₸</b></div></div>
+    <div class="thumb"><i style="background-image:url(https://images.unsplash.com/photo-1681939282781-341ac4f61996?w=300&q=60&fm=jpg&fit=crop)"></i><span data-kk="Тексеру, біздің кабинет">Осмотр в кабинете</span></div>
+  </div></section>
+  <section class="st" id="s2"><div class="panel">
+    <div class="k"><b>02</b><span data-kk="Тістің ішінде">Внутри зуба</span></div>
+    <h2 data-kk="Суреттен не көретінімізді көрсетеміз">Показываем то, что видим на снимке</h2>
+    <p data-kk="Кариес кіреукеден дентинге, сосын жүйкеге өтеді. Ерте байқасақ — емі қысқа әрі арзан.">Кариес идёт от эмали к дентину и дальше к нерву. Чем раньше заметили — тем короче и дешевле лечение.</p>
+    <div class="layers"><span><i style="background:#f4f1ea"></i><span data-kk="кіреуке">эмаль</span></span><span><i style="background:#e8c98f"></i><span data-kk="дентин">дентин</span></span><span><i style="background:#e5606f"></i><span data-kk="пульпа">пульпа</span></span></div>
+    <div class="rows"><div><span data-kk="Тексеру мен кеңес">Осмотр и консультация</span><b>0 ₸</b></div><div><span data-kk="Нысаналы сурет">Прицельный снимок</span><b>2 000 ₸</b></div></div>
+  </div></section>
+  <section class="st" id="s3"><div class="panel">
+    <div class="k"><b>03</b><span data-kk="Емдеу">Лечение</span></div>
+    <h2 data-kk="Кариесті алып, пломба қоямыз">Убираем кариес, ставим пломбу</h2>
+    <p data-kk="Жансыздандырумен. Пломбаны тістің түсіне сәйкес таңдаймыз — көзге көрінбейді. Кепілдік 1 жыл.">С анестезией. Пломбу подбираем под цвет зуба — её не видно. Гарантия 1 год.</p>
+    <div class="rows"><div><span data-kk="Кариес, пломба">Кариес, пломба</span><b data-kk="12 000 ₸ бастап">от 12 000 ₸</b></div><div><span data-kk="Өзек емдеу, 1 өзек">Лечение каналов, 1 канал</span><b data-kk="15 000 ₸ бастап">от 15 000 ₸</b></div></div>
+    <div class="thumb"><i style="background-image:url(https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?w=300&q=60&fm=jpg&fit=crop)"></i><span data-kk="Стерильді құралдар">Стерильные инструменты</span></div>
+  </div></section>
+  <section class="st" id="s4"><div class="panel">
+    <div class="k"><b>04</b><span data-kk="Тәж">Коронка</span></div>
+    <h2 data-kk="Тәж тісті қайта қалпына келтіреді">Коронка возвращает зубу форму</h2>
+    <p data-kk="Тіс қатты бұзылса, оны тәжбен жабамыз. Цирконий табиғи тістен айырылмайды. Кепілдік 3 жыл.">Если зуб сильно разрушен, закрываем его коронкой. Цирконий не отличить от своего зуба. Гарантия 3 года.</p>
+    <div class="rows"><div><span data-kk="Металлокерамика">Металлокерамика</span><b data-kk="45 000 ₸ бастап">от 45 000 ₸</b></div><div><span data-kk="Цирконий">Цирконий</span><b data-kk="90 000 ₸ бастап">от 90 000 ₸</b></div></div>
+  </div></section>
+  <section class="st" id="s5"><div class="panel">
+    <div class="k"><b>05</b><span data-kk="Имплант">Имплант</span></div>
+    <h2 data-kk="Тіс жоқ болса — имплант">Если зуба нет — имплант</h2>
+    <p data-kk="Титан бұранда түбірдің орнын басады, үстіне абатмент пен тәж қойылады. Көрші тістерге тимейміз.">Титановый винт заменяет корень, сверху — абатмент и коронка. Соседние зубы не трогаем.</p>
+    <div class="rows"><div><span data-kk="Имплант толық, тәжімен">Имплант под ключ, с коронкой</span><b data-kk="180 000 ₸ бастап">от 180 000 ₸</b></div><div><span data-kk="Бөліп төлеу, 12 ай">Рассрочка на 12 месяцев</span><b data-kk="айына 15 000 ₸ бастап">от 15 000 ₸/мес</b></div></div>
+    <div class="thumb"><i style="background-image:url(https://images.unsplash.com/photo-1770321119305-f191c09c5801?w=300&q=60&fm=jpg&fit=crop)"></i><span data-kk="Суретті бірге қараймыз">Смотрим снимок вместе</span></div>
+  </div></section>
+  <section class="st end" id="s6"><div class="panel">
+    <div class="k" style="justify-content:center"><b>06</b><span data-kk="Жазылу">Запись</span></div>
+    <h2 data-kk="Алдымен тексеру — тегін">Сначала осмотр — бесплатно</h2>
+    <p data-kk="Дәрігер суретті көрсетіп, жоспар мен бағаны жазып береді. Сіз «иә» демейінше ем басталмайды.">Врач покажет снимок, распишет план и цену. Без вашего «да» лечение не начнётся.</p>
+    <div class="cta"><a class="btn btn-p" id="wa" href="#" target="_blank" rel="noopener" data-kk="WhatsApp арқылы жазылу">Записаться в WhatsApp</a><a class="btn btn-gh" href="tel:+77066979772">+7 706 697 97 72</a></div>
+    <p style="margin-top:16px;font-size:14px;color:var(--mut)" data-kk="Тараз, Төле би, 50 (демо) · Дс–Сб 9–20, Жс 10–15">Тараз, Толе би, 50 (демо) · Пн–Сб 9–20, Вс 10–15</p>
+  </div></section>
+</main>
+<p class="ribbon" data-kk="3D демо-сайт · бренд ойдан шығарылған · 3D тіс кодпен салынған · <a href='../aqtis/'>толық сайт</a> · <a href='../aqtis-vizitka/'>визитка</a> · жасаған <a href='https://nn16nn.github.io/demo/uslugi/'>Nurbol Dev</a>">3D демо-сайт · бренд вымышленный · 3D-зуб нарисован кодом · <a href="../aqtis/">полный сайт</a> · <a href="../aqtis-vizitka/">визитка</a> · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>
