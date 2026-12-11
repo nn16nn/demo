@@ -216,6 +216,18 @@ footer a{color:var(--mint);font-weight:700}
 .sws button{width:42px;height:42px;border-radius:50%;background:var(--c);border:2px solid rgba(245,245,237,.25);transition:transform .3s var(--ease),border-color .3s}
 .sws button[aria-pressed=true]{border-color:var(--ivory);transform:scale(1.12);box-shadow:0 0 0 4px rgba(245,245,237,.12)}
 .sws span{font-size:14px;color:var(--mut);margin-left:6px}
+.brush{line-height:0;letter-spacing:0;margin-right:0;margin-bottom:clamp(14px,2.6vw,36px)}
+.brush img{display:block;width:clamp(250px,44vw,640px);height:auto;filter:drop-shadow(0 6px 18px rgba(10,16,13,.45)) drop-shadow(0 18px 40px rgba(10,16,13,.3));user-select:none;pointer-events:none}
+.sro{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.intro .stick::before,body.intro .stick::after,body.intro .nav,body.intro .ribbon,body.intro .beat,body.intro .hint,body.intro .prog,body.intro .veil{opacity:0!important;transition:none}
+.nav,.ribbon,.hint,.prog{transition:opacity .8s ease}
+.ipill{position:fixed;left:50%;bottom:28px;z-index:60;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-radius:99px;background:rgba(235,230,216,.82);color:#1c2622;backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(28,38,34,.18);font:600 13px/1 ui-monospace,"DejaVu Sans Mono",Menlo,monospace;letter-spacing:.06em;white-space:nowrap;transition:opacity .5s ease,transform .5s ease}
+.ipill.out{opacity:0;transform:translate(-50%,12px);pointer-events:none}
+.ipill .bar{width:84px;height:2px;background:rgba(28,38,34,.18);border-radius:2px;overflow:hidden}
+.ipill .bar i{display:block;height:100%;width:100%;background:#b85c28;transform-origin:left;transform:scaleX(var(--f,0))}
+.ipill button{font:inherit;border:1px solid rgba(28,38,34,.3);background:none;color:inherit;border-radius:99px;padding:7px 12px;cursor:pointer}
+.ipill button:hover{background:#1c2622;color:#ebe6d8}
+@media (prefers-reduced-motion:reduce){.ipill{display:none}}
 </style>
 </head>
 <body class="lock">
@@ -223,6 +235,7 @@ footer a{color:var(--mint);font-weight:700}
   <div class="half t"></div><div class="half b"></div>
   <div class="c"><div class="logo" id="plogo"><svg class="g" viewBox="0 0 120 120"><path pathLength="1" d="M30 22H90A8 8 0 0 1 98 30V90A8 8 0 0 1 90 98H30A8 8 0 0 1 22 90V30A8 8 0 0 1 30 22ZM60 22V98M51 54V66M69 54V66"/></svg><svg class="f" viewBox="0 0 120 120"><path pathLength="1" d="M30 22H90A8 8 0 0 1 98 30V90A8 8 0 0 1 90 98H30A8 8 0 0 1 22 90V30A8 8 0 0 1 30 22ZM60 22V98M51 54V66M69 54V66"/></svg></div><div class="word">TÖR</div><div class="num" id="num">000</div></div>
 </div>
+<div class="ipill" id="ipill" role="status"><span id="ipillL">01 · чертёж</span><span class="bar" id="ipillB"><i></i></span><button type="button" id="ipillS" data-kk="Өткізу">Пропустить</button></div>
 <canvas id="gl" aria-hidden="true"></canvas><div id="fallback"></div>
 <div class="veil" id="veil"></div>
 <div class="ribbon" data-kk="Жиһаз цехына арналған 3D-сайт концепті · бренд ойдан шығарылған · жасаған &lt;a href=&quot;https://nn16nn.github.io/demo/uslugi/&quot;&gt;Nurbol Dev ↗&lt;/a&gt;">3D-концепт сайта для мебельного цеха · бренд вымышленный · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev ↗</a></div>
@@ -238,7 +251,7 @@ footer a{color:var(--mint);font-weight:700}
 <section class="story" id="story" aria-label="TÖR">
   <div class="stick">
     <div class="beat c on">
-      <h1 class="mega" aria-label="TÖR"><span class="w"><i style="--i:0">TÖR</i></span></h1>
+      <h1 class="mega brush"><span class="w"><i style="--i:0"><img src="img/tor-brush.webp" alt="" width="1123" height="505" decoding="async"></i></span><span class="sro">TÖR</span></h1>
       <div class="kz fx" data-kk="тапсырыспен жиһаз · тараз">мебель на заказ · тараз</div>
       <p class="lead fx" data-kk="Ас үй, шкаф, киім бөлмесі — үйіңіздің сантиметріне дейін.">Кухни, шкафы, гардеробные — до сантиметра под ваш дом.</p>
     </div>

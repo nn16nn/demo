@@ -119,7 +119,7 @@ setLang(LANG);
 /* ---------- preloader ---------- */
 let opened = false;
 function setP(p) { $('#num').textContent = String(p).padStart(3, '0'); $('#plogo').style.setProperty('--p', p); }
-function reveal() { if (opened) return; opened = true; setP(100); $('#pre').classList.add('out'); document.body.classList.remove('lock'); setTimeout(() => { $('#pre').style.display = 'none'; }, 1500); }
+function reveal() { if (opened) return; opened = true; setP(100); $('#pre').classList.add('out'); if (!window.__introHold) document.body.classList.remove('lock'); setTimeout(() => { $('#pre').style.display = 'none'; }, 1500); }
 const preStart = performance.now();
 let ready = false;
 (function tickPre() { if (opened) return; const k = cl((performance.now() - preStart) / 1500); const p = Math.round((ready ? 1 : .9) * ease(k) * 100); setP(p); if (ready && k >= 1) setTimeout(reveal, 250); else requestAnimationFrame(tickPre); })();
@@ -350,7 +350,7 @@ function arcTable(P, T) { const N = 600, tbl = []; let L = 0, prev = P(0); tbl.p
 const tAt = (tbl, s) => { for (let i = 1; i < tbl.length; i++) if (tbl[i][1] >= s) { const [t0, l0] = tbl[i - 1], [t1, l1] = tbl[i]; return t0 + (t1 - t0) * (s - l0) / (l1 - l0 || 1); } return tbl[tbl.length - 1][0]; };
 const UPPER = [['I', .86, .36, 1.05], ['I', .66, .31, .9], ['C', .78, .42, 1.0], ['P', .7, .47, .82], ['P', .66, .47, .78], ['M', 1.0, .55, .74], ['M', .9, .52, .7]];
 const LOWER = [['I', .53, .3, .9], ['I', .58, .31, .92], ['C', .68, .39, .98], ['P', .7, .4, .82], ['P', .71, .43, .8], ['M', 1.1, .52, .76], ['M', 1.05, .5, .72]];
-let featuredSlot = null;
+let featuredSlot = null; const FOOT = []; const GUMS = [];
 function buildJaw(list, upper) {
   const P = archCurve(upper ? 2.75 : 2.5, upper ? 3.4 : 3.3), T = 1.5, tbl = arcTable(P, T);
   const J = upper ? upperJ : lowerJ;
@@ -367,6 +367,7 @@ function buildJaw(list, upper) {
       const inner = new THREE.Group(); holder.add(inner);
       if (upper) inner.rotation.x = Math.PI; // crowns point down
       const tilt = type === 'I' ? .22 : type === 'C' ? .12 : .04; inner.rotation.x += upper ? -tilt : tilt * .5;
+      if (!upper) FOOT.push({ x: p.x, z: p.z, r: holder.rotation.y, w, b, type, fdi: (side === 1 ? 30 : 40) + k + 1, holder, k });
       if (!upper && side === -1 && k === 5) { featuredSlot = holder; }
       else { const m = new THREE.Mesh(toothGeo(type, w, b, h), enamelA); inner.add(m); }
       marks.push([sc, w]);
@@ -391,7 +392,7 @@ function buildJaw(list, upper) {
   }
   for (let i = 0; i < NS; i++) for (let j = 0; j < NP; j++) { const A = i * (NP + 1) + j, B = A + NP + 1; ids.push(A, B, A + 1, B, B + 1, A + 1); }
   const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); gg.setIndex(ids); gg.computeVertexNormals();
-  J.add(new THREE.Mesh(gg, gumA));
+  const gm = new THREE.Mesh(gg, gumA); J.add(gm); GUMS.push({ m: gm, upper });
 }
 buildJaw(LOWER, false); buildJaw(UPPER, true);
 upperJ.position.y += 2.05;
@@ -410,7 +411,7 @@ const pmat = new THREE.ShaderMaterial({
   vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=(1.5+sp*2.5)*uPR*(8./-mv.z);vA=sp*smoothstep(18.,4.,-mv.z);gl_Position=projectionMatrix*mv;}`,
   fragmentShader: `varying float vA;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(.56,.74,.83,(1.-smoothstep(.1,.5,d))*vA*.5);}`
 });
-scene.add(new THREE.Points(pg, pmat));
+const pts = new THREE.Points(pg, pmat); scene.add(pts);
 /* choreography: one keyframe per beat */
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const K = [
@@ -430,10 +431,197 @@ function size() { W = innerWidth; H = innerHeight; renderer.setSize(W, H, false)
 size(); addEventListener('resize', size);
 const tP = new THREE.Vector3(), tT = new THREE.Vector3(), clock = new THREE.Clock();
 const cBrown = new THREE.Color(0x3b2817), cMint = new THREE.Color(0x8ebdd3), cEnamel = new THREE.Color(0xf1ede4), cTmp = new THREE.Color();
+
+/* ================= ODONTOGRAM INTRO (ink chart → teeth rise → clay → materials) ================= */
+const QS = new URLSearchParams(location.search);
+let INTRO = !(RM || QS.has('skipIntro')), introT = 0, introSpeed = 1, introDone = !INTRO; window.__introHold = INTRO;
+const INTRO_D = 6.6;
+/* clay + hatch + wavefront material patch */
+const IU = { uClay: { value: INTRO ? 1 : 0 }, uWave: { value: INTRO ? -99 : 99 }, uGlow: { value: 0 }, uX0: { value: -3.2 } };
+function patchIntro(m) {
+  if (!m || m.userData.patched || !(m.isMeshStandardMaterial)) return; m.userData.patched = true;
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, IU);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vIP;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvIP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vIP; uniform float uClay, uWave, uGlow, uX0;
+float ih(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float inz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ih(i),ih(i+vec2(1,0)),f.x),mix(ih(i+vec2(0,1)),ih(i+vec2(1,1)),f.x),f.y);}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+float wv = (vIP.x - uX0) * .82 + vIP.z * .55 + vIP.y * .12 + (inz(vIP.xz * 3.1 + vIP.y) - .5) * .22;
+float rev = 1.0 - smoothstep(uWave - .22, uWave + .02, wv);
+float clayW = uClay * (1.0 - rev);
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.925, .905, .855) * (.86 + .14 * clamp(vIP.y / 2.2, 0., 1.)), clayW);`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .9, clayW);')
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor *= 1.0 - clayW;')
+      .replace('#include <dithering_fragment>', `#include <dithering_fragment>
+{ float lum = dot(gl_FragColor.rgb, vec3(.299,.587,.114));
+  float s1 = (gl_FragCoord.x + gl_FragCoord.y) / 6.5, s2 = (gl_FragCoord.x - gl_FragCoord.y) / 6.5;
+  float w1 = fwidth(s1) * 1.2, w2 = fwidth(s2) * 1.2;
+  float l1 = 1. - smoothstep(.06, .06 + w1, abs(fract(s1) - .5) - .38);
+  float l2 = 1. - smoothstep(.06, .06 + w2, abs(fract(s2) - .5) - .38);
+  float hatch = l1 * smoothstep(.62, .34, lum) + l2 * smoothstep(.40, .16, lum);
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(.12,.15,.13), clamp(hatch, 0., 1.) * .5 * clayW);
+  float bleed = exp(-pow((wv - uWave - .1) * 11., 2.)) * uGlow * uClay;
+  float glow = exp(-pow((wv - uWave + .01) * 45., 2.)) * uGlow * uClay;
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(.09,.11,.1), bleed * .55);
+  gl_FragColor.rgb += vec3(.85, .62, .3) * glow * .55; }`);
+  };
+  m.customProgramCacheKey = () => 'clayIntroV1';
+}
+
+[...Object.values(M), enamelA, gumA].forEach(patchIntro);
+let chart = null, chartMat = null;
+function drawChart() {
+  const BW = 9, BH_ = innerWidth < innerHeight ? 13 : 6.2, CX = 0, CZ = -1.25, SW = 2304, SH = Math.round(SW * BH_ / BW);
+  const c = document.createElement('canvas'); c.width = SW; c.height = SH; const x = c.getContext('2d');
+  const P = (wx, wz) => [((wx - CX) / BW + .5) * SW, ((wz - CZ) / BH_ + .5) * SH], S = m => m / BW * SW;
+  x.fillStyle = '#efede4'; x.fillRect(0, 0, SW, SH);
+  for (let i = 0; i < 2400; i++) { x.strokeStyle = `rgba(${Math.random() < .5 ? '90,100,120' : '255,255,255'},${Math.random() * .07})`; x.lineWidth = .6; const a = Math.random() * SW, b = Math.random() * SH, r = Math.random() * 6.3; x.beginPath(); x.moveTo(a, b); x.lineTo(a + Math.cos(r) * 9, b + Math.sin(r) * 9); x.stroke(); }
+  const INK = '#0f2547', RED = '#b34e5d', mono = (w, s) => `${w} ${s}px ui-monospace,"DejaVu Sans Mono",Menlo,monospace`;
+  /* arch curve band + midline */
+  const AP = archCurve(2.5, 3.3);
+  x.strokeStyle = 'rgba(15,37,71,.45)'; x.lineWidth = 1.2;
+  for (const off of [-.36, .36]) { x.beginPath(); for (let i = -60; i <= 60; i++) { const t = i / 60 * 1.42, p = AP(t), p2 = AP(t + .001), tn = p2.sub(p).normalize(); const [a, b] = P(p.x - tn.z * off, p.z + tn.x * off); i === -60 ? x.moveTo(a, b) : x.lineTo(a, b); } x.stroke(); }
+  x.setLineDash([S(.07), S(.05)]); x.strokeStyle = RED; x.lineWidth = 1.3; { const [a, b] = P(0, .55), [, b2] = P(0, -3.6); x.beginPath(); x.moveTo(a, b); x.lineTo(a, b2); x.stroke(); } x.setLineDash([]);
+  /* teeth footprints with FDI numbers */
+  for (const f of FOOT) {
+    const [a, b] = P(f.x, f.z); x.save(); x.translate(a, b); x.rotate(-f.r);
+    const w = S(f.w * .9), h = S(f.b * (f.type === 'M' ? 1.05 : f.type === 'P' ? 1.15 : 1.25));
+    x.strokeStyle = INK; x.lineWidth = 2.2; x.beginPath();
+    if (f.type === 'M') x.roundRect(-w / 2, -h / 2, w, h, S(.12)); else if (f.type === 'I') x.ellipse(0, 0, w / 2, h / 2.3, 0, 0, 7); else x.ellipse(0, 0, w / 2, h / 2, 0, 0, 7);
+    x.stroke();
+    x.lineWidth = 1; x.strokeStyle = 'rgba(15,37,71,.5)';
+    if (f.type === 'M' || f.type === 'P') { x.beginPath(); x.moveTo(-w * .3, 0); x.lineTo(w * .3, 0); if (f.type === 'M') { x.moveTo(0, -h * .3); x.lineTo(0, h * .3); } x.stroke(); }
+    x.restore();
+    const out = 1.0, [la, lb] = P(f.x * 1.22, f.z - .18 - (Math.abs(f.x) < 1 ? .25 : 0));
+    x.fillStyle = f.fdi === 46 || f.fdi === 36 ? RED : INK; x.font = mono(700, S(.13)); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(f.fdi), la, lb);
+  }
+  /* callouts */
+  x.font = mono(600, S(.1)); x.textAlign = 'left';
+  const fig = (fd, tx, tz, t1, t2) => { const f = FOOT.find(o => o.fdi === fd); if (!f) return; const [a, b] = P(f.x, f.z), [p, q] = P(tx, tz); x.strokeStyle = RED; x.setLineDash([5, 5]); x.lineWidth = 1.2; x.beginPath(); x.moveTo(a, b); x.lineTo(p, q); x.stroke(); x.setLineDash([]); x.beginPath(); x.arc(a, b, 6, 0, 7); x.fillStyle = RED; x.fill(); x.fillText(t1, p + 8, q - 11); x.fillStyle = INK; x.fillText(t2, p + 8, q + 12); };
+  fig(36, 3.0, -.9, 'FIG.01 · 36', T('кариес → пломба', 'тісжегі → пломба'));
+  fig(46, -4.2, -.9, 'FIG.02 · 46', T('имплант + коронка', 'имплант + сауыт'));
+  fig(31, 1.2, .7, 'FIG.03 · 31', T('чистка, отбеливание', 'тазалау, ағарту'));
+  /* dimension: intermolar width */
+  { const a = FOOT.find(o => o.fdi === 36), b = FOOT.find(o => o.fdi === 46); if (a && b) { const [p, q] = P(b.x, -3.75), [p2] = P(a.x, -3.75); x.strokeStyle = INK; x.lineWidth = 1.1; x.beginPath(); x.moveTo(p, q); x.lineTo(p2, q); [p, p2].forEach(t => { x.moveTo(t - 7, q + 7); x.lineTo(t + 7, q - 7); }); x.stroke(); x.fillStyle = INK; x.font = mono(600, S(.11)); x.textAlign = 'center'; x.textBaseline = 'bottom'; x.fillText(T('межмолярная 46–36 · 47 мм', 'молярлар арасы 46–36 · 47 мм'), (p + p2) / 2, q - 6); } }
+  /* title cartouche + seal */
+  { const [p, q] = BH_ > 8 ? P(CX - 1.6, 2.55) : P(CX + BW / 2 - 3.45, CZ + BH_ / 2 - 1.0); const w = S(3.2), h = S(.7);
+    x.strokeStyle = INK; x.lineWidth = 2; x.strokeRect(p, q, w, h); x.lineWidth = 1; x.beginPath(); x.moveTo(p, q + h / 2); x.lineTo(p + w, q + h / 2); x.stroke();
+    x.fillStyle = INK; x.font = mono(700, S(.13)); x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(T('AQTIS · ЗУБНАЯ КАРТА', 'AQTIS · ТІС КАРТАСЫ'), p + S(.1), q + h / 4);
+    x.font = mono(500, S(.1)); x.fillText(T('нижняя челюсть · FDI · М 1:1', 'төменгі жақ · FDI · М 1:1'), p + S(.1), q + h * .75);
+    const sx = p - S(.62), sy = q + S(.06); x.fillStyle = RED; x.globalAlpha = .88; x.fillRect(sx, sy, S(.52), S(.52)); x.globalAlpha = 1; x.strokeStyle = '#efede4'; x.lineWidth = 3; x.strokeRect(sx + 6, sy + 6, S(.52) - 12, S(.52) - 12);
+    x.fillStyle = '#efede4'; x.font = mono(800, S(.13)); x.textAlign = 'center'; x.fillText('AQTIS', sx + S(.26), sy + S(.27)); }
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const torMat = null;
+  return { tex, BW, BH_, CX, CZ };
+}
+
+const cPaper = new THREE.Color(0xefede4), cNavy = new THREE.Color(0x0f2547);
+const pill = $('#ipill'), pillL = $('#ipillL'), pillB = $('#ipillB');
+const PH = [['01 · карта зубов', '01 · тіс картасы'], ['02 · рост', '02 · өсу'], ['03 · материалы', '03 · материал'], ['04 · улыбка', '04 · күлкі']];
+let iCP = null, iCT = null, upHold = true;
+function introSetup() {
+  const info = drawChart();
+  chartMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, toneMapped: false, fog: false,
+    uniforms: { uTex: { value: info.tex }, uDraw: { value: 0 }, uTime: { value: 0 }, uWave: IU.uWave, uX0: IU.uX0, uA: { value: 1 }, uC: { value: new THREE.Vector2(info.CX, info.CZ + 1.2) }, uS: { value: new THREE.Vector2(info.BW, info.BH_) } },
+    vertexShader: `varying vec3 vW; varying vec2 vU; void main(){ vU = uv; vec4 w = modelMatrix * vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform sampler2D uTex; uniform float uDraw,uTime,uWave,uX0,uA; uniform vec2 uC,uS; varying vec3 vW; varying vec2 vU;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n2(p);p*=2.03;a*=.5;}return v;}
+void main(){
+  vec2 wp = vW.xz; vec3 paper = vec3(.937,.929,.894);
+  vec3 tex = texture2D(uTex, vU).rgb;
+  float nM = fbm(wp*.42+vec2(uTime*.05,-uTime*.07)), nm = fbm(wp*1.18+vec2(-uTime*.08,uTime*.11)), nf = fbm(wp*3.85+vec2(uTime*.04,0.));
+  vec2 q = (wp - uC) / uS + .5;
+  float d = q.x*.56 + q.y*.44 + (nM-.5)*.145 + (nm-.5)*.052 + (nf-.5)*.018;
+  float sw = mix(-.08, 1.18, uDraw), act = smoothstep(.01,.08,uDraw)*(1.-smoothstep(.92,1.,uDraw));
+  float rev = 1. - smoothstep(sw-.068, sw+.012, d);
+  float damp = exp(-pow((d-(sw+.042))*14.,2.))*act*(.5+.6*nm), back = exp(-pow((d-(sw-.022))*13.5,2.))*act*(.45+.85*nM);
+  float men = exp(-pow((d-(sw-.005))*38.,2.))*act*(.45+.72*nf), rose = exp(-pow((d-(sw+.012))*26.,2.))*act*(.42+.68*nm);
+  vec3 col = mix(paper*(1.-damp*.068), tex, rev);
+  col = mix(col, vec3(.54,.535,.52), clamp(back*.38,0.,.42)); col = mix(col, vec3(.7,.3,.36), clamp(rose*.3,0.,.34)); col = mix(col, vec3(.06,.14,.28), clamp(men*.36,0.,.4));
+  vec2 sd = normalize(vec2(.66,.75)), sp = vec2(-sd.y, sd.x); float pc = dot(wp-uC, sp), ac = dot(wp-uC, sd);
+  float beam = smoothstep(-6.2,-1.9,pc+sin(uTime*.36)*.28)*(1.-smoothstep(2.4,5.8,pc+sin(uTime*.36)*.28));
+  float can = fbm(vec2(pc*.5,ac*.27)*1.45+vec2(sin(uTime*.64+ac*.14)*.26,cos(uTime*.5+pc*.16)*.18)*.6);
+  float leaf = smoothstep(.4,.73,can)*.7, lit = clamp(beam*(1.-leaf*.58),0.,1.);
+  col *= mix(vec3(.88,.885,.9), vec3(1.08,1.05,.97), lit); col *= 1. - leaf*(.04+.06*beam);
+  float wv = (vW.x - uX0)*.82 + vW.z*.55 + (nm-.5)*.3;
+  float gone = smoothstep(uWave-.05, uWave-.45, wv);
+  float edge = exp(-pow((wv-uWave+.06)*14.,2.)) * step(-50.,uWave);
+  col = mix(col, vec3(.06,.14,.28), edge*.6);
+  gl_FragColor = vec4(col, (1.-gone)*uA);
+}`
+  });
+  chart = new THREE.Mesh(new THREE.PlaneGeometry(info.BW, info.BH_), chartMat); chart.rotation.x = -Math.PI / 2; chart.position.set(info.CX, -.7, info.CZ); chart.renderOrder = -1; arch.add(chart);
+  IU.uX0.value = -3.2;
+  const asp = innerWidth / innerHeight, span = asp < 1 ? 5.6 : 8.4;
+  const hh = Math.max(asp < 1 ? 7 : 8, (span / 2) / (Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * Math.min(asp, 1.9)) * 1.04);
+  const A0 = V(0, -1.4 - .7, 1.2 - 1.25);
+  const P0 = A0.clone().add(V(0, hh, .5)), T0 = A0.clone().add(V(0, 0, -.1));
+  const P1 = V(0, hh * .45, 9), T1 = V(0, -1.2, -.4);
+  iCP = new THREE.CatmullRomCurve3([P0, P0.clone().add(V(0, -.4, .3)), P1, K[0].p.clone()], false, 'centripetal', .45);
+  iCT = new THREE.CatmullRomCurve3([T0, T0.clone().add(V(0, 0, -.05)), T1, K[0].t.clone()], false, 'centripetal', .45);
+  scene.background.copy(cPaper); scene.fog.near = 60; scene.fog.far = 90;
+  document.body.classList.add('intro');
+}
+function applyIntro(t) {
+  const draw = cl(t / 1.25); chartMat.uniforms.uDraw.value = draw * (2 - draw); chartMat.uniforms.uTime.value = t; chartMat.uniforms.uA.value = 1 - sm(cl((t - 4.35) / .35));
+  arch.position.copy(ARCH_IN.p); arch.rotation.y = 0;
+  /* gums rise, then teeth sprout from incisors to molars */
+  for (const g of GUMS) { if (g.upper) continue; const u = easeFold((t - 1.25) / .7); g.m.visible = u > .001; g.m.scale.y = Math.max(.001, u); g.m.position.y = -.6 * (1 - u); }
+  for (const f of FOOT) { const u = easeFold((t - 1.7 - f.k * .1) / .7); f.holder.scale.y = Math.max(.001, u); f.holder.visible = u > .001; }
+  const fu = easeFold((t - 2.2) / .7);
+  /* upper jaw swings down from open */
+  const uu = easeFold((t - 2.5) / .9); upperJ.visible = uu > .001; upperPivot.rotation.x = -(.2 + 1.4 * (1 - uu));
+  featuredSlot.updateWorldMatrix(true, false); featuredSlot.matrixWorld.decompose(slotPos, slotQuat, slotScl);
+  root.position.copy(slotPos); root.quaternion.copy(slotQuat); root.scale.set(FEAT_SCALE, FEAT_SCALE * Math.max(.001, fu), FEAT_SCALE); root.visible = fu > .001;
+  gum.visible = gum2.visible = false; orbitM.opacity = 0; tooth.position.y = 0; tooth.visible = true; implant.visible = false; cap.visible = false;
+  const w0 = -.6, w1 = 11, wk = sm(cl((t - 3.1) / 1.45));
+  IU.uWave.value = t < 3.1 ? -99 : w0 + (w1 - w0) * wk; IU.uGlow.value = t > 3.1 && t < 4.6 ? 1 : 0; IU.uClay.value = t < 4.6 ? 1 : 0;
+  const bgk = sm(cl((t - 3.4) / 1.3)); scene.background.copy(cPaper).lerp(cNavy, bgk); scene.fog.color.copy(scene.background);
+  scene.fog.near = 60 + (11 - 60) * bgk; scene.fog.far = 90 + (26 - 90) * bgk;
+  pts.visible = t > 4.2;
+  const ck = ease(sm(cl((t - 1.15) / 4.6)));
+  iCP.getPoint(ck, cam.position); cam.lookAt(iCT.getPoint(ck));
+  cam.setViewOffset(W, H, 0, K[0].y * H * ck, W, H);
+  const ph = t < 1.3 ? 0 : t < 3.1 ? 1 : t < 4.6 ? 2 : 3;
+  if (pill) { pillL.textContent = T(...PH[ph]); pillB.style.setProperty('--f', cl(t / INTRO_D)); pill.classList.toggle('out', t > INTRO_D - .55); }
+}
+function finishIntro() {
+  if (introDone) return; introDone = true;
+  if (chart) { arch.remove(chart); chart.geometry.dispose(); chartMat.uniforms.uTex.value.dispose(); chartMat.dispose(); chart = null; }
+  IU.uClay.value = 0; IU.uWave.value = 99; IU.uGlow.value = 0;
+  for (const g of GUMS) { g.m.visible = true; g.m.scale.y = 1; g.m.position.y = 0; }
+  for (const f of FOOT) { f.holder.scale.y = 1; f.holder.visible = true; }
+  upperJ.visible = true; root.visible = true; pts.visible = true;
+  scene.background.copy(cNavy); scene.fog.color.copy(cNavy); scene.fog.near = 11; scene.fog.far = 26;
+  window.__introHold = false; document.body.classList.remove('intro'); if (opened) document.body.classList.remove('lock');
+  const b0 = beats[0]; b0.classList.remove('on'); void b0.offsetWidth; requestAnimationFrame(() => b0.classList.add('on'));
+  if (pill) setTimeout(() => pill.remove(), 700);
+}
+function easeFold(u) { const c = cl(u); if (c <= 0) return 0; if (c >= 1) return 1; return clamp(1 - Math.pow(1 - c, 3.2) + Math.sin(c * Math.PI * 1.15) * Math.pow(1 - c, 2.2) * .045, 0, 1.015); }
+if (INTRO) {
+  introSetup();
+  const ff = () => { if (introT > .6) introSpeed = 5; };
+  addEventListener('wheel', ff, { passive: true }); addEventListener('touchmove', ff, { passive: true }); addEventListener('keydown', e => { if (['ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) ff(); });
+  if (pill) $('#ipillS').onclick = () => { introT = INTRO_D; };
+  window.__setIntroT = t => { introT = t; introSpeed = 0; };
+} else if (pill) pill.remove();
+/* scroll-linked light: cool morning clinic → warm daylight → soft evening */
+const cKeyW = new THREE.Color(0xffffff), cKeyCool = new THREE.Color(0xdbe9ff), cKeyWarm = new THREE.Color(0xffe2c4);
 function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), .05), now = clock.elapsedTime;
   if (!active) return;
+  if (!introDone) {
+    if (opened) introT += dt * introSpeed;
+    if (introT >= INTRO_D) finishIntro();
+    else { applyIntro(introT); pmat.uniforms.uT.value = now; renderer.render(scene, cam); return; }
+  }
   prog += (target - prog) * (RM ? 1 : 1 - Math.pow(.0012, dt));
   const i = Math.min(K.length - 2, Math.floor(prog)), f = sm(cl(prog - i));
   tP.lerpVectors(K[i].p, K[i + 1].p, f); tT.lerpVectors(K[i].t, K[i + 1].t, f);
@@ -447,7 +635,7 @@ function frame() {
   const idle = 1 - cl(prog * 2) + sm(cl(prog - 5.5));
   const archOut = sm(cl((prog - .35) / .6)) * (1 - sm(cl((prog - 5.15) / .6)));
   const stageK = sm(cl((prog - .2) / .65)) * (1 - sm(cl((prog - 5.3) / .6)));
-  arch.position.lerpVectors(ARCH_IN.p, ARCH_OUT.p, archOut); arch.position.y += (intro ? 0 : -.8) * 1;
+  arch.position.lerpVectors(ARCH_IN.p, ARCH_OUT.p, archOut); if (!INTRO) arch.position.y += (intro ? 0 : -.8) * 1;
   arch.rotation.y = RM ? 0 : idle * Math.sin(now * .3) * .32;
   upperPivot.rotation.x = -(.2 + .35 * archOut - .1 * sm(cl(prog - 5.4)));
   featuredSlot.updateWorldMatrix(true, false); featuredSlot.matrixWorld.decompose(slotPos, slotQuat, slotScl);
@@ -479,6 +667,9 @@ function frame() {
   abut.position.y = .02 + expl * .5;
   cap.position.y = (1 - capIn) * 1.7 + expl * 1.05;
   M.zirc.opacity = capIn; cap.visible = capIn > .01;
+  { const morn = 1 - sm(cl(prog / 1.6)), warm = sm(cl((prog - 2.2) / 1.6)) * (1 - sm(cl((prog - 4.8) / 1))), eve = sm(cl((prog - 4.8) / 1.1));
+    key.color.copy(cKeyW).lerp(cKeyCool, morn * .8).lerp(cKeyWarm, warm * .75 + eve * .4);
+    key.intensity = 2.1 * (1 + warm * .12 - eve * .25); rim.intensity = 2.6 * (1 + eve * .35); scene.environmentIntensity = .85 * (1 - eve * .25); }
   renderer.render(scene, cam);
 }
 renderer.compile(scene, cam);

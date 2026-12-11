@@ -121,7 +121,7 @@ setLang(LANG);
 /* ---------- preloader ---------- */
 let opened = false;
 function setP(p) { $('#num').textContent = String(p).padStart(3, '0'); $('#plogo').style.setProperty('--p', p); }
-function reveal() { if (opened) return; opened = true; setP(100); $('#pre').classList.add('out'); document.body.classList.remove('lock'); setTimeout(() => { $('#pre').style.display = 'none'; }, 1500); }
+function reveal() { if (opened) return; opened = true; setP(100); $('#pre').classList.add('out'); if (!window.__introHold) document.body.classList.remove('lock'); setTimeout(() => { $('#pre').style.display = 'none'; }, 1500); }
 const preStart = performance.now();
 let ready = false;
 (function tickPre() { if (opened) return; const k = cl((performance.now() - preStart) / 1500); const p = Math.round((ready ? 1 : .9) * ease(k) * 100); setP(p); if (ready && k >= 1) setTimeout(reveal, 250); else requestAnimationFrame(tickPre); })();
@@ -336,7 +336,7 @@ function buildKitchen() {
     box(kit, Math.min(1.2, W * .4), .03, .25, X0 + Math.min(1.2, W * .4) / 2 + .1, 1.55, -.15, M.top);
   }
   /* wardrobe */
-  WX = W / 2 + 1.15; ward.position.set(WX, 0, .02);
+  WX = W / 2 + 1.15; wardPivot.position.set(WX, 0, .33); ward.position.set(0, 0, -.31);
   const WW = 1.2, WH = 2.3, WD = .6, C = new THREE.Vector3(0, WH / 2, 0);
   box(ward, T18, WH, WD, -WW / 2 + T18 / 2, WH / 2, 0, M.carcass, C); box(ward, T18, WH, WD, WW / 2 - T18 / 2, WH / 2, 0, M.carcass, C);
   box(ward, WW, T18, WD, 0, WH - T18 / 2, 0, M.carcass, C); box(ward, WW, T18, WD, 0, .06, 0, M.carcass, C);
@@ -369,6 +369,151 @@ function buildKitchen() {
   dline(new THREE.Vector3(WX - .6, 2.42, .4), new THREE.Vector3(WX + .6, 2.42, .4), new THREE.Vector3(0, .06, 0), '1 200 мм', new THREE.Vector3(WX, 2.56, .45));
   dimSprites = dim.children.filter(o => o.isSprite);
 }
+/* ================= FLOORPLAN INTRO (ink plan → origami fold → clay → materials) ================= */
+const QS = new URLSearchParams(location.search);
+let INTRO = !(RM || QS.has('skipIntro') || /^#k=/.test(location.hash));
+let introT = 0, introSpeed = 1, introDone = !INTRO; window.__introHold = INTRO;
+const INTRO_D = 6.6;
+/* hinge pivots on real floor seams */
+const kitPivot = new THREE.Group(); world.add(kitPivot); kitPivot.position.set(0, 0, .30); kitPivot.add(kit); kit.position.set(0, 0, -.30);
+const wardPivot = new THREE.Group(); world.add(wardPivot); wardPivot.add(ward);
+const wallPivot = new THREE.Group(); world.add(wallPivot); wallPivot.position.set(0, 0, -.37); wallPivot.add(wall); wall.position.z = .04;
+function easeFold(u) { const c = cl(u); if (c <= 0) return 0; if (c >= 1) return 1; return clamp(1 - Math.pow(1 - c, 3.2) + Math.sin(c * Math.PI * 1.15) * Math.pow(1 - c, 2.2) * .045, 0, 1.015); }
+function hinge(p, u, start) { if (u <= .001) { p.visible = false; return; } p.visible = true; p.rotation.x = start * (1 - easeFold(u)); }
+/* clay + hatch + wavefront material patch */
+const IU = { uClay: { value: INTRO ? 1 : 0 }, uWave: { value: INTRO ? -99 : 99 }, uGlow: { value: 0 }, uX0: { value: -3 } };
+function patchIntro(m) {
+  if (!m || m.userData.patched || !(m.isMeshStandardMaterial)) return; m.userData.patched = true;
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, IU);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vIP;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvIP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vIP; uniform float uClay, uWave, uGlow, uX0;
+float ih(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float inz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ih(i),ih(i+vec2(1,0)),f.x),mix(ih(i+vec2(0,1)),ih(i+vec2(1,1)),f.x),f.y);}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+float wv = (vIP.x - uX0) * .82 + vIP.z * .55 + vIP.y * .12 + (inz(vIP.xz * 3.1 + vIP.y) - .5) * .22;
+float rev = 1.0 - smoothstep(uWave - .22, uWave + .02, wv);
+float clayW = uClay * (1.0 - rev);
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.925, .905, .855) * (.86 + .14 * clamp(vIP.y / 2.2, 0., 1.)), clayW);`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .9, clayW);')
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor *= 1.0 - clayW;')
+      .replace('#include <dithering_fragment>', `#include <dithering_fragment>
+{ float lum = dot(gl_FragColor.rgb, vec3(.299,.587,.114));
+  float s1 = (gl_FragCoord.x + gl_FragCoord.y) / 6.5, s2 = (gl_FragCoord.x - gl_FragCoord.y) / 6.5;
+  float w1 = fwidth(s1) * 1.2, w2 = fwidth(s2) * 1.2;
+  float l1 = 1. - smoothstep(.06, .06 + w1, abs(fract(s1) - .5) - .38);
+  float l2 = 1. - smoothstep(.06, .06 + w2, abs(fract(s2) - .5) - .38);
+  float hatch = l1 * smoothstep(.62, .34, lum) + l2 * smoothstep(.40, .16, lum);
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(.12,.15,.13), clamp(hatch, 0., 1.) * .5 * clayW);
+  float bleed = exp(-pow((wv - uWave - .1) * 11., 2.)) * uGlow * uClay;
+  float glow = exp(-pow((wv - uWave + .01) * 45., 2.)) * uGlow * uClay;
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(.09,.11,.1), bleed * .55);
+  gl_FragColor.rgb += vec3(.85, .62, .3) * glow * .55; }`);
+  };
+  m.customProgramCacheKey = () => 'clayIntroV1';
+}
+/* 1:1 drafted floorplan canvas */
+let plan = null, planMat = null, PX0 = -3, PSPAN = 8;
+function drawPlan() {
+  const n = CFG.n, W = n * MW, X0 = -W / 2, WXc = WX, cx = (X0 + WXc + .6) / 2;
+  const POR = innerWidth < innerHeight, BW = POR ? 14 : 18, BH_ = POR ? 26 : 11, CX = cx, CZ = 1.2, SW = 2304, SH = Math.round(SW * BH_ / BW);
+  const c = document.createElement('canvas'); c.width = SW; c.height = SH; const x = c.getContext('2d');
+  const P = (wx, wz) => [((wx - CX) / BW + .5) * SW, ((wz - CZ) / BH_ + .5) * SH], S = m => m / BW * SW;
+  x.fillStyle = '#ebe6d8'; x.fillRect(0, 0, SW, SH);
+  for (let i = 0; i < 2600; i++) { x.strokeStyle = `rgba(${Math.random() < .5 ? '120,110,90' : '255,255,250'},${Math.random() * .08})`; x.lineWidth = .6; const a = Math.random() * SW, b = Math.random() * SH, r = Math.random() * 6.3; x.beginPath(); x.moveTo(a, b); x.lineTo(a + Math.cos(r) * 9, b + Math.sin(r) * 9); x.stroke(); }
+  const INK = '#1c2622', RED = '#b85c28', mono = (w, s) => `${w} ${s}px ui-monospace,"DejaVu Sans Mono",Menlo,monospace`;
+  /* grid axes */
+  x.setLineDash([S(.08), S(.05)]); x.strokeStyle = 'rgba(184,92,40,.55)'; x.lineWidth = 1.4;
+  const axX = [X0, 0, -X0, WXc + .6], axN = ['A', 'B', 'C', 'D'];
+  axX.forEach((ax, i) => { const [p, q] = P(ax, -1.25), [, q2] = P(ax, 2.6); x.beginPath(); x.moveTo(p, q); x.lineTo(p, q2); x.stroke(); x.setLineDash([]); x.beginPath(); x.arc(p, q - S(.16), S(.13), 0, 7); x.stroke(); x.fillStyle = RED; x.font = mono(700, S(.14)); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(axN[i], p, q - S(.16)); x.setLineDash([S(.08), S(.05)]); });
+  x.setLineDash([]);
+  /* wall with hatch */
+  const [wx0, wz0] = P(X0 - 1.6, -.37), [wx1, wz1] = P(WXc + 1.6, -.29);
+  x.fillStyle = INK; x.fillRect(wx0, wz0, wx1 - wx0, wz1 - wz0);
+  x.save(); x.beginPath(); x.rect(wx0, wz1, wx1 - wx0, S(.12)); x.clip(); x.strokeStyle = INK; x.lineWidth = 1.2; for (let k = wx0 - 40; k < wx1; k += 11) { x.beginPath(); x.moveTo(k, wz1 + S(.12)); x.lineTo(k + S(.12), wz1); x.stroke(); } x.restore();
+  const box2 = (a, b, cc, d, lw = 2.4, dash) => { const [p, q] = P(a, b), [p2, q2] = P(cc, d); x.setLineDash(dash || []); x.lineWidth = lw; x.strokeStyle = INK; x.strokeRect(p, q, p2 - p, q2 - q); x.setLineDash([]); };
+  /* base run */
+  box2(X0, -.28, -X0, .28, 3);
+  for (let i = 1; i < n; i++) { const [p, q] = P(X0 + i * MW, -.28), [, q2] = P(0, .28); x.lineWidth = 1.4; x.beginPath(); x.moveTo(p, q); x.lineTo(p, q2); x.stroke(); }
+  box2(X0, -.28, -X0, .04, 1.4, [S(.06), S(.04)]); /* uppers, dashed */
+  for (let i = 0; i < n; i++) { const kind = i === 1 || i === 2 ? 'drawers' : 'doors', [hx, hz] = P(X0 + i * MW, .28);
+    x.lineWidth = 1; x.strokeStyle = 'rgba(28,38,34,.55)';
+    if (kind === 'doors') { x.beginPath(); x.moveTo(hx, hz); x.lineTo(hx, hz + S(MW)); x.arc(hx, hz, S(MW), Math.PI / 2, 0, true); x.stroke(); }
+    else for (let k = 1; k <= 3; k++) { const [p, q] = P(X0 + i * MW + .05, .28 + k * .09); x.beginPath(); x.moveTo(p, q); x.lineTo(p + S(MW - .1), q); x.stroke(); } }
+  const cook = X0 + 2.5 * MW, sink = X0 + (n - .5) * MW;
+  x.strokeStyle = INK; x.lineWidth = 1.6; [[-.13, -.1], [.13, -.1], [-.13, .14], [.13, .14]].forEach(([a, b], k) => { const [p, q] = P(cook + a, b); x.beginPath(); x.arc(p, q, S(k === 1 ? .1 : .075), 0, 7); x.stroke(); });
+  { const [p, q] = P(sink - .21, -.15), [p2, q2] = P(sink + .21, .2); x.beginPath(); x.roundRect(p, q, p2 - p, q2 - q, S(.05)); x.stroke(); const [d1, d2] = P(sink, .02); x.beginPath(); x.arc(d1, d2, S(.02), 0, 7); x.fill(); }
+  /* wardrobe */
+  box2(WXc - .6, -.28, WXc + .6, .32, 3); box2(WXc - .6, .3, WXc + .02, .34, 1.2); box2(WXc - .02, .345, WXc + .6, .385, 1.2);
+  { const [p, q] = P(WXc - .55, 0), [p2] = P(WXc - .05, 0); x.setLineDash([S(.03), S(.03)]); x.beginPath(); x.moveTo(p, q); x.lineTo(p2, q); x.stroke(); x.setLineDash([]); }
+  /* pendants */
+  for (const px of [-W * .2, W * .2]) { const [p, q] = P(px, .45); x.lineWidth = 1.2; x.beginPath(); x.arc(p, q, S(.16), 0, 7); x.stroke(); x.beginPath(); x.moveTo(p - S(.2), q); x.lineTo(p + S(.2), q); x.moveTo(p, q - S(.2)); x.lineTo(p, q + S(.2)); x.stroke(); }
+  /* dimension chains */
+  const dimH = (a, b, z, txt) => { const [p, q] = P(a, z), [p2] = P(b, z); x.strokeStyle = INK; x.lineWidth = 1.1; x.beginPath(); x.moveTo(p, q); x.lineTo(p2, q); [p, p2].forEach(t => { x.moveTo(t - 7, q + 7); x.lineTo(t + 7, q - 7); x.moveTo(t, q - S(.1)); x.lineTo(t, q + S(.06)); }); x.stroke(); x.fillStyle = INK; x.font = mono(600, S(.11)); x.textAlign = 'center'; x.textBaseline = 'bottom'; x.fillText(txt, (p + p2) / 2, q - 6); };
+  for (let i = 0; i < n; i++) dimH(X0 + i * MW, X0 + (i + 1) * MW, 1.05, '600');
+  dimH(X0, -X0, 1.4, mm(W).replace(' мм', '')); dimH(WXc - .6, WXc + .6, 1.05, '1 200');
+  { const [p, q] = P(X0 - .35, -.28), [, q2] = P(0, .28); x.beginPath(); x.moveTo(p, q); x.lineTo(p, q2); x.stroke(); x.save(); x.translate(p - 8, (q + q2) / 2); x.rotate(-Math.PI / 2); x.textAlign = 'center'; x.fillText('600', 0, 0); x.restore(); }
+  /* room labels */
+  x.fillStyle = INK; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = mono(700, S(.17)); { const [p, q] = P(0, 1.95); x.fillText(T('КУХНЯ · 12,4 м²', 'АС ҮЙ · 12,4 м²'), p, q); }
+  x.font = mono(600, S(.12)); { const [p, q] = P(WXc, .75); x.fillText(T('ШКАФ-КУПЕ', 'КУПЕ ШКАФ'), p, q); }
+  /* margin details: fig callouts */
+  x.font = mono(600, S(.1)); x.textAlign = 'left';
+  const fig = (wx, wz, tx, tz, t1, t2) => { const [a, b] = P(wx, wz), [p, q] = P(tx, tz); x.strokeStyle = RED; x.setLineDash([5, 5]); x.lineWidth = 1.2; x.beginPath(); x.moveTo(a, b); x.lineTo(p, q); x.stroke(); x.setLineDash([]); x.beginPath(); x.arc(a, b, 5, 0, 7); x.fillStyle = RED; x.fill(); x.fillStyle = RED; x.fillText(t1, p + 8, q - 10); x.fillStyle = INK; x.fillText(t2, p + 8, q + 12); };
+  fig(cook, .02, X0 - 1.9, 2.3, 'FIG.01', T('варочная 4 конф.', 'плита 4 конфорка'));
+  fig(sink, .02, -X0 + .4, 2.35, 'FIG.02', T('мойка + смеситель', 'жуғыш + араластырғыш'));
+  fig(WXc + .3, .36, WXc + 1.0, 1.7, 'FIG.03', T('двери купе, зеркало', 'купе есік, айна'));
+  /* title cartouche + seal */
+  { const [p, q] = P(CX + BW / 2 - 4.4, CZ + BH_ / 2 - 1.55); const w = S(3.9), h = S(1.0);
+    x.strokeStyle = INK; x.lineWidth = 2; x.strokeRect(p, q, w, h); x.lineWidth = 1; x.beginPath(); x.moveTo(p, q + h * .5); x.lineTo(p + w, q + h * .5); x.moveTo(p + w * .62, q); x.lineTo(p + w * .62, q + h); x.stroke();
+    x.fillStyle = INK; x.font = mono(700, S(.15)); x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(T('TÖR · ПРОЕКТ №047', 'TÖR · ЖОБА №047'), p + S(.12), q + h * .25);
+    x.font = mono(500, S(.11)); x.fillText(T('кухня + шкаф · М 1:25', 'ас үй + шкаф · М 1:25'), p + S(.12), q + h * .75);
+    x.fillText(T('Тараз, 2026', 'Тараз, 2026'), p + w * .65, q + h * .25); x.fillText(T('лист 1/1', 'парақ 1/1'), p + w * .65, q + h * .75);
+    const sx = p - S(.75), sy = q + S(.1); x.fillStyle = RED; x.globalAlpha = .85; x.fillRect(sx, sy, S(.6), S(.6)); x.globalAlpha = 1; x.strokeStyle = '#ebe6d8'; x.lineWidth = 3; x.strokeRect(sx + 6, sy + 6, S(.6) - 12, S(.6) - 12);
+    x.fillStyle = '#ebe6d8'; x.font = mono(800, S(.2)); x.textAlign = 'center'; x.fillText('TÖR', sx + S(.3), sy + S(.31)); }
+  /* north arrow */
+  { const [p, q] = P(CX - BW / 2 + 1.0, CZ - BH_ / 2 + 1.0); x.strokeStyle = INK; x.lineWidth = 1.6; x.beginPath(); x.arc(p, q, S(.28), 0, 7); x.stroke(); x.beginPath(); x.moveTo(p, q - S(.36)); x.lineTo(p - S(.09), q); x.lineTo(p + S(.09), q); x.closePath(); x.fillStyle = INK; x.fill(); x.font = mono(700, S(.14)); x.textAlign = 'center'; x.fillText('N', p, q - S(.5)); }
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  PX0 = X0 - 1.6; PSPAN = (WXc + 1.6) - PX0;
+  planMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, toneMapped: false, fog: false,
+    uniforms: { uTex: { value: tex }, uDraw: { value: 0 }, uTime: { value: 0 }, uWave: IU.uWave, uX0: IU.uX0, uA: { value: 1 }, uC: { value: new THREE.Vector2(CX, CZ) }, uS: { value: new THREE.Vector2(BW, BH_) } },
+    vertexShader: `varying vec3 vW; varying vec2 vU; void main(){ vU = uv; vec4 w = modelMatrix * vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform sampler2D uTex; uniform float uDraw,uTime,uWave,uX0,uA; uniform vec2 uC,uS; varying vec3 vW; varying vec2 vU;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n2(p);p*=2.03;a*=.5;}return v;}
+void main(){
+  vec2 wp = vW.xz; vec3 paper = vec3(.922,.902,.847);
+  vec3 tex = texture2D(uTex, vU).rgb;
+  float nM = fbm(wp*.42+vec2(uTime*.05,-uTime*.07)), nm = fbm(wp*1.18+vec2(-uTime*.08,uTime*.11)), nf = fbm(wp*3.85+vec2(uTime*.04,0.));
+  vec2 q = (wp - uC) / uS + .5;
+  float d = q.x*.56 + q.y*.44 + (nM-.5)*.145 + (nm-.5)*.052 + (nf-.5)*.018;
+  float sw = mix(-.08, 1.18, uDraw), act = smoothstep(.01,.08,uDraw)*(1.-smoothstep(.92,1.,uDraw));
+  float rev = 1. - smoothstep(sw-.068, sw+.012, d);
+  float damp = exp(-pow((d-(sw+.042))*14.,2.))*act*(.5+.6*nm), back = exp(-pow((d-(sw-.022))*13.5,2.))*act*(.45+.85*nM);
+  float men = exp(-pow((d-(sw-.005))*38.,2.))*act*(.45+.72*nf), rose = exp(-pow((d-(sw+.012))*26.,2.))*act*(.42+.68*nm);
+  vec3 col = mix(paper*(1.-damp*.068), tex, rev);
+  col = mix(col, vec3(.54,.535,.52), clamp(back*.38,0.,.42)); col = mix(col, vec3(.72,.36,.16), clamp(rose*.3,0.,.34)); col = mix(col, vec3(.11,.15,.13), clamp(men*.36,0.,.4));
+  vec2 sd = normalize(vec2(.66,.75)), sp = vec2(-sd.y, sd.x); float pc = dot(wp-uC, sp), ac = dot(wp-uC, sd);
+  float beam = smoothstep(-6.2,-1.9,pc+sin(uTime*.36)*.28)*(1.-smoothstep(2.4,5.8,pc+sin(uTime*.36)*.28));
+  float can = fbm(vec2(pc*.5,ac*.27)*1.45+vec2(sin(uTime*.64+ac*.14)*.26,cos(uTime*.5+pc*.16)*.18)*.6);
+  float leaf = smoothstep(.4,.73,can)*.7, lit = clamp(beam*(1.-leaf*.58),0.,1.);
+  col *= mix(vec3(.88,.885,.9), vec3(1.08,1.05,.97), lit); col *= 1. - leaf*(.04+.06*beam);
+  float wv = (vW.x - uX0)*.82 + vW.z*.55 + (nm-.5)*.3;
+  float gone = smoothstep(uWave-.05, uWave-.45, wv);
+  float edge = exp(-pow((wv-uWave+.06)*14.,2.)) * step(-50.,uWave);
+  col = mix(col, vec3(.09,.11,.1), edge*.6);
+  gl_FragColor = vec4(col, (1.-gone)*uA);
+}`
+  });
+  plan = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH_), planMat); plan.rotation.x = -Math.PI / 2; plan.position.set(CX, .004, CZ); plan.renderOrder = -1; scene.add(plan);
+  IU.uX0.value = PX0;
+  return { CX, CZ, W };
+}
+
 buildKitchen();
 /* ---- dust ---- */
 const PN = MOB ? 200 : 460, pg = new THREE.BufferGeometry(), pos = new Float32Array(PN * 3), sp = new Float32Array(PN);
@@ -473,6 +618,61 @@ if (stage) {
   stage.addEventListener('pointermove', e => { if (dragX === null) return; azV = (e.clientX - dragX) * .006; az += azV; dragX = e.clientX; lastDrag = performance.now(); });
   const up = () => { dragX = null; }; stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
 }
+/* ---- intro controller ---- */
+Object.values(M).flat().forEach(patchIntro);
+let introInfo = null, introCurveP = null, introCurveT = null;
+const cPaper = new THREE.Color(0xebe6d8);
+const pill = $('#ipill'), pillL = $('#ipillL'), pillB = $('#ipillB');
+const PH = [['01 · чертёж', '01 · сызба'], ['02 · сборка', '02 · құрастыру'], ['03 · материалы', '03 · материал'], ['04 · ваша кухня', '04 · сіздің ас үй']];
+function introSetup() {
+  introInfo = drawPlan();
+  const { CX, CZ } = introInfo, asp = innerWidth / innerHeight, span = introInfo.W + (asp < 1 ? 1.2 : 7.5);
+  const hh = Math.max(asp < 1 ? 6 : 9, (span / 2) / (Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * Math.min(asp, 1.9)) * 1.05);
+  const P0 = V(CX, hh, CZ + .6), T0 = V(CX, 0, CZ - .2);
+  const P1 = V(CX - .6, hh * .55, CZ + hh * .45), T1 = V(CX * .5, .4, .3);
+  introCurveP = new THREE.CatmullRomCurve3([P0, P0.clone().add(V(0, -.4, .25)), P1, K[0].p.clone()], false, 'centripetal', .45);
+  introCurveT = new THREE.CatmullRomCurve3([T0, T0.clone().add(V(0, 0, -.05)), T1, K[0].t.clone()], false, 'centripetal', .45);
+  scene.background.copy(cPaper); scene.fog.near = 40; scene.fog.far = 80;
+  world.position.y = 0;
+  [wallPivot, kitPivot, wardPivot].forEach(p => p.visible = false); pendants.forEach(p => p.visible = false);
+  document.body.classList.add('intro');
+}
+function applyIntro(t) {
+  const draw = cl(t / 1.25); planMat.uniforms.uDraw.value = draw * (2 - draw); planMat.uniforms.uTime.value = t; planMat.uniforms.uA.value = 1 - sm(cl((t - 4.3) / .35));
+  hinge(wallPivot, (t - 1.3) / .75, -Math.PI / 2);
+  hinge(kitPivot, (t - 1.6) / .95, Math.PI / 2);
+  wardPivot.rotation.x = 0; hinge(wardPivot, (t - 1.95) / .85, Math.PI / 2);
+  pendants.forEach((p, k) => { const u = sm(cl((t - 2.7 - k * .12) / .6)); p.visible = u > 0; p.position.y = (1 - u) * 1.2; });
+  const w0 = -.6, w1 = PSPAN * .82 + 5, wk = sm(cl((t - 3.05) / 1.45));
+  IU.uWave.value = t < 3.05 ? -99 : w0 + (w1 - w0) * wk; IU.uGlow.value = t > 3.05 && t < 4.6 ? 1 : 0;
+  IU.uClay.value = t < 4.55 ? 1 : 0;
+  const bgk = sm(cl((t - 3.4) / 1.3)); scene.background.copy(cPaper).lerp(cBG, bgk); scene.fog.color.copy(scene.background);
+  scene.fog.near = 40 + (8 - 40) * bgk; scene.fog.far = 80 + (19 - 80) * bgk;
+  const ck = ease(sm(cl((t - 1.15) / 4.6)));
+  introCurveP.getPoint(ck, cam.position); cam.lookAt(introCurveT.getPoint(ck));
+  cam.setViewOffset(W, H, 0, (MOB ? K[0].y : 0) * H * ck, W, H);
+  const ph = t < 1.3 ? 0 : t < 3.05 ? 1 : t < 4.6 ? 2 : 3;
+  if (pill) { pillL.textContent = T(...PH[ph]); pillB.style.setProperty('--f', cl(t / INTRO_D)); pill.classList.toggle('out', t > INTRO_D - .55); }
+}
+function finishIntro() {
+  if (introDone) return; introDone = true;
+  if (plan) { scene.remove(plan); plan.geometry.dispose(); planMat.uniforms.uTex.value.dispose(); planMat.dispose(); plan = null; }
+  IU.uClay.value = 0; IU.uWave.value = 99; IU.uGlow.value = 0;
+  [wallPivot, kitPivot, wardPivot].forEach(p => { p.visible = true; p.rotation.x = 0; }); pendants.forEach(p => { p.visible = true; p.position.y = 0; });
+  scene.background.copy(cBG); scene.fog.color.copy(cBG); scene.fog.near = 8; scene.fog.far = 19;
+  window.__introHold = false; document.body.classList.remove('intro'); if (opened) document.body.classList.remove('lock');
+  const b0 = beats[0]; b0.classList.remove('on'); void b0.offsetWidth; requestAnimationFrame(() => b0.classList.add('on'));
+  if (pill) setTimeout(() => pill.remove(), 700);
+}
+if (INTRO) {
+  introSetup();
+  const ff = () => { if (introT > .6) introSpeed = 5; };
+  addEventListener('wheel', ff, { passive: true }); addEventListener('touchmove', ff, { passive: true }); addEventListener('keydown', e => { if (['ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) ff(); });
+  if (pill) $('#ipillS').onclick = () => { introT = INTRO_D; };
+  window.__setIntroT = t => { introT = t; introSpeed = 0; };
+} else if (pill) pill.remove();
+/* scroll-linked time of day: morning → day → golden hour → evening */
+const cKeyDay = new THREE.Color(0xfff1dc), cKeyMorning = new THREE.Color(0xe6f0ff), cKeyGold = new THREE.Color(0xffc38a);
 /* ---------- frame ---------- */
 const cBG = new THREE.Color(BG), cNight = new THREE.Color(0x121c18), cTmp = new THREE.Color();
 const oP = new THREE.Vector3(), oT = new THREE.Vector3();
@@ -480,6 +680,11 @@ function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), .05), now = clock.elapsedTime;
   if (!active) return;
+  if (!introDone) {
+    if (opened) introT += dt * introSpeed;
+    if (introT >= INTRO_D) { finishIntro(); }
+    else { applyIntro(introT); pmat.uniforms.uT.value = now; key.intensity = 2.3; renderer.render(scene, cam); return; }
+  }
   prog += (target - prog) * (RM ? 1 : 1 - Math.pow(.0012, dt));
   const i = Math.min(K.length - 2, Math.floor(prog)), f = sm(cl(prog - i));
   tP.lerpVectors(K[i].p, K[i + 1].p, f); tT.lerpVectors(K[i].t, K[i + 1].t, f);
@@ -500,14 +705,18 @@ function frame() {
   if (W >= 860) cam.setViewOffset(W, H, o * W * .19, oy * H, W, H); else cam.setViewOffset(W, H, 0, (Math.abs(o) * .2 * (1 - ck) + oy) * H, W, H);
   const idle = (1 - cl(prog * 2) + sm(cl(prog - 5.5))) * (1 - ck);
   world.rotation.y = RM ? 0 : idle * Math.sin(now * .3) * .18;
-  world.position.y += ((opened ? 0 : -.5) - world.position.y) * .05;
+  if (!INTRO) world.position.y += ((opened ? 0 : -.5) - world.position.y) * .05;
   pmat.uniforms.uT.value = RM ? 0 : now;
   /* day / night */
   nightK += (NIGHT - nightK) * (RM ? 1 : .05);
-  key.intensity = 2.3 * (1 - .78 * nightK); hemi.intensity = .5 * (1 - .75 * nightK); scene.environmentIntensity = .55 * (1 - .65 * nightK);
-  cTmp.copy(cBG).lerp(cNight, nightK); scene.background.copy(cTmp); scene.fog.color.copy(cTmp);
-  pendants.forEach(p => { p.userData.pl.intensity = 4.5 * nightK; p.userData.bulb.material.color.setRGB(.55 + .45 * nightK, .5 + .4 * nightK, .4 + .3 * nightK); });
-  M.led.opacity = nightK;
+  const sc = 1 - ck, morn = (1 - sm(cl(prog / 1.5))) * sc, gold = sm(cl((prog - 2.4) / 1.4)) * (1 - sm(cl((prog - 4.9) / .9))) * sc, eve = sm(cl((prog - 4.8) / 1.1)) * sc;
+  const nk = Math.max(nightK, eve * .8);
+  key.color.copy(cKeyDay).lerp(cKeyMorning, morn * .7).lerp(cKeyGold, gold * .85);
+  key.position.set(-3.5 + gold * 1.5, 6 - gold * 2.6, 5);
+  key.intensity = 2.3 * (1 - .78 * nk) * (1 + gold * .15); hemi.intensity = .5 * (1 - .75 * nk); scene.environmentIntensity = .55 * (1 - .65 * nk);
+  cTmp.copy(cBG).lerp(cNight, nk); scene.background.copy(cTmp); scene.fog.color.copy(cTmp);
+  pendants.forEach(p => { p.userData.pl.intensity = 4.5 * nk; p.userData.bulb.material.color.setRGB(.55 + .45 * nk, .5 + .4 * nk, .4 + .3 * nk); });
+  M.led.opacity = nk;
   /* beat 1: measurement overlay */
   const dimK = sm(cl((prog - .55) / .35)) * (1 - sm(cl((prog - 1.45) / .35))) * (1 - ck);
   dimM.opacity = dimK; dimSprites.forEach(s => s.material.opacity = dimK); dim.visible = dimK > .01;

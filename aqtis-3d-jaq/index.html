@@ -182,6 +182,18 @@ footer a{color:var(--mint);font-weight:700}
 }
 @media (max-width:520px){.tc .info{flex-direction:column;align-items:flex-start;padding:16px}.tc .info b{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.w>i{transform:none}.beat .fx,.rv{opacity:1;transform:none}}
+.brush{line-height:0;letter-spacing:0;margin-right:0;margin-bottom:clamp(14px,2.6vw,36px)}
+.brush img{display:block;width:clamp(240px,42vw,620px);height:auto;filter:drop-shadow(0 6px 18px rgba(6,14,30,.45)) drop-shadow(0 18px 40px rgba(6,14,30,.3));user-select:none;pointer-events:none}
+.sro{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.intro .stick::before,body.intro .stick::after,body.intro .nav,body.intro .ribbon,body.intro .beat,body.intro .hint,body.intro .prog,body.intro .veil{opacity:0!important;transition:none}
+.nav,.ribbon,.hint,.prog{transition:opacity .8s ease}
+.ipill{position:fixed;left:50%;bottom:28px;z-index:60;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-radius:99px;background:rgba(239,237,228,.84);color:#0f2547;backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(15,37,71,.18);font:600 13px/1 ui-monospace,"DejaVu Sans Mono",Menlo,monospace;letter-spacing:.06em;white-space:nowrap;transition:opacity .5s ease,transform .5s ease}
+.ipill.out{opacity:0;transform:translate(-50%,12px);pointer-events:none}
+.ipill .bar{width:84px;height:2px;background:rgba(15,37,71,.18);border-radius:2px;overflow:hidden}
+.ipill .bar i{display:block;height:100%;width:100%;background:#b34e5d;transform-origin:left;transform:scaleX(var(--f,0))}
+.ipill button{font:inherit;border:1px solid rgba(15,37,71,.3);background:none;color:inherit;border-radius:99px;padding:7px 12px;cursor:pointer}
+.ipill button:hover{background:#0f2547;color:#efede4}
+@media (prefers-reduced-motion:reduce){.ipill{display:none}}
 </style>
 </head>
 <body class="lock">
@@ -189,6 +201,7 @@ footer a{color:var(--mint);font-weight:700}
   <div class="half t"></div><div class="half b"></div>
   <div class="c"><div class="logo" id="plogo"><svg class="g" viewBox="0 0 120 120"><path pathLength="1" d="M60 26C52 18 36 14 30 28C25 40 31 54 36 66L40 92C41 102 50 102 51 92L54 74C55 68 65 68 66 74L69 92C70 102 79 102 80 92L84 66C89 54 95 40 90 28C84 14 68 18 60 26Z"/></svg><svg class="f" viewBox="0 0 120 120"><path pathLength="1" d="M60 26C52 18 36 14 30 28C25 40 31 54 36 66L40 92C41 102 50 102 51 92L54 74C55 68 65 68 66 74L69 92C70 102 79 102 80 92L84 66C89 54 95 40 90 28C84 14 68 18 60 26Z"/></svg></div><div class="word">AQTIS</div><div class="num" id="num">000</div></div>
 </div>
+<div class="ipill" id="ipill" role="status"><span id="ipillL">01 · карта зубов</span><span class="bar" id="ipillB"><i></i></span><button type="button" id="ipillS" data-kk="Өткізу">Пропустить</button></div>
 <canvas id="gl" aria-hidden="true"></canvas><div id="fallback"></div>
 <div class="veil" id="veil"></div>
 <div class="ribbon" data-kk="Стоматологияға арналған 3D-сайт концепті · бренд ойдан шығарылған · жасаған &lt;a href=&quot;https://nn16nn.github.io/demo/uslugi/&quot;&gt;Nurbol Dev ↗&lt;/a&gt;">3D-концепт сайта для стоматологии · бренд вымышленный · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev ↗</a></div>
@@ -204,7 +217,7 @@ footer a{color:var(--mint);font-weight:700}
 <section class="story" id="story" aria-label="AQTIS">
   <div class="stick">
     <div class="beat c on">
-      <h1 class="mega" aria-label="AQTIS"><span class="w"><i style="--i:0">AQTIS</i></span></h1>
+      <h1 class="mega brush"><span class="w"><i style="--i:0"><img src="img/aqtis-brush.webp" alt="" width="1129" height="395" decoding="async"></i></span><span class="sro">AQTIS</span></h1>
       <div class="kz fx" data-kk="стоматология · тараз">стоматология · тараз</div>
       <p class="lead fx" data-kk="Тісіңізді ішінен көрсетеміз — емдеуді бастамай тұрып.">Покажем ваш зуб изнутри — до того, как начнём лечить.</p>
     </div>
