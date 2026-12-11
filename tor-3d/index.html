@@ -184,6 +184,34 @@ footer a{color:var(--mint);font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.w>i{transform:none}.beat .fx,.rv{opacity:1;transform:none}}
 @media (min-width:861px){.beat.l::before,.beat.r::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s}.beat.l::before{background:linear-gradient(90deg,rgba(34,54,47,.92) 0%,rgba(34,54,47,.7) 34%,transparent 58%)}.beat.r::before{background:linear-gradient(270deg,rgba(34,54,47,.92) 0%,rgba(34,54,47,.7) 34%,transparent 58%)}.beat.on::before{opacity:1}}
 .beat.last::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(transparent 40%,rgba(34,54,47,.92) 74%);opacity:0;transition:opacity .6s}.beat.last.on::before{opacity:1}
+.cfg{position:relative;z-index:2;min-height:118vh;display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:24px;align-items:center;padding:120px max(4vw,18px) 90px}
+.cfg-stage{height:72vh;cursor:grab;touch-action:pan-y;position:relative;border-radius:26px}
+.cfg-stage:active{cursor:grabbing}
+.drag{position:absolute;left:50%;bottom:10px;translate:-50% 0;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mut);background:rgba(34,54,47,.6);padding:8px 14px;border-radius:99px;backdrop-filter:blur(6px);white-space:nowrap}
+.cfg-panel{background:rgba(34,54,47,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:26px;padding:24px;display:grid;gap:16px}
+.cfg-panel h2{font-weight:800;font-size:clamp(30px,3vw,42px);line-height:1;letter-spacing:-.03em}
+.cfg-panel h2 em{font-style:normal;color:var(--mint)}
+.cfg-panel .g p{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mut);margin-bottom:8px}
+.cfg-panel .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cfg-panel .row button{min-height:40px;padding:0 13px;border-radius:99px;border:1.5px solid var(--line);font-size:13.5px;font-weight:700;color:var(--ivory)}
+.cfg-panel .row button[aria-pressed=true]{background:var(--ivory);color:var(--night);border-color:var(--ivory)}
+.cfg-panel .row button.dot{width:38px;min-height:38px;padding:0;border-radius:50%;background:var(--c);border:2px solid rgba(245,245,237,.25)}
+.cfg-panel .row button.dot[aria-pressed=true]{border-color:var(--ivory);box-shadow:0 0 0 3px rgba(245,245,237,.18)}
+.cfg-panel .row span{font-size:13px;color:var(--mut);margin-left:4px}
+.tot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.tot b{display:block;font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.tot small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+.cfg-panel .acts{display:grid;gap:8px}
+.cfg-panel .acts .btn{width:100%}
+.ba{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:3/2;margin-top:clamp(36px,5vw,60px);background:var(--night2);user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .af{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--ivory);translate:-1px 0;pointer-events:none}
+.ba .bar::after{content:"⟷";position:absolute;top:50%;left:50%;translate:-50% -50%;width:52px;height:52px;border-radius:50%;background:var(--ivory);color:var(--night);display:grid;place-items:center;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ba .tg{position:absolute;top:16px;font-size:12px;font-weight:800;letter-spacing:.1em;padding:7px 12px;border-radius:99px;background:rgba(34,54,47,.75);backdrop-filter:blur(6px)}
+.ba .tg.l{left:16px}.ba .tg.r{right:16px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+@media (max-width:860px){.cfg{grid-template-columns:1fr;padding-top:90px;min-height:auto}.cfg-stage{height:46vh}.cfg-panel{padding:18px}.tot b{font-size:28px}}
 .sws{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;align-items:center}
 .sws button{width:42px;height:42px;border-radius:50%;background:var(--c);border:2px solid rgba(245,245,237,.25);transition:transform .3s var(--ease),border-color .3s}
 .sws button[aria-pressed=true]{border-color:var(--ivory);transform:scale(1.12);box-shadow:0 0 0 4px rgba(245,245,237,.12)}
@@ -201,7 +229,7 @@ footer a{color:var(--mint);font-weight:700}
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="TÖR"><svg viewBox="0 0 120 120" style="fill:none;stroke:var(--mint);stroke-width:7;stroke-linecap:round;stroke-linejoin:round"><path d="M30 22H90A8 8 0 0 1 98 30V90A8 8 0 0 1 90 98H30A8 8 0 0 1 22 90V30A8 8 0 0 1 30 22ZM60 22V98M51 54V66M69 54V66"/></svg>TÖR</a>
   <span class="sp"></span>
-  <nav class="links" aria-label="Разделы"><a href="#care" data-kk="Жиһаз">Мебель</a><a href="#facts" data-kk="Кепілдік">Гарантии</a><a href="#visit" data-kk="Мекенжай">Адрес</a></nav>
+  <nav class="links" aria-label="Разделы"><a href="#config" data-kk="Конструктор">Конструктор</a><a href="#care" data-kk="Жиһаз">Мебель</a><a href="#facts" data-kk="Кепілдік">Гарантии</a><a href="#visit" data-kk="Мекенжай">Адрес</a></nav>
   <div class="lsw" role="group" aria-label="Язык / Тіл"><button type="button" data-l="ru" aria-pressed="true">РУС</button><button type="button" data-l="kk" aria-pressed="false">ҚАЗ</button></div>
   <a class="btn a" href="#visit" data-kk="Өлшеу">Замер</a>
 </header>
@@ -248,10 +276,33 @@ footer a{color:var(--mint);font-weight:700}
     <div class="beat c last">
       <h2 class="h2" data-split data-kk="Орнату — <em>бір күнде</em>">Монтаж — <em>за один день</em></h2>
       <p class="lead fx" data-kk="Өлшеу тегін. Бағасы келісімшартта бекітіледі. 2 жыл кепілдік.">Замер бесплатно. Цену фиксируем в договоре. Гарантия 2 года.</p>
-      <div class="ctas fx"><a class="btn m wa" href="#" target="_blank" rel="noopener" data-kk="Тегін өлшеуге жазылу">Записаться на замер</a><a class="btn o" href="#care" data-kk="Барлық жиһаз">Вся мебель</a></div>
+      <div class="ctas fx"><a class="btn m" href="#config" data-kk="Ас үйді жинау">Собрать свою кухню</a><a class="btn o wa" href="#" target="_blank" rel="noopener" data-kk="Тегін өлшеу">Бесплатный замер</a></div>
     </div>
     <div class="hint" id="hint"><span data-kk="АЙНАЛДЫРЫҢЫЗ">ЛИСТАЙТЕ</span><i></i></div>
     <div class="prog" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+  </div>
+</section>
+
+<section class="cfg" id="config" aria-label="Конструктор кухни">
+  <div class="cfg-stage" id="cfgStage" aria-hidden="true"><span class="drag" data-kk="⟷ БҰРУ ҮШІН ТАРТЫҢЫЗ">⟷ ПОТЯНИТЕ, ЧТОБЫ ПОВЕРНУТЬ</span></div>
+  <div class="cfg-panel" id="cfgPanel">
+    <div><span class="tag" data-kk="конструктор">конструктор</span><h2 data-kk="Ас үйді <em>өзіңіз</em> жинаңыз">Соберите кухню <em>сами</em></h2></div>
+    <div class="g"><p data-kk="ҰЗЫНДЫҒЫ, М">ДЛИНА, М</p><div class="row" id="cN"></div></div>
+    <div class="g"><p data-kk="ФАСАД">ФАСАД</p><div class="row" id="cF"></div></div>
+    <div class="g"><p data-kk="ҮСТЕЛ БЕТІ">СТОЛЕШНИЦА</p><div class="row" id="cT"></div></div>
+    <div class="g"><p data-kk="ТҰТҚАЛАР">РУЧКИ</p><div class="row" id="cH"></div></div>
+    <div class="g"><p data-kk="ЖОҒАРҒЫ ШКАФТАР · ЖАРЫҚ">ВЕРХНИЕ ШКАФЫ · СВЕТ</p><div class="row"><span id="cU" class="row"></span><span id="cL" class="row"></span></div></div>
+    <div class="tot"><div><span style="font-size:12px;color:var(--mut);font-weight:700" data-kk="шамамен">примерно</span><b id="cP">0 ₸</b><small id="cM"></small></div></div>
+    <div class="acts"><a class="btn m" id="cW" href="#" target="_blank" rel="noopener" data-kk="Жобаны WhatsApp-қа жіберу">Отправить проект в WhatsApp</a><button type="button" class="btn o" id="cS" data-kk="Жоба сілтемесін көшіру">Скопировать ссылку на проект</button></div>
+  </div>
+</section>
+
+<section class="sec" id="before">
+  <div class="wrap">
+    <span class="lab rv" data-kk="Бұрын / кейін">До / после</span>
+    <h2 class="rv" data-kk="Бос қабырға — <em>21 күнде</em> ас үй">Пустая стена — <em>кухня</em> через 21 день</h2>
+    <p class="sub rv" data-kk="Жүгірткіні тартыңыз. Екі сурет те бір бөлменің 3D визуализациясы.">Потяните ползунок. Обе картинки — 3D-визуализация одной комнаты.</p>
+    <div class="ba rv" id="ba"><img src="img/empty.jpg" alt="Пустая комната" data-kk-alt="Бос бөлме" width="1200" height="800" loading="lazy"><img class="af" src="img/after.jpg" alt="Та же комната с кухней TÖR" data-kk-alt="Сол бөлме TÖR ас үйімен" width="1200" height="800" loading="lazy"><span class="tg l" data-kk="БҰРЫН">ДО</span><span class="tg r" data-kk="КЕЙІН">ПОСЛЕ</span><span class="bar"></span><input type="range" min="0" max="100" value="50" aria-label="До и после"></div>
   </div>
 </section>
 
