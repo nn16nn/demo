@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WhatsApp AI агент — Nurbol Dev</title>
+<meta name="description" content="Бизнесіңіздің WhatsApp-ына 24/7 жауап беретін AI: бағаны айтады, жазады, Kaspi шотын жібереді. Сайттағы демоны өзіңіз сынап көріңіз.">
+<meta property="og:title" content="WhatsApp AI агент — клиентке 3 секундта жауап">
+<meta property="og:description" content="Мәтін, дауыс, сурет түсінеді. Жазылу мен шотты өзі рәсімдейді.">
+<meta name="theme-color" content="#0e1116">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9"/><path d="M10 21V11l12 10V11"/></svg>Nurbol Dev</a>
+  <nav><a href="#how" data-ru="Как работает">Қалай жұмыс істейді</a><a href="#crm">CRM</a><a href="#price" data-ru="Цена">Баға</a><a href="#faq">FAQ</a></nav>
+  <button class="lang" id="lang" aria-label="Тіл">RU</button>
+  <a class="btn sm" href="https://wa.me/77066979772?text=Сәлеметсіз%20бе!%20WhatsApp%20AI%20агент%20керек" target="_blank" rel="noopener" data-ru="Подключить">Қосу</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="copy">
+    <p class="tag"><span class="dot"></span><span data-ru="Отвечает прямо сейчас">Дәл қазір жауап береді</span></p>
+    <h1 data-ru="Клиент пишет в WhatsApp. Отвечает AI — за 3 секунды, днём и ночью">Клиент WhatsApp-қа жазады. Жауапты AI береді — 3 секундта, түнде де</h1>
+    <p class="lead" data-ru="Называет цену, записывает на свободное время, отправляет счёт Kaspi. Понимает текст, голосовые и фото. Вы видите всё в CRM и в любой момент подключаетесь сами.">Бағаны айтады, бос уақытқа жазады, Kaspi шотын жібереді. Мәтінді, дауыстық хабарламаны, суретті түсінеді. Бәрін CRM-нен көресіз, кез келген сәтте өзіңіз араласасыз.</p>
+    <div class="cta">
+      <a class="btn" href="#demo" data-ru="Попробовать демо">Демоны сынау</a>
+      <a class="btn ghost" href="https://wa.me/77066979772?text=Сәлеметсіз%20бе!%20WhatsApp%20AI%20агент%20керек" target="_blank" rel="noopener" data-ru="Обсудить в WhatsApp">WhatsApp-та сөйлесу</a>
+    </div>
+    <ul class="facts">
+      <li><b>24/7</b><span data-ru="без выходных">демалыссыз</span></li>
+      <li><b>3 с</b><span data-ru="среднее время ответа">орташа жауап</span></li>
+      <li><b>KZ · RU</b><span data-ru="язык клиента">клиент тілінде</span></li>
+    </ul>
+  </div>
+
+  <div class="phone-wrap" id="demo">
+    <div class="biz" role="tablist" aria-label="Бизнес түрі">
+      <button role="tab" aria-selected="true" data-biz="beauty" data-ru="Салон">Салон</button>
+      <button role="tab" aria-selected="false" data-biz="home" data-ru="Текстиль">Тоқыма</button>
+      <button role="tab" aria-selected="false" data-biz="style" data-ru="Одежда">Киім</button>
+    </div>
+    <div class="phone">
+      <div class="wa-top">
+        <div class="ava" id="ava">L</div>
+        <div><b id="bizName">LALA Beauty</b><small id="status" data-ru="онлайн · AI-агент">онлайн · AI агент</small></div>
+      </div>
+      <div class="wa-body" id="chat" aria-live="polite"></div>
+      <div class="quick" id="quick"></div>
+      <form class="wa-input" id="form">
+        <label class="ic" title="Сурет" aria-label="Сурет жіберу"><input type="file" accept="image/*" id="photo" hidden><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></label>
+        <input id="msg" autocomplete="off" placeholder="Хабарлама" data-ph-ru="Сообщение">
+        <button type="button" class="ic mic" id="mic" aria-label="Дауыстық хабарлама"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button class="ic send" aria-label="Жіберу"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z"/></svg></button>
+      </form>
+    </div>
+    <p class="note" data-ru="Это живое демо: отвечает настоящий AI. Бизнесы вымышленные, оплата не проходит.">Бұл тірі демо: нағыз AI жауап береді. Бизнестер ойдан алынған, төлем өтпейді.</p>
+  </div>
+</section>
+
+<section class="can" id="how">
+  <h2 data-ru="Что делает агент">Агент не істейді</h2>
+  <div class="grid3">
+    <article>
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>
+      <h3 data-ru="Отвечает на всё">Бәріне жауап береді</h3>
+      <p data-ru="Цены, наличие, размеры, адрес, график. Слушает голосовые, по фото находит товар в вашем каталоге.">Баға, бар-жоғы, өлшем, мекенжай, кесте. Дауыстықты тыңдайды, сурет бойынша тауарды каталогтан табады.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+      <h3 data-ru="Записывает">Жазып қояды</h3>
+      <p data-ru="Предлагает свободное время, фиксирует запись и присылает вам уведомление в Telegram.">Бос уақыт ұсынады, жазылуды бекітеді, сізге Telegram-ға хабар жібереді.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+      <h3 data-ru="Доводит до оплаты">Төлемге дейін жеткізеді</h3>
+      <p data-ru="Собирает заказ, считает сумму и отправляет счёт с кнопкой оплаты Kaspi.">Тапсырысты жинайды, соманы есептейді, Kaspi төлеу батырмасымен шот жібереді.</p>
+    </article>
+  </div>
+</section>
+
+<section class="crm" id="crm">
+  <div class="crm-copy">
+    <h2 data-ru="Все продажи в одном окне">Барлық сатылым бір терезеде</h2>
+    <p data-ru="Каждый диалог, запись и счёт попадает в CRM. Видно, сколько заработано через агента. Одной кнопкой останавливаете бота и пишете клиенту сами.">Әр диалог, жазылу мен шот CRM-ге түседі. Агент арқылы қанша тапқаныңыз көрінеді. Бір батырмамен ботты тоқтатып, клиентке өзіңіз жазасыз.</p>
+    <ul class="ticks">
+      <li data-ru="Сложный вопрос — агент зовёт вас">Күрделі сұрақ — агент сізді шақырады</li>
+      <li data-ru="Цены и время меняете сами">Баға мен уақытты өзіңіз өзгертесіз</li>
+      <li data-ru="Работает на вашем номере WhatsApp Business">Өз WhatsApp Business нөміріңізде істейді</li>
+    </ul>
+  </div>
+  <div class="crm-shot" aria-label="CRM мысалы">
+    <div class="crm-bar"><b>Sales CRM</b><small data-ru="пример">мысал</small></div>
+    <div class="kpi">
+      <div class="hi"><small data-ru="Заработано за месяц">Айлық табыс</small><b class="num" data-count="1284500">0</b><small data-ru="47 оплат">47 төлем</small></div>
+      <div><small data-ru="Диалогов">Диалог</small><b class="num" data-count="312" data-plain>0</b></div>
+      <div><small data-ru="Записей">Жазылу</small><b class="num" data-count="96" data-plain>0</b></div>
+    </div>
+    <table>
+      <tr><td>Айгерим</td><td data-ru="Счёт">Шот</td><td>Көрпе ×2</td><td class="r">54 000 ₸</td><td><span class="st paid" data-ru="оплачен">төленді</span></td></tr>
+      <tr><td>Дана</td><td data-ru="Запись">Жазылу</td><td data-ru="Маникюр · завтра 11:00">Маникюр · ертең 11:00</td><td class="r">8 000 ₸</td><td><span class="st" data-ru="новая">жаңа</span></td></tr>
+      <tr><td>Марат</td><td data-ru="Менеджер">Менеджер</td><td data-ru="Опт, 40 шт">Көтерме, 40 дана</td><td class="r">—</td><td><span class="st warn" data-ru="ждёт вас">сізді күтуде</span></td></tr>
+      <tr><td>Жанар</td><td data-ru="Счёт">Шот</td><td data-ru="Платье, 44">Көйлек, 44</td><td class="r">18 500 ₸</td><td><span class="st paid" data-ru="оплачен">төленді</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="steps">
+  <h2 data-ru="Запуск за 3 дня">3 күнде іске қосу</h2>
+  <ol>
+    <li><b data-ru="Прайс и правила">Прайс пен ережелер</b><span data-ru="Присылаете услуги, цены, график и как вы обычно отвечаете.">Қызмет, баға, кесте және әдетте қалай жауап беретініңізді жібересіз.</span></li>
+    <li><b data-ru="Подключение номера">Нөмірді қосу</b><span data-ru="Подключаем ваш WhatsApp Business через официальный API Meta.">WhatsApp Business нөміріңізді Meta-ның ресми API-і арқылы қосамыз.</span></li>
+    <li><b data-ru="Проверка и запуск">Тексеру және іске қосу</b><span data-ru="Тестируем вместе на реальных вопросах и включаем.">Нақты сұрақтармен бірге тексеріп, қосамыз.</span></li>
+  </ol>
+</section>
+
+<section class="price" id="price">
+  <div class="card">
+    <h2>WhatsApp AI агент</h2>
+    <p class="amount"><b>20 000 ₸</b><span data-ru="в месяц">айына</span></p>
+    <ul class="ticks">
+      <li data-ru="Безлимитные ответы 24/7">Шексіз жауап 24/7</li>
+      <li data-ru="Текст, голосовые, фото">Мәтін, дауыс, сурет</li>
+      <li data-ru="Записи и счета Kaspi">Жазылу және Kaspi шоттары</li>
+      <li data-ru="CRM и уведомления в Telegram">CRM және Telegram хабарлама</li>
+      <li data-ru="Настройка и обучение — бесплатно">Баптау мен үйрету — тегін</li>
+    </ul>
+    <a class="btn wide" href="https://wa.me/77066979772?text=Сәлеметсіз%20бе!%20WhatsApp%20AI%20агент%20қосқым%20келеді" target="_blank" rel="noopener" data-ru="Подключить агента">Агентті қосу</a>
+    <small class="fine" data-ru="Сообщения WhatsApp от Meta оплачиваются отдельно по тарифу Meta.">Meta-ның WhatsApp хабарлама ақысы бөлек, Meta тарифі бойынша.</small>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <h2>FAQ</h2>
+  <details><summary data-ru="Нужен отдельный номер?">Бөлек нөмір керек пе?</summary><p data-ru="Подойдёт ваш номер WhatsApp Business. Его переводят на официальный Cloud API Meta — после этого номер работает через агента и CRM.">Өз WhatsApp Business нөміріңіз жарайды. Ол Meta-ның ресми Cloud API-іне ауыстырылады — содан кейін нөмір агент пен CRM арқылы жұмыс істейді.</p></details>
+  <details><summary data-ru="А если агент ошибётся?">Агент қателессе ше?</summary><p data-ru="Он отвечает только по вашему прайсу. Если вопрос вне его знаний, он зовёт вас и ставит диалог на паузу.">Ол тек сіздің прайс бойынша жауап береді. Білмейтін сұрақ болса, сізді шақырып, диалогты паузаға қояды.</p></details>
+  <details><summary data-ru="Как работает оплата Kaspi?">Kaspi төлемі қалай істейді?</summary><p data-ru="Агент отправляет сумму и вашу ссылку на оплату Kaspi. Отметку «оплачен» ставите в CRM одним нажатием.">Агент соманы және сіздің Kaspi төлем сілтемеңізді жібереді. «Төленді» белгісін CRM-де бір басумен қоясыз.</p></details>
+  <details><summary data-ru="Можно попробовать до оплаты?">Төлемей тұрып сынауға бола ма?</summary><p data-ru="Да. Настроим агента на ваш прайс и дадим ссылку на демо-чат — проверите сами.">Иә. Агентті сіздің прайсқа баптап, демо-чат сілтемесін береміз — өзіңіз тексересіз.</p></details>
+</section>
+</main>
+
+<footer><span>© 2026 Nurbol Dev · Тараз</span><a href="https://wa.me/77066979772" target="_blank" rel="noopener">WhatsApp</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
