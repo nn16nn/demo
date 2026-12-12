@@ -673,6 +673,20 @@ if (INTRO) {
 } else if (pill) pill.remove();
 /* scroll-linked time of day: morning → day → golden hour → evening */
 const cKeyDay = new THREE.Color(0xfff1dc), cKeyMorning = new THREE.Color(0xe6f0ff), cKeyGold = new THREE.Color(0xffc38a);
+
+/* ---- signature: tap any front to open it ---- */
+const fray = new THREE.Raycaster(), fptr = new THREE.Vector2();
+function frontOf(o) { while (o) { if (doors.includes(o) || uppersDoors.includes(o) || drawers.includes(o) || o === slideA) return o; o = o.parent; } return null; }
+function pickFront(e, apply) {
+  if (e.target.closest && e.target.closest('a,button,input,label,nav,dialog,.cfg-panel,.panel,form,.beat .t')) return null;
+  fptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); fray.setFromCamera(fptr, cam);
+  const hit = fray.intersectObjects([kit, ward], true)[0]; const f = hit && frontOf(hit.object);
+  if (f && apply) { f.userData.uo = !f.userData.uo; const h = $('#tapHint'); if (h) h.classList.add('done'); }
+  return f;
+}
+let pdx = 0, pdy = 0; addEventListener('pointerdown', e => { pdx = e.clientX; pdy = e.clientY; }, { passive: true });
+addEventListener('click', e => { if (introDone && Math.hypot(e.clientX - pdx, e.clientY - pdy) < 6) pickFront(e, true); });
+let lastPM = 0; if (!MOB) addEventListener('pointermove', e => { const t = performance.now(); if (!introDone || e.buttons || t - lastPM < 120) return; lastPM = t; document.body.style.cursor = pickFront(e, false) ? 'pointer' : ''; }, { passive: true });
 /* ---------- frame ---------- */
 const cBG = new THREE.Color(BG), cNight = new THREE.Color(0x121c18), cTmp = new THREE.Color();
 const oP = new THREE.Vector3(), oT = new THREE.Vector3();
@@ -728,12 +742,13 @@ function frame() {
   M.facade.color.lerp(facTarget, RM ? 1 : .08);
   /* beat 4: doors and drawers open */
   const op = sm(cl((prog - 3.6) / .35)) * (1 - sm(cl((prog - 4.4) / .35)));
-  doors.forEach((d, k) => { d.rotation.y = -1.75 * sm(cl(op * 1.4 - k * .12)); });
-  uppersDoors.forEach((d, k) => { d.rotation.y = -1.5 * sm(cl(op * 1.4 - .2 - k * .1)); });
-  drawers.forEach((d, k) => { d.position.z = .34 * sm(cl(op * 1.5 - (d.userData.k * .18) - (k > 2 ? .15 : 0))); });
+  const ua = d => { const u = d.userData; u.ua = (u.ua || 0) + ((u.uo ? 1 : 0) - (u.ua || 0)) * (RM ? 1 : .12); return sm(cl(u.ua)); };
+  doors.forEach((d, k) => { d.rotation.y = -1.75 * Math.max(sm(cl(op * 1.4 - k * .12)), ua(d)); });
+  uppersDoors.forEach((d, k) => { d.rotation.y = -1.5 * Math.max(sm(cl(op * 1.4 - .2 - k * .1)), ua(d)); });
+  drawers.forEach((d, k) => { d.position.z = .34 * Math.max(sm(cl(op * 1.5 - (d.userData.k * .18) - (k > 2 ? .15 : 0))), ua(d)); });
   /* beat 5: wardrobe slides */
   const wk = sm(cl((prog - 4.6) / .35)) * (1 - sm(cl((prog - 5.35) / .35)));
-  slideA.position.x = wk * .56; wLight.intensity = wk * 3 + nightK * 1.2;
+  slideA.position.x = Math.max(wk, ua(slideA)) * .56; wLight.intensity = wk * 3 + nightK * 1.2;
   renderer.render(scene, cam);
 }
 renderer.compile(scene, cam);

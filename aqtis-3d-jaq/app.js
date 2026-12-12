@@ -437,7 +437,7 @@ const QS = new URLSearchParams(location.search);
 let INTRO = !(RM || QS.has('skipIntro')), introT = 0, introSpeed = 1, introDone = !INTRO; window.__introHold = INTRO;
 const INTRO_D = 6.6;
 /* clay + hatch + wavefront material patch */
-const IU = { uClay: { value: INTRO ? 1 : 0 }, uWave: { value: INTRO ? -99 : 99 }, uGlow: { value: 0 }, uX0: { value: -3.2 } };
+const IU = { uClay: { value: INTRO ? 1 : 0 }, uWave: { value: INTRO ? -99 : 99 }, uGlow: { value: 0 }, uX0: { value: -3.2 }, uXray: { value: 0 } };
 function patchIntro(m) {
   if (!m || m.userData.patched || !(m.isMeshStandardMaterial)) return; m.userData.patched = true;
   m.onBeforeCompile = sh => {
@@ -445,7 +445,7 @@ function patchIntro(m) {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vIP;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvIP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vIP; uniform float uClay, uWave, uGlow, uX0;
+varying vec3 vIP; uniform float uClay, uWave, uGlow, uX0, uXray;
 float ih(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float inz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ih(i),ih(i+vec2(1,0)),f.x),mix(ih(i+vec2(0,1)),ih(i+vec2(1,1)),f.x),f.y);}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
@@ -466,9 +466,12 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.925, .905, .855) * (.86 + .14 * c
   float bleed = exp(-pow((wv - uWave - .1) * 11., 2.)) * uGlow * uClay;
   float glow = exp(-pow((wv - uWave + .01) * 45., 2.)) * uGlow * uClay;
   gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(.09,.11,.1), bleed * .55);
-  gl_FragColor.rgb += vec3(.85, .62, .3) * glow * .55; }`);
+  gl_FragColor.rgb += vec3(.85, .62, .3) * glow * .55; }
+{ float fr = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 1.6);
+  vec3 xr = vec3(.45,.78,1.) * (.08 + fr * 1.25) + vec3(.9,.97,1.) * pow(fr, 6.) * .6;
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, xr, uXray); }`);
   };
-  m.customProgramCacheKey = () => 'clayIntroV1';
+  m.customProgramCacheKey = () => 'clayIntroV2';
 }
 
 [...Object.values(M), enamelA, gumA].forEach(patchIntro);
@@ -613,6 +616,16 @@ if (INTRO) {
 } else if (pill) pill.remove();
 /* scroll-linked light: cool morning clinic → warm daylight → soft evening */
 const cKeyW = new THREE.Color(0xffffff), cKeyCool = new THREE.Color(0xdbe9ff), cKeyWarm = new THREE.Color(0xffe2c4);
+
+/* ---- signature: X-ray mode + whitening shade (VITA) ---- */
+const cTmpS = new THREE.Color();
+const SHADES = [['A3', 0xf0dcb4], ['A2', 0xf5e6c9], ['A1', 0xf9efdc], ['B1', 0xfcf7ee], ['BL1', 0xffffff]];
+let XR = 0, xrK = 0; const shTint = new THREE.Color(0xfcf7ee), cXrBg = new THREE.Color(0x061428);
+const tools = $('#tools');
+if (tools) {
+  $('#xray').onclick = e => { XR = XR ? 0 : 1; e.currentTarget.setAttribute('aria-pressed', !!XR); };
+  $('#shade').oninput = e => { const s = SHADES[+e.target.value]; $('#shadeO').textContent = s[0]; shTint.set(s[1]); };
+}
 function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), .05), now = clock.elapsedTime;
@@ -670,6 +683,11 @@ function frame() {
   { const morn = 1 - sm(cl(prog / 1.6)), warm = sm(cl((prog - 2.2) / 1.6)) * (1 - sm(cl((prog - 4.8) / 1))), eve = sm(cl((prog - 4.8) / 1.1));
     key.color.copy(cKeyW).lerp(cKeyCool, morn * .8).lerp(cKeyWarm, warm * .75 + eve * .4);
     key.intensity = 2.1 * (1 + warm * .12 - eve * .25); rim.intensity = 2.6 * (1 + eve * .35); scene.environmentIntensity = .85 * (1 - eve * .25); }
+  xrK += (XR - xrK) * (RM ? 1 : .08); IU.uXray.value = xrK;
+  gumA.transparent = xrK > .02; gumA.opacity = 1 - .82 * xrK; gumA.depthWrite = xrK < .5;
+  if (xrK > .002 || XR) { scene.background.copy(cNavy).lerp(cXrBg, xrK); scene.fog.color.copy(scene.background); }
+  enamelA.color.lerp(shTint, .12); M.enamel.color.lerp(cTmpS.copy(shTint).multiplyScalar(.97), .12);
+  if (tools) tools.classList.toggle('show', introDone);
   renderer.render(scene, cam);
 }
 renderer.compile(scene, cam);

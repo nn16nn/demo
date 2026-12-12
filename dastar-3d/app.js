@@ -169,7 +169,7 @@ function writeTables(k = 1) {
   TI.forEach(m => { m.count = n; m.instanceMatrix.needsUpdate = true; }); CI.forEach(m => { m.count = n * 10; m.instanceMatrix.needsUpdate = true; });
 }
 layoutTables = () => { tablesN = Math.ceil(CFG.g / 10); SLOTS = slotsFor(tablesN); writeTables(rise); };
-const cTmpA = new THREE.Color(), cTmpB = new THREE.Color(); let thK = 1, thFrom = 0;
+const cTmpA = new THREE.Color(), cTmpB = new THREE.Color(), cTmpV = new THREE.Vector3(); let thK = 1, thFrom = 0;
 applyTheme = () => { thFrom = 1; thK = 0; };
 /* ---------- ink seating plan intro ---------- */
 const QS = new URLSearchParams(location.search);
@@ -246,6 +246,24 @@ function finishIntro() {
   window.__introHold = false; document.body.classList.remove('intro'); if (opened) document.body.classList.remove('lock');
   const b0 = beats[0]; b0.classList.remove('on'); void b0.offsetWidth; requestAnimationFrame(() => b0.classList.add('on')); if (pill) setTimeout(() => pill.remove(), 700);
 }
+
+/* ---- signatures: guest's-eye seat view + light show ---- */
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let seat = null, seatK = 0, show = 0, showT = 0;
+const seatP = new THREE.Vector3(), seatT = new THREE.Vector3(), cShow = new THREE.Color();
+function trySeat(e) {
+  if (cfgK < .5 || e.target.closest('.cfg,a,button,input,nav,.seatbar')) return;
+  ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ptr, cam);
+  const hit = ray.intersectObject(iTop, false)[0]; if (!hit || hit.instanceId == null) return;
+  const [x, z] = SLOTS[hit.instanceId], a = Math.atan2(8 - z, -x) + Math.PI;
+  const sx = x + Math.cos(a) * 1.45, sz = z - Math.sin(a) * 1.45;
+  seatP.set(sx, 1.18, z + 1.45 * (z > -6 ? 1 : -1)); seatP.set(x + (x === 0 ? 0 : -Math.sign(x) * .2), 1.18, z + 1.45);
+  seatT.set(0, 2.1, -8.4); seat = hit.instanceId + 1;
+  $('#seatbar').classList.add('on'); $('#seatN').textContent = seat; document.body.classList.add('seated');
+}
+addEventListener('click', trySeat);
+$('#seatX').onclick = () => { seat = null; $('#seatbar').classList.remove('on'); document.body.classList.remove('seated'); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && seat) $('#seatX').click(); });
+$('#showB').onclick = e => { show = show ? 0 : 1; e.currentTarget.setAttribute('aria-pressed', !!show); if (show) { CFG.night = 1; $$('#lt button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === '1')); } };
 layoutTables(); applyTheme(); thK = 1;
 if (INTRO) { introSetup(); const ff = () => { if (introT > .6) introSpeed = 5; }; addEventListener('wheel', ff, { passive: true }); addEventListener('touchmove', ff, { passive: true });
   $('#ipillS').onclick = () => { introT = INTRO_D; }; window.__setIntroT = t => { introT = t; introSpeed = 0; }; }
@@ -257,13 +275,20 @@ function frame() {
   const i = Math.min(K.length - 2, Math.floor(prog)), f = sm(cl(prog - i));
   tP.lerpVectors(K[i].p, K[i + 1].p, f); tT.lerpVectors(K[i].t, K[i + 1].t, f);
   const ck = sm(cfgK); tP.lerp(KC.p, ck); tT.lerp(KC.t, ck);
-  tP.x += mx * .5; tP.y -= my * .3; cam.position.copy(tP); cam.lookAt(tT);
-  if (!MOB) cam.setViewOffset(W, H, -W * .14 * ck, 0, W, H); else cam.clearViewOffset();
+  seatK += ((seat && ck > .5 ? 1 : 0) - seatK) * (RM ? 1 : .06); if (ck < .5 && seat) { seat = null; $('#seatbar').classList.remove('on'); document.body.classList.remove('seated'); }
+  if (seatK > .001) { const k = sm(seatK); tP.lerp(seatP, k); tT.lerp(seatT, k); }
+  tP.x += mx * .5 * (1 - seatK); tP.y -= my * .3 * (1 - seatK); cam.position.copy(tP); cam.lookAt(tT);
+  if (!MOB) cam.setViewOffset(W, H, -W * .14 * ck * (1 - seatK), 0, W, H); else cam.clearViewOffset();
   /* evening on the light beat, and in the configurator by choice */
   const eveStory = sm(cl((prog - 2.4) / .8)) * (1 - sm(cl((prog - 3.6) / .6))), want = ck > .5 ? CFG.night : Math.max(.35, eveStory);
   nightK += (want - nightK) * (RM ? 1 : .05);
-  chLights.forEach((l, k) => { l.intensity = 22 * nightK * (1 + .06 * Math.sin(now * 2 + k)); }); spot.intensity = 60 * nightK;
+  showT += dt * show;
+  chLights.forEach((l, k) => { l.intensity = 22 * nightK * (1 + .06 * Math.sin(now * 2 + k)) * (show ? .55 + .45 * Math.max(0, Math.sin(showT * 4 + k * 1.1)) : 1);
+    if (show) l.color.setHSL((showT * .08 + k / 6) % 1, .9, .55); else l.color.lerp(cShow.set(0xffc98a), .05); });
+  if (show) { M.bulb.emissive.setHSL((showT * .08) % 1, .9, .6); } else M.bulb.emissive.lerp(cShow.set(0xffc27a), .05);
+  spot.intensity = 60 * nightK * (show ? 1.6 : 1); if (show) { spot.target.position.set(Math.sin(showT * .9) * 5, 1, -3 + Math.cos(showT * .7) * 4); spot.color.setHSL((showT * .1 + .5) % 1, .7, .65); } else { spot.target.position.lerp(cTmpV.set(0, 1.5, -8), .05); spot.color.lerp(cShow.set(0xffe2b8), .05); }
   key.intensity = 1.8 * (1 - .75 * nightK); hemi.intensity = .55 * (1 - .55 * nightK); scene.environmentIntensity = .45 * (1 - .4 * nightK); M.bulb.emissiveIntensity = .6 + 2.4 * nightK;
+  if (show) { key.intensity *= .35; hemi.intensity *= .5; M.bulb.emissiveIntensity = 3.2 + 1.5 * Math.sin(showT * 6); }
   if (thK < 1) { thK = Math.min(1, thK + dt * 2.5); const th = THEMES[CFG.th]; M.cloth.color.lerp(cTmpA.set(th.cloth), thK); M.run.color.lerp(cTmpB.set(th.run), thK); }
   renderer.render(scene, cam);
 }
