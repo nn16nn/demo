@@ -187,7 +187,7 @@ footer a{color:var(--mint);font-weight:700}
 .cfg{position:relative;z-index:2;min-height:118vh;display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:24px;align-items:center;padding:120px max(4vw,18px) 90px}
 .cfg-stage{height:72vh;cursor:grab;touch-action:pan-y;position:relative;border-radius:26px}
 .cfg-stage:active{cursor:grabbing}
-.drag{position:absolute;left:50%;bottom:10px;translate:-50% 0;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mut);background:rgba(34,54,47,.6);padding:8px 14px;border-radius:99px;backdrop-filter:blur(6px);white-space:nowrap}
+.drag{position:absolute;left:50%;bottom:10px;translate:-50% 0;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mut);background:rgba(34,54,47,.6);padding:8px 14px;border-radius:99px;backdrop-filter:blur(6px);white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}@media (max-width:700px){.drag{white-space:normal;text-align:center;width:max-content;line-height:1.4}}#visit{overflow-x:clip}
 .cfg-panel{background:rgba(34,54,47,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:26px;padding:24px;display:grid;gap:16px}
 .cfg-panel h2{font-weight:800;font-size:clamp(30px,3vw,42px);line-height:1;letter-spacing:-.03em}
 .cfg-panel h2 em{font-style:normal;color:var(--mint)}
@@ -383,7 +383,7 @@ lf.style.transform=`rotateY(${-180*e}deg) translateZ(${(s*28).toFixed(1)}px)`;lf
 S[i].style.background=`linear-gradient(${e<.5?90:270}deg,rgba(0,0,0,${(s*.32).toFixed(3)}),rgba(255,255,255,${(s*.16).toFixed(3)}) 60%,rgba(0,0,0,0))`})});})()</script><!--FX:end-->
 <footer><div class="wrap"><span><b>TÖR</b> · <span data-kk="ойдан шығарылған бренд, демо-сайт">вымышленный бренд, демо-сайт</span></span><span class="wada"><i style="background:#2c443b"></i><i style="background:#3b5b4e"></i><i style="background:#849e93"></i><i style="background:#885a18"></i><i style="background:#f5f5ed"></i><span data-kk="Түстер: Санзо Вада, «Түс үйлесімдерінің сөздігі» №293, 294">Цвета: Санзо Вада, «Словарь цветовых сочетаний» №293, 294</span></span><span><a href="../tor/" data-kk="Толық сайт">Полный сайт</a> · <a href="../tor-vizitka/" data-kk="Визитка">Визитка</a></span><span data-kk="Жасаған <a href='https://nn16nn.github.io/demo/uslugi/'>Nurbol Dev</a>">Сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></span></div></footer>
 
-<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="box"><button class="x" id="dX" aria-label="Закрыть">×</button><img id="dI" alt=""><div class="bd"><h3 id="dT"></h3><p id="dP"></p><ul id="dL"></ul><div class="row"><span class="pr" id="dPr"></span><a class="btn m" id="dW" href="#" target="_blank" rel="noopener"></a></div></div></div></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="box"><button class="x" id="dX" aria-label="Закрыть">×</button><img id="dI" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><div class="bd"><h3 id="dT"></h3><p id="dP"></p><ul id="dL"></ul><div class="row"><span class="pr" id="dPr"></span><a class="btn m" id="dW" href="#" target="_blank" rel="noopener"></a></div></div></div></div>
 <script type="module" src="app.js"></script>
 </body>
 </html>
