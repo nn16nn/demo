@@ -164,19 +164,19 @@ footer{background:var(--deep);color:rgba(244,241,232,.75);padding:44px 0 calc(90
   <div class="gal"><img src="img/hall-hero.jpg" alt="" loading="lazy"><img src="img/hall-top.jpg" alt="" loading="lazy"><img src="img/hall-stage.jpg" alt="" loading="lazy"></div>
 </div></section>
 
-<!--FX:start--><section class="trl" id="photos"><div class="w trl-in">
+<!--FX:start--><style>.fxs{--fx-bg:#0b2a2e;--fx-fg:#f4f1e8;position:relative;z-index:12}.fxw{max-width:1240px;margin:0 auto;padding:0 28px}.fxs.lamp,.fxs.brk,.fxs.trl{padding:84px 0}.fxs.trl{padding:0}.fxs h2{font-family:XH,sans-serif;font-weight:800;font-size:clamp(30px,3.8vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0;max-width:20ch}@media (max-width:700px){.fxw{padding:0 18px}.fxs.lamp,.fxs.brk{padding:56px 0}}.fx-in .tools{opacity:0;pointer-events:none}.tools{transition:opacity .3s}</style><script>(()=>{const o=new IntersectionObserver(e=>e.forEach(x=>document.body.classList.toggle("fx-in",x.isIntersecting)),{threshold:.15});addEventListener("DOMContentLoaded",()=>document.querySelectorAll(".fxs").forEach(s=>o.observe(s)))})()</script><section class="fxs trl" id="photos"><div class="fxw trl-in">
 <h2 data-kk="Залды суретпен қараңыз">Посмотрите зал в фотографиях</h2>
 <p data-kk="Курсорды жылжытыңыз — суреттер артыңыздан шығады.">Ведите курсором — фотографии появляются следом.</p>
 </div><div class="trl-box" id="trlBox" aria-hidden="true"></div></section>
 <style>
-.trl{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;background:var(--deep);color:var(--iv)}
-.trl-in{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:0 28px}.trl h2{font-size:clamp(40px,7vw,108px);line-height:.98;max-width:12ch;color:var(--iv)}.trl p{color:#c9d3cf;margin-top:16px;max-width:40ch}
+.trl{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;background:var(--fx-bg);color:var(--fx-fg)}
+.trl-in{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:0 28px}.trl h2{font-size:clamp(40px,7vw,108px);line-height:.98;max-width:12ch;color:var(--fx-fg)}.trl p{color:#c9d3cf;margin-top:16px;max-width:40ch}
 .trl-box{position:absolute;inset:0;z-index:2;pointer-events:none}
-.trl-box img{position:absolute;width:clamp(150px,18vw,260px);aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:4px solid var(--iv);box-shadow:0 20px 44px rgba(0,0,0,.4);transform:translate(-50%,-50%) scale(0) rotate(var(--r));transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .5s}
+.trl-box img{position:absolute;width:clamp(150px,18vw,260px);aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:4px solid #f4f1e8;box-shadow:0 20px 44px rgba(0,0,0,.4);transform:translate(-50%,-50%) scale(0) rotate(var(--r));transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .5s}
 .trl-box img.in{transform:translate(-50%,-50%) scale(1) rotate(var(--r))}.trl-box img.out{transform:translate(-50%,-50%) scale(.2) rotate(var(--r));opacity:0}
 </style>
 <script>(()=>{function vis(el,fn){let on=0,r=0;const L=t=>{if(!on)return;fn(t);r=requestAnimationFrame(L)};new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting&&!on){on=1;r=requestAnimationFrame(L)}else if(!x.isIntersecting){on=0;cancelAnimationFrame(r)}}),{rootMargin:'80px'}).observe(el)}
-const sec=document.getElementById('photos'),box=document.getElementById('trlBox'),I=['img/hall-hero.jpg','img/hall-stage.jpg','img/hall-table.jpg','img/hall-top.jpg'];I.forEach(s=>{new Image().src=s});
+const sec=document.getElementById('photos'),box=document.getElementById('trlBox'),I=['../dastar/img/hall-hero.jpg','../dastar/img/hall-stage.jpg','../dastar/img/hall-table.jpg','../dastar/img/hall-top.jpg'];I.forEach(s=>{new Image().src=s});
 let lx=-999,ly=-999,k=0,act=0,lastAuto=0;const live=[];
 function drop(x,y){if(Math.hypot(x-lx,y-ly)<80)return;lx=x;ly=y;const im=document.createElement('img');im.src=I[k++%I.length];im.alt='';im.style.left=x+'px';im.style.top=y+'px';im.style.setProperty('--r',(Math.random()*20-10).toFixed(1)+'deg');box.appendChild(im);live.push(im);requestAnimationFrame(()=>im.classList.add('in'));
 const gone=o=>{o.classList.add('out');setTimeout(()=>o.remove(),520)};setTimeout(()=>gone(im),1000);while(live.length>12)gone(live.shift())}

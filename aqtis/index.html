@@ -308,7 +308,7 @@ footer a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
   </div>
 </div></section>
 
-<!--FX:start--><section class="lamp" id="lamp"><div class="w">
+<!--FX:start--><style>.fxs{--fx-bg:#eef2f4;--fx-fg:#0b1e2a;--fx-mut:#56656f;--fx-acc:#007f6c;--fx-accfg:#fff;--fx-mint:#2fd1b0;position:relative;z-index:12}.fxw{max-width:1240px;margin:0 auto;padding:0 28px}.fxs.lamp,.fxs.brk,.fxs.trl{padding:84px 0}.fxs.trl{padding:0}.fxs h2{font-family:XH,sans-serif;font-weight:800;font-size:clamp(30px,3.8vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0;max-width:20ch}@media (max-width:700px){.fxw{padding:0 18px}.fxs.lamp,.fxs.brk{padding:56px 0}}.fx-in .tools{opacity:0;pointer-events:none}.tools{transition:opacity .3s}</style><script>(()=>{const o=new IntersectionObserver(e=>e.forEach(x=>document.body.classList.toggle("fx-in",x.isIntersecting)),{threshold:.15});addEventListener("DOMContentLoaded",()=>document.querySelectorAll(".fxs").forEach(s=>o.observe(s)))})()</script><section class="fxs lamp" id="lamp"><div class="fxw">
 <h2 data-kk="Шам астында айнада көрінбейтін нәрсе көрінеді">Под лампой видно то, что не видно в зеркале</h2>
 <p class="lamp-sub" data-kk="Курсорды немесе саусақты жылжытыңыз — дәрігер тексерісте осыны көреді.">Водите курсором или пальцем — так врач видит зубы на осмотре.</p>
 <div class="lamp-box" id="lampBox">
@@ -322,14 +322,14 @@ footer a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 <a class="lamp-cta" href="#book" data-kk="Тексеріске жазылу">Записаться на осмотр</a>
 </div></section>
 <style>
-.lamp{background:var(--bg)}.lamp .lamp-sub{color:var(--mut);margin:12px 0 26px;max-width:52ch}
+.lamp{background:var(--fx-bg);color:var(--fx-fg)}.lamp .lamp-sub{color:var(--fx-mut);margin:12px 0 26px;max-width:52ch}
 .lamp-box{position:relative;height:min(520px,70vh);border-radius:22px;background:#06121a;overflow:hidden;cursor:none;touch-action:pan-y}
 .lamp-lit{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 10%,#2a1a1c,#0c0a0b 70%);-webkit-mask:radial-gradient(circle 190px at var(--x,50%) var(--y,50%),#000 0 40%,rgba(0,0,0,.05) 100%);mask:radial-gradient(circle 190px at var(--x,50%) var(--y,50%),#000 0 40%,rgba(0,0,0,.05) 100%)}
 .lamp-teeth{position:absolute;left:50%;top:50%;width:min(96%,900px);transform:translate(-50%,-56%)}
 .lamp .pin{position:absolute;font-weight:600;font-size:15px;line-height:1.3;color:#fff4dc;max-width:200px}
-.lamp .pin i{display:block;font-style:normal;font-size:12px;letter-spacing:.06em;color:var(--mint)}
+.lamp .pin i{display:block;font-style:normal;font-size:12px;letter-spacing:.06em;color:var(--fx-mint)}
 .lamp-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 230px at var(--x,50%) var(--y,50%),rgba(255,236,200,.18),rgba(255,236,200,0) 70%);mix-blend-mode:screen}
-.lamp-cta{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;margin-top:22px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}
+.lamp-cta{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;margin-top:22px;border-radius:14px;background:var(--fx-acc);color:var(--fx-accfg);font-weight:700;text-decoration:none}
 @media (max-width:700px){.lamp .pin{font-size:13px;max-width:140px}.lamp .pin:nth-of-type(1){left:5%!important;top:70%!important}.lamp .pin:nth-of-type(3){left:52%!important;top:80%!important}.lamp-box{height:440px}.lamp-teeth{width:150%}}
 </style>
 <script>(()=>{function vis(el,fn){let on=0,r=0;const L=t=>{if(!on)return;fn(t);r=requestAnimationFrame(L)};new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting&&!on){on=1;r=requestAnimationFrame(L)}else if(!x.isIntersecting){on=0;cancelAnimationFrame(r)}}),{rootMargin:'80px'}).observe(el)}
