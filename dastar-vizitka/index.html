@@ -127,6 +127,7 @@ const gone=o=>{o.classList.add('out');setTimeout(()=>o.remove(),520)};setTimeout
 sec.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const b=sec.getBoundingClientRect();act=performance.now();drop(e.clientX-b.left,e.clientY-b.top)});
 vis(sec,t=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||t-act<2000||t-lastAuto<260)return;lastAuto=t;const W=sec.clientWidth,H=sec.clientHeight;drop(W*(.55+.33*Math.sin(t/900)),H*(.5+.3*Math.sin(t/650)))});})()</script><!--FX:end-->
 
+
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let L='ru';try{L=localStorage.getItem('dastar-lang')||'ru'}catch(e){}

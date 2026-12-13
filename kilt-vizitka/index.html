@@ -95,7 +95,7 @@ h1{font-family:var(--h);font-weight:800;font-size:30px;line-height:1.08;letter-s
   </main>
 </div>
 <!--FX:start--><style>.fxs{--fx-bg:#efede8;position:relative;z-index:12}.fxw{max-width:1240px;margin:0 auto;padding:0 28px}.fxs.lamp,.fxs.brk,.fxs.trl{padding:84px 0}.fxs.trl{padding:0}.fxs h2{font-family:XH,sans-serif;font-weight:800;font-size:clamp(30px,3.8vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0;max-width:20ch}@media (max-width:700px){.fxw{padding:0 18px}.fxs.lamp,.fxs.brk{padding:56px 0}}.fx-in .tools{opacity:0;pointer-events:none}.tools{transition:opacity .3s}</style><script>(()=>{const o=new IntersectionObserver(e=>e.forEach(x=>document.body.classList.toggle("fx-in",x.isIntersecting)),{threshold:.15});addEventListener("DOMContentLoaded",()=>document.querySelectorAll(".fxs").forEach(s=>o.observe(s)))})()</script><section class="fxs brk" id="glass"><div class="fxw"><div class="brk-box" id="brkBox">
-<div class="brk-b"><h2 data-kk="KILT-те баға жөндеуге дейін бекітіледі">В KILT цена фиксируется до ремонта</h2><p data-kk="Алдымен диагностика мен смета. Сіз келіссеңіз ғана жұмысты бастаймыз. Қосымша жұмыс — тек сіздің рұқсатыңызбен.">Сначала диагностика и смета. Начинаем, только когда вы согласны. Любая доп. работа — только с вашего разрешения.</p><a class="brk-cta" href="#book" data-kk="Сметаны алу">Получить смету</a></div>
+<div class="brk-b"><h2 data-kk="KILT-те баға жөндеуге дейін бекітіледі">В KILT цена фиксируется до ремонта</h2><p data-kk="Алдымен диагностика мен смета. Сіз келіссеңіз ғана жұмысты бастаймыз. Қосымша жұмыс — тек сіздің рұқсатыңызбен.">Сначала диагностика и смета. Начинаем, только когда вы согласны. Любая доп. работа — только с вашего разрешения.</p><a class="brk-cta" href="https://wa.me/77066979772?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20KILT%20%28%D0%B4%D0%B5%D0%BC%D0%BE%29%3A%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F." target="_blank" rel="noopener" data-kk="Сметаны алу">Получить смету</a></div>
 <canvas id="brkCv" aria-hidden="true"></canvas>
 <button class="brk-btn" id="brkBtn" type="button" data-kk="Ескі тәсілді сындыру">Разбить старый подход</button>
 <button class="brk-btn brk-re" id="brkRe" type="button" data-kk="Қайта жинау">Собрать заново</button>
@@ -135,6 +135,7 @@ document.fonts.ready.then(paint);addEventListener('resize',()=>{if(!broken)paint
 vis(box,now=>{if(!broken||!sh.length)return;const dt=Math.min(.033,(now-(last||now))/1000);last=now;const el=(now-t0)/1000;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(D,0,0,D,0,0);let alive=0;
 for(const s of sh){if(el>s.dl){s.vy+=1600*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.r+=s.vr*dt}if(s.my+s.y>H+400)continue;alive++;c.save();c.translate(s.mx+s.x,s.my+s.y);c.rotate(s.r);c.beginPath();s.t.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0]-s.mx,p[1]-s.my));c.closePath();c.save();c.clip();c.drawImage(pg,0,0,pg.width,pg.height,-s.mx,-s.my,W,H);c.fillStyle='rgba(255,255,255,.14)';c.fillRect(-300,-300,600,300);c.restore();c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1.2;c.stroke();c.restore()}
 if(!alive)sh=[]});})()</script><!--FX:end-->
+
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
