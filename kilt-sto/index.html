@@ -321,6 +321,47 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
   </div>
 </section>
 
+<!--FX:start--><section class="brk" id="glass"><div class="w"><div class="brk-box" id="brkBox">
+<div class="brk-b"><h2 data-kk="KILT-те баға жөндеуге дейін бекітіледі">В KILT цена фиксируется до ремонта</h2><p data-kk="Алдымен диагностика мен смета. Сіз келіссеңіз ғана жұмысты бастаймыз. Қосымша жұмыс — тек сіздің рұқсатыңызбен.">Сначала диагностика и смета. Начинаем, только когда вы согласны. Любая доп. работа — только с вашего разрешения.</p><a class="brk-cta" href="#book" data-kk="Сметаны алу">Получить смету</a></div>
+<canvas id="brkCv" aria-hidden="true"></canvas>
+<button class="brk-btn" id="brkBtn" type="button" data-kk="Ескі тәсілді сындыру">Разбить старый подход</button>
+<button class="brk-btn brk-re" id="brkRe" type="button" data-kk="Қайта жинау">Собрать заново</button>
+</div></div></section>
+<style>
+.brk-box{position:relative;height:min(560px,78vh);border-radius:22px;overflow:hidden;background:var(--paper)}
+.brk-b{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(22px,5vw,64px);background:var(--ink);color:#fff}
+.brk-b h2{color:#fff;max-width:16ch}.brk-b p{color:#c4c7cc;max-width:46ch;margin:16px 0 26px}
+.brk-cta{align-self:flex-start;display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:14px;background:var(--sig);color:#fff;font-weight:700;text-decoration:none}
+.brk-box canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.brk-btn{position:absolute;z-index:3;left:clamp(22px,5vw,64px);bottom:clamp(22px,5vw,48px);min-height:52px;padding:0 24px;border-radius:14px;border:0;background:var(--sig);color:#fff;font:700 16px XB,sans-serif;cursor:pointer}
+.brk-re{display:none;left:auto;right:clamp(22px,5vw,48px);background:rgba(255,255,255,.12);color:#fff}
+</style>
+<script>(()=>{function vis(el,fn){let on=0,r=0;const L=t=>{if(!on)return;fn(t);r=requestAnimationFrame(L)};new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting&&!on){on=1;r=requestAnimationFrame(L)}else if(!x.isIntersecting){on=0;cancelAnimationFrame(r)}}),{rootMargin:'80px'}).observe(el)}
+const box=document.getElementById('brkBox'),cv=document.getElementById('brkCv'),c=cv.getContext('2d'),pg=document.createElement('canvas'),q=pg.getContext('2d'),btn=document.getElementById('brkBtn'),re=document.getElementById('brkRe'),D=Math.min(devicePixelRatio||1,2);
+let W,H,sh=[],t0=0,broken=0,last=0;const kk=()=>document.documentElement.lang==='kk';
+function paint(){W=box.clientWidth;H=box.clientHeight;for(const x of [cv,pg]){x.width=W*D;x.height=H*D}q.setTransform(D,0,0,D,0,0);
+q.fillStyle='#efede8';q.fillRect(0,0,W,H);const s=Math.min(1,W/900),pad=Math.max(22,W*.06);
+q.fillStyle='#6c6f75';q.font=`600 ${14*s+3}px XB,sans-serif`;q.fillText(kk()?'ӘДЕТТЕГІ СЕРВИС':'ОБЫЧНЫЙ СЕРВИС',pad,pad+20);
+q.fillStyle='#15171a';q.font=`800 ${46*s+10}px XH,sans-serif`;const L=kk()?['«Тағы мынаны','ауыстыру керек...»']:['«Там ещё вот это','надо поменять…»'];L.forEach((l,i)=>q.fillText(l,pad,pad+70*s+40+i*(54*s+12)));
+const rx=W>700?W*.58:pad,ry=W>700?H*.18:H*.36,rw=W>700?W*.34:W-pad*2;q.fillStyle='#fff';const rh=W>700?H*.42:H*.34;q.fillRect(rx,ry,rw,rh);q.fillStyle='#15171a';q.font=`500 ${13*s+4}px XB,sans-serif`;
+const R=kk()?[['Майды ауыстыру','12 000'],['Сүзгі','4 000'],['«Тағы да»','27 000'],['«Анау да»','19 000']]:[['Замена масла','12 000'],['Фильтр','4 000'],['«Ещё вот это»','27 000'],['«И вот это»','19 000']];
+R.forEach((r,i)=>{const yy=ry+30+i*(rh*.17);q.fillText(r[0],rx+18,yy);q.textAlign='right';q.fillText(r[1]+' ₸',rx+rw-18,yy);q.textAlign='left'});
+q.fillStyle='#e04a12';q.font=`800 ${18*s+6}px XH,sans-serif`;q.fillText((kk()?'Есеп ×2':'Счёт ×2'),rx+18,ry+rh*.9);
+if(!broken){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.drawImage(pg,0,0)}}
+function tri(P){const pts=P.concat([[-1e5,-1e5],[1e5,-1e5],[0,1e5]]),n=P.length;let T=[[n,n+1,n+2]];
+const cc=t=>{const[a,b,d]=t.map(i=>pts[i]),z=2*(a[0]*(b[1]-d[1])+b[0]*(d[1]-a[1])+d[0]*(a[1]-b[1])),A=a[0]**2+a[1]**2,Bb=b[0]**2+b[1]**2,C=d[0]**2+d[1]**2,ux=(A*(b[1]-d[1])+Bb*(d[1]-a[1])+C*(a[1]-b[1]))/z,uy=(A*(d[0]-b[0])+Bb*(a[0]-d[0])+C*(b[0]-a[0]))/z;return[ux,uy,(a[0]-ux)**2+(a[1]-uy)**2]};
+P.forEach((p,pi)=>{const bad=T.filter(t=>{const[x,y,r]=cc(t);return(p[0]-x)**2+(p[1]-y)**2<r}),E=[];bad.forEach(t=>[[t[0],t[1]],[t[1],t[2]],[t[2],t[0]]].forEach(e=>{const k=E.findIndex(f=>(f[0]===e[1]&&f[1]===e[0])||(f[0]===e[0]&&f[1]===e[1]));k>=0?E.splice(k,1):E.push(e)}));T=T.filter(t=>!bad.includes(t));E.forEach(e=>T.push([e[0],e[1],pi]))});
+return T.filter(t=>t.every(i=>i<n)).map(t=>t.map(i=>P[i]))}
+function shatter(cx,cy){const P=[[0,0],[W,0],[0,H],[W,H]],N=W<700?44:66;for(let i=0;i<N;i++){const a=Math.random()*6.283,r=Math.pow(Math.random(),1.6)*Math.max(W,H)*.9;P.push([Math.max(0,Math.min(W,cx+Math.cos(a)*r)),Math.max(0,Math.min(H,cy+Math.sin(a)*r))])}
+for(let i=0;i<5;i++)P.push([Math.random()*W,0],[Math.random()*W,H],[0,Math.random()*H],[W,Math.random()*H]);
+sh=tri(P).map(t=>{const mx=(t[0][0]+t[1][0]+t[2][0])/3,my=(t[0][1]+t[1][1]+t[2][1])/3,dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy)+1,f=900/(d*.02+4);return{t,mx,my,x:0,y:0,vx:dx/d*f*(.6+Math.random()),vy:dy/d*f*(.6+Math.random())-260,r:0,vr:(Math.random()-.5)*9,dl:d/2400}});
+broken=1;t0=performance.now();last=0;btn.style.display='none';setTimeout(()=>re.style.display='inline-flex',1300)}
+btn.onclick=e=>{const b=box.getBoundingClientRect();if(matchMedia('(prefers-reduced-motion: reduce)').matches){cv.style.opacity=0;broken=1;btn.style.display='none';re.style.display='inline-flex'}else shatter(e.clientX-b.left,e.clientY-b.top)};
+re.onclick=()=>{broken=0;sh=[];cv.style.opacity=1;re.style.display='none';btn.style.display='';paint()};
+document.fonts.ready.then(paint);addEventListener('resize',()=>{if(!broken)paint()});new MutationObserver(()=>{if(!broken)paint()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+vis(box,now=>{if(!broken||!sh.length)return;const dt=Math.min(.033,(now-(last||now))/1000);last=now;const el=(now-t0)/1000;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(D,0,0,D,0,0);let alive=0;
+for(const s of sh){if(el>s.dl){s.vy+=1600*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.r+=s.vr*dt}if(s.my+s.y>H+400)continue;alive++;c.save();c.translate(s.mx+s.x,s.my+s.y);c.rotate(s.r);c.beginPath();s.t.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0]-s.mx,p[1]-s.my));c.closePath();c.save();c.clip();c.drawImage(pg,0,0,pg.width,pg.height,-s.mx,-s.my,W,H);c.fillStyle='rgba(255,255,255,.14)';c.fillRect(-300,-300,600,300);c.restore();c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1.2;c.stroke();c.restore()}
+if(!alive)sh=[]});})()</script><!--FX:end-->
 <section id="book" style="padding-top:0">
   <div class="wrap">
     <div class="sh"><h2 data-kk="Жөндеуге жазылу">Запись на ремонт</h2><p data-kk="Өтінім WhatsApp-қа кетеді, шебер 15 минутта жауап береді.">Заявка уйдёт в WhatsApp, мастер ответит в течение 15 минут.</p></div>
