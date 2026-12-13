@@ -1,7 +1,7 @@
 name: fetch-ai-images
 on:
   push:
-    paths: ['.github/ai-img.txt']
+    paths: ['.github/ai-img.txt', '.github/workflows/ai-img.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,8 +15,7 @@ jobs:
           mkdir -p ai-img
           B=https://ai-thumbnails.s3.amazonaws.com/editor/aac143ef-d1ed-44ea-8f73-6d5ad6476be7
           while read id n; do
-            curl -sfL --retry 3 "$B/$id.jpeg" -o "/tmp/$n.jpeg"
-            convert "/tmp/$n.jpeg" -resize '1600x1600>' -strip -interlace Plane -quality 80 "ai-img/$n.jpg"
+            curl -sfL --retry 3 "$B/$id.jpeg" -o "ai-img/$n.jpg"
           done < .github/ai-img.txt
           ls -la ai-img
       - name: Commit
