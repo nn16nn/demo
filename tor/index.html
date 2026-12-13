@@ -6,7 +6,6 @@
 <title>TÖR — мебель на заказ в Таразе</title>
 <meta name="description" content="TÖR — корпусная мебель на заказ в Таразе: кухни, шкафы-купе, гардеробные, прихожие. Бесплатный замер и 3D-проект, калькулятор кухни, рассрочка, монтаж за 1 день.">
 <meta name="theme-color" content="#f5f5ed">
-<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <style>
 @font-face{font-family:M1;font-weight:500;font-display:swap;src:url(fonts/m-latin-500.woff2) format('woff2')}
 @font-face{font-family:M1;font-weight:700;font-display:swap;src:url(fonts/m-latin-700.woff2) format('woff2')}
@@ -261,11 +260,11 @@ footer a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 <section><div class="w">
   <div class="sh"><p class="ix" data-kk="05 · жұмыстар">05 · работы</p><div><h2 data-kk="Біз жасайтын жиһаз">Мебель, которую мы делаем</h2><p data-kk="Суреттер мысал ретінде берілген.">Фото приведены для примера.</p></div></div>
   <div class="gal">
-    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1788910209057-45a91c34e9f2?w=1000&q=70&fm=jpg&fit=crop" alt="Кухня с деревянными фасадами" data-kk-alt="Ағаш фасадты ас үй"><figcaption data-kk="ас үй · шпон">кухня · шпон</figcaption></figure>
-    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1785395407788-71b829c98bb4?w=700&q=70&fm=jpg&fit=crop" alt="Гардеробная с полками" data-kk-alt="Сөрелі киім бөлмесі"><figcaption data-kk="киім бөлмесі">гардеробная</figcaption></figure>
-    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1779031242528-da09f3af18c7?w=700&q=70&fm=jpg&fit=crop" alt="Шлифовка детали в цехе" data-kk-alt="Цехта бөлшекті тегістеу"><figcaption data-kk="цех">цех</figcaption></figure>
-    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1781249144237-1946dd3e0389?w=700&q=70&fm=jpg&fit=crop" alt="Кухня с деревянными шкафами" data-kk-alt="Ағаш шкафты ас үй"><figcaption data-kk="ас үй · ЛДСП">кухня · ЛДСП</figcaption></figure>
-    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1678555815116-52c1b10517f5?w=700&q=70&fm=jpg&fit=crop" alt="Деревянная дверца с ручками" data-kk-alt="Тұтқалы ағаш есікше"><figcaption data-kk="фурнитура">фурнитура</figcaption></figure>
+    <figure><img loading="lazy" src="../ai-img/tor-kitchen.jpg" alt="Кухня с деревянными фасадами" data-kk-alt="Ағаш фасадты ас үй"><figcaption data-kk="ас үй · шпон">кухня · шпон</figcaption></figure>
+    <figure><img loading="lazy" src="../ai-img/tor-walkin-s.jpg" alt="Гардеробная с полками" data-kk-alt="Сөрелі киім бөлмесі"><figcaption data-kk="киім бөлмесі">гардеробная</figcaption></figure>
+    <figure><img loading="lazy" src="../ai-img/tor-sanding-s.jpg" alt="Шлифовка детали в цехе" data-kk-alt="Цехта бөлшекті тегістеу"><figcaption data-kk="цех">цех</figcaption></figure>
+    <figure><img loading="lazy" src="../ai-img/tor-kitchen2-s.jpg" alt="Кухня с деревянными шкафами" data-kk-alt="Ағаш шкафты ас үй"><figcaption data-kk="ас үй · ЛДСП">кухня · ЛДСП</figcaption></figure>
+    <figure><img loading="lazy" src="../ai-img/tor-door-s.jpg" alt="Деревянная дверца с ручками" data-kk-alt="Тұтқалы ағаш есікше"><figcaption data-kk="фурнитура">фурнитура</figcaption></figure>
   </div>
 </div></section>
 
@@ -335,7 +334,7 @@ const WA='77066979772';
 let L='ru';try{L=localStorage.getItem('tor-lang')||'ru'}catch(e){}
 const T=(ru,kk)=>L==='kk'?kk:ru;
 const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/ |,/g,' ')+' ₸';
-const U=(id,w)=>`https://images.unsplash.com/photo-${id}?w=${w}&q=70&fm=jpg&fit=crop`;
+const U = (id, w) => (id.includes('/')?id:`../ai-img/${id}${(w||900)<=720?'-s':''}.jpg`);
 /* calculator */
 const FAC=[{k:'ldsp',n:['ЛДСП Egger','ЛДСП Egger'],p:85000},{k:'film',n:['МДФ плёнка','МДФ пленка'],p:110000},{k:'enamel',n:['МДФ эмаль','МДФ эмаль'],p:160000},{k:'veneer',n:['Шпон дуба','Емен шпоны'],p:210000}];
 const C={lay:'I',len:3,fac:2,up:true,quartz:false};
@@ -371,7 +370,7 @@ let lt=0;$('#len').addEventListener('input',e=>{C.len=+e.target.value;renderCalc
 $('#fac').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;C.fac=+b.dataset.i;renderCalc();drawPlan()});
 $('#ext').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;C[v]=!C[v];b.setAttribute('aria-pressed',C[v]);renderCalc()});
 /* categories */
-const CATS=[['img/kitchen-3d-600.jpg','Кухни','Ас үй','Прямые, угловые, П-образные','Тура, бұрыштық, П-тәрізді',85000,['/м','/м']],['img/wardrobe.jpg','Шкафы-купе','Купе шкаф','Зеркало, стекло, ЛДСП','Айна, шыны, ЛДСП',180000,['','']],['img/walkin.jpg','Гардеробные','Киім бөлмесі','С подсветкой','Жарығымен',300000,['','']],['1766245456954-4822cabf63ff','Прихожие','Дәліз жиһазы','Шкаф, обувница, зеркало','Шкаф, аяқ киім сөресі, айна',150000,['','']],['1757344454333-cc666252e596','Спальни','Жатын бөлме','Кровать, тумбы, комод','Төсек, тумба, комод',260000,['','']],['1622372738946-62e02505feb3','Под нишу','Қуысқа','Встроенная мебель любой формы','Кез келген пішіндегі кіріктірме жиһаз',120000,['','']]];
+const CATS=[['img/kitchen-3d-600.jpg','Кухни','Ас үй','Прямые, угловые, П-образные','Тура, бұрыштық, П-тәрізді',85000,['/м','/м']],['img/wardrobe.jpg','Шкафы-купе','Купе шкаф','Зеркало, стекло, ЛДСП','Айна, шыны, ЛДСП',180000,['','']],['img/walkin.jpg','Гардеробные','Киім бөлмесі','С подсветкой','Жарығымен',300000,['','']],['tor-hall','Прихожие','Дәліз жиһазы','Шкаф, обувница, зеркало','Шкаф, аяқ киім сөресі, айна',150000,['','']],['tor-bedroom','Спальни','Жатын бөлме','Кровать, тумбы, комод','Төсек, тумба, комод',260000,['','']],['tor-niche','Под нишу','Қуысқа','Встроенная мебель любой формы','Кез келген пішіндегі кіріктірме жиһаз',120000,['','']]];
 function renderCats(){$('#catsG').innerHTML=CATS.map(c=>`<a class="cat" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(T('Здравствуйте! TÖR (демо): интересует — '+c[1].toLowerCase()+'.','Сәлеметсіз бе! TÖR (демо): қызықтырады — '+c[2].toLowerCase()+'.'))}"><img loading="lazy" src="${c[0].startsWith('img/')?c[0]:U(c[0],600)}" alt="${T(c[1],c[2])}"><div><span><b>${T(c[1],c[2])}</b><small>${T(c[3],c[4])}</small></span><span class="pr">${T('от '+fmt(c[5]),fmt(c[5])+' бастап')}${T(c[6][0],c[6][1])}</span></div></a>`).join('')}
 /* materials */
 const SW=[['#849e93','Шалфей','Шалфей','МДФ эмаль','МДФ эмаль','160 000 ₸/м','sage'],['#3b5b4e','Хвоя','Қылқан','МДФ эмаль','МДФ эмаль','160 000 ₸/м','forest'],['#ece7d8','Слоновая кость','Піл сүйегі','ЛДСП Egger','ЛДСП Egger','85 000 ₸/м','ivory'],['#3a3d3f','Графит','Графит','МДФ плёнка','МДФ пленка','110 000 ₸/м','graphite'],['#b85c28','Терракота','Терракота','МДФ эмаль','МДФ эмаль','160 000 ₸/м','terra']];

@@ -6,7 +6,6 @@
 <title>TÖR — мебель на заказ в Таразе · 3D</title>
 <meta name="description" content="TÖR — корпусная мебель на заказ в Таразе: кухни, шкафы-купе, гардеробные. Бесплатный замер и 3D-проект, своё производство, монтаж за 1 день.">
 <meta name="theme-color" content="#22362f">
-<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <style>
 @font-face{font-family:M1;font-weight:500;font-display:swap;src:url(fonts/m-latin-500.woff2) format('woff2')}
@@ -46,7 +45,7 @@ img{display:block;max-width:100%}
 /* canvas */
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;transition:opacity .6s ease}
 .veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(34,54,47,.6),transparent 20%,transparent 75%,rgba(34,54,47,.85));transition:opacity .6s}
-#fallback{position:fixed;inset:0;z-index:0;display:none;background:#22362f url(https://images.unsplash.com/photo-1748551204316-3b1106b827f3?w=1600&q=70&fm=jpg&fit=crop) center/cover}
+#fallback{position:fixed;inset:0;z-index:0;display:none;background:#22362f url(../ai-img/tor-dusk.jpg) center/cover}
 #fallback::after{content:"";position:absolute;inset:0;background:rgba(34,54,47,.7)}
 /* nav */
 .ribbon{position:relative;z-index:6;text-align:center;font-size:12px;padding:8px 14px;background:#000;color:var(--mut)}

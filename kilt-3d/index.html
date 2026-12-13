@@ -6,7 +6,6 @@
 <title>KILT 3D — автосервис · разберём машину по деталям</title>
 <meta name="description" content="KILT — автосервис в Таразе. Покажем, что меняем, и назовём цену до ремонта.">
 <meta name="theme-color" content="#0f1013">
-<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <style>
 @font-face{font-family:H1;font-weight:800;font-display:swap;src:url(fonts/manrope-latin-800-normal.woff2) format('woff2')}
@@ -25,7 +24,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 :focus-visible{outline:3px solid var(--sig);outline-offset:2px;border-radius:6px}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
-#fallback{position:fixed;inset:0;z-index:0;background:#111 url(https://images.unsplash.com/photo-1760317890314-e964ffd7e6a6?w=1600&q=70&fm=jpg&fit=crop) center/cover;display:none}
+#fallback{position:fixed;inset:0;z-index:0;background:#111 url(../ai-img/kilt-brake.jpg) center/cover;display:none}
 #fallback::after{content:"";position:absolute;inset:0;background:rgba(15,16,19,.6)}
 .vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 65% 50%,transparent 40%,rgba(15,16,19,.75))}
 header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:18px;height:68px;padding:0 max(20px,4vw)}
@@ -113,35 +112,35 @@ main{position:relative;z-index:10}
     <h2 data-kk="Тек капоттың астын емес — бәрін қараймыз">Смотрим не только под капот — всё</h2>
     <p data-kk="Көтергіште қозғалтқышты, жүріс бөлігін, тежегішті және шығару жүйесін бір рет толық тексереміз.">На подъёмнике за один раз проверяем двигатель, ходовую, тормоза и выхлоп. Результат — списком в WhatsApp.</p>
     <div class="rows"><div><span data-kk="Компьютерлік диагностика">Компьютерная диагностика</span><b>5 000 ₸</b></div><div><span data-kk="Жүріс бөлігін қарау">Осмотр ходовой</span><b data-kk="жөндесеңіз 0 ₸">0 ₸ при ремонте</b></div><div><span data-kk="Сатып алар алдындағы тексеру">Проверка перед покупкой</span><b>10 000 ₸</b></div></div>
-    <div class="thumb"><i style="background-image:url(https://images.unsplash.com/photo-1791508725103-c0c3c4185721?w=300&q=60&fm=jpg&fit=crop)"></i><span data-kk="Диагностика, біздің цех">Диагностика в нашем цехе</span></div>
+    <div class="thumb"><i style="background-image:url(../ai-img/kilt-step2-s.jpg)"></i><span data-kk="Диагностика, біздің цех">Диагностика в нашем цехе</span></div>
   </div></section>
   <section class="st" id="s2"><div class="panel">
     <div class="k"><b>02</b><span data-kk="Дөңгелек">Колёса</span></div>
     <h2 data-kk="Шиномонтаж және развал-схождение">Шиномонтаж и развал-схождение</h2>
     <p data-kk="Дискіні сызбайтын станок, әр дөңгелекті теңестіру, 3D стендте бұрыштарды реттеу.">Станок без царапин, балансировка каждого колеса, углы на 3D-стенде — с распечаткой «до / после».</p>
     <div class="rows"><div><span data-kk="Шиномонтаж R13–R16">Шиномонтаж R13–R16</span><b>8 000 ₸</b></div><div><span data-kk="Шиномонтаж R17–R20">Шиномонтаж R17–R20</span><b>12 000 ₸</b></div><div><span data-kk="Развал-схождение">Развал-схождение</span><b>8 000 ₸</b></div></div>
-    <div class="thumb"><i style="background-image:url(https://images.unsplash.com/photo-1792792944402-5e94ce198dce?w=300&q=60&fm=jpg&fit=crop)"></i><span data-kk="Біздің цехтағы шиномонтаж">Шиномонтаж в нашем цехе</span></div>
+    <div class="thumb"><i style="background-image:url(../ai-img/kilt-step4-s.jpg)"></i><span data-kk="Біздің цехтағы шиномонтаж">Шиномонтаж в нашем цехе</span></div>
   </div></section>
   <section class="st" id="s3"><div class="panel">
     <div class="k"><b>03</b><span data-kk="Тежегіш">Тормоза</span></div>
     <h2 data-kk="Колодка мен диск — өлшеп ауыстырамыз">Колодки и диски — меняем по замеру</h2>
     <p data-kk="Дисктің қалыңдығын өлшеп, суретін жібереміз. Әлі жүре алатын бөлшекті ауыстыруды ұсынбаймыз.">Меряем толщину диска и присылаем фото. Если деталь ещё походит — так и скажем.</p>
     <div class="rows"><div><span data-kk="Колодка, бір ось">Колодки, одна ось</span><b>6 000 ₸</b></div><div><span data-kk="Диск + колодка, бір ось">Диски + колодки, ось</span><b>12 000 ₸</b></div><div><span data-kk="Тежегіш сұйықтығы">Тормозная жидкость</span><b>5 000 ₸</b></div></div>
-    <div class="thumb"><i style="background-image:url(https://images.unsplash.com/photo-1760317890314-e964ffd7e6a6?w=300&q=60&fm=jpg&fit=crop)"></i><span data-kk="Диск пен суппорт, нақты сурет">Диск и суппорт, реальное фото</span></div>
+    <div class="thumb"><i style="background-image:url(../ai-img/kilt-brake-s.jpg)"></i><span data-kk="Диск пен суппорт, нақты сурет">Диск и суппорт, реальное фото</span></div>
   </div></section>
   <section class="st" id="s4"><div class="panel">
     <div class="k"><b>04</b><span data-kk="Аспа">Подвеска</span></div>
     <h2 data-kk="Тықылды тауып, сол бөлшекті ғана ауыстырамыз">Найдём стук и заменим только его</h2>
     <p data-kk="Төрт дөңгелектің де саңылауын, амортизаторы мен серіппесін тексереміз.">Проверяем люфты, амортизаторы и пружины на всех четырёх колёсах.</p>
     <div class="rows"><div><span data-kk="Стабилизатор тіреуі, жұбы">Стойки стабилизатора, пара</span><b>4 000 ₸</b></div><div><span data-kk="Амортизатор, бір жағы">Амортизатор, сторона</span><b>7 000 ₸</b></div><div><span data-kk="Серіппе, бір жағы">Пружина, сторона</span><b>6 000 ₸</b></div></div>
-    <div class="thumb"><i style="background-image:url(https://images.unsplash.com/photo-1643701079732-3b1c7a797e3d?w=300&q=60&fm=jpg&fit=crop)"></i><span data-kk="Көлік астындағы жұмыс">Работа под машиной</span></div>
+    <div class="thumb"><i style="background-image:url(../ai-img/kilt-step3-s.jpg)"></i><span data-kk="Көлік астындағы жұмыс">Работа под машиной</span></div>
   </div></section>
   <section class="st" id="s5"><div class="panel">
     <div class="k"><b>05</b><span data-kk="Қозғалтқыш және ТО">Двигатель и ТО</span></div>
     <h2 data-kk="Майды сіздің көзіңізше төгеміз">Масло сливаем при вас</h2>
     <p data-kk="Ескі майды, сүзгіні және шамдарды көрсетеміз. ГРМ-ді тек роликтерімен бірге ауыстырамыз.">Покажем старое масло, фильтр и свечи. ГРМ меняем только комплектом с роликами.</p>
     <div class="rows"><div><span data-kk="Май мен сүзгі">Масло и фильтр</span><b>3 000 ₸</b></div><div><span data-kk="От алдыру шамдары">Свечи зажигания</span><b>4 000 ₸</b></div><div><span data-kk="ГРМ роликтерімен">ГРМ с роликами</span><b data-kk="35 000 ₸-ден">от 35 000 ₸</b></div></div>
-    <div class="thumb"><i style="background-image:url(https://images.unsplash.com/photo-1795575634606-81cb6cdd11fb?w=300&q=60&fm=jpg&fit=crop)"></i><span data-kk="Май деңгейін тексеру">Проверка уровня масла</span></div>
+    <div class="thumb"><i style="background-image:url(../ai-img/kilt-oilcheck-s.jpg)"></i><span data-kk="Май деңгейін тексеру">Проверка уровня масла</span></div>
   </div></section>
   <section class="st end" id="s6"><div class="panel">
     <div class="k" style="justify-content:center"><b>06</b><span data-kk="Жиналды">Собрано</span></div>
@@ -193,7 +192,7 @@ for(const s of sh){if(el>s.dl){s.vy+=1600*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.r+=s.vr
 if(!alive)sh=[]});})()</script><!--FX:end-->
 
 
-<p class="ribbon" data-kk="3D демо-сайт · бренд ойдан шығарылған · 3D модельдер кодпен салынған · суреттер Unsplash · жасаған <a href='https://nn16nn.github.io/demo/uslugi/'>Nurbol Dev</a>">3D демо-сайт · бренд вымышленный · 3D-модели нарисованы кодом · фото Unsplash · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></p>
+<p class="ribbon" data-kk="3D демо-сайт · бренд ойдан шығарылған · 3D модельдер кодпен салынған · суреттер ЖИ-мен жасалған · жасаған <a href='https://nn16nn.github.io/demo/uslugi/'>Nurbol Dev</a>">3D демо-сайт · бренд вымышленный · 3D-модели нарисованы кодом · фото сгенерированы ИИ · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></p>
 
 <script type="module">
 import * as THREE from 'three';
