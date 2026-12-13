@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>10 эффектов для сайта — Nurbol Dev</title>
+<meta name="description" content="Галерея из 10 живых эффектов для сайта: разбитое стекло, шёлк, фонарик, кофе при скролле, круги на воде, фото за курсором, закат, буквы за курсором, книга-меню, жидкое стекло.">
+<meta name="theme-color" content="#0e1116">
+<style>
+@font-face{font-family:'Commissioner';font-weight:700;font-display:swap;src:url(fonts/commissioner-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Commissioner';font-weight:700;font-display:swap;src:url(fonts/commissioner-cyrillic-ext-700-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Commissioner';font-weight:700;font-display:swap;src:url(fonts/commissioner-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+20B8}
+@font-face{font-family:'Forum';font-weight:400;font-display:swap;src:url(fonts/forum-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Forum';font-weight:400;font-display:swap;src:url(fonts/forum-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Forum';font-weight:400;font-display:swap;src:url(fonts/forum-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+20B8}
+@font-face{font-family:'Literata';font-weight:600;font-display:swap;src:url(fonts/literata-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Literata';font-weight:600;font-display:swap;src:url(fonts/literata-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Literata';font-weight:600;font-display:swap;src:url(fonts/literata-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+20B8}
+@font-face{font-family:'Lora';font-weight:600;font-display:swap;src:url(fonts/lora-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Lora';font-weight:600;font-display:swap;src:url(fonts/lora-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Lora';font-weight:600;font-display:swap;src:url(fonts/lora-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+20B8}
+@font-face{font-family:'Onest';font-weight:400;font-display:swap;src:url(fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';font-weight:600;font-display:swap;src:url(fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';font-weight:800;font-display:swap;src:url(fonts/onest-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';font-weight:400;font-display:swap;src:url(fonts/onest-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Onest';font-weight:600;font-display:swap;src:url(fonts/onest-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Onest';font-weight:800;font-display:swap;src:url(fonts/onest-cyrillic-ext-800-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Onest';font-weight:400;font-display:swap;src:url(fonts/onest-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+20B8}
+@font-face{font-family:'Onest';font-weight:600;font-display:swap;src:url(fonts/onest-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+20B8}
+@font-face{font-family:'Onest';font-weight:800;font-display:swap;src:url(fonts/onest-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+20B8}
+@font-face{font-family:'Oswald';font-weight:600;font-display:swap;src:url(fonts/oswald-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Oswald';font-weight:600;font-display:swap;src:url(fonts/oswald-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Oswald';font-weight:600;font-display:swap;src:url(fonts/oswald-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+20B8}
+@font-face{font-family:'Raleway';font-weight:500;font-display:swap;src:url(fonts/raleway-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Raleway';font-weight:500;font-display:swap;src:url(fonts/raleway-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Raleway';font-weight:500;font-display:swap;src:url(fonts/raleway-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+20B8}
+@font-face{font-family:'Rubik';font-weight:800;font-display:swap;src:url(fonts/rubik-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Rubik';font-weight:800;font-display:swap;src:url(fonts/rubik-cyrillic-ext-800-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Rubik';font-weight:800;font-display:swap;src:url(fonts/rubik-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+20B8}
+@font-face{font-family:'Yeseva One';font-weight:400;font-display:swap;src:url(fonts/yeseva-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Yeseva One';font-weight:400;font-display:swap;src:url(fonts/yeseva-one-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Yeseva One';font-weight:400;font-display:swap;src:url(fonts/yeseva-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+20B8}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;background:#0e1116}body{font:400 16px/1.55 Onest,system-ui,sans-serif;color:#e8ecef;background:#0e1116;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid #c8f560;outline-offset:2px;border-radius:6px}
+/* top menu (liquid glass) */
+.top{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:100;width:min(1180px,calc(100% - 20px));display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:18px}
+.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.25);position:relative;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,0));pointer-events:none;border-radius:inherit}
+@supports (backdrop-filter:url(#lg)){.glass.lq{backdrop-filter:url(#lg) blur(14px) saturate(180%)}}
+.top .brand{font-weight:800;letter-spacing:.06em;white-space:nowrap;margin-right:6px;font-size:14px}.top .brand b{color:#c8f560}
+.top nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:none;min-height:38px;display:flex;align-items:center;padding:0 11px;border-radius:11px;font-size:13px;font-weight:600;color:rgba(255,255,255,.78)}
+.top nav a.on{background:rgba(255,255,255,.9);color:#0e1116}
+.top .cta{flex:none;min-height:38px;display:flex;align-items:center;padding:0 14px;border-radius:11px;background:#c8f560;color:#0e1116;font-weight:800;font-size:13px}
+.intro{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:120px max(20px,calc((100vw - 1180px)/2)) 60px}
+.intro h1{font:800 clamp(40px,7vw,104px)/1 Onest,sans-serif;letter-spacing:-.04em;max-width:14ch}.intro h1 b{color:#c8f560}
+.intro p{color:#9aa6b2;max-width:52ch;margin-top:20px;font-size:18px}
+.intro ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:40px}
+.intro ol a{display:block;padding:14px;border-radius:14px;background:#161b22;border:1px solid #232a33;font-size:14px;font-weight:600}.intro ol a span{display:block;color:#c8f560;font-size:12px;margin-bottom:4px}
+.intro ol a:hover{border-color:#c8f560}
+section.fx{position:relative;min-height:100vh;overflow:hidden}
+.mini{position:absolute;inset:0;display:flex;flex-direction:column;padding:78px max(20px,calc((100vw - 1180px)/2)) 34px}
+.mnav{display:flex;align-items:center;gap:22px;font-size:14px;margin-bottom:auto}.mnav .lg{font-weight:800;letter-spacing:.18em;font-size:17px}.mnav span{opacity:.7}.mnav .sp{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;font-weight:700;cursor:pointer}
+.label{position:absolute;right:max(20px,calc((100vw - 1180px)/2));bottom:22px;z-index:20;font:600 12px/1 Onest;letter-spacing:.08em;padding:9px 12px;border-radius:10px;background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(6px);pointer-events:none}
+.label b{color:#c8f560}
+/* 1 broken glass */
+#s1{background:#0f2730;color:#eef6f8}
+#s1 .pageB{position:absolute;inset:0;background:linear-gradient(140deg,#c8f560,#7fd1c7);color:#0e1116;display:flex;flex-direction:column;justify-content:center;padding:0 max(20px,calc((100vw - 1180px)/2))}
+#s1 .pageB h2{font:600 clamp(34px,5vw,72px)/1.04 Oswald,sans-serif;max-width:14ch;text-transform:uppercase}
+#s1 .pageB p{max-width:46ch;margin-top:14px;font-size:18px}
+#s1 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5}
+#s1 .ui{position:absolute;inset:0;z-index:6;pointer-events:none}
+#s1 .ui .btn{pointer-events:auto;position:absolute;left:max(20px,calc((100vw - 1180px)/2));bottom:16vh;background:#ff5d3a;color:#fff}
+#s1 .reset{position:absolute;z-index:7;left:max(20px,calc((100vw - 1180px)/2));bottom:16vh;background:#0e1116;color:#c8f560;display:none}
+/* 2 silk */
+#s2{background:#2a1220}#s2 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#s2 canvas:active{cursor:grabbing}
+/* 3 flashlight */
+#s3{background:#050505;cursor:none}
+#s3 .lit{position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,#3a2a1a,#120c08 70%);-webkit-mask:radial-gradient(circle 260px at var(--x,50%) var(--y,50%),#000 0,#000 35%,rgba(0,0,0,.05) 100%);mask:radial-gradient(circle 260px at var(--x,50%) var(--y,50%),#000 0,#000 35%,rgba(0,0,0,.05) 100%)}
+#s3 .lit .mini{color:#fff1d8}
+#s3 .warm{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 240px at var(--x,50%) var(--y,50%),rgba(255,196,120,.22),rgba(255,160,80,0) 70%);mix-blend-mode:screen}
+#s3 h2{font:400 clamp(44px,7vw,110px)/1 Forum,serif;max-width:12ch;letter-spacing:.02em}
+#s3 .clue{position:absolute;font:600 15px/1.3 Onest;color:#ffcf8a;max-width:220px}
+#s3 .clue i{display:block;font-style:normal;font-size:12px;letter-spacing:.2em;color:#a07c4f}
+/* 4 pour */
+#s4{height:280vh;overflow:visible;background:#f4ecdf}
+#s4 .stick{position:sticky;top:0;height:100vh;overflow:hidden}
+#s4 canvas{position:absolute;inset:0;width:100%;height:100%}
+#s4 .txt{position:absolute;inset:0;color:#3a2416}#s4 .txt.light{color:#fff4e6}
+#s4 h2{font:600 clamp(40px,6.5vw,98px)/1.02 Lora,serif;max-width:12ch}
+#s4 p.big{font-size:19px;max-width:40ch;margin-top:16px}
+#s4 .price{display:flex;flex-wrap:wrap;gap:10px 28px;white-space:nowrap;margin-top:28px;font-weight:600}
+/* 5 ripple */
+#s5{background:#0a2a3a}#s5 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+/* 6 trail */
+#s6{background:#f1ede6;color:#151515}#s6 h2{font:800 clamp(48px,9vw,150px)/.92 Rubik,sans-serif;letter-spacing:-.04em;text-transform:uppercase;position:relative;z-index:1}
+#s6 .trail{position:absolute;inset:0;z-index:3;pointer-events:none}
+#s6 .trail img{position:absolute;width:clamp(140px,16vw,230px);aspect-ratio:4/5;object-fit:cover;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.28);transform:translate(-50%,-50%) scale(0) rotate(var(--r));transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .5s}
+#s6 .trail img.in{transform:translate(-50%,-50%) scale(1) rotate(var(--r))}
+#s6 .trail img.out{transform:translate(-50%,-50%) scale(.2) rotate(var(--r));opacity:0}
+/* 7 sunset */
+#s7{height:320vh;overflow:visible;background:#000}#s7 .stick{position:sticky;top:0;height:100vh;overflow:hidden}#s7 canvas{position:absolute;inset:0;width:100%;height:100%}
+#s7 .mini{color:var(--tc,#10283a);transition:color .2s}#s7 h2{font:600 clamp(40px,6vw,92px)/1.02 Literata,serif;max-width:13ch}
+#s7 .tod{font:600 13px/1 Onest;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-top:14px}
+/* 8 follow text */
+#s8{background:#101010;color:#fff;perspective:800px}
+#s8 .hero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#s8 .word{font:800 clamp(64px,15vw,240px)/1 Rubik,sans-serif;letter-spacing:-.02em;display:flex;transform-style:preserve-3d}
+#s8 .word span{display:inline-block;transform-style:preserve-3d;will-change:transform;color:#e8ff59}
+#s8 .sub{margin-top:18px;color:#bdbdbd;font-size:18px}
+/* 9 book */
+#s9{height:440vh;overflow:visible;background:#2b1d16}#s9 .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;perspective:2200px}
+#s9 .book{position:relative;width:min(84vw,1000px);aspect-ratio:2/1.32;transform-style:preserve-3d}
+#s9 .base{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+#s9 .leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;will-change:transform}
+#s9 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+#s9 .face.back{transform:rotateY(180deg)}
+#s9 .pg{background:#f6efe2;color:#2b1d16;padding:clamp(16px,3vw,40px);display:flex;flex-direction:column;font-size:clamp(11px,1.3vw,15px)}
+#s9 .pg h3{font:600 clamp(20px,3vw,42px)/1.05 Lora,serif;margin-bottom:12px}
+#s9 .pg .it{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dotted rgba(43,29,22,.35)}
+#s9 .pg img{width:100%;flex:1;object-fit:cover;border-radius:4px;min-height:0}
+#s9 .shade{position:absolute;inset:0;pointer-events:none}
+#s9 .pg.l{box-shadow:inset -30px 0 40px -20px rgba(0,0,0,.35)}#s9 .pg.r{box-shadow:inset 30px 0 40px -20px rgba(0,0,0,.35)}
+#s9 .cap{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#e9d8bd;font-size:14px;letter-spacing:.14em}
+/* 10 liquid glass */
+#s10{background:#0b0b10}
+#s10 .grid{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding:12px;will-change:transform}
+#s10 .grid div{aspect-ratio:1;border-radius:14px}
+#s10 .player{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:5;width:min(560px,calc(100% - 30px));display:flex;align-items:center;gap:14px;padding:12px;border-radius:22px;color:#fff}
+#s10 .player .cv{width:56px;height:56px;border-radius:12px;flex:none;background:linear-gradient(135deg,#ff4fa3,#ffb547)}
+#s10 .player b{display:block}#s10 .player small{opacity:.75}
+#s10 .player .pb{flex:1;min-width:0}#s10 .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.25);margin-top:8px;overflow:hidden}#s10 .bar i{display:block;height:100%;width:38%;background:#fff}
+#s10 .play{width:48px;height:48px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:18px;flex:none}
+#s10 .mnav2{position:absolute;left:50%;top:78px;transform:translateX(-50%);z-index:5;display:flex;gap:6px;padding:6px;border-radius:16px;color:#fff;font-weight:600;font-size:14px}
+#s10 .mnav2 span{padding:9px 14px;border-radius:11px}#s10 .mnav2 span:first-child{background:rgba(255,255,255,.85);color:#111}
+#s10 .mega{position:absolute;left:0;right:0;top:42%;z-index:4;text-align:center;font:800 clamp(48px,10vw,160px)/.9 Onest;letter-spacing:-.05em;color:#fff;mix-blend-mode:overlay;pointer-events:none}
+.end{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px}
+.end h2{font:800 clamp(34px,5vw,64px)/1.05 Onest;letter-spacing:-.03em;max-width:18ch}.end p{color:#9aa6b2;margin:14px 0 26px;max-width:50ch}
+.end .btn{background:#c8f560;color:#0e1116}
+@media (max-width:760px){.intro ol{grid-template-columns:repeat(2,1fr)}.mnav span:not(.lg){display:none}.top .brand{display:none}#s10 .grid{grid-template-columns:repeat(3,1fr)}#s9 .book{width:94vw}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .02" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<header class="top glass lq">
+  <span class="brand">NURBOL <b>DEV</b></span>
+  <nav id="menu"><a href="#s1">1 Стекло</a><a href="#s2">2 Шёлк</a><a href="#s3">3 Фонарик</a><a href="#s4">4 Кофе</a><a href="#s5">5 Вода</a><a href="#s6">6 Фото</a><a href="#s7">7 Закат</a><a href="#s8">8 Буквы</a><a href="#s9">9 Книга</a><a href="#s10">10 Жидкое стекло</a></nav>
+  <a class="cta" href="https://wa.me/77066979772?text=Сәлеметсіз%20бе!%20Сайтыма%20эффект%20керек" target="_blank" rel="noopener">Хочу такой</a>
+</header>
+<main>
+<section class="intro">
+  <h1>10 эффектов, после которых сайт <b>запоминают</b></h1>
+  <p>Каждый — живой мини-сайт: тяните, водите курсором, листайте. Выберите эффект — встроим в ваш сайт. Nurbol Dev, Тараз.</p>
+  <ol>
+    <li><a href="#s1"><span>01</span>Разбитое стекло</a></li><li><a href="#s2"><span>02</span>Шёлковая страница</a></li><li><a href="#s3"><span>03</span>Фонарик</a></li><li><a href="#s4"><span>04</span>Кофе при скролле</a></li><li><a href="#s5"><span>05</span>Круги на воде</a></li>
+    <li><a href="#s6"><span>06</span>Фото за курсором</a></li><li><a href="#s7"><span>07</span>Закат при скролле</a></li><li><a href="#s8"><span>08</span>Буквы за курсором</a></li><li><a href="#s9"><span>09</span>Книга-меню</a></li><li><a href="#s10"><span>10</span>Жидкое стекло</a></li>
+  </ol>
+</section>
+
+<section class="fx" id="s1">
+  <div class="pageB"><h2>Новое стекло — за 2 часа</h2><p>Замена лобового стекла с гарантией 1 год. Оригинал и аналоги, калибровка камер ADAS.</p></div>
+  <canvas id="c1"></canvas>
+  <div class="ui"><button class="btn" id="b1">Разбить старое стекло ✦</button></div>
+  <button class="btn reset" id="r1">Собрать заново</button>
+  <span class="label">01 · <b>Broken glass</b> · нажмите кнопку</span>
+</section>
+
+<section class="fx" id="s2"><canvas id="c2"></canvas><span class="label">02 · <b>Silk page</b> · зажмите и тяните</span></section>
+
+<section class="fx" id="s3">
+  <div class="lit" id="lit3"><div class="mini">
+    <div class="mnav"><span class="lg">ҮҢГІР</span><span>Комнаты</span><span>Цены</span><span class="sp">+7 706 697 97 72</span></div>
+    <h2>Квест в полной темноте</h2>
+    <p style="max-width:40ch;margin-top:16px;color:#cdb795">60 минут, 2–6 игроков, только фонарик и ваша смекалка. Тараз, ул. Абая.</p>
+  </div>
+  <p class="clue" style="left:62%;top:30%"><i>улика 1</i>Код от сейфа — год основания Тараза</p>
+  <p class="clue" style="left:70%;top:66%"><i>улика 2</i>Ключ под третьей ступенью</p>
+  <p class="clue" style="left:14%;top:78%"><i>бронь</i>Будни 12 000 ₸ · выходные 15 000 ₸</p></div>
+  <div class="warm" id="warm3"></div>
+  <span class="label">03 · <b>Flashlight</b> · водите курсором</span>
+</section>
+
+<section id="s4"><div class="stick">
+  <canvas id="c4"></canvas>
+  <div class="txt" id="t4a"><div class="mini"><div class="mnav"><span class="lg">QAHUA</span><span>Меню</span><span>Зёрна</span><span class="sp">Тараз</span></div>
+    <h2>Кофе, который ждёт вас каждое утро</h2><p class="big">Обжариваем сами раз в неделю. Листайте — чашка наполнится.</p><div class="price"><span>Капучино 1 200 ₸</span><span>Раф 1 500 ₸</span><span>Флэт уайт 1 400 ₸</span></div></div></div>
+  <div class="txt light" id="t4b"><div class="mini"><div class="mnav"><span class="lg">QAHUA</span><span>Меню</span><span>Зёрна</span><span class="sp">Тараз</span></div>
+    <h2>Кофе, который ждёт вас каждое утро</h2><p class="big">Обжариваем сами раз в неделю. Листайте — чашка наполнится.</p><div class="price"><span>Капучино 1 200 ₸</span><span>Раф 1 500 ₸</span><span>Флэт уайт 1 400 ₸</span></div></div></div>
+  <span class="label">04 · <b>Pour scroll</b> · листайте</span>
+</div></section>
+
+<section class="fx" id="s5"><canvas id="c5"></canvas><span class="label">05 · <b>Pond ripple</b> · водите по воде</span></section>
+
+<section class="fx" id="s6"><div class="mini"><div class="mnav"><span class="lg">KADR</span><span>Портфолио</span><span>Пакеты</span><span class="sp">Фотостудия · Тараз</span></div>
+  <h2>Снимаем<br>интерьеры<br>и залы</h2><p style="max-width:40ch;margin-top:16px">Для ресторанов, мебельных цехов и отелей. Водите курсором — увидите работы.</p></div>
+  <div class="trail" id="trail6"></div><span class="label">06 · <b>Photo trail</b> · водите курсором</span></section>
+
+<section id="s7"><div class="stick"><canvas id="c7"></canvas><div class="mini" id="m7"><div class="mnav"><span class="lg">TÚN</span><span>Номера</span><span>Ресторан</span><span class="sp">Отель у моря</span></div>
+  <h2>Вечер, который хочется продлить</h2><p class="tod" id="tod7">день</p></div><span class="label">07 · <b>Sunset scroll</b> · листайте</span></div></section>
+
+<section class="fx" id="s8"><div class="mini" style="z-index:2"><div class="mnav"><span class="lg">ALGA</span><span>Тренеры</span><span>Абонементы</span><span class="sp">Фитнес · Тараз</span></div></div>
+  <div class="hero"><div class="word" id="w8" aria-label="ALGA">ALGA</div><p class="sub">Первая тренировка — бесплатно. Абонемент от 15 000 ₸.</p></div>
+  <span class="label">08 · <b>Follow text</b> · водите курсором</span></section>
+
+<section id="s9"><div class="stick"><div class="book" id="book9">
+  <div class="base"><div class="pg l" id="bl"></div><div class="pg r" id="br"></div></div>
+</div><p class="cap">DÁM · меню ресторана · листайте</p><span class="label">09 · <b>Book flip</b> · листайте</span></div></section>
+
+<section class="fx" id="s10"><div class="grid" id="g10"></div>
+  <div class="mnav2 glass lq"><span>Слушать</span><span>Плейлисты</span><span>Артисты</span></div>
+  <div class="mega">TOLQYN</div>
+  <div class="player glass lq"><div class="cv"></div><div class="pb"><b>Ақ көйлек</b><small>Тараз Live Sessions</small><div class="bar"><i id="pb10"></i></div></div><button class="play" id="pl10" aria-label="Play">❚❚</button></div>
+  <span class="label" style="bottom:110px">10 · <b>Liquid glass</b></span></section>
+
+<section class="end"><h2>Какой эффект поставим на ваш сайт?</h2><p>Напишите номер эффекта — покажем на вашем бренде за 1 день, бесплатно.</p><a class="btn" href="https://wa.me/77066979772?text=Сәлеметсіз%20бе!%20Маған%20эффект%20№__%20керек" target="_blank" rel="noopener">Написать в WhatsApp</a></section>
+</main>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="fx.js"></script>
+</body>
+</html>
