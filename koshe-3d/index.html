@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KÖSHE 3D — примерочная: соберите образ на манекене</title>
-<meta name="description" content="3D-примерочная KÖSHE: меняйте шапку, куртку, кофту, низ и обувь на манекене, крутите его и берите весь образ в корзину.">
-<meta name="theme-color" content="#e6e5e1">
+<title>KÖSHE 3D — примерочная: меняйте верх и низ на модели</title>
+<meta name="description" content="3D-примерочная KÖSHE: выберите верх и низ — модель переоденется прямо на подиуме. Крутите сцену, смотрите вещи и берите образ со скидкой 15%.">
+<meta name="theme-color" content="#e8e6e1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d0d'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='18' text-anchor='middle' fill='%23ececea'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/m1.webp" crossorigin="anonymous">
 <style>
 @font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -17,10 +18,10 @@
 @font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(fonts/onest-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20B8,U+2122,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(fonts/onest-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20B8,U+2122,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Onest;font-weight:800;font-display:swap;src:url(fonts/onest-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20B8,U+2122,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--bg:#e6e5e1;--ink:#0d0d0d;--mut:#6c6c68;--line:rgba(13,13,13,.1);--acc:#1f4d3a;--glass:rgba(255,255,255,.62)}
+:root{--ink:#0d0d0d;--mut:#6c6c68;--line:rgba(13,13,13,.1);--acc:#1f4d3a;--glass:rgba(255,255,255,.64)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html,body{height:100%}
-body{font:400 15px/1.45 Onest,system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 90% at 40% 30%,#f4f3f0 0,#e6e5e1 55%,#d9d8d3 100%);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow:hidden}
+body{font:400 15px/1.45 Onest,system-ui,sans-serif;color:var(--ink);background:#e8e6e1;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow:hidden}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#c:active{cursor:grabbing}
@@ -33,32 +34,31 @@ header nav{display:flex;gap:18px;font-size:14px;color:var(--mut)}header nav a:ho
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px}.lang button{min-width:38px;height:30px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mut)}.lang button.on{background:var(--ink);color:#fff}
 .bagb{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:14px}
 .bagb b{min-width:20px;height:20px;border-radius:10px;background:#fff;color:var(--ink);font-size:12px;display:grid;place-items:center;padding:0 5px}
-.title{position:fixed;left:28px;top:116px;z-index:10;pointer-events:none;max-width:420px}
+.title{position:fixed;left:28px;top:116px;z-index:10;pointer-events:none;max-width:400px}
 .title h1{font:800 clamp(36px,4.2vw,64px)/.95 Onest;letter-spacing:-.04em}
 .title p{color:var(--mut);margin-top:10px;max-width:34ch}
-.hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:10;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mut);pointer-events:none;white-space:nowrap}
-.looks{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
-.looks h3{font-size:13px;font-weight:700;margin:2px 4px 4px}
-.lk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.lk button{height:40px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:600;background:rgba(255,255,255,.5);transition:.2s}
-.lk button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.rand{height:40px;border-radius:10px;border:1px dashed rgba(13,13,13,.3);font-size:13px;font-weight:600}
+.hint{position:fixed;left:calc((100vw - 420px)/2);transform:translateX(-50%);bottom:22px;z-index:10;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mut);pointer-events:none;white-space:nowrap}
 .zoom{position:fixed;left:20px;bottom:20px;z-index:15;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:14px}
 .zoom button{width:40px;height:40px;border-radius:10px;font-size:18px;font-weight:600}.zoom button:hover{background:rgba(13,13,13,.06)}
-.panel{position:fixed;right:20px;top:108px;bottom:20px;width:380px;z-index:15;border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:10px;border-bottom:1px solid var(--line)}
-.tabs button{height:56px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);transition:.2s}
-.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1px solid rgba(13,13,13,.15)}
-.tabs button.on{background:var(--ink);color:#fff}.tabs button.on i{border-color:rgba(255,255,255,.5)}
-.list{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
-.opt{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid transparent;text-align:left;width:100%;transition:.2s}
-.opt:hover{background:rgba(255,255,255,.55)}.opt.on{background:#fff;border-color:var(--ink)}
-.sw{width:44px;height:44px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(13,13,13,.12)}
-.opt b{display:block;font-size:14px;font-weight:600;line-height:1.25}.opt small{color:var(--mut);font-size:12px}
-.opt .pr{font-weight:600;font-size:14px;white-space:nowrap}
-.sum{border-top:1px solid var(--line);padding:14px 16px 16px;display:grid;gap:6px;font-size:14px}
+.panel{position:fixed;right:20px;top:108px;bottom:20px;width:400px;z-index:15;border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
+.pscroll{flex:1;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:12px;background:rgba(13,13,13,.06)}
+.seg button{height:40px;border-radius:10px;font-weight:600;font-size:14px;color:var(--mut)}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.grp h3{font-size:13px;font-weight:700;margin:0 2px 8px;display:flex;justify-content:space-between}.grp h3 span{color:var(--mut);font-weight:500}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.op{position:relative;border-radius:14px;overflow:hidden;border:2px solid transparent;background:#ecece9;text-align:left;transition:border-color .2s,transform .2s}
+.op:hover{transform:translateY(-2px)}.op.on{border-color:var(--ink)}
+.op img{width:100%;aspect-ratio:200/240;object-fit:cover;display:block}
+.op span{display:block;font-size:12px;font-weight:600;padding:6px 8px 8px;line-height:1.25;background:#fff}
+.op.off{opacity:.38}.op.off::after{content:attr(data-off);position:absolute;inset:auto 6px 40px;font-size:10px;font-weight:600;background:rgba(13,13,13,.8);color:#fff;border-radius:6px;padding:3px 6px;text-align:center}
+.items{display:flex;flex-direction:column;gap:4px}
+.it{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:6px;border-radius:10px;transition:background .2s}
+.it.hl{background:#fff}
+.it img{width:44px;height:44px;border-radius:9px;object-fit:cover;background:#e5e5e2}
+.it b{font-size:13px;font-weight:600;line-height:1.25}.it .pr{font-weight:600;font-size:13px;white-space:nowrap}
+.sum{border-top:1px solid var(--line);padding:12px 16px 16px;display:grid;gap:5px;font-size:14px}
 .row{display:flex;justify-content:space-between;gap:10px}.row.m{color:var(--mut)}.row.s{color:var(--acc);font-weight:600}.row.t{font-size:19px;font-weight:700}
-.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;margin-top:6px;transition:transform .15s,background .2s}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;margin-top:6px;transition:transform .15s,background .2s}
 .cta:active{transform:scale(.98)}.cta.ok{background:var(--acc)}
 .sub{display:flex;gap:8px}.sub button,.sub a{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:600;display:grid;place-items:center;background:rgba(255,255,255,.4)}
 .scrim{position:fixed;inset:0;background:rgba(13,13,13,.35);opacity:0;pointer-events:none;transition:opacity .35s;z-index:60}.scrim.on{opacity:1;pointer-events:auto}
@@ -67,51 +67,50 @@ header nav{display:flex;gap:18px;font-size:14px;color:var(--mut)}header nav a:ho
 .dr-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
 .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:18px}
 .bag-list{padding:12px 20px;display:grid;gap:12px;align-content:start;flex:1;overflow:auto}
-.bi{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center}.bi .sw{width:40px;height:40px}
-.bi b{font-size:14px;display:block}.bi small{color:var(--mut)}.rm{font-size:12px;color:var(--mut);text-decoration:underline}
+.bi{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center}.bi img{width:48px;height:48px;border-radius:10px;object-fit:cover}
+.bi b{font-size:14px;display:block}.rm{font-size:12px;color:var(--mut);text-decoration:underline}
 .bag-f{padding:16px 20px 24px;border-top:1px solid var(--line);display:grid;gap:8px}
 .empty{color:var(--mut);padding:40px 0;text-align:center}
-.toast{position:fixed;left:50%;top:110px;transform:translate(-50%,-10px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:.35s;z-index:80;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
-.load{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--bg);transition:opacity .5s}.load.off{opacity:0;pointer-events:none}
+.toast{position:fixed;left:calc((100vw - 420px)/2);top:112px;transform:translate(-50%,-10px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:.35s;z-index:80;pointer-events:none;white-space:nowrap}.toast.on{opacity:1;transform:translate(-50%,0)}
+.load{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#e8e6e1;transition:opacity .6s}.load.off{opacity:0;pointer-events:none}
 .load b{font:900 28px Onest;letter-spacing:.06em}
-@media (max-width:1100px){.title{max-width:300px}.title h1{font-size:40px}}
+@media (max-width:1100px){.title{max-width:280px}.title h1{font-size:40px}.title p{display:none}}
 @media (max-width:820px){
   body{overflow:auto}
   header{top:36px;left:10px;right:10px;gap:10px;padding:0 6px 0 14px}header nav{display:none}.bagb span{display:none}
-  #c{position:fixed;height:56vh;top:0}
-  .title{display:none}
-  .hint{bottom:auto;top:calc(56vh - 30px)}
-  .zoom{left:auto;right:10px;bottom:auto;top:calc(56vh - 150px);flex-direction:column}
-  .panel{position:fixed;left:0;right:0;top:56vh;bottom:0;width:auto;border-radius:20px 20px 0 0}
-  .tabs{grid-template-columns:repeat(5,1fr);padding:8px}.tabs button{height:50px}
-  .list{flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:8px 10px;flex:none;scroll-snap-type:x mandatory}
-  .opt{grid-template-columns:1fr;justify-items:center;text-align:center;width:118px;flex:none;gap:4px;scroll-snap-align:start;padding:8px 6px}
-  .opt .sw{width:40px;height:40px}.opt b{font-size:12px}.opt small{display:none}.opt .pr{font-size:12px}
-  .looks{flex-direction:row;align-items:center;padding:8px 10px}
-  .looks h3{display:none}.lk{display:flex;gap:4px;overflow-x:auto}.lk button{flex:none;width:44px;height:36px}.rand{flex:none;padding:0 10px;height:36px}
-  .panel{display:flex;flex-direction:column}.panel .looks{order:2}.sum{order:3;padding:10px 14px 14px;margin-top:auto}.sum .row.m,.sum .row.s{display:none}
-  .cta{min-height:46px}.sub{display:none}
+  #c{height:50vh}.title{display:none}
+  .hint{left:50%;bottom:auto;top:calc(50vh - 28px)}.toast{left:50%;top:100px}
+  .zoom{left:auto;right:10px;bottom:auto;top:calc(50vh - 150px)}
+  .panel{left:0;right:0;top:50vh;bottom:0;width:auto;border-radius:20px 20px 0 0}
+  .pscroll{padding:10px 10px 4px;gap:10px}
+  .opts{grid-template-columns:repeat(3,1fr);gap:6px}.op span{font-size:11px;padding:4px 6px 6px}
+  .op img{aspect-ratio:2/1;object-position:center 30%}.grp h3{margin-bottom:5px;font-size:12px}.seg button{height:34px}
+  .items{display:none}.grp.its{display:none}
+  .sum{padding:8px 12px 12px}.sum .row.m,.sum .row.s{display:none}.cta{min-height:46px}.sub{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="load" id="load"><b>KÖSHE</b></div>
-<canvas id="c" aria-label="3D манекен в выбранном образе"></canvas>
-<div class="rib" data-t="rib">3D демо-сайт · бренд KÖSHE вымышленный · одежда смоделирована кодом · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></div>
+<canvas id="c" aria-label="3D-подиум с моделью в выбранном образе"></canvas>
+<div class="rib" data-t="rib">3D демо-сайт · бренд KÖSHE вымышленный · фото сгенерированы ИИ · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></div>
 <header class="glass">
   <a class="logo" href="../koshe/">KÖSHE<sup>3D</sup></a>
   <nav><a href="../koshe/#looks" data-t="nLooks">Образы</a><a href="../koshe/#catalog" data-t="nCat">Каталог</a></nav>
   <div class="lang sp" role="group" aria-label="Язык"><button class="on" data-l="ru">РУС</button><button data-l="kk">ҚАЗ</button></div>
   <button class="bagb" id="bagBtn"><span data-t="bag">Корзина</span><b id="bagN">0</b></button>
 </header>
-<div class="title"><h1 data-t="h1">Соберите образ в 3D.</h1><p data-t="sub">Меняйте шапку, куртку, кофту, низ и обувь — манекен переоденется сразу. Крутите его пальцем или мышкой.</p></div>
-<p class="hint" data-t="hint">⟲ ТЯНИТЕ, ЧТОБЫ ПОВЕРНУТЬ</p>
+<div class="title"><h1 data-t="h1">Переоденьте модель.</h1><p data-t="sub">Выберите верх и низ — модель переоденется прямо на подиуме. Крутите сцену пальцем или мышкой.</p></div>
+<p class="hint" data-t="hint">⟲ ТЯНИТЕ, ЧТОБЫ ОСМОТРЕТЬ</p>
 <div class="zoom glass"><button id="zin" aria-label="Приблизить">+</button><button id="zout" aria-label="Отдалить">−</button><button id="zfull" aria-label="Весь рост">⤢</button></div>
 <aside class="panel glass" aria-label="Выбор одежды">
-  <div class="tabs" id="tabs" role="tablist"></div>
-  <div class="list" id="list"></div>
-  <div class="looks" id="looksBox"><h3 data-t="ready">Готовые образы</h3><div class="lk" id="lk"></div><button class="rand" id="rand" data-t="rand">🎲 Случайный образ</button></div>
+  <div class="pscroll">
+    <div class="seg" id="seg"><button data-g="m" data-t="men">Мужское</button><button data-g="f" data-t="women">Женское</button></div>
+    <div class="grp"><h3><span data-t="topH">Верх</span><span id="topN"></span></h3><div class="opts" id="tops"></div></div>
+    <div class="grp"><h3><span data-t="botH">Низ и обувь</span><span id="botN"></span></h3><div class="opts" id="bots"></div></div>
+    <div class="grp its"><h3><span data-t="inLook">Вещи в образе</span></h3><div class="items" id="items"></div></div>
+  </div>
   <div class="sum" id="sum"></div>
 </aside>
 <div class="scrim" id="scrim"></div>
