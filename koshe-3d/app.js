@@ -2,6 +2,7 @@
 // Real AI model photos are cut out and split into "top" (head + outerwear) and "bottom" (trousers + shoes) layers,
 // aligned by height and composited on a 3D podium, so any compatible top can be worn with any bottom.
 import * as THREE from 'three';
+import { initFX } from './fx3d.js';
 
 const $ = s => document.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,12 +34,12 @@ const G = { m: [1, 3, 5], f: [2, 4, 6] };
 // open jackets show the model's own trousers at the waist, so they only pair with their own bottoms
 const ok = (t, b) => LOOK[t].g === LOOK[b].g && (LOOK[t].g === 'm' || t === 6 || t === b);
 const T = {
-  ru: { h1: 'Переоденьте модель.', sub: 'Выберите верх и низ — модель переоденется прямо на подиуме. Крутите сцену пальцем или мышкой.', hint: '⟲ ТЯНИТЕ, ЧТОБЫ ОСМОТРЕТЬ', bag: 'Корзина', nLooks: 'Образы', nCat: 'Каталог',
+  ru: { h1: 'Переоденьте модель.', sub: 'Выберите верх и низ — модель переоденется прямо на подиуме. Крутите сцену пальцем или мышкой.', hint: '⟲ ТЯНИТЕ, ЧТОБЫ ОСМОТРЕТЬ', silk: '✋ Потяните шёлк, чтобы открыть образ', bag: 'Корзина', nLooks: 'Образы', nCat: 'Каталог',
     rib: '3D демо-сайт · бренд KÖSHE вымышленный · фото сгенерированы ИИ · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a>',
     men: 'Мужское', women: 'Женское', topH: 'Верх', botH: 'Низ и обувь', inLook: 'Вещи в образе', onlyWith: 'только со своим верхом', sum: 'Сумма', disc: 'Скидка 15% за весь образ', total: 'Итого',
     add: 'Весь образ в корзину', added: 'Образ в корзине ✓', link: 'Ссылка на образ', copied: 'Ссылка скопирована', cat: '2D каталог', swapped: 'Низ подобран под этот верх',
     empty: 'Корзина пуста. Соберите образ на подиуме.', checkout: 'Оформить в WhatsApp', rm: 'Убрать', opts: n => `${n} вар.` },
-  kk: { h1: 'Модельді киіндіріңіз.', sub: 'Үстін және астын таңдаңыз — модель подиумда бірден киінеді. Сахнаны саусақпен не тышқанмен айналдырыңыз.', hint: '⟲ ҚАРАУ ҮШІН ТАРТЫҢЫЗ', bag: 'Себет', nLooks: 'Образдар', nCat: 'Каталог',
+  kk: { h1: 'Модельді киіндіріңіз.', sub: 'Үстін және астын таңдаңыз — модель подиумда бірден киінеді. Сахнаны саусақпен не тышқанмен айналдырыңыз.', hint: '⟲ ҚАРАУ ҮШІН ТАРТЫҢЫЗ', silk: '✋ Образды ашу үшін жібекті тартыңыз', bag: 'Себет', nLooks: 'Образдар', nCat: 'Каталог',
     rib: '3D демо-сайт · KÖSHE бренді ойдан шығарылған · суреттер ЖИ-мен жасалған · <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a> жасаған',
     men: 'Ерлер', women: 'Әйелдер', topH: 'Үсті', botH: 'Асты және аяқ киім', inLook: 'Образдағы заттар', onlyWith: 'тек өз үстімен', sum: 'Сомасы', disc: 'Бүкіл образға 15% жеңілдік', total: 'Барлығы',
     add: 'Бүкіл образ себетке', added: 'Образ себетте ✓', link: 'Образ сілтемесі', copied: 'Сілтеме көшірілді', cat: '2D каталог', swapped: 'Асты осы үстіне сай таңдалды',
@@ -125,7 +126,7 @@ const FEET = .062;
 const heightOf = i => LOOK[i].g === 'm' ? 1.78 : 1.7;
 const norm = (i, f) => { const m = META[i]; return (f * m.H - m.t) / (m.b - m.t); };
 const figure = new THREE.Group(); scene.add(figure);
-const shadowRoot = new THREE.Group(); shadowRoot.position.y = FEET + .001; scene.add(shadowRoot);
+const shadowRoot = new THREE.Group(); shadowRoot.position.y = FEET + .001; scene.add(shadowRoot); shadowRoot.visible = false; let veiled = true;
 function layerMaterial(map, shadow) {
   const m = new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, color: shadow ? 0x000000 : 0xffffff, opacity: shadow ? .2 : 1, fog: false, side: THREE.DoubleSide });
   m.userData.u = { y0: { value: -1 }, y1: { value: 2 }, fe: { value: .01 }, prog: { value: 1 }, dir: { value: 1 }, tb: { value: new THREE.Vector2(0, 1) }, Hpx: { value: 1400 }, glow: { value: shadow ? 0 : 1 }, refl: { value: 0 } };
@@ -186,6 +187,9 @@ async function apply(changed, instant) {
 }
 function disposeLayer(l) { figure.remove(l.mesh); shadowRoot.remove(l.sm); l.mesh.geometry.dispose(); l.mats.forEach(m => m.dispose()); }
 
+/* ---------------- cinematic FX: post, chrome letters, silk curtain ---------------- */
+const FX = initFX({ scene, camera, renderer, canvas, MOB, RM, FEET, onReveal: () => { veiled = false; setTimeout(() => { shadowRoot.visible = true; }, 500); pulse(); burst(['#c9a24a', '#ffffff', '#8fd3b0']); } });
+
 /* ---------------- floating product cards ---------------- */
 const cards = new THREE.Group(); scene.add(cards);
 const cardTex = {};
@@ -218,13 +222,14 @@ const K = () => { const a = canvas.clientWidth / Math.max(1, canvas.clientHeight
 const FOC = { full: [.98, 5.2], top: [1.15, 4.3], bot: [.7, 4.3] };
 let backT; const settle = () => { clearTimeout(backT); backT = setTimeout(() => focus('full'), 2300); };
 const focus = k => { cam.tTy = FOC[k][0]; cam.tDist = FOC[k][1] * K(); };
-canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = true; lastInput = performance.now(); pick(e, true); });
+canvas.addEventListener('pointerdown', e => { if (FX.down(e)) { canvas.setPointerCapture(e.pointerId); lastInput = performance.now(); return; } canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = true; lastInput = performance.now(); pick(e, true); });
 canvas.addEventListener('pointermove', e => {
+  if (FX.move(e)) return;
   if (!pts.has(e.pointerId)) { pick(e); return; } const pr = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
   if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (cam.pd) cam.tDist = Math.min(7, Math.max(2.2, cam.tDist * cam.pd / d)); cam.pd = d; return; }
   const dx = e.clientX - pr[0], dy = e.clientY - pr[1]; cam.tYaw = Math.max(-.62, Math.min(.62, cam.tYaw - dx * .006)); cam.tPitch = Math.max(.0, Math.min(.38, cam.tPitch + dy * .004)); lastInput = performance.now();
 });
-const up = e => { pts.delete(e.pointerId); cam.pd = 0; if (!pts.size) drag = false; };
+const up = e => { if (FX.up(e)) return; pts.delete(e.pointerId); cam.pd = 0; if (!pts.size) drag = false; };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 canvas.addEventListener('wheel', e => { e.preventDefault(); cam.tDist = Math.min(7, Math.max(2.2, cam.tDist * (1 + Math.sign(e.deltaY) * .1))); lastInput = performance.now(); }, { passive: false });
 $('#zin').onclick = () => { cam.tDist = Math.max(2.2, cam.tDist * .8); lastInput = performance.now(); };
@@ -241,7 +246,7 @@ function pick(e, click) {
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
   if (!MOB()) camera.setViewOffset(w, h, 210, 0, w, h); else camera.clearViewOffset();
-  camera.updateProjectionMatrix();
+  camera.updateProjectionMatrix(); FX && FX.resize(w, h);
 }
 addEventListener('resize', () => { resize(); focus('full'); });
 
@@ -264,9 +269,9 @@ function frame(now) {
   }
   cards.children.forEach(c => { const u = c.userData, age = (now - u.born) / 400; c.material.opacity = Math.max(0, Math.min(1, age)); c.position.y = u.by + Math.sin(now / 900 + u.ph) * .025; c.rotation.y = Math.sin(now / 1400 + u.ph) * .12; });
   if (dust) { dust.rotation.y += dt * .01; }
-  pulseT = Math.max(0, pulseT - dt * 1.4); cone.material.opacity = .07 + pulseT * .14; ring.scale.setScalar(1 + pulseT * .04); ring.material.color.setHSL(.42, .43, .21 + pulseT * .3);
+  pulseT = Math.max(0, pulseT - dt * 1.4); cone.material.opacity = (veiled ? .015 : .045) + pulseT * .1; ring.scale.setScalar(1 + pulseT * .04); ring.material.color.setHSL(.42, .43, .21 + pulseT * .3);
   if (spLife > 0) { spLife -= dt * .7; for (let i = 0; i < SP; i++) { spV[i * 3 + 1] -= dt * 2.2; spP[i * 3] += spV[i * 3] * dt; spP[i * 3 + 1] += spV[i * 3 + 1] * dt; spP[i * 3 + 2] += spV[i * 3 + 2] * dt; } spG.attributes.position.needsUpdate = true; sparks.material.opacity = Math.max(0, spLife); }
-  renderer.render(scene, camera); requestAnimationFrame(frame);
+  FX.update(dt, now); FX.render(now); requestAnimationFrame(frame);
 }
 
 /* ---------------- UI ---------------- */
@@ -276,6 +281,7 @@ function renderPanel() {
   $('#tops').innerHTML = list.map(i => `<button class="op ${i === top ? 'on' : ''}" data-i="${i}"><img src="img/t${i}.webp" alt=""><span>${LOOK[i].tn[L]}</span></button>`).join('');
   $('#bots').innerHTML = list.map(i => { const off = !ok(top, i); return `<button class="op ${i === bot ? 'on' : ''} ${off ? 'off' : ''}" data-i="${i}" data-off="${t('onlyWith')}" ${off ? 'aria-disabled="true"' : ''}><img src="img/b${i}.webp" alt=""><span>${LOOK[i].bn[L]}</span></button>`; }).join('');
   $('#topN').textContent = t('opts')(list.length); $('#botN').textContent = t('opts')(list.filter(i => ok(top, i)).length);
+  if (window.gsap && !RM && renderPanel.g !== gen) { window.gsap.from('.op', { y: 14, opacity: 0, duration: .5, stagger: .04, ease: 'power2.out' }); } renderPanel.g = gen;
   [...$('#tops').children].forEach(b => b.onclick = () => chooseTop(+b.dataset.i));
   [...$('#bots').children].forEach(b => b.onclick = () => { const i = +b.dataset.i; if (ok(top, i)) chooseBot(i); else { chooseTop(i); } });
   const ks = [...LOOK[top].top, ...LOOK[bot].bot];
@@ -326,7 +332,8 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang
 
 /* ---------------- start ---------------- */
 resize(); focus('full'); cam.dist = cam.tDist * 1.3; cam.ty = cam.tTy;
+if (window.gsap && !RM) { cam.yaw = cam.tYaw = -.75; window.gsap.to(cam, { tYaw: .15, duration: 2.6, ease: 'power3.inOut', delay: .3 }); }
 setLang('ru'); layoutCards();
 apply(['top', 'bot'], RM).then(() => { requestAnimationFrame(t0 => { last = t0; frame(t0); }); setTimeout(() => $('#load').classList.add('off'), 200); });
 [1, 2, 3, 4, 5, 6].forEach(i => setTimeout(() => texP(i), 1200 + i * 150)); // warm up the rest
-window.__k3 = { chooseTop, chooseBot, get s() { return { top, bot, gen }; } };
+window.__k3 = { reveal: () => FX.reveal(1), chooseTop, chooseBot, get s() { return { top, bot, gen }; } };

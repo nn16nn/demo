@@ -38,6 +38,7 @@ header nav{display:flex;gap:18px;font-size:14px;color:var(--mut)}header nav a:ho
 .title h1{font:800 clamp(36px,4.2vw,64px)/.95 Onest;letter-spacing:-.04em}
 .title p{color:var(--mut);margin-top:10px;max-width:34ch}
 .hint{position:fixed;left:calc((100vw - 420px)/2);transform:translateX(-50%);bottom:22px;z-index:10;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mut);pointer-events:none;white-space:nowrap}
+.silkhint{position:fixed;left:calc((100vw - 420px)/2);top:52%;transform:translate(-50%,-50%);z-index:12;pointer-events:none;background:rgba(13,13,13,.78);color:#fff;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;white-space:nowrap;transition:opacity .5s;animation:sh 1.6s ease-in-out infinite}.silkhint.off{opacity:0;animation:none}@keyframes sh{50%{transform:translate(calc(-50% + 14px),-50%)}}
 .zoom{position:fixed;left:20px;bottom:20px;z-index:15;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:14px}
 .zoom button{width:40px;height:40px;border-radius:10px;font-size:18px;font-weight:600}.zoom button:hover{background:rgba(13,13,13,.06)}
 .panel{position:fixed;right:20px;top:108px;bottom:20px;width:400px;z-index:15;border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
@@ -79,7 +80,7 @@ header nav{display:flex;gap:18px;font-size:14px;color:var(--mut)}header nav a:ho
   body{overflow:auto}
   header{top:36px;left:10px;right:10px;gap:10px;padding:0 6px 0 14px}header nav{display:none}.bagb span{display:none}
   #c{height:50vh}.title{display:none}
-  .hint{left:50%;bottom:auto;top:calc(50vh - 28px)}.toast{left:50%;top:100px}
+  .hint{left:50%;bottom:auto;top:calc(50vh - 28px)}.silkhint{left:50%;top:26vh;font-size:12px}.toast{left:50%;top:100px}
   .zoom{left:auto;right:10px;bottom:auto;top:calc(50vh - 150px)}
   .panel{left:0;right:0;top:50vh;bottom:0;width:auto;border-radius:20px 20px 0 0}
   .pscroll{padding:10px 10px 4px;gap:10px}
@@ -102,6 +103,7 @@ header nav{display:flex;gap:18px;font-size:14px;color:var(--mut)}header nav a:ho
   <button class="bagb" id="bagBtn"><span data-t="bag">Корзина</span><b id="bagN">0</b></button>
 </header>
 <div class="title"><h1 data-t="h1">Переоденьте модель.</h1><p data-t="sub">Выберите верх и низ — модель переоденется прямо на подиуме. Крутите сцену пальцем или мышкой.</p></div>
+<p class="silkhint" id="silkHint" data-t="silk">✋ Потяните шёлк, чтобы открыть образ</p>
 <p class="hint" data-t="hint">⟲ ТЯНИТЕ, ЧТОБЫ ОСМОТРЕТЬ</p>
 <div class="zoom glass"><button id="zin" aria-label="Приблизить">+</button><button id="zout" aria-label="Отдалить">−</button><button id="zfull" aria-label="Весь рост">⤢</button></div>
 <aside class="panel glass" aria-label="Выбор одежды">
@@ -119,7 +121,8 @@ header nav{display:flex;gap:18px;font-size:14px;color:var(--mut)}header nav a:ho
   <div class="bag-list" id="bagList"></div><div class="bag-f" id="bagF"></div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script src="vendor/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
