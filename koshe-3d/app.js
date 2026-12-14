@@ -104,6 +104,20 @@ blob.rotation.x = -Math.PI / 2; blob.position.y = .0615; blob.scale.set(1, .55, 
   var dust = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: .018, transparent: true, opacity: .7, depthWrite: false })); scene.add(dust);
 }
 
+/* ---------------- light cone, pulse, sparks ---------------- */
+const coneTex = ctex(8, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,250,235,0)'); gr.addColorStop(.25, 'rgba(255,250,235,.55)'); gr.addColorStop(1, 'rgba(255,250,235,.9)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+const cone = new THREE.Mesh(new THREE.CylinderGeometry(.08, .7, 3.4, 48, 1, true), new THREE.MeshBasicMaterial({ map: coneTex, transparent: true, opacity: .1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+cone.position.y = 1.76; scene.add(cone);
+let pulseT = 0; const pulse = () => { pulseT = 1; };
+const SP = 140, spG = new THREE.BufferGeometry(), spP = new Float32Array(SP * 3), spC = new Float32Array(SP * 3), spV = new Float32Array(SP * 3); let spLife = 0;
+spG.setAttribute('position', new THREE.BufferAttribute(spP, 3)); spG.setAttribute('color', new THREE.BufferAttribute(spC, 3));
+const sparks = new THREE.Points(spG, new THREE.PointsMaterial({ size: .035, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); scene.add(sparks);
+function burst(cols) {
+  if (RM) return; const pal = cols.map(c => new THREE.Color(c));
+  for (let i = 0; i < SP; i++) { const a = Math.random() * Math.PI * 2, r = .05 + Math.random() * .1, up = .6 + Math.random() * 1.4, sp = .6 + Math.random() * 1.1;
+    spP.set([Math.cos(a) * r, .9 + Math.random() * .8, Math.sin(a) * r * .5 + .1], i * 3); spV.set([Math.cos(a) * sp, up, Math.sin(a) * sp * .6], i * 3); const c = pal[i % pal.length]; spC.set([c.r, c.g, c.b], i * 3); }
+  spG.attributes.position.needsUpdate = spG.attributes.color.needsUpdate = true; spLife = 1;
+}
 /* ---------------- photo layers ---------------- */
 const loader = new THREE.TextureLoader();
 const tex = {}; const texP = i => tex[i] || (tex[i] = new Promise(res => loader.load(`img/m${i}.webp`, tx => { tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; res(tx); })));
@@ -114,11 +128,11 @@ const figure = new THREE.Group(); scene.add(figure);
 const shadowRoot = new THREE.Group(); shadowRoot.position.y = FEET + .001; scene.add(shadowRoot);
 function layerMaterial(map, shadow) {
   const m = new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, color: shadow ? 0x000000 : 0xffffff, opacity: shadow ? .2 : 1, fog: false, side: THREE.DoubleSide });
-  m.userData.u = { y0: { value: -1 }, y1: { value: 2 }, fe: { value: .01 }, prog: { value: 1 }, dir: { value: 1 }, tb: { value: new THREE.Vector2(0, 1) }, Hpx: { value: 1400 }, glow: { value: shadow ? 0 : 1 } };
+  m.userData.u = { y0: { value: -1 }, y1: { value: 2 }, fe: { value: .01 }, prog: { value: 1 }, dir: { value: 1 }, tb: { value: new THREE.Vector2(0, 1) }, Hpx: { value: 1400 }, glow: { value: shadow ? 0 : 1 }, refl: { value: 0 } };
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, m.userData.u);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-      uniform float y0,y1,fe,prog,dir,Hpx,glow; uniform vec2 tb;
+      uniform float y0,y1,fe,prog,dir,Hpx,glow,refl; uniform vec2 tb;
       float hh(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}`)
       .replace('#include <map_fragment>', `#include <map_fragment>
       float yy = ((1.0 - vMapUv.y) * Hpx - tb.x) / (tb.y - tb.x);
@@ -128,10 +142,11 @@ function layerMaterial(map, shadow) {
       float rev = dir > 0.0 ? step(yy, edge + n) : step(edge - n, yy);
       float line = (1.0 - smoothstep(0.0, .012, abs(yy - edge - n))) * step(.001, prog) * step(prog, .999) * glow;
       diffuseColor.a *= mask * max(rev, 0.0);
+      if (refl > 0.0) diffuseColor.a *= refl * smoothstep(.62, 1.0, yy);
       diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.55, .9, .7), line * .8);
       diffuseColor.a = max(diffuseColor.a, line * mask * .9 * sampledDiffuseColor.a);`);
   };
-  m.customProgramCacheKey = () => 'koshe-layer' + (shadow ? 's' : 'c');
+  m.customProgramCacheKey = () => 'koshe-layer2' + (shadow ? 's' : 'c');
   return m;
 }
 // one slot = mesh pair (photo + floor shadow); each slot can hold an outgoing and incoming layer at once
@@ -159,7 +174,7 @@ async function apply(changed, instant) {
   for (const part of ['top', 'bot']) {
     const inc = made[part];
     if (inc) {
-      figure.add(inc.mesh); shadowRoot.add(inc.sm);
+      figure.add(inc.mesh); shadowRoot.add(inc.sm); pulse(part);
       const out = slot[part]; slot[part] = inc;
       const d = part === 'top' ? 1 : -1;
       inc.mats.forEach(m => { m.userData.u.dir.value = d; m.userData.u.prog.value = instant || RM ? 1 : 0; });
@@ -197,7 +212,8 @@ function layoutCards() {
 
 /* ---------------- camera ---------------- */
 const cam = { yaw: .15, pitch: .1, dist: 5.2, ty: .95, tYaw: .15, tPitch: .1, tDist: 5.2, tTy: .95, v: 0 };
-let lastInput = -1e9, drag = false; const pts = new Map();
+let lastInput = -1e9, drag = false; const pts = new Map(); const par = { x: 0, y: 0, tx: 0, ty: 0 };
+addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; par.tx = (e.clientX / innerWidth - .5); par.ty = (e.clientY / innerHeight - .5); });
 const K = () => { const a = canvas.clientWidth / Math.max(1, canvas.clientHeight); return a < .9 ? 1.18 : 1; };
 const FOC = { full: [.98, 5.2], top: [1.15, 4.3], bot: [.7, 4.3] };
 let backT; const settle = () => { clearTimeout(backT); backT = setTimeout(() => focus('full'), 2300); };
@@ -236,7 +252,8 @@ function frame(now) {
   if (!drag && now - lastInput > 3500 && !RM) cam.tYaw = Math.sin(now / 5200) * .32;
   const k = 1 - Math.pow(.003, dt);
   for (const key of ['yaw', 'pitch', 'dist', 'ty']) { const T0 = 't' + key[0].toUpperCase() + key.slice(1); cam[key] += (cam[T0] - cam[key]) * k; }
-  camera.position.set(Math.sin(cam.yaw) * Math.cos(cam.pitch) * cam.dist, cam.ty + .15 + Math.sin(cam.pitch) * cam.dist, Math.cos(cam.yaw) * Math.cos(cam.pitch) * cam.dist);
+  par.x += (par.tx - par.x) * k * .6; par.y += (par.ty - par.y) * k * .6; const pyaw = RM ? 0 : par.x * .12, ppit = RM ? 0 : par.y * .05;
+  camera.position.set(Math.sin(cam.yaw + pyaw) * Math.cos(cam.pitch + ppit) * cam.dist, cam.ty + .15 + Math.sin(cam.pitch + ppit) * cam.dist, Math.cos(cam.yaw + pyaw) * Math.cos(cam.pitch + ppit) * cam.dist);
   camera.lookAt(0, cam.ty, 0);
   figure.rotation.y = cam.yaw; cards.rotation.y = cam.yaw;
   shadowRoot.rotation.set(-Math.PI / 2, 0, cam.yaw * .25 + .55); shadowRoot.scale.set(1, .5, 1);
@@ -247,6 +264,8 @@ function frame(now) {
   }
   cards.children.forEach(c => { const u = c.userData, age = (now - u.born) / 400; c.material.opacity = Math.max(0, Math.min(1, age)); c.position.y = u.by + Math.sin(now / 900 + u.ph) * .025; c.rotation.y = Math.sin(now / 1400 + u.ph) * .12; });
   if (dust) { dust.rotation.y += dt * .01; }
+  pulseT = Math.max(0, pulseT - dt * 1.4); cone.material.opacity = .07 + pulseT * .14; ring.scale.setScalar(1 + pulseT * .04); ring.material.color.setHSL(.42, .43, .21 + pulseT * .3);
+  if (spLife > 0) { spLife -= dt * .7; for (let i = 0; i < SP; i++) { spV[i * 3 + 1] -= dt * 2.2; spP[i * 3] += spV[i * 3] * dt; spP[i * 3 + 1] += spV[i * 3 + 1] * dt; spP[i * 3 + 2] += spV[i * 3 + 2] * dt; } spG.attributes.position.needsUpdate = true; sparks.material.opacity = Math.max(0, spLife); }
   renderer.render(scene, camera); requestAnimationFrame(frame);
 }
 
@@ -263,7 +282,7 @@ function renderPanel() {
   $('#items').innerHTML = ks.map(k => `<div class="it" data-k="${k}"><img src="${PIMG(k)}" alt=""><b>${P[k][L]}</b><span class="pr">${fmt(P[k].p)}</span></div>`).join('');
   const sum = ks.reduce((a, k) => a + P[k].p, 0), disc = Math.round(sum * .15 / 100) * 100;
   $('#sum').innerHTML = `<div class="row m"><span>${t('sum')}</span><span>${fmt(sum)}</span></div><div class="row s"><span>${t('disc')}</span><span>−${fmt(disc)}</span></div><div class="row t"><span>${t('total')}</span><span>${fmt(sum - disc)}</span></div><button class="cta" id="addAll">${t('add')}</button><div class="sub"><button id="share">${t('link')}</button><a href="../koshe/">${t('cat')}</a></div>`;
-  $('#addAll').onclick = () => { const id = Date.now(); ks.forEach(k => bag.push({ k, set: id })); saveBag(); renderBag(); const b = $('#addAll'); b.classList.add('ok'); b.textContent = t('added'); toast(t('added')); setTimeout(() => { b.classList.remove('ok'); b.textContent = t('add'); }, 1600); };
+  $('#addAll').onclick = () => { const id = Date.now(); ks.forEach(k => bag.push({ k, set: id })); saveBag(); renderBag(); burst(['#1f4d3a', '#c9a24a', '#ffffff', '#8fd3b0']); pulse(); [...document.querySelectorAll('#items img')].forEach((im, i) => fly(im, i * 90)); const b = $('#addAll'); b.classList.add('ok'); b.textContent = t('added'); toast(t('added')); setTimeout(() => { b.classList.remove('ok'); b.textContent = t('add'); }, 1600); };
   $('#share').onclick = async () => { try { await navigator.clipboard.writeText(location.href); toast(t('copied')); } catch (e) { toast(location.href); } };
   history.replaceState(null, '', `#t=${top}&b=${bot}`);
 }
@@ -285,6 +304,12 @@ function renderBag() {
   const msg = encodeURIComponent((L === 'kk' ? 'Сәлеметсіз бе! KÖSHE 3D (демо) тапсырысы:\n' : 'Здравствуйте! Заказ KÖSHE 3D (демо):\n') + bag.map(b => `• ${P[b.k][L]} — ${fmt(P[b.k].p)}`).join('\n') + `\n${t('total')}: ${fmt(sum - disc)}`);
   $('#bagF').innerHTML = `<div class="row"><span>${t('sum')}</span><span>${fmt(sum)}</span></div>${disc ? `<div class="row s"><span>${t('disc')}</span><span>−${fmt(disc)}</span></div>` : ''}<div class="row t"><span>${t('total')}</span><span>${fmt(sum - disc)}</span></div><a class="cta" href="https://wa.me/77066979772?text=${msg}" target="_blank" rel="noopener">${t('checkout')}</a>`;
 }
+function fly(src, delay) {
+  if (RM || !src) return; let r = src.getBoundingClientRect(); if (!r.width) r = $('#addAll').getBoundingClientRect(); const tgt = $('#bagBtn').getBoundingClientRect();
+  const im = document.createElement('img'); im.src = src.src; im.alt = ''; Object.assign(im.style, { position: 'fixed', zIndex: 95, left: (r.left + r.width / 2 - 30) + 'px', top: (r.top + r.height / 2 - 30) + 'px', width: '60px', height: '60px', borderRadius: '12px', objectFit: 'cover', pointerEvents: 'none', boxShadow: '0 12px 30px rgba(0,0,0,.25)' });
+  document.body.appendChild(im); const dx = tgt.left + tgt.width / 2 - (r.left + r.width / 2), dy = tgt.top + tgt.height / 2 - (r.top + r.height / 2);
+  im.animate([{ transform: 'none' }, { transform: `translate(${dx * .5}px,${dy * .5 - 100}px) scale(.8) rotate(-8deg)`, offset: .55 }, { transform: `translate(${dx}px,${dy}px) scale(.15)`, opacity: .2 }], { duration: 800, delay, easing: 'cubic-bezier(.3,.1,.3,1)', fill: 'both' }).onfinish = () => { im.remove(); $('#bagBtn').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 400 }); };
+}
 let lastFocus = null;
 const openBag = () => { lastFocus = document.activeElement; $('#bag').classList.add('on'); $('#bag').setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('on'); setTimeout(() => $('#bag [data-close]').focus(), 50); };
 const closeBag = () => { $('#bag').classList.remove('on'); $('#bag').setAttribute('aria-hidden', 'true'); $('#scrim').classList.remove('on'); if (lastFocus) lastFocus.focus(); };
@@ -302,6 +327,6 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang
 /* ---------------- start ---------------- */
 resize(); focus('full'); cam.dist = cam.tDist * 1.3; cam.ty = cam.tTy;
 setLang('ru'); layoutCards();
-apply(['top', 'bot'], true).then(() => { requestAnimationFrame(t0 => { last = t0; frame(t0); }); setTimeout(() => $('#load').classList.add('off'), 200); });
+apply(['top', 'bot'], RM).then(() => { requestAnimationFrame(t0 => { last = t0; frame(t0); }); setTimeout(() => $('#load').classList.add('off'), 200); });
 [1, 2, 3, 4, 5, 6].forEach(i => setTimeout(() => texP(i), 1200 + i * 150)); // warm up the rest
 window.__k3 = { chooseTop, chooseBot, get s() { return { top, bot, gen }; } };

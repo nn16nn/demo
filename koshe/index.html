@@ -127,12 +127,33 @@ footer .logo{color:var(--ink);font-size:40px}
 .empty{color:var(--mut);padding:40px 0;text-align:center}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:.35s;z-index:80;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* marquee */
+.mq{margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:14px 0;user-select:none}
+.mq-t{display:inline-flex;gap:40px;font:900 clamp(44px,8vw,120px)/1 Onest;letter-spacing:-.03em;will-change:transform}
+.mq-t span{color:transparent;-webkit-text-stroke:1.5px var(--ink)}.mq-t b{color:var(--ink)}.mq-t i{font-style:normal;color:var(--acc)}
+/* on-model hover */
+.pc .om{position:absolute;inset:0;background-repeat:no-repeat;background-size:310% auto;clip-path:circle(0% at var(--mx,50%) var(--my,50%));transition:clip-path .55s cubic-bezier(.2,.8,.2,1)}
+.pc:hover .om,.pc:focus-visible .om{clip-path:circle(150% at var(--mx,50%) var(--my,50%))}
+.pc .omt{position:absolute;left:10px;top:10px;font-size:11px;font-weight:700;letter-spacing:.06em;background:#fff;padding:5px 8px;border-radius:7px;opacity:0;transition:opacity .3s .1s}
+.pc:hover .omt{opacity:1}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+/* fly to bag */
+.fly{position:fixed;z-index:90;width:72px;height:72px;border-radius:14px;object-fit:cover;pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.25);will-change:transform,opacity}
+.bagb.bump{animation:bump .5s}@keyframes bump{30%{transform:scale(1.18)}60%{transform:scale(.94)}}
+/* scroll progress */
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--acc);z-index:50;transform-origin:0 50%;transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.mq-t{transform:none!important}}
+
 @media (max-width:1100px){.lb{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:repeat(3,1fr)}.info{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:720px){.hd{gap:12px;padding:0 16px}.hd nav{display:none}.lb{padding:20px 16px 0}.sec{padding:64px 16px 0}.stage{height:68vh;min-height:460px}.lookid{text-align:left}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.info{grid-template-columns:1fr}.pin span{display:none}.arrows{right:10px}.bagb span{display:none}footer{padding:24px 16px}.toast{bottom:auto;top:74px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="prog" id="prog"></div>
 <div class="rib" data-t="rib">Демо-сайт · бренд KÖSHE вымышленный · фото сгенерированы ИИ · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></div>
 <header><div class="hd">
   <a class="logo" href="#top" aria-label="KÖSHE">KÖSHE</a>
@@ -160,6 +181,7 @@ footer .logo{color:var(--ink);font-size:40px}
   <div class="looks" id="lookNav" role="tablist" aria-label="Образы"></div>
 </section>
 
+<div class="mq" aria-hidden="true"><div class="mq-t" id="mq"></div></div>
 <section class="sec" id="catalog">
   <div class="sec-h"><h2 data-t="cat">Каталог</h2><div class="filters" id="filters"></div></div>
   <div class="grid" id="grid"></div>
@@ -167,7 +189,7 @@ footer .logo{color:var(--ink);font-size:40px}
 
 <section class="sec" id="info">
   <div class="sec-h"><h2 data-t="info">Как покупать</h2></div>
-  <div class="info">
+  <div class="info" id="infoGrid">
     <div><b data-t="i1h">Примерка дома</b><p data-t="i1">По Таразу привезём 2 размера — оплатите тот, что подошёл.</p></div>
     <div><b data-t="i2h">Доставка по Казахстану</b><p data-t="i2">Казпочта и СДЭК, 2–5 дней. Бесплатно от 40 000 ₸.</p></div>
     <div><b data-t="i3h">Kaspi рассрочка</b><p data-t="i3">0-0-12 на весь образ. Оформление за минуту.</p></div>

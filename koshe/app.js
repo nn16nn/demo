@@ -11,7 +11,7 @@ const T = {
     rib: 'Демо-сайт · бренд KÖSHE вымышленный · фото сгенерированы ИИ · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a>',
     look: 'ОБРАЗ', items: n => `${n} вещи`, complete: 'Возьмите весь образ', save: 'Скидка 15% на комплект', sub2: 'Сумма', disc: 'Скидка 15%', total: 'Итого',
     addLook: 'Весь образ в корзину →', added: 'Образ в корзине', pick: 'Выберите размер', toBag: 'В корзину', inBag: 'Добавлено ✓', size: 'Размер', sizeHint: 'Сидит по размеру',
-    empty: 'Корзина пуста. Начните с образа выше.', checkout: 'Оформить в WhatsApp', rm: 'Убрать', all: 'Все', inLookTag: 'Из образа', quick: 'Смотреть', bundleNote: 'Скидка на комплект из образа', sz: 'размер',
+    empty: 'Корзина пуста. Начните с образа выше.', checkout: 'Оформить в WhatsApp', rm: 'Убрать', all: 'Все', inLookTag: 'Из образа', quick: 'Смотреть', onModel: 'НА МОДЕЛИ', bundleNote: 'Скидка на комплект из образа', sz: 'размер',
     cats: { top: 'Верх', bottom: 'Низ', shoes: 'Обувь', acc: 'Аксессуары' } },
   kk: { h1: 'Образды киіп көріңіз.', sub: 'Бастан аяққа дейін алты образ. Нүктені басыңыз — затты көресіз.', tap: 'ЗАТТЫ КӨРУ ҮШІН НҮКТЕНІ БАСЫҢЫЗ', inLook: 'Осы образда', bag: 'Себет', nLooks: 'Образдар', nCat: 'Каталог', nInfo: 'Жеткізу', n3d: '3D киіну бөлмесі', cat: 'Каталог', info: 'Қалай сатып алуға болады',
     i1h: 'Үйде киіп көру', i1: 'Тараз бойынша 2 өлшем әкелеміз — сәйкес келгенін төлейсіз.', i2h: 'Қазақстан бойынша жеткізу', i2: 'Қазпошта және СДЭК, 2–5 күн. 40 000 ₸-ден тегін.', i3h: 'Kaspi бөліп төлеу', i3: 'Бүкіл образға 0-0-12. Рәсімдеу бір минут.', i4h: '14 күн ішінде айырбас', i4: 'Сәйкес келмесе — басқа өлшемге не затқа ауыстырамыз.',
@@ -19,7 +19,7 @@ const T = {
     rib: 'Демо-сайт · KÖSHE бренді ойдан шығарылған · суреттер ЖИ-мен жасалған · <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a> жасаған',
     look: 'ОБРАЗ', items: n => `${n} зат`, complete: 'Бүкіл образды алыңыз', save: 'Жиынтыққа 15% жеңілдік', sub2: 'Сомасы', disc: 'Жеңілдік 15%', total: 'Барлығы',
     addLook: 'Бүкіл образ себетке →', added: 'Образ себетте', pick: 'Өлшемді таңдаңыз', toBag: 'Себетке', inBag: 'Қосылды ✓', size: 'Өлшем', sizeHint: 'Өлшеміне сай отырады',
-    empty: 'Себет бос. Жоғарыдағы образдан бастаңыз.', checkout: 'WhatsApp арқылы рәсімдеу', rm: 'Алып тастау', all: 'Барлығы', inLookTag: 'Образдан', quick: 'Көру', bundleNote: 'Образдағы жиынтыққа жеңілдік', sz: 'өлшем',
+    empty: 'Себет бос. Жоғарыдағы образдан бастаңыз.', checkout: 'WhatsApp арқылы рәсімдеу', rm: 'Алып тастау', all: 'Барлығы', inLookTag: 'Образдан', quick: 'Көру', onModel: 'МОДЕЛЬДЕ', bundleNote: 'Образдағы жиынтыққа жеңілдік', sz: 'өлшем',
     cats: { top: 'Үсті', bottom: 'Асты', shoes: 'Аяқ киім', acc: 'Аксессуарлар' } },
 };
 const t = k => T[L][k];
@@ -116,7 +116,7 @@ function renderSide() {
 $('#addLook').onclick = () => {
   const ks = lookItems();
   ks.forEach(k => bag.push({ k, s: P[k].s[Math.min(2, P[k].s.length - 1)], look: cur }));
-  saveBag(); renderBag(); const b = $('#addLook'); b.classList.add('ok'); b.textContent = t('added') + ' ✓'; toast(t('added'));
+  saveBag(); renderBag(); [...$('#items').querySelectorAll('img')].forEach((im, i) => fly(im, i * 90)); const b = $('#addLook'); b.classList.add('ok'); b.textContent = t('added') + ' ✓'; toast(t('added'));
   setTimeout(() => { b.classList.remove('ok'); b.textContent = t('addLook'); }, 1800);
 };
 function renderNav() {
@@ -134,7 +134,9 @@ function renderFilters() {
 function renderGrid() {
   $('#grid').innerHTML = KEYS.filter(k => flt === 'all' || P[k].c === flt).map(k => {
     const li = LOOKS.findIndex(l => l.pins.some(p => p[0] === k));
-    return `<button class="pc" data-k="${k}"><div class="ph"><img src="${IMG(P[k].img + '-s')}" alt="${P[k][L]}" loading="lazy"><span class="q">${t('quick')}</span></div><div class="nm">${P[k][L]}<span>${fmt(P[k].p)}</span></div><small>${t('cats')[P[k].c]}</small>${li >= 0 ? `<br><span class="lk">${t('inLookTag')} ${String(li + 1).padStart(2, '0')}</span>` : ''}</button>`;
+    const pin = li >= 0 ? LOOKS[li].pins.find(p => p[0] === k) : null;
+    const om = pin ? `<span class="om" style="background-image:url(${IMG(LOOKS[li].img)});background-position:${pin[1]}% ${pin[2]}%"></span><span class="omt">${t('onModel')}</span>` : '';
+    return `<button class="pc rv" data-k="${k}"><div class="ph"><img src="${IMG(P[k].img + '-s')}" alt="${P[k][L]}" loading="lazy">${om}<span class="q">${t('quick')}</span></div><div class="nm">${P[k][L]}<span>${fmt(P[k].p)}</span></div><small>${t('cats')[P[k].c]}</small>${li >= 0 ? `<br><span class="lk">${t('inLookTag')} ${String(li + 1).padStart(2, '0')}</span>` : ''}</button>`;
   }).join('');
   [...$('#grid').children].forEach(c => {
     c.onclick = () => openPdp(c.dataset.k);
@@ -142,6 +144,8 @@ function renderGrid() {
     c.addEventListener('pointermove', e => { const r = ph.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; ph.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(0)`; });
     c.addEventListener('pointerleave', () => { ph.style.transform = ''; });
   });
+  [...$('#grid').children].forEach(c => c.addEventListener('pointermove', e => { const r = c.querySelector('.ph').getBoundingClientRect(); c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%'); c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%'); }));
+  reveal();
 }
 
 /* ---------- PDP drawer ---------- */
@@ -158,7 +162,7 @@ function openPdp(k) {
   updPdp(); open('#pdp');
 }
 function updPdp() { const b = $('#pdpAdd'); b.disabled = !psz; b.classList.remove('ok'); b.textContent = psz ? `${t('toBag')} · ${fmt(P[pk].p)}` : t('pick'); }
-$('#pdpAdd').onclick = () => { if (!psz) return; bag.push({ k: pk, s: psz }); saveBag(); renderBag(); const b = $('#pdpAdd'); b.classList.add('ok'); b.textContent = t('inBag'); toast(t('inBag')); };
+$('#pdpAdd').onclick = () => { if (!psz) return; bag.push({ k: pk, s: psz }); saveBag(); renderBag(); fly($('#pdpImg'), 0); const b = $('#pdpAdd'); b.classList.add('ok'); b.textContent = t('inBag'); toast(t('inBag')); };
 const ph = $('#pdpPh');
 ph.addEventListener('pointermove', e => { if (RM) return; const r = ph.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; $('#pdpImg').style.transform = `scale(1.12) translate(${-x * 6}%,${-y * 6}%)`; });
 ph.addEventListener('pointerleave', () => { $('#pdpImg').style.transform = ''; });
@@ -196,6 +200,30 @@ function setLang(l) {
   if (pk && $('#pdp').classList.contains('on')) { const p = P[pk]; $('#pdpName').textContent = p[L]; $('#pdpDesc').textContent = p.d[L]; updPdp(); }
 }
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+
+/* ---------- effects: fly-to-bag, reveal, marquee, progress ---------- */
+function fly(src, delay) {
+  if (RM || !src) return; const r = src.getBoundingClientRect(), tgt = $('#bagBtn').getBoundingClientRect();
+  const im = document.createElement('img'); im.src = src.currentSrc || src.src; im.className = 'fly'; im.alt = '';
+  const sz = Math.min(110, Math.max(56, r.width * .5)); Object.assign(im.style, { left: (r.left + r.width / 2 - sz / 2) + 'px', top: (r.top + r.height / 2 - sz / 2) + 'px', width: sz + 'px', height: sz + 'px' });
+  document.body.appendChild(im);
+  const dx = tgt.left + tgt.width / 2 - (r.left + r.width / 2), dy = tgt.top + tgt.height / 2 - (r.top + r.height / 2);
+  const an = im.animate([{ transform: 'translate(0,0) scale(1) rotate(0)', opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .5 - 120}px) scale(.7) rotate(-8deg)`, opacity: 1, offset: .55 }, { transform: `translate(${dx}px,${dy}px) scale(.15) rotate(6deg)`, opacity: .2 }], { duration: 800, delay, easing: 'cubic-bezier(.3,.1,.3,1)', fill: 'both' });
+  an.onfinish = () => { im.remove(); const b = $('#bagBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); };
+}
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+function reveal() { document.querySelectorAll('.rv:not(.in)').forEach((el, i) => { el.style.setProperty('--d', (i % 4) * .07 + 's'); io ? io.observe(el) : el.classList.add('in'); }); }
+document.querySelectorAll('#infoGrid > div').forEach(d => d.classList.add('rv'));
+{
+  const words = ['KÖSHE', 'ТАРАЗ', 'STREETWEAR', 'ОЮ', 'KÖSHE', 'ОБРАЗЫ', 'ДАЛА'];
+  const unit = words.map((w, i) => i % 3 === 1 ? `<b>${w}</b>` : i % 3 === 2 ? `<i>✦</i><span>${w}</span>` : `<span>${w}</span>`).join('');
+  const mq = $('#mq'); mq.innerHTML = unit + unit;
+  let x = 0, v = 0, lastY = scrollY;
+  const tick = () => { const y = scrollY; v += (y - lastY) * .08; lastY = y; v *= .9; x -= .6 + Math.abs(v); const w = mq.scrollWidth / 2; if (-x > w) x += w; mq.style.transform = `translateX(${x}px) skewX(${Math.max(-12, Math.min(12, -v * 1.5))}deg)`;
+    $('#prog').style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`; requestAnimationFrame(tick); };
+  if (!RM) requestAnimationFrame(tick);
+}
+reveal();
 
 layout(); setLang('ru');
 })();
