@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KÖSHE — стритвир из Тараза · примерьте образ</title>
+<meta name="description" content="KÖSHE — городская одежда из Тараза. Шесть готовых образов: нажмите на точку, чтобы увидеть вещь, и возьмите весь образ со скидкой 15%.">
+<meta name="theme-color" content="#ececea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d0d'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='18' text-anchor='middle' fill='%23ececea'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:800;font-display:swap;src:url(fonts/onest-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(fonts/onest-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(fonts/onest-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Onest;font-weight:800;font-display:swap;src:url(fonts/onest-cyrillic-ext-800-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(fonts/onest-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20B8,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(fonts/onest-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20B8,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Onest;font-weight:800;font-display:swap;src:url(fonts/onest-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20B8,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#ececea;--stage:#dedede;--ink:#0d0d0d;--mut:#6f6f6c;--line:#d8d8d4;--card:#f6f6f4;--acc:#1f4d3a;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{font:400 15px/1.5 Onest,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.rib{background:var(--ink);color:#cfcfcb;font-size:12px;text-align:center;padding:7px 14px}.rib a{color:#fff;text-decoration:underline}
+header{position:sticky;top:0;z-index:40;background:rgba(236,236,234,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:28px;height:60px;padding:0 28px}
+.logo{font:900 22px/1 Onest;letter-spacing:.06em}
+.hd nav{display:flex;gap:22px;font-size:14px;color:var(--mut)}.hd nav a:hover{color:var(--ink)}
+.sp{margin-left:auto}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px}.lang button{min-width:38px;height:30px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mut)}.lang button.on{background:var(--ink);color:#fff}
+.bagb{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px}
+.bagb b{min-width:20px;height:20px;border-radius:10px;background:#fff;color:var(--ink);font-size:12px;display:grid;place-items:center;padding:0 5px}
+/* lookbook */
+.lb{max-width:1440px;margin:0 auto;padding:28px 28px 0;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px}
+.lb-head{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.lb-head h1{font:800 clamp(40px,5.4vw,76px)/.95 Onest;letter-spacing:-.04em}
+.lb-head p{color:var(--mut);max-width:40ch;margin-top:10px}
+.lookid{font-size:13px;color:var(--mut);text-align:right}.lookid b{display:block;color:var(--ink);font-size:16px;font-weight:700}
+.stage{position:relative;height:min(74vh,760px);min-height:520px;background:linear-gradient(#dbdbdb,#e6e6e6);border-radius:var(--r);overflow:hidden;touch-action:pan-y}
+.track{position:absolute;inset:0}
+.model{position:absolute;left:50%;top:0;height:100%;aspect-ratio:9/16;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.75,.2,1),filter .7s,opacity .7s;cursor:pointer}
+.model img{width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.model.on{cursor:default}
+.pins{position:absolute;inset:0;opacity:0;transition:opacity .4s .25s;pointer-events:none}
+.model.on .pins{opacity:1;pointer-events:auto}
+.pin{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.9);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.pin::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink);transition:transform .25s}
+.pin::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);animation:pulse 2s infinite}
+.pin.sel::after{background:var(--acc);transform:scale(1.3)}
+.pin span{position:absolute;left:42px;white-space:nowrap;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;opacity:0;transform:translateX(-6px);transition:.25s;pointer-events:none}
+.pin.l span{left:auto;right:42px;transform:translateX(6px)}
+.pin:hover span,.pin.sel span{opacity:1;transform:none}
+@keyframes pulse{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.tap{position:absolute;z-index:20;pointer-events:none;left:16px;top:16px;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--mut);background:rgba(255,255,255,.7);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.arrows{position:absolute;right:16px;bottom:14px;display:flex;gap:8px;z-index:20}
+.arrows button,.arr{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;border:1px solid var(--line);font-size:18px;transition:background .2s}
+.arrows button:hover{background:var(--ink);color:#fff}
+/* side */
+.side{position:sticky;top:76px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:14px}
+.side h2{font-size:15px;font-weight:700;display:flex;justify-content:space-between}.side h2 span{color:var(--mut);font-weight:500}
+.items{display:flex;flex-direction:column;gap:8px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:8px;border-radius:12px;border:1px solid transparent;transition:border-color .25s,background .25s;cursor:pointer;text-align:left;width:100%}
+.it:hover{background:#fff}.it.sel{border-color:var(--ink);background:#fff}
+.it img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--stage)}
+.it b{display:block;font-size:14px;font-weight:600;line-height:1.25}.it small{color:var(--mut);font-size:12px}
+.it .pr{font-weight:600;font-size:14px;white-space:nowrap}
+.bundle{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px;font-size:14px}
+.bundle .row{display:flex;justify-content:space-between}.bundle .row.m{color:var(--mut)}.bundle .row.s{color:var(--acc);font-weight:600}
+.bundle .row.t{font-size:18px;font-weight:700;margin-top:4px}
+.bundle p{font-weight:700}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;transition:transform .15s,background .2s}
+.cta:hover{background:#262626}.cta:active{transform:scale(.98)}
+.cta.ok{background:var(--acc)}
+.cta[disabled]{background:#bdbdb9;cursor:not-allowed}
+/* bottom look track */
+.looks{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 0 2px}.looks::-webkit-scrollbar{display:none}
+.looks button{flex:none;display:flex;gap:10px;align-items:center;height:48px;padding:0 16px 0 6px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--mut);transition:.25s}
+.looks button img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:var(--stage)}
+.looks button i{font-style:normal;font-size:12px}
+.looks button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* catalog */
+.sec{max-width:1440px;margin:0 auto;padding:88px 28px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+.sec-h h2{font:800 clamp(32px,4vw,52px)/1 Onest;letter-spacing:-.03em}
+.filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--mut)}.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pc{text-align:left;perspective:900px}
+.pc .ph{position:relative;aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:var(--stage);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform-style:preserve-3d}
+.pc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pc:hover .ph{box-shadow:0 22px 40px rgba(0,0,0,.12)}.pc:hover .ph img{transform:scale(1.04)}
+.pc .q{position:absolute;left:10px;right:10px;bottom:10px;height:40px;border-radius:10px;background:rgba(255,255,255,.9);font-size:13px;font-weight:600;display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:.3s}
+.pc:hover .q,.pc:focus-visible .q{opacity:1;transform:none}
+.pc .nm{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px;font-weight:600}.pc .nm span{white-space:nowrap}
+.pc small{color:var(--mut);font-size:13px}
+.pc .lk{display:inline-block;margin-top:2px;font-size:12px;color:var(--acc);font-weight:600}
+/* info */
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.info div{border-top:2px solid var(--ink);padding-top:14px}.info b{display:block;font-size:16px;margin-bottom:6px}.info p{color:var(--mut);font-size:14px}
+footer{max-width:1440px;margin:96px auto 0;padding:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+footer .logo{color:var(--ink);font-size:40px}
+/* drawers */
+.scrim{position:fixed;inset:0;background:rgba(13,13,13,.35);opacity:0;pointer-events:none;transition:opacity .35s;z-index:60}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg);z-index:70;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow:auto}
+.drawer.on{transform:none}
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.dr-h b{font-size:15px}.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:18px}
+.pdp-ph{position:relative;aspect-ratio:1;background:var(--stage);overflow:hidden;perspective:900px}
+.pdp-ph img{width:100%;height:100%;object-fit:cover;transition:transform .2s ease-out}
+.pdp-b{padding:22px 20px 28px;display:grid;gap:16px}
+.pdp-b h3{font:800 28px/1.05 Onest;letter-spacing:-.02em;text-transform:uppercase}
+.pdp-b .price{font-size:22px;font-weight:600}
+.pdp-b .desc{color:var(--mut);font-size:14px}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sizes button{height:48px;border-radius:10px;border:1px solid var(--line);font-weight:600;background:#fff;transition:.2s}
+.sizes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sz-l{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.bag-list{padding:12px 20px;display:grid;gap:10px;flex:1}
+.bi{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center}
+.bi img{width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--stage)}
+.bi b{font-size:14px;display:block}.bi small{color:var(--mut)}
+.bi .rm{font-size:12px;color:var(--mut);text-decoration:underline}
+.bag-f{padding:16px 20px 24px;border-top:1px solid var(--line);display:grid;gap:10px;position:sticky;bottom:0;background:var(--bg)}
+.empty{color:var(--mut);padding:40px 0;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:.35s;z-index:80;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1100px){.lb{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:repeat(3,1fr)}.info{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){.hd{gap:12px;padding:0 16px}.hd nav{display:none}.lb{padding:20px 16px 0}.sec{padding:64px 16px 0}.stage{height:68vh;min-height:460px}.lookid{text-align:left}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.info{grid-template-columns:1fr}.pin span{display:none}.arrows{right:10px}.bagb span{display:none}footer{padding:24px 16px}.toast{bottom:auto;top:74px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="rib" data-t="rib">Демо-сайт · бренд KÖSHE вымышленный · фото сгенерированы ИИ · сделано в <a href="https://nn16nn.github.io/demo/uslugi/">Nurbol Dev</a></div>
+<header><div class="hd">
+  <a class="logo" href="#top" aria-label="KÖSHE">KÖSHE</a>
+  <nav><a href="#looks" data-t="nLooks">Образы</a><a href="#catalog" data-t="nCat">Каталог</a><a href="#info" data-t="nInfo">Доставка</a></nav>
+  <div class="lang sp" role="group" aria-label="Язык"><button class="on" data-l="ru">РУС</button><button data-l="kk">ҚАЗ</button></div>
+  <button class="bagb" id="bagBtn" aria-label="Корзина"><span data-t="bag">Корзина</span><b id="bagN">0</b></button>
+</div></header>
+<main id="top">
+<section class="lb" id="looks">
+  <div class="lb-head">
+    <div><h1 data-t="h1">Примерьте образ.</h1><p data-t="sub">Шесть образов с головы до ног. Нажмите на точку — увидите вещь.</p></div>
+    <div class="lookid" aria-live="polite"><span id="lookNo">ОБРАЗ 01 / 06</span><b id="lookName">Городской вечер</b></div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="track" id="track"></div>
+    <p class="tap" data-t="tap">НАЖМИТЕ НА ТОЧКУ, ЧТОБЫ УВИДЕТЬ ВЕЩЬ</p>
+    <div class="arrows"><button id="prev" aria-label="Предыдущий образ">←</button><button id="next" aria-label="Следующий образ">→</button></div>
+  </div>
+  <aside class="side" aria-label="Вещи в образе">
+    <h2><span data-t="inLook">В этом образе</span><span id="cnt"></span></h2>
+    <div class="items" id="items"></div>
+    <div class="bundle" id="bundle"></div>
+    <button class="cta" id="addLook"></button>
+  </aside>
+  <div class="looks" id="lookNav" role="tablist" aria-label="Образы"></div>
+</section>
+
+<section class="sec" id="catalog">
+  <div class="sec-h"><h2 data-t="cat">Каталог</h2><div class="filters" id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="sec" id="info">
+  <div class="sec-h"><h2 data-t="info">Как покупать</h2></div>
+  <div class="info">
+    <div><b data-t="i1h">Примерка дома</b><p data-t="i1">По Таразу привезём 2 размера — оплатите тот, что подошёл.</p></div>
+    <div><b data-t="i2h">Доставка по Казахстану</b><p data-t="i2">Казпочта и СДЭК, 2–5 дней. Бесплатно от 40 000 ₸.</p></div>
+    <div><b data-t="i3h">Kaspi рассрочка</b><p data-t="i3">0-0-12 на весь образ. Оформление за минуту.</p></div>
+    <div><b data-t="i4h">Обмен 14 дней</b><p data-t="i4">Не подошло — поменяем на другой размер или вещь.</p></div>
+  </div>
+</section>
+</main>
+<footer><span class="logo">KÖSHE</span><div><span data-t="foot">Тараз · ул. Толе би, 52 (демо) · +7 706 697 97 72</span><br><span data-t="foot2">Демо-сайт · бренд вымышленный · сделано в Nurbol Dev</span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="pdp" aria-hidden="true" aria-label="Товар">
+  <div class="dr-h"><b id="pdpIdx">01 / 14</b><button class="x" data-close aria-label="Закрыть">×</button></div>
+  <div class="pdp-ph" id="pdpPh"><img id="pdpImg" alt=""></div>
+  <div class="pdp-b">
+    <div><h3 id="pdpName"></h3><p class="price" id="pdpPrice"></p></div>
+    <p class="desc" id="pdpDesc"></p>
+    <div><div class="sz-l"><span data-t="size">Размер</span><span data-t="sizeHint">Сидит по размеру</span></div></div>
+    <div class="sizes" id="sizes"></div>
+    <button class="cta" id="pdpAdd" disabled></button>
+  </div>
+</aside>
+<aside class="drawer" id="bag" aria-hidden="true" aria-label="Корзина">
+  <div class="dr-h"><b data-t="bag">Корзина</b><button class="x" data-close aria-label="Закрыть">×</button></div>
+  <div class="bag-list" id="bagList"></div>
+  <div class="bag-f" id="bagF"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
