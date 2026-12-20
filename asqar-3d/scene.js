@@ -95,7 +95,7 @@ export function initScene(canvas, { onHover, onPick, reduced, mobile, flatsOf })
   scene.add(city);
 
   const fillerMat = new THREE.MeshStandardMaterial({ color: 0x2a3343, roughness: .9 });
-  for (let i = 0; i < 40; i++) { const a = rnd() * Math.PI * 2, R = 9 + rnd() * 10; const h = .3 + rnd() * 1.4;
+  for (let i = 0; i < 40; i++) { const a = rnd() * Math.PI * 2, R = 10 + rnd() * 14; const h = .3 + rnd() * .9;
     const b = new THREE.Mesh(new THREE.BoxGeometry(.6 + rnd() * .8, h, .6 + rnd() * .8), fillerMat); b.position.set(Math.cos(a) * R, h / 2, Math.sin(a) * R); b.rotation.y = rnd(); scene.add(b); }
 
   const concrete = new THREE.MeshStandardMaterial({ color: 0xded5c6, roughness: .78 });
