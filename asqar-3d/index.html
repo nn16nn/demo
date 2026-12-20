@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASQAR Residence — Тараз · 3D демо</title>
-<meta name="description" content="ASQAR Residence — Тараздағы тұрғын үй кешенінің 3D демо-сайты: қабат пен пәтер таңдау, ипотека есебі. Бренд ойдан шығарылған, сайтты Nurbol Dev жасады.">
+<title>ASQAR Residence — Алматы · 3D демо</title>
+<meta name="description" content="ASQAR Residence — Алматыдағы тұрғын үй кешенінің 3D демо-сайты: қабат пен пәтер таңдау, ипотека есебі. Бренд ойдан шығарылған, сайтты Nurbol Dev жасады.">
 <meta name="theme-color" content="#0d1420">
 <style>
 @font-face{font-family:U;font-weight:500;font-display:swap;src:url(fonts/commissioner-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
@@ -19,6 +19,15 @@
 @font-face{font-family:G;font-weight:600;font-display:swap;src:url(fonts/golos-text-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
 @font-face{font-family:G;font-weight:600;font-display:swap;src:url(fonts/golos-text-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:G;font-weight:600;font-display:swap;src:url(fonts/golos-text-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:D;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:D;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:D;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:D;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:D;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:D;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:D;font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-ext-500-italic.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:D;font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:D;font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
 :root{--ink:#0d1420;--ink2:#141d2c;--ink3:#1c2738;--line:rgba(233,226,214,.12);--sand:#e9e2d6;--mute:#9aa3b2;--amber:#f2b45a;--amber2:#ffcf86;--ok:#7fc79a;--r:14px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -47,8 +56,9 @@ main{position:relative;z-index:2;pointer-events:none}
 .hero>*{pointer-events:auto}
 .kick{font-size:14px;color:var(--amber2);display:flex;align-items:center;gap:10px;margin-bottom:22px}
 .kick::before{content:"";width:28px;height:1px;background:var(--amber2)}
-h1{font-family:U;font-weight:700;font-size:clamp(40px,6.4vw,92px);line-height:.98;letter-spacing:-.025em;max-width:11ch}
-h1 span{display:block;color:var(--amber)}
+h1{font-family:D;font-weight:500;font-size:clamp(52px,8vw,124px);line-height:.92;letter-spacing:-.02em;max-width:11ch}
+h1>span:not(.w){display:block;color:var(--amber);font-style:italic}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}h1 .w>i{display:inline-block;font-style:inherit}
 .lead{max-width:44ch;color:#c9ced6;font-size:clamp(16px,1.3vw,19px);margin:26px 0 34px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .facts{display:flex;gap:clamp(20px,3vw,48px);margin-top:56px;flex-wrap:wrap}
@@ -61,7 +71,7 @@ h1 span{display:block;color:var(--amber)}
 .pick{min-height:100dvh;display:grid;grid-template-columns:1fr minmax(340px,440px);gap:40px;padding:90px clamp(20px,4vw,56px) 60px;pointer-events:none}
 .pick .hint{align-self:end;pointer-events:none;font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center}
 .panel{pointer-events:auto;background:rgba(17,25,38,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:26px;align-self:center;max-height:calc(100dvh - 140px);overflow:auto}
-.panel h2{font-family:U;font-weight:500;font-size:24px;line-height:1.15;margin-bottom:6px}
+.panel h2{font-family:D;font-weight:600;font-size:32px;line-height:1.15;margin-bottom:6px}
 .panel .sub{color:var(--mute);font-size:14px;margin-bottom:18px}
 .floorbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .floorbar .num{font-family:U;font-weight:700;font-size:46px;line-height:1;min-width:2.2ch;font-variant-numeric:tabular-nums}
@@ -84,13 +94,13 @@ h1 span{display:block;color:var(--amber)}
 .solid{position:relative;z-index:3;background:var(--ink)}
 section.blk{padding:clamp(70px,9vw,130px) clamp(20px,4vw,56px)}
 .wrap{max-width:1200px;margin:0 auto}
-h2.big{font-family:U;font-weight:500;font-size:clamp(28px,3.4vw,48px);line-height:1.08;letter-spacing:-.015em;max-width:18ch;margin-bottom:18px}
+h2.big{font-family:D;font-weight:500;font-size:clamp(36px,4.6vw,68px);line-height:1;letter-spacing:-.01em;max-width:18ch;margin-bottom:18px}
 p.dek{color:#bcc3cf;max-width:56ch;font-size:17px}
 /* layouts */
 .lay{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
 .lay article{background:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px}
 .lay svg{width:100%;height:auto;background:#0f1724;border-radius:12px}
-.lay h3{font-family:U;font-weight:500;font-size:19px}
+.lay h3{font-family:D;font-weight:600;font-size:28px}
 .lay .row{display:flex;justify-content:space-between;color:var(--mute);font-size:14.5px}
 .lay .row b{color:var(--sand);font-weight:600;font-variant-numeric:tabular-nums}
 /* calc */
@@ -133,7 +143,7 @@ footer{position:relative;z-index:3;background:#0a0f18;padding:34px clamp(20px,4v
 .modal.on{display:grid}
 .modal .box{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:28px;max-width:860px;width:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;max-height:92dvh;overflow:auto}
 .modal svg{width:100%;height:auto;background:#0f1724;border-radius:14px}
-.modal h3{font-family:U;font-weight:500;font-size:24px;margin-bottom:6px}
+.modal h3{font-family:D;font-weight:600;font-size:34px;margin-bottom:6px}
 .modal .x{position:absolute;right:22px;top:18px;font-size:28px;color:#fff}
 .modal dl{display:grid;grid-template-columns:1fr auto;gap:10px;font-size:15px;color:var(--mute);margin:18px 0 24px}
 .modal dd{color:var(--sand);text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
@@ -152,26 +162,51 @@ footer{position:relative;z-index:3;background:#0a0f18;padding:34px clamp(20px,4v
   .modal .box{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.scrollcue i{animation:none}html{scroll-behavior:auto}}
+
+#pre{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+#pre.out{opacity:0;visibility:hidden}
+#pre .in{text-align:center}
+#pre .mk{font-family:U;font-weight:700;letter-spacing:.3em;font-size:15px;color:var(--sand);margin-bottom:22px}
+#pre .bar{width:220px;height:1px;background:#2a3548;position:relative;overflow:hidden}
+#pre .bar i{position:absolute;inset:0;background:var(--amber);transform-origin:left;transform:scaleX(var(--p,0))}
+#pre .pc{font-family:U;font-size:13px;color:var(--mute);margin-top:12px;font-variant-numeric:tabular-nums}
+.cur{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid rgba(242,180,90,.8);border-radius:50%;pointer-events:none;z-index:90;transition:width .25s,height .25s,margin .25s,background .25s;mix-blend-mode:difference}
+.cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(242,180,90,.15)}
+@media (pointer:coarse){.cur{display:none}}
+.dn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;font-size:13px;color:#c9ced6}
+.dn b{width:26px;height:26px;border-radius:50%;background:var(--ink3);display:grid;place-items:center;position:relative;overflow:hidden}
+.dn b::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--amber2);box-shadow:inset -4px -2px 0 0 var(--ink3);transition:box-shadow .4s}
+.day .dn b::before{box-shadow:inset 0 0 0 0 var(--ink3),0 0 10px var(--amber2)}
+.mq{position:relative;z-index:3;background:var(--amber);color:#1b1206;overflow:hidden;white-space:nowrap;font-family:D;font-style:italic;font-weight:500;font-size:clamp(26px,3vw,40px);padding:14px 0}
+.mq div{display:inline-block;animation:mq 28s linear infinite}.mq span{margin:0 28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.facts b{font-family:D;font-weight:600;font-size:clamp(34px,3.2vw,48px);line-height:1}
+.out .pay{font-family:D;font-weight:600}
+.floorbar .num{font-family:U;font-weight:700;font-size:48px}
+@media (prefers-reduced-motion:reduce){.mq div{animation:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 </head>
 <body>
+<div id="pre"><div class="in"><div class="mk">ASQAR</div><div class="bar"><i></i></div><div class="pc" id="pc">0%</div></div></div>
+<div class="cur" id="cur"></div>
 <div class="demo" data-t="demo">Демо-сайт · ASQAR Residence бренді ойдан шығарылған · сайтты <a href="../uslugi/">Nurbol Dev</a> жасады</div>
 <canvas id="c3d" aria-label="ASQAR Residence 3D моделі"></canvas>
 <header>
   <a class="logo" href="#top"><i></i>ASQAR</a>
   <nav><a href="#pick" data-t="n1">Пәтер таңдау</a><a href="#plans" data-t="n2">Жоспарлар</a><a href="#calc" data-t="n3">Ипотека</a><a href="#loc" data-t="n4">Орналасуы</a></nav>
+  <button class="dn" id="dn" aria-label="Күн / түн"><b></b><span data-t="dn">Түн</span></button>
   <div class="lang"><button class="on" data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button></div>
 </header>
 <main id="top">
   <section class="hero" id="hero">
-    <div class="kick" data-t="kick">Тараз · Қаратау көрінісі · 2027</div>
-    <h1 data-t="h1">Биіктен <span>көрінетін үй</span></h1>
-    <p class="lead" data-t="lead">18 қабатты тұрғын үй кешені: ауласы машинасыз, терезеден Қаратау көрінеді. Қабат пен пәтерді тікелей үйдің 3D моделінен таңдаңыз.</p>
+    <div class="kick" data-t="kick">Алматы · Алатау көрінісі · 2027</div>
+    <h1 data-t="h1">Тауға қараған <span>үй</span></h1>
+    <p class="lead" data-t="lead">18 қабатты бизнес-класс тұрғын үй кешені: ауласы машинасыз, терезеден Алатау көрінеді. Қабат пен пәтерді тікелей үйдің 3D моделінен таңдаңыз.</p>
     <div class="cta"><a class="btn pri" href="#pick" data-t="c1">Пәтер таңдау →</a><a class="btn sec" href="#calc" data-t="c2">Ипотеканы есептеу</a></div>
     <div class="facts">
-      <div><b>18</b><span data-t="f1">қабат</span></div>
-      <div><b>214</b><span data-t="f2">пәтер</span></div>
+      <div><b data-n="18">18</b><span data-t="f1">қабат</span></div>
+      <div><b data-n="214">214</b><span data-t="f2">пәтер</span></div>
       <div><b>3,2 м</b><span data-t="f3">төбе биіктігі</span></div>
       <div><b>IV тоқсан 2027</b><span data-t="f4">тапсыру</span></div>
     </div>
@@ -200,12 +235,13 @@ footer{position:relative;z-index:3;background:#0a0f18;padding:34px clamp(20px,4v
     <div class="lay" id="lay"></div>
   </div></section>
 
+  <div class="mq" aria-hidden="true"><div><span>Алатау көрінісі</span>·<span>Машинасыз аула</span>·<span>Жерасты паркингі</span>·<span>Төбесі 3,2 м</span>·<span>Lobby мен консьерж</span>·<span>Алатау көрінісі</span>·<span>Машинасыз аула</span>·<span>Жерасты паркингі</span>·<span>Төбесі 3,2 м</span>·<span>Lobby мен консьерж</span>·</div></div>
   <section class="blk" id="calc" style="background:var(--ink2)"><div class="wrap">
     <h2 class="big rv" data-t="ch">Айлық төлемді бірден біліңіз</h2>
     <p class="dek rv" data-t="cd">Пәтер бағасын, алғашқы жарнаны және мерзімді жылжытыңыз.</p>
     <div class="calc">
       <div class="in rv">
-        <div class="field"><label><span data-t="k1">Пәтер бағасы</span><b id="vPrice"></b></label><input type="range" id="rPrice" min="18000000" max="60000000" step="500000" value="30000000"></div>
+        <div class="field"><label><span data-t="k1">Пәтер бағасы</span><b id="vPrice"></b></label><input type="range" id="rPrice" min="25000000" max="120000000" step="500000" value="55000000"></div>
         <div class="field"><label><span data-t="k2">Алғашқы жарна</span><b id="vDown"></b></label><input type="range" id="rDown" min="10" max="70" step="1" value="20"></div>
         <div class="field"><label><span data-t="k3">Мерзімі</span><b id="vTerm"></b></label><input type="range" id="rTerm" min="3" max="25" step="1" value="20"></div>
         <div class="field" style="margin:0"><label><span data-t="k4">Жылдық мөлшерлеме</span><b id="vRate"></b></label><input type="range" id="rRate" min="5" max="22" step=".5" value="14"></div>
@@ -231,7 +267,7 @@ footer{position:relative;z-index:3;background:#0a0f18;padding:34px clamp(20px,4v
         <rect x="200" y="140" width="90" height="70" rx="6" fill="#23402f"/>
         <circle cx="245" cy="175" r="44" fill="none" stroke="#f2b45a" stroke-dasharray="4 6" opacity=".5"/>
         <circle cx="245" cy="175" r="11" fill="#f2b45a"/><circle cx="245" cy="175" r="22" fill="none" stroke="#f2b45a" opacity=".6"><animate attributeName="r" values="12;30;12" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="3s" repeatCount="indefinite"/></circle>
-        <g fill="#e9e2d6" font-family="G" font-size="13"><circle cx="110" cy="90" r="5"/><text x="120" y="86" data-t="m1">Мектеп</text><circle cx="380" cy="150" r="5"/><text x="390" y="146" data-t="m2">Саябақ</text><circle cx="330" cy="330" r="5"/><text x="340" y="326">Талас</text><circle cx="90" cy="300" r="5"/><text x="100" y="296" data-t="m3">Бала-бақша</text></g>
+        <g fill="#e9e2d6" font-family="G" font-size="13"><circle cx="110" cy="90" r="5"/><text x="120" y="86" data-t="m1">Мектеп</text><circle cx="380" cy="150" r="5"/><text x="390" y="146" data-t="m2">Саябақ</text><circle cx="330" cy="330" r="5"/><text x="340" y="326">Есентай</text><circle cx="90" cy="300" r="5"/><text x="100" y="296" data-t="m3">Бала-бақша</text></g>
       </svg></div>
       <ul class="near rv" id="near"></ul>
     </div>
@@ -262,6 +298,7 @@ footer{position:relative;z-index:3;background:#0a0f18;padding:34px clamp(20px,4v
 </div></div>
 
 <script src="vendor/gsap.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
