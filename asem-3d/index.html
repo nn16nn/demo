@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ÄSEM — зергерлік үй · 3D сақина құрастыру (демо)</title>
-<meta name="description" content="ÄSEM — Алматыдағы зергерлік үйдің 3D демо-сайты: сақинаны металы, тасы және оймышымен 3D-де құрастыру. Бренд ойдан шығарылған, сайтты Nurbol Dev жасады.">
+<title>ÄSEM — зергерлік үй · 3D әшекей құрастыру (демо)</title>
+<meta name="description" content="ÄSEM — Алматыдағы зергерлік үйдің 3D демо-сайты: сақина, сырға, алқа, білезік және сыйлық жинағын 3D-де құрастыру. Бренд ойдан шығарылған, сайтты Nurbol Dev жасады.">
 <meta name="theme-color" content="#0b1513">
 <style>
 @font-face{font-family:P;font-display:swap;src:url(fonts/prata-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
@@ -75,6 +75,19 @@ h1 .w>i{display:inline-block;font-style:normal}
 .panel{align-self:center;max-height:calc(100dvh - 110px);overflow:auto;scrollbar-width:thin;background:rgba(15,29,26,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:26px;padding:26px 28px}
 .panel h2{font-family:P;font-weight:400;font-size:28px;line-height:1.1;margin-bottom:6px}
 .panel .sub{color:var(--mute);font-size:14px;margin-bottom:18px}
+.types{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.types button{display:grid;justify-items:center;gap:4px;padding:10px 2px 8px;border:1px solid var(--line);border-radius:12px;font-size:12px;line-height:1.2;color:#cdd5d1;transition:border-color .25s,background .25s}
+.types button svg{width:24px;height:24px;color:var(--ch2)}
+.types button.on{border-color:var(--ch);background:rgba(217,178,124,.1);color:var(--iv)}
+.types button:hover{border-color:rgba(217,178,124,.6)}
+.grp.off{display:none}
+.setw{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.setim{border-radius:26px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 45%,#1a302b,#0b1513 70%);aspect-ratio:900/640}
+.setim img{width:100%;height:100%;object-fit:cover;display:block}
+.settx .dek{margin:24px 0 26px}
+.setl{list-style:none;display:grid;gap:12px;margin-bottom:34px;font-size:15.5px;color:#dde3e0}
+.setl li{display:flex;gap:12px;align-items:center}.setl li::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--ch);flex:none}
+.setp{font-family:P;font-size:26px;color:var(--ch2);align-self:center;margin-left:8px;font-variant-numeric:tabular-nums}
 .grp{margin-bottom:17px}
 .grp>label,.grp>.lb{display:flex;justify-content:space-between;font-size:13px;font-weight:600;letter-spacing:.04em;color:#cdd5d1;margin-bottom:10px}
 .grp .lb b{color:var(--ch2);font-weight:600}
@@ -151,7 +164,7 @@ footer{position:relative;z-index:3;background:#070e0d;border-top:1px solid var(-
   .hero{align-content:start;min-height:auto;padding-top:calc(44dvh - 80px);padding-bottom:70px;background:linear-gradient(transparent 36%,rgba(11,21,19,.85) 52%,var(--bg) 80%)}
   .cue{display:none}
   .conf{grid-template-columns:1fr;padding-top:48dvh}.panel{align-self:start;max-height:none;overflow:visible;background:rgba(15,29,26,.9)}.conf .hint{display:none}
-  .col{grid-template-columns:1fr 1fr}.steps,.trust,.bq{grid-template-columns:1fr}
+  .col{grid-template-columns:1fr 1fr}.steps,.trust,.bq,.setw{grid-template-columns:1fr}
 }
 @media (max-width:520px){.col{grid-template-columns:1fr}.acts{grid-template-columns:1fr}.assure{gap:14px}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.mq div,.cue i::after{animation:none}}
@@ -165,7 +178,7 @@ footer{position:relative;z-index:3;background:#070e0d;border-top:1px solid var(-
 <canvas id="c3d" aria-label="3D сақина"></canvas>
 <header>
   <a class="logo" href="#top">ÄSEM</a>
-  <nav><a href="#conf" data-t="n1">Құрастыру</a><a href="#col" data-t="n2">Коллекция</a><a href="#craft" data-t="n3">Шеберхана</a><a href="#bq" data-t="n4">Бутик</a></nav>
+  <nav><a href="#conf" data-t="n1">Құрастыру</a><a href="#col" data-t="n2">Коллекция</a><a href="#set" data-t="n5">Жинақ</a><a href="#craft" data-t="n3">Шеберхана</a><a href="#bq" data-t="n4">Бутик</a></nav>
   <div class="lang"><button class="on" data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button></div>
   <a class="btn pri hbtn" href="#bq" style="padding:11px 18px;font-size:13.5px" data-t="hb">Жазылу</a>
 </header>
@@ -173,22 +186,23 @@ footer{position:relative;z-index:3;background:#070e0d;border-top:1px solid var(-
   <section class="hero" id="hero">
     <div class="kick" data-t="kick">Алматы · қолдан жасалған зергерлік бұйымдар</div>
     <h1 data-t="h1">Мәңгі <em>жарқырайтын</em> сәт</h1>
-    <p class="lead" data-t="lead">Сақинаны өзіңіз құрастырыңыз: металды, тасты және оймышты таңдаңыз — нәтижесін бірден 3D-де көресіз.</p>
-    <div class="cta"><a class="btn pri" href="#conf" data-t="c1">Сақина құрастыру</a><a class="btn ghost" href="#col" data-t="c2">Коллекцияны көру</a></div>
+    <p class="lead" data-t="lead">Сақина, сырға, алқа немесе білезікті өзіңіз құрастырыңыз: металды, тасты және салмағын таңдаңыз — нәтижесін бірден 3D-де көресіз.</p>
+    <div class="cta"><a class="btn pri" href="#conf" data-t="c1">Әшекей құрастыру</a><a class="btn ghost" href="#col" data-t="c2">Коллекцияны көру</a></div>
     <div class="assure"><span data-t="a1">Әр тасқа сертификат</span><span data-t="a2">Өмір бойы күтім</span><span data-t="a3">14 күнде дайын</span></div>
     <div class="cue"><i></i><span data-t="cue">Төмен айналдырыңыз</span></div>
   </section>
   <section class="conf" id="conf">
-    <p class="hint" data-t="hint">Сақинаны айналдыру үшін тартыңыз</p>
+    <p class="hint" data-t="hint">Айналдыру үшін тартыңыз</p>
     <div class="panel rv">
-      <h2 data-t="ct">Сақинаңызды құрастырыңыз</h2>
+      <h2 data-t="ct">Әшекейіңізді құрастырыңыз</h2>
       <p class="sub" data-t="cs">Әр өзгеріс 3D модельде бірден көрінеді.</p>
+      <div class="grp"><div class="lb"><span data-t="g0">Бұйым</span><b id="vType"></b></div><div class="types" id="swType" role="tablist"></div></div>
       <div class="grp"><div class="lb"><span data-t="g1">Металл</span><b id="vMetal"></b></div><div class="sw" id="swMetal"></div></div>
       <div class="grp"><div class="lb"><span data-t="g2">Тас</span><b id="vStone"></b></div><div class="sw gem" id="swStone"></div></div>
       <div class="grp"><div class="lb"><span data-t="g3">Тастың салмағы</span><b id="vCt"></b></div><input type="range" id="rCt" min="0.5" max="3" step="0.1" value="1" aria-label="Карат"></div>
-      <div class="grp"><div class="lb"><span data-t="g4">Өлшемі</span></div><div class="sizes" id="sizes"></div></div>
-      <div class="grp"><label for="eng"><span data-t="g5">Оймыш (14 әріпке дейін)</span></label><input class="eng" id="eng" maxlength="14" placeholder="Мәңгі бірге" autocomplete="off"></div>
-      <dl class="sum"><dt data-t="s1">Металл</dt><dd id="pMetal"></dd><dt data-t="s2">Тас</dt><dd id="pStone"></dd><dt data-t="s3">Оймыш</dt><dd id="pEng"></dd></dl>
+      <div class="grp" id="gSize"><div class="lb"><span data-t="g4">Өлшемі</span><b id="vSize"></b></div><div class="sizes" id="sizes"></div></div>
+      <div class="grp" id="gEng"><label for="eng"><span data-t="g5">Оймыш (14 әріпке дейін)</span></label><input class="eng" id="eng" maxlength="14" placeholder="Мәңгі бірге" autocomplete="off"></div>
+      <dl class="sum"><dt data-t="s0">Бұйым</dt><dd id="pType"></dd><dt data-t="s1">Металл</dt><dd id="pMetal"></dd><dt data-t="s2">Тас</dt><dd id="pStone"></dd><dt data-t="s3" id="tEng">Оймыш</dt><dd id="pEng"></dd><dt data-t="s4">Сыйлық қорабы</dt><dd data-t="s4v">тегін</dd></dl>
       <div class="total"><span data-t="tt">Жалпы баға</span><b id="pTotal"></b></div>
       <div class="acts"><a class="btn pri" href="#bq" id="bBook" data-t="b1">Бутикте көру</a><button class="btn ghost" id="bWa" data-t="b2">WhatsApp-қа жіберу</button></div>
       <p class="note" data-t="nt">Баға шамамен. Нақты бағаны шебер тасты таңдағаннан кейін айтады.</p>
@@ -198,8 +212,17 @@ footer{position:relative;z-index:3;background:#070e0d;border-top:1px solid var(-
 <div class="solid">
   <div class="mq" aria-hidden="true"><div><span>Сәуле</span><em>✦</em><span>Көктем</span><em>✦</em><span>Түнгі аспан</span><em>✦</em><span>Анар</span><em>✦</em><span>Сәуле</span><em>✦</em><span>Көктем</span><em>✦</em><span>Түнгі аспан</span><em>✦</em><span>Анар</span><em>✦</em></div></div>
   <section class="blk" id="col"><div class="wrap">
-    <div class="hd"><h2 class="big rv" data-t="colh">Төрт <em>коллекция</em> — бір шеберхана</h2><p class="dek rv" data-t="cold">Кез келген сақинаны 3D-де ашып, металы мен тасын өзгертіңіз.</p></div>
+    <div class="hd"><h2 class="big rv" data-t="colh">Төрт <em>коллекция</em> — бір шеберхана</h2><p class="dek rv" data-t="cold">Кез келген әшекейді 3D-де ашып, металы мен тасын өзгертіңіз.</p></div>
     <div class="col" id="cards"></div>
+  </div></section>
+  <section class="blk setb" id="set"><div class="wrap setw">
+    <div class="setim rv"><img id="setImg" alt="ÄSEM сыйлық жинағы" width="900" height="640"></div>
+    <div class="settx">
+      <h2 class="big rv" data-t="seth">Бір қорапта — <em>толық жинақ</em></h2>
+      <p class="dek rv" data-t="setd">Сақина, сырға және алқа бір металл мен бір таспен жасалады. Барқыт қорапқа салып, қолмен жазылған хатпен береміз.</p>
+      <ul class="setl rv"><li data-t="sl1">Үш бұйым бір стильде</li><li data-t="sl2">Жинаққа 12% жеңілдік</li><li data-t="sl3">Барқыт қорап пен сертификаттар</li></ul>
+      <div class="cta rv"><button class="btn pri" type="button" id="bSet" data-t="setb">Жинақты 3D-де ашу</button><span class="setp" id="setPrice"></span></div>
+    </div>
   </div></section>
   <section class="blk" id="craft" style="background:var(--bg2)"><div class="wrap">
     <div class="hd"><h2 class="big rv" data-t="crh">Эскизден <em>сақинаға</em> дейін</h2></div>
@@ -225,7 +248,7 @@ footer{position:relative;z-index:3;background:#070e0d;border-top:1px solid var(-
       <label><span data-t="f1">Атыңыз</span><input name="n" required autocomplete="name"></label>
       <label><span data-t="f2">Телефон</span><input name="p" type="tel" required autocomplete="tel" placeholder="+7 700 000 00 00"></label>
       <label><span data-t="f3">Күні</span><input name="d" type="date" required></label>
-      <label><span data-t="f4">Таңдаған сақина</span><input name="r" id="fRing" readonly></label>
+      <label><span data-t="f4">Таңдаған әшекей</span><input name="r" id="fRing" readonly></label>
       <button class="btn pri" type="submit" data-t="f5">Жазылу</button>
       <p class="ok" id="ok" data-t="f6">Рақмет! Бұл демо-сайт, өтінім ешқайда жіберілмейді.</p>
     </form>
