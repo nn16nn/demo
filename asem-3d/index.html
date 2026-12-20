@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÄSEM — зергерлік үй · 3D сақина құрастыру (демо)</title>
+<meta name="description" content="ÄSEM — Алматыдағы зергерлік үйдің 3D демо-сайты: сақинаны металы, тасы және оймышымен 3D-де құрастыру. Бренд ойдан шығарылған, сайтты Nurbol Dev жасады.">
+<meta name="theme-color" content="#0b1513">
+<style>
+@font-face{font-family:P;font-display:swap;src:url(fonts/prata-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:P;font-display:swap;src:url(fonts/prata-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:P;font-display:swap;src:url(fonts/prata-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Prata;font-display:swap;src:url(fonts/prata-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F}
+@font-face{font-family:Prata;font-display:swap;src:url(fonts/prata-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+04B0-04B1}
+@font-face{font-family:Prata;font-display:swap;src:url(fonts/prata-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:R;font-weight:400;font-display:swap;src:url(fonts/raleway-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:R;font-weight:400;font-display:swap;src:url(fonts/raleway-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:R;font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:R;font-weight:500;font-display:swap;src:url(fonts/raleway-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:R;font-weight:500;font-display:swap;src:url(fonts/raleway-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:R;font-weight:500;font-display:swap;src:url(fonts/raleway-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:R;font-weight:600;font-display:swap;src:url(fonts/raleway-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:R;font-weight:600;font-display:swap;src:url(fonts/raleway-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:R;font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{--bg:#0b1513;--bg2:#0f1d1a;--bg3:#152824;--iv:#efe9df;--mute:#9fb0aa;--ch:#d9b27c;--ch2:#f0d2a4;--em:#2f6b57;--line:rgba(239,233,223,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--iv);font-family:R,system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;font-variant-numeric:lining-nums}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:1.5px solid var(--ch);outline-offset:4px;border-radius:4px}
+::selection{background:var(--ch);color:var(--bg)}
+#pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity 1s,visibility 1s}
+#pre.out{opacity:0;visibility:hidden}
+#pre .w{font-family:P;font-size:44px;letter-spacing:.24em;padding-left:.24em}
+#pre .l{width:180px;height:1px;background:rgba(239,233,223,.15);margin:22px auto 0;overflow:hidden}
+#pre .l i{display:block;height:100%;background:var(--ch);transform-origin:left;transform:scaleX(var(--p,0))}
+.demo{position:relative;z-index:30;background:#060c0b;color:#b9c4bf;font-size:12.5px;text-align:center;padding:7px 14px;letter-spacing:.01em}
+.demo a{color:var(--ch2)}
+#c3d{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.cur{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ch2);pointer-events:none;z-index:95;transition:width .3s,height .3s,margin .3s,background .3s,border .3s}
+.cur.big{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(217,178,124,.08);border:1px solid rgba(240,210,164,.7)}
+@media (pointer:coarse){.cur{display:none}}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:30px;padding:18px clamp(20px,4vw,64px);background:linear-gradient(rgba(11,21,19,.9),rgba(11,21,19,0))}
+.logo{font-family:P;font-size:22px;letter-spacing:.22em;text-decoration:none}
+nav{display:flex;gap:28px;margin-left:auto;font-size:14px;font-weight:500}
+nav a{text-decoration:none;color:#cdd5d1;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--ch);transform:scaleX(0);transform-origin:right;transition:transform .4s}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.lang{display:flex;gap:2px;font-size:12.5px;font-weight:600}
+.lang button{padding:6px 9px;color:var(--mute);border-radius:999px}.lang button.on{color:var(--bg);background:var(--iv)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:15px 26px;font-weight:600;font-size:14.5px;letter-spacing:.02em;text-decoration:none;transition:background .3s,color .3s,border-color .3s;will-change:transform}
+.btn.pri{background:var(--ch);color:#1a1208}.btn.pri:hover{background:var(--ch2)}
+.btn.ghost{border:1px solid rgba(239,233,223,.32)}.btn.ghost:hover{border-color:var(--ch);color:var(--ch2)}
+main{position:relative;z-index:2;pointer-events:none}
+main a,main button,main input,main select,main .panel{pointer-events:auto}
+/* hero */
+.hero{min-height:calc(100dvh - 76px);display:grid;align-content:center;padding:30px clamp(20px,4vw,64px) 100px}
+.kick{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--ch2);margin-bottom:26px;display:flex;align-items:center;gap:14px}
+.kick::before{content:"";width:34px;height:1px;background:var(--ch)}
+h1{font-family:P;font-weight:400;font-size:clamp(40px,7.4vw,118px);line-height:1;letter-spacing:-.015em;max-width:9.5ch}
+h1 em{font-style:normal;color:var(--ch)}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
+h1 .w>i{display:inline-block;font-style:normal}
+.lead{max-width:40ch;color:#c5cfcb;font-size:clamp(16px,1.25vw,18.5px);margin:30px 0 38px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.assure{display:flex;gap:26px;margin-top:54px;font-size:13.5px;color:var(--mute);flex-wrap:wrap}
+.assure span{display:flex;align-items:center;gap:9px}
+.assure span::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--ch)}
+.cue{position:absolute;left:clamp(20px,4vw,64px);bottom:26px;font-size:12px;color:var(--mute);letter-spacing:.12em;display:flex;gap:12px;align-items:center}
+.cue i{width:40px;height:1px;background:var(--mute);position:relative;overflow:hidden}.cue i::after{content:"";position:absolute;inset:0;background:var(--ch);animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+/* configurator */
+.conf{min-height:100dvh;display:grid;grid-template-columns:1fr minmax(360px,460px);gap:40px;padding:90px clamp(20px,4vw,64px) 70px}
+.conf .hint{align-self:end;font-size:13px;color:var(--mute);letter-spacing:.04em}
+.panel{align-self:center;max-height:calc(100dvh - 110px);overflow:auto;scrollbar-width:thin;background:rgba(15,29,26,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:26px;padding:26px 28px}
+.panel h2{font-family:P;font-weight:400;font-size:28px;line-height:1.1;margin-bottom:6px}
+.panel .sub{color:var(--mute);font-size:14px;margin-bottom:18px}
+.grp{margin-bottom:17px}
+.grp>label,.grp>.lb{display:flex;justify-content:space-between;font-size:13px;font-weight:600;letter-spacing:.04em;color:#cdd5d1;margin-bottom:10px}
+.grp .lb b{color:var(--ch2);font-weight:600}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{display:flex;align-items:center;gap:9px;padding:8px 13px 8px 9px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;transition:border-color .25s,background .25s}
+.sw button i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 -3px 6px rgba(0,0,0,.25),inset 0 2px 4px rgba(255,255,255,.45)}
+.sw button.on{border-color:var(--ch);background:rgba(217,178,124,.1)}
+.sw button:hover{border-color:rgba(217,178,124,.6)}
+.gem i{transform:rotate(45deg);border-radius:4px!important}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:linear-gradient(var(--ch),var(--ch)) 0/var(--p,30%) 100% no-repeat,rgba(239,233,223,.18);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--iv);border:4px solid var(--ch);cursor:grab}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--iv);border:4px solid var(--ch);cursor:grab}
+.sizes{display:flex;gap:6px}
+.sizes button{flex:1;padding:9px 0;border:1px solid var(--line);border-radius:10px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.sizes button.on{border-color:var(--ch);background:rgba(217,178,124,.1);color:var(--ch2)}
+.eng{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:P;font-size:17px;letter-spacing:.04em}
+.eng:focus{outline:1.5px solid var(--ch);outline-offset:0;border-color:transparent}
+.sum{border-top:1px solid var(--line);padding-top:18px;margin-top:6px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:13.5px;color:var(--mute)}
+.sum dd{text-align:right;color:#dde3e0;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 16px}
+.total span{font-size:13px;color:var(--mute)}
+.total b{font-family:P;font-weight:400;font-size:34px;color:var(--ch2);font-variant-numeric:tabular-nums}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+/* solid */
+.solid{position:relative;z-index:3;background:var(--bg)}
+.mq{background:var(--bg2);border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0;font-family:P;font-size:clamp(26px,3vw,42px);color:#dfd6c6}
+.mq div{display:inline-block;animation:mq 34s linear infinite}.mq span{margin:0 34px}.mq em{font-style:normal;color:var(--ch)}
+@keyframes mq{to{transform:translateX(-50%)}}
+section.blk{padding:clamp(80px,10vw,150px) clamp(20px,4vw,64px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:54px;flex-wrap:wrap}
+h2.big{font-family:P;font-weight:400;font-size:clamp(38px,4.6vw,70px);line-height:1.04;letter-spacing:-.01em;max-width:14ch}
+h2.big em{font-style:normal;color:var(--ch)}
+p.dek{color:#b9c4bf;max-width:44ch;font-size:16.5px}
+.col{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;border-radius:22px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;transform-style:preserve-3d;transition:border-color .4s;display:flex;flex-direction:column}
+.card:hover{border-color:rgba(217,178,124,.45)}
+.card .im{aspect-ratio:1;background:radial-gradient(circle at 50% 45%,#1a302b,#0b1513 70%);overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.06)}
+.card .tx{padding:20px 20px 22px;display:grid;gap:4px;flex:1}
+.card h3{font-family:P;font-weight:400;font-size:24px}
+.card .m{font-size:13px;color:var(--mute)}
+.card .pr{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-variant-numeric:tabular-nums;font-size:15px}
+.card .pr button{font-size:13px;font-weight:600;color:var(--ch2);border-bottom:1px solid rgba(240,210,164,.4);padding-bottom:2px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,46px)}
+.steps div{border-top:1px solid var(--line);padding-top:26px}
+.steps b{font-family:P;font-weight:400;font-size:46px;color:var(--ch);line-height:1;display:block;margin-bottom:16px}
+.steps h3{font-family:P;font-weight:400;font-size:26px;margin-bottom:10px}
+.steps p{color:#b9c4bf;font-size:15.5px}
+.orn{display:block;width:100%;max-width:520px;height:40px;margin:70px auto 0;color:var(--ch);opacity:.7}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.trust div{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:30px}
+.trust h3{font-family:P;font-weight:400;font-size:24px;margin:16px 0 8px}
+.trust p{color:#b9c4bf;font-size:15px}
+.trust svg{width:34px;height:34px;color:var(--ch)}
+.bq{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.bq p.dek{margin-top:24px}
+.bq dl{display:grid;grid-template-columns:auto 1fr;gap:14px 28px;margin-top:34px;font-size:15.5px}
+.bq dt{color:var(--mute)}
+form{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:32px;display:grid;gap:16px}
+form label{display:grid;gap:8px;font-size:13px;font-weight:600;letter-spacing:.03em;color:#cdd5d1}
+form input,form select{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:14px;width:100%;font-weight:400}
+form input:focus,form select:focus{outline:1.5px solid var(--ch);outline-offset:0;border-color:transparent}
+.ok{display:none;color:#9fd3b6;font-size:14px}
+footer{position:relative;z-index:3;background:#070e0d;border-top:1px solid var(--line);padding:34px clamp(20px,4vw,64px);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--iv);color:var(--bg);font-weight:600;font-size:14px;padding:13px 20px;border-radius:999px;opacity:0;transition:.4s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:980px){
+  nav,.hbtn{display:none}
+  .hero{align-content:start;min-height:auto;padding-top:calc(44dvh - 80px);padding-bottom:70px;background:linear-gradient(transparent 36%,rgba(11,21,19,.85) 52%,var(--bg) 80%)}
+  .cue{display:none}
+  .conf{grid-template-columns:1fr;padding-top:48dvh}.panel{align-self:start;max-height:none;overflow:visible;background:rgba(15,29,26,.9)}.conf .hint{display:none}
+  .col{grid-template-columns:1fr 1fr}.steps,.trust,.bq{grid-template-columns:1fr}
+}
+@media (max-width:520px){.col{grid-template-columns:1fr}.acts{grid-template-columns:1fr}.assure{gap:14px}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.mq div,.cue i::after{animation:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<div id="pre"><div><div class="w">ÄSEM</div><div class="l"><i></i></div></div></div>
+<div class="cur" id="cur"></div>
+<div class="demo" data-t="demo">Демо-сайт · ÄSEM бренді ойдан шығарылған · сайтты <a href="../uslugi/">Nurbol Dev</a> жасады</div>
+<canvas id="c3d" aria-label="3D сақина"></canvas>
+<header>
+  <a class="logo" href="#top">ÄSEM</a>
+  <nav><a href="#conf" data-t="n1">Құрастыру</a><a href="#col" data-t="n2">Коллекция</a><a href="#craft" data-t="n3">Шеберхана</a><a href="#bq" data-t="n4">Бутик</a></nav>
+  <div class="lang"><button class="on" data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button></div>
+  <a class="btn pri hbtn" href="#bq" style="padding:11px 18px;font-size:13.5px" data-t="hb">Жазылу</a>
+</header>
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="kick" data-t="kick">Алматы · қолдан жасалған зергерлік бұйымдар</div>
+    <h1 data-t="h1">Мәңгі <em>жарқырайтын</em> сәт</h1>
+    <p class="lead" data-t="lead">Сақинаны өзіңіз құрастырыңыз: металды, тасты және оймышты таңдаңыз — нәтижесін бірден 3D-де көресіз.</p>
+    <div class="cta"><a class="btn pri" href="#conf" data-t="c1">Сақина құрастыру</a><a class="btn ghost" href="#col" data-t="c2">Коллекцияны көру</a></div>
+    <div class="assure"><span data-t="a1">Әр тасқа сертификат</span><span data-t="a2">Өмір бойы күтім</span><span data-t="a3">14 күнде дайын</span></div>
+    <div class="cue"><i></i><span data-t="cue">Төмен айналдырыңыз</span></div>
+  </section>
+  <section class="conf" id="conf">
+    <p class="hint" data-t="hint">Сақинаны айналдыру үшін тартыңыз</p>
+    <div class="panel rv">
+      <h2 data-t="ct">Сақинаңызды құрастырыңыз</h2>
+      <p class="sub" data-t="cs">Әр өзгеріс 3D модельде бірден көрінеді.</p>
+      <div class="grp"><div class="lb"><span data-t="g1">Металл</span><b id="vMetal"></b></div><div class="sw" id="swMetal"></div></div>
+      <div class="grp"><div class="lb"><span data-t="g2">Тас</span><b id="vStone"></b></div><div class="sw gem" id="swStone"></div></div>
+      <div class="grp"><div class="lb"><span data-t="g3">Тастың салмағы</span><b id="vCt"></b></div><input type="range" id="rCt" min="0.5" max="3" step="0.1" value="1" aria-label="Карат"></div>
+      <div class="grp"><div class="lb"><span data-t="g4">Өлшемі</span></div><div class="sizes" id="sizes"></div></div>
+      <div class="grp"><label for="eng"><span data-t="g5">Оймыш (14 әріпке дейін)</span></label><input class="eng" id="eng" maxlength="14" placeholder="Мәңгі бірге" autocomplete="off"></div>
+      <dl class="sum"><dt data-t="s1">Металл</dt><dd id="pMetal"></dd><dt data-t="s2">Тас</dt><dd id="pStone"></dd><dt data-t="s3">Оймыш</dt><dd id="pEng"></dd></dl>
+      <div class="total"><span data-t="tt">Жалпы баға</span><b id="pTotal"></b></div>
+      <div class="acts"><a class="btn pri" href="#bq" id="bBook" data-t="b1">Бутикте көру</a><button class="btn ghost" id="bWa" data-t="b2">WhatsApp-қа жіберу</button></div>
+      <p class="note" data-t="nt">Баға шамамен. Нақты бағаны шебер тасты таңдағаннан кейін айтады.</p>
+    </div>
+  </section>
+</main>
+<div class="solid">
+  <div class="mq" aria-hidden="true"><div><span>Сәуле</span><em>✦</em><span>Көктем</span><em>✦</em><span>Түнгі аспан</span><em>✦</em><span>Анар</span><em>✦</em><span>Сәуле</span><em>✦</em><span>Көктем</span><em>✦</em><span>Түнгі аспан</span><em>✦</em><span>Анар</span><em>✦</em></div></div>
+  <section class="blk" id="col"><div class="wrap">
+    <div class="hd"><h2 class="big rv" data-t="colh">Төрт <em>коллекция</em> — бір шеберхана</h2><p class="dek rv" data-t="cold">Кез келген сақинаны 3D-де ашып, металы мен тасын өзгертіңіз.</p></div>
+    <div class="col" id="cards"></div>
+  </div></section>
+  <section class="blk" id="craft" style="background:var(--bg2)"><div class="wrap">
+    <div class="hd"><h2 class="big rv" data-t="crh">Эскизден <em>сақинаға</em> дейін</h2></div>
+    <div class="steps">
+      <div class="rv"><b>01</b><h3 data-t="st1">Эскиз</h3><p data-t="sp1">Сіздің идеяңыз бойынша шебер эскиз бен 3D модель жасайды.</p></div>
+      <div class="rv"><b>02</b><h3 data-t="st2">Құю және өңдеу</h3><p data-t="sp2">Алтын немесе платина қолмен құйылып, айнадай жылтыратылады.</p></div>
+      <div class="rv"><b>03</b><h3 data-t="st3">Тас орнату</h3><p data-t="sp3">Тасты лупамен тексеріп, алты тісті қапсырмаға бекітеміз.</p></div>
+    </div>
+    <svg class="orn" viewBox="0 0 520 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 20H200M320 20H520"/><path d="M230 20c0-10 10-14 16-8s-2 14-8 10M290 20c0-10-10-14-16-8s2 14 8 10M246 20c6-10 22-10 28 0-6 10-22 10-28 0z"/><circle cx="260" cy="20" r="3" fill="currentColor"/></svg>
+  </div></section>
+  <section class="blk"><div class="wrap">
+    <div class="hd"><h2 class="big rv" data-t="trh">Сенімді <em>сатып алу</em></h2></div>
+    <div class="trust">
+      <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg><h3 data-t="t1">Сертификаты бар тас</h3><p data-t="tp1">Әр тасқа салмағы, тазалығы мен түсі жазылған құжат беріледі.</p></div>
+      <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><h3 data-t="t2">Өмір бойы күтім</h3><p data-t="tp2">Жылына бір рет тегін тазалау, жылтырату және тісті тексеру.</p></div>
+      <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 10h16v10H4zM2 7h20v3H2zM12 7v13"/><path d="M12 7c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1z"/></svg><h3 data-t="t3">Сыйлыққа дайын</h3><p data-t="tp3">Былғары қорап, қолмен жазылған хат және тегін өлшем түзету.</p></div>
+    </div>
+  </div></section>
+  <section class="blk" id="bq" style="background:var(--bg2)"><div class="wrap bq">
+    <div><h2 class="big rv" data-t="bqh">Бутикке <em>жазылыңыз</em></h2><p class="dek rv" data-t="bqd">Шебер сізге тастарды жеке көрсетеді. Кездесу 40 минутқа созылады, кофе бізден.</p>
+      <dl class="rv"><dt data-t="d1">Мекенжай</dt><dd data-t="dd1">Алматы, бутик ÄSEM</dd><dt data-t="d2">Жұмыс уақыты</dt><dd data-t="dd2">Күн сайын 10:00–21:00</dd><dt data-t="d3">Байланыс</dt><dd>+7 700 000 00 00</dd></dl></div>
+    <form class="rv" id="form">
+      <label><span data-t="f1">Атыңыз</span><input name="n" required autocomplete="name"></label>
+      <label><span data-t="f2">Телефон</span><input name="p" type="tel" required autocomplete="tel" placeholder="+7 700 000 00 00"></label>
+      <label><span data-t="f3">Күні</span><input name="d" type="date" required></label>
+      <label><span data-t="f4">Таңдаған сақина</span><input name="r" id="fRing" readonly></label>
+      <button class="btn pri" type="submit" data-t="f5">Жазылу</button>
+      <p class="ok" id="ok" data-t="f6">Рақмет! Бұл демо-сайт, өтінім ешқайда жіберілмейді.</p>
+    </form>
+  </div></section>
+</div>
+<footer><span>© 2026 ÄSEM · <span data-t="ft">демо, бренд ойдан шығарылған</span></span><span>3D-сайт: <a href="../uslugi/">Nurbol Dev</a></span></footer>
+<div class="toast" id="toast"></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
