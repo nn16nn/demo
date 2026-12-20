@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KÖBIK — автожуу · Астана (демо)</title>
+<meta name="description" content="KÖBIK — Астанадағы мульт-стильдегі автожуудың демо-сайты: скроллмен жүретін 3D анимация, баға калькуляторы, онлайн жазылу. Бренд ойдан шығарылған, сайтты Nurbol Dev жасады.">
+<meta name="theme-color" content="#cdeefa">
+<link rel="preload" as="image" href="frames/f_001.jpg">
+<style>
+@font-face{font-family:R;font-weight:800;font-display:swap;src:url(fonts/rubik-cyrillic-ext-800-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:R;font-weight:800;font-display:swap;src:url(fonts/rubik-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:R;font-weight:800;font-display:swap;src:url(fonts/rubik-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:R;font-weight:700;font-display:swap;src:url(fonts/rubik-cyrillic-ext-700-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:R;font-weight:700;font-display:swap;src:url(fonts/rubik-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:R;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:N;font-weight:500;font-display:swap;src:url(fonts/nunito-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:N;font-weight:500;font-display:swap;src:url(fonts/nunito-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:N;font-weight:500;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:N;font-weight:700;font-display:swap;src:url(fonts/nunito-cyrillic-ext-700-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:N;font-weight:700;font-display:swap;src:url(fonts/nunito-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:N;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:N;font-weight:800;font-display:swap;src:url(fonts/nunito-cyrillic-ext-800-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:N;font-weight:800;font-display:swap;src:url(fonts/nunito-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:N;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}
+:root{--sky:#cdeefa;--sky2:#e9f8fd;--ink:#1d2b4a;--ink2:#46557a;--teal:#2bb3a3;--yel:#ffcc2e;--cor:#ff5a4e;--pink:#ff5a8a;--blue:#3a7bff;--paper:#fffdf6;--sh:4px 4px 0 var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--sky);color:var(--ink);font-family:N,system-ui,sans-serif;font-weight:500;font-size:16.5px;line-height:1.55;overflow-x:hidden}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+.ic{width:22px;height:22px;flex:none}
+.demo{background:var(--ink);color:#dfe8ff;font-size:12.5px;text-align:center;padding:7px 14px;position:relative;z-index:40}
+.demo a{color:var(--yel)}
+/* floating pill nav */
+nav.pill{position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:7px 7px 7px 16px;box-shadow:var(--sh);width:min(860px,calc(100% - 24px))}
+.logo{display:flex;align-items:center;gap:8px;font-family:R;font-weight:800;font-size:22px;letter-spacing:.02em;text-decoration:none;margin-right:auto}
+.logo i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pink);border:2.5px solid var(--ink);position:relative}
+.logo i::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;top:5px;left:6px}
+nav.pill a.l{font-weight:800;font-size:14.5px;text-decoration:none;padding:8px 12px;border-radius:999px;transition:background .2s}
+nav.pill a.l:hover{background:var(--sky)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;font-weight:800;font-size:12.5px}
+.lang button{padding:5px 9px}.lang button.on{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:R;font-weight:700;font-size:16px;padding:13px 22px;border-radius:999px;border:2.5px solid var(--ink);box-shadow:var(--sh);text-decoration:none;transition:transform .15s,box-shadow .15s;background:var(--yel);white-space:nowrap}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.w{background:#fff}.btn.s{padding:9px 16px;font-size:14.5px;box-shadow:3px 3px 0 var(--ink)}
+/* scroll story */
+#story{position:relative;height:560vh}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(var(--sky),#c4e9f5)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.load{position:absolute;right:18px;bottom:18px;font-weight:800;font-size:12.5px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:4px 10px;transition:opacity .4s}
+.hero-tx{position:absolute;left:clamp(18px,5vw,72px);top:calc(50% + 10px);transform:translateY(-50%);max-width:560px}
+.hero-tx .tag{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:5px 12px 5px 8px;box-shadow:3px 3px 0 var(--ink);margin-bottom:18px}
+.hero-tx .tag .ic{width:18px;height:18px;color:var(--teal)}
+h1{font-family:R;font-weight:800;font-size:clamp(40px,6vw,86px);line-height:.98;letter-spacing:-.015em;text-wrap:balance}
+h1 .mud{color:#8a5a33}h1 .shine{color:var(--pink);display:inline-block;position:relative}
+h1 .shine::after{content:"";position:absolute;right:-.32em;top:-.1em;width:.34em;height:.34em;background:var(--yel);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(.5) rotate(45deg)}}
+.hero-tx p{font-size:clamp(16px,1.4vw,19px);font-weight:700;color:var(--ink2);margin:18px 0 26px;max-width:40ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.step{position:absolute;right:clamp(18px,5vw,72px);top:50%;width:min(360px,calc(100% - 36px));background:var(--paper);border:2.5px solid var(--ink);border-radius:24px;padding:20px 22px;box-shadow:6px 6px 0 var(--ink);opacity:0;transform:translateY(calc(-50% + 30px)) rotate(2deg);transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.step.on{opacity:1;transform:translateY(-50%) rotate(-1.5deg)}
+.step .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink);font-family:R;font-weight:800;font-size:18px;margin-bottom:10px}
+.step h3{font-family:R;font-weight:800;font-size:26px;line-height:1.1;margin-bottom:6px}
+.step p{color:var(--ink2);font-weight:700;font-size:15.5px}
+.track{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:7px 12px;box-shadow:3px 3px 0 var(--ink)}
+.track span{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:#8b97b3;transition:color .3s}
+.track span i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff;transition:background .3s}
+.track span.on{color:var(--ink)}.track span.on i{background:var(--teal)}
+.track b{width:18px;height:2.5px;background:var(--ink);border-radius:2px;opacity:.3}
+.done{position:absolute;left:50%;top:16%;transform:translate(-50%,-20px) scale(.9);text-align:center;opacity:0;transition:opacity .4s,transform .5s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.done.on{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
+.done h2{font-family:R;font-weight:800;font-size:clamp(34px,5vw,66px);line-height:1;-webkit-text-stroke:2.5px var(--ink);color:#fff;paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink)}
+.done p{display:inline-block;font-weight:800;margin:12px 0 18px;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:5px 14px;box-shadow:3px 3px 0 var(--ink)}
+.done .btn{display:flex;width:max-content;margin:0 auto}
+/* sections */
+section.b{scroll-margin-top:90px;padding:clamp(70px,9vw,130px) clamp(18px,4vw,56px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hd{text-align:center;margin-bottom:46px}
+h2.big{font-family:R;font-weight:800;font-size:clamp(34px,4.6vw,62px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.hd p{color:var(--ink2);font-weight:700;margin-top:12px;font-size:17.5px}
+.seg{display:inline-flex;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px;box-shadow:3px 3px 0 var(--ink);margin-top:22px}
+.seg button{padding:8px 16px;border-radius:999px;font-weight:800;font-size:14.5px;display:flex;gap:7px;align-items:center}
+.seg button.on{background:var(--ink);color:#fff}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.pc{background:var(--paper);border:2.5px solid var(--ink);border-radius:28px;padding:26px 24px 24px;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;position:relative;transition:transform .25s}
+.pc:hover{transform:translateY(-6px) rotate(-.6deg)}
+.pc.hot{background:var(--yel)}
+.pc .badge{position:absolute;top:-16px;right:20px;background:var(--pink);color:#fff;font-weight:800;font-size:13px;border:2.5px solid var(--ink);border-radius:999px;padding:4px 12px;transform:rotate(4deg)}
+.pc .ico{width:54px;height:54px;border-radius:16px;border:2.5px solid var(--ink);display:grid;place-items:center;margin-bottom:14px}
+.pc .ico .ic{width:28px;height:28px}
+.pc h3{font-family:R;font-weight:800;font-size:28px}
+.pc .t{font-weight:800;color:var(--ink2);font-size:14px;display:flex;gap:6px;align-items:center;margin:2px 0 14px}
+.pc .t .ic{width:16px;height:16px}
+.pc .p{font-family:R;font-weight:800;font-size:40px;line-height:1;margin-bottom:16px;font-variant-numeric:tabular-nums}
+.pc .p small{font-size:16px;font-family:N;font-weight:800;color:var(--ink2)}
+.pc ul{list-style:none;display:grid;gap:9px;margin-bottom:24px;flex:1}
+.pc li{display:flex;gap:9px;font-weight:700;font-size:15.5px}
+.pc li .ic{width:20px;height:20px;color:var(--teal);margin-top:2px}
+.pc.hot li .ic{color:var(--ink)}
+/* booking */
+.book{background:var(--teal)}
+.bk{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.card{background:var(--paper);border:2.5px solid var(--ink);border-radius:28px;padding:26px;box-shadow:6px 6px 0 var(--ink)}
+.card h3{font-family:R;font-weight:800;font-size:22px;margin-bottom:14px;display:flex;gap:9px;align-items:center}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:22px}
+.days button,.slots button{border:2.5px solid var(--ink);border-radius:16px;background:#fff;font-weight:800;padding:9px 4px;line-height:1.15;transition:transform .15s,background .15s}
+.days button small{display:block;font-size:12px;color:var(--ink2);font-weight:700}
+.days button.on,.slots button.on{background:var(--yel);box-shadow:3px 3px 0 var(--ink);transform:translate(-2px,-2px)}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.slots button{padding:10px 2px;font-size:15px;font-variant-numeric:tabular-nums}
+.slots button:disabled{background:repeating-linear-gradient(-45deg,#eef2f8 0 6px,#e1e7f1 6px 12px);color:#9aa6c0;text-decoration:line-through;cursor:not-allowed;border-color:#9aa6c0}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:800;font-size:14px}
+input{border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;background:#fff;font-weight:700;width:100%}
+input:focus{outline:3px solid var(--blue);outline-offset:1px}
+.sum{display:flex;justify-content:space-between;align-items:center;background:var(--sky2);border:2px dashed var(--ink);border-radius:16px;padding:12px 14px;font-weight:800;font-size:15px;gap:10px}
+.ticket{display:none;text-align:center;background:var(--yel);border:2.5px solid var(--ink);border-radius:22px;padding:18px;box-shadow:4px 4px 0 var(--ink);animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.ticket b{display:block;font-family:R;font-weight:800;font-size:30px}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+/* loyalty */
+.loy{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:var(--paper);border:2.5px solid var(--ink);border-radius:30px;padding:26px;box-shadow:6px 6px 0 var(--ink);position:relative}
+.stamps::before{content:"KÖBIK CARD";position:absolute;top:-15px;left:24px;background:var(--pink);color:#fff;font-family:R;font-weight:800;font-size:14px;border:2.5px solid var(--ink);border-radius:999px;padding:3px 12px}
+.stamp{aspect-ratio:1;border-radius:50%;border:2.5px dashed #8b97b3;display:grid;place-items:center;font-family:R;font-weight:800;font-size:22px;color:#8b97b3;transition:all .3s}
+.stamp.on{border-style:solid;border-color:var(--ink);background:radial-gradient(circle at 32% 30%,#fff 0 12%,transparent 13%),radial-gradient(circle at 50% 50%,#bfeaff,#7fd4ff);color:var(--ink);animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.stamp.free{border-color:var(--ink);border-style:solid;background:var(--yel);color:var(--ink)}
+.stamp.free .ic{width:30px;height:30px}
+.loy h2{margin-bottom:14px}
+.loy p{font-weight:700;color:var(--ink2);margin-bottom:22px;font-size:17.5px}
+/* final */
+.fin{position:relative;overflow:hidden;background:var(--pink);color:#fff;text-align:center}
+#bub{position:absolute;inset:0;width:100%;height:100%}
+.fin .wrap{position:relative}
+.fin h2{-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink)}
+.fin p{font-weight:800;font-size:18px;margin:16px auto 26px;max-width:40ch;color:#fff}
+.facts{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+.facts>span{display:flex;gap:8px;align-items:center;background:#fff;color:var(--ink);font-weight:800;border:2.5px solid var(--ink);border-radius:999px;padding:8px 14px;box-shadow:3px 3px 0 var(--ink)}
+footer{background:var(--ink);color:#c9d4ee;font-size:13.5px;padding:26px clamp(18px,4vw,56px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--yel)}
+.rv{opacity:0;transform:translateY(30px) scale(.97);transition:opacity .6s,transform .7s cubic-bezier(.3,1.4,.5,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+  nav.pill a.l{display:none}
+  .hero-tx{top:auto;bottom:82px;transform:none;right:18px}
+  .hero-tx p{margin:12px 0 18px}
+  .step{top:auto;bottom:80px;right:50%;transform:translate(50%,30px) rotate(2deg)}
+  .step.on{transform:translate(50%,0) rotate(-1.5deg)}
+  .track span em{display:none}.track{gap:5px}
+  .done{top:13%;width:100%}
+  .price,.bk,.loy{grid-template-columns:1fr}
+  .pc .p{font-size:36px}
+  .slots{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}h1 .shine::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo" data-t="demo">Демо-сайт · KÖBIK бренді ойдан шығарылған · сайтты <a href="../uslugi/">Nurbol Dev</a> жасады</div>
+<nav class="pill" aria-label="Мәзір">
+  <a class="logo" href="#story"><i></i>KÖBIK</a>
+  <a class="l" href="#price" data-t="n1">Бағалар</a><a class="l" href="#book" data-t="n2">Жазылу</a><a class="l" href="#loy" data-t="n3">Бонус</a>
+  <div class="lang"><button class="on" data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button></div>
+  <a class="btn s" href="#book" data-t="nb">Жазылу</a>
+</nav>
+<section id="story">
+  <div class="stage">
+    <canvas id="cv" aria-label="Мульт автожуу анимациясы"></canvas>
+    <div class="load" id="load">0%</div>
+    <div class="hero-tx" id="heroTx">
+      <div class="tag"><span data-ic="droplets"></span><span data-t="tag">Астана · 24/7 · 15 минут</span></div>
+      <h1 data-t="h1">Кірлеп кірдің — <span class="shine">жарқырап</span> шық</h1>
+      <p data-t="lead">Төмен айналдырыңыз: көлігіңіз көбіктен, щеткадан, шаюдан өтіп, жаңадай болып шығады.</p>
+      <div class="cta"><a class="btn" href="#book" data-t="c1">Уақытқа жазылу</a><a class="btn w" href="#price" data-t="c2">Бағаларды көру</a></div>
+    </div>
+    <div class="step" data-a=".17" data-b=".40" style="--c:var(--pink)"><span class="n" style="background:var(--pink)">1</span><h3 data-t="s1h">Белсенді көбік</h3><p data-t="s1p">Қалың көбік кір мен тұзды жібітеді. Бояуға зиянсыз.</p></div>
+    <div class="step" data-a=".40" data-b=".56"><span class="n" style="background:var(--blue);color:#fff">2</span><h3 data-t="s2h">Жұмсақ щеткалар</h3><p data-t="s2p">Микрофибра щеткалар кірді сызатсыз жуып кетеді.</p></div>
+    <div class="step" data-a=".56" data-b=".70"><span class="n" style="background:var(--teal)">3</span><h3 data-t="s3h">Таза сумен шаю</h3><p data-t="s3p">Осмос суы — кепкенде дақ қалдырмайды.</p></div>
+    <div class="step" data-a=".70" data-b=".85"><span class="n" style="background:var(--yel)">4</span><h3 data-t="s4h">Кептіру мен жылтыр</h3><p data-t="s4p">Ауамен кептіріп, қорғайтын балауыз жағамыз.</p></div>
+    <div class="done" id="done"><h2 data-t="dh">Жаңадай болды!</h2><p data-t="dp">Бар болғаны 15 минут</p><a class="btn" href="#book" data-t="c1b">Уақытқа жазылу</a></div>
+    <div class="track" id="track"><span><i></i><em data-t="k1">Көбік</em></span><b></b><span><i></i><em data-t="k2">Щетка</em></span><b></b><span><i></i><em data-t="k3">Шаю</em></span><b></b><span><i></i><em data-t="k4">Жылтыр</em></span></div>
+  </div>
+</section>
+<section class="b" id="price"><div class="wrap">
+  <div class="hd rv"><h2 class="big" data-t="ph">Жуу түрін таңдаңыз</h2><p data-t="pp">Баға көліктің өлшеміне қарай бірден есептеледі.</p>
+    <div class="seg" id="cls" role="tablist"></div></div>
+  <div class="price" id="cards"></div>
+</div></section>
+<section class="b book" id="book"><div class="wrap">
+  <div class="hd rv"><h2 class="big" data-t="bh">Кезексіз келіңіз</h2><p data-t="bp" style="color:var(--ink)">Күн мен уақытты таңдаңыз — бокс сізді күтіп тұрады.</p></div>
+  <div class="bk">
+    <div class="card rv"><h3><span data-ic="calendar-days"></span><span data-t="bd">Күні</span></h3><div class="days" id="days"></div>
+      <h3><span data-ic="clock"></span><span data-t="bt">Уақыты</span></h3><div class="slots" id="slots"></div></div>
+    <div class="card rv">
+      <form id="form">
+        <div class="sum"><span id="sumL"></span><span id="sumP"></span></div>
+        <label><span data-t="f1">Атыңыз</span><input name="n" required autocomplete="name"></label>
+        <label><span data-t="f2">Телефон</span><input name="p" type="tel" required autocomplete="tel" placeholder="+7 700 000 00 00"></label>
+        <label><span data-t="f3">Көлік нөмірі</span><input name="c" placeholder="001 ABC 01" autocomplete="off"></label>
+        <button class="btn" type="submit" data-t="f4">Жазылу</button>
+      </form>
+      <div class="ticket" id="ticket"><span data-t="tk">Талоныңыз</span><b id="tkn"></b><span id="tkw"></span><p style="font-size:13px;margin-top:8px" data-t="tkd">Демо: өтінім ешқайда жіберілмейді.</p></div>
+    </div>
+  </div>
+</div></section>
+<section class="b" id="loy"><div class="wrap loy">
+  <div class="rv"><h2 class="big" data-t="lh">Бесеуін жудың — алтыншысы тегін</h2><p data-t="lp">Әр жуудан кейін картаңызға көпіршік қосылады. Басып көріңіз.</p><button class="btn" id="stampBtn" type="button" data-t="lb">Көпіршік қосу</button></div>
+  <div class="stamps rv" id="stamps"></div>
+</div></section>
+<section class="b fin"><canvas id="bub" aria-hidden="true"></canvas><div class="wrap">
+  <h2 class="big rv" data-t="fh">Көлігің жуынуға дайын ба?</h2>
+  <p class="rv" data-t="fp">Астана, демо-мекенжай. Тәулік бойы ашық, 6 бокс, күту залында тегін кофе.</p>
+  <a class="btn rv" href="#book" data-t="fb">Уақытқа жазылу</a>
+  <div class="facts rv"><span><span data-ic="clock"></span><span data-t="x1">24/7</span></span><span><span data-ic="shield-check"></span><span data-t="x2">Сызатсыз щеткалар</span></span><span><span data-ic="phone"></span>+7 700 000 00 00</span></div>
+</div></section>
+<footer><span>© 2026 KÖBIK · <span data-t="ft">демо, бренд ойдан шығарылған</span></span><span>3D-сайт: <a href="../uslugi/">Nurbol Dev</a> · <span data-t="ic">белгішелер</span>: Lucide</span></footer>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
