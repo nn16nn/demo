@@ -1,107 +1,99 @@
 import { icon } from './icons.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer:fine)').matches;
 const N = 150, pad = i => String(i).padStart(3, '0');
 
 /* ---------- i18n ---------- */
 const T = { kk: {}, ru: {
   demo: 'Демо-сайт · бренд KÖBIK вымышленный · сайт сделал <a href="../uslugi/">Nurbol Dev</a>',
-  n1: 'Цены', n2: 'Запись', n3: 'Бонусы', nb: 'Записаться', tag: 'Астана · 24/7 · 15 минут',
-  h1: 'Заехал грязным — <span class="shine">выезжай</span> сияющим',
-  lead: 'Листайте вниз: машина пройдёт пену, щётки и ополаскивание — и выедет как новая.',
-  c1: 'Записаться', c2: 'Смотреть цены', c1b: 'Записаться',
-  s1h: 'Активная пена', s1p: 'Густая пена размягчает грязь и соль. Безопасно для краски.',
-  s2h: 'Мягкие щётки', s2p: 'Щётки из микрофибры моют без царапин.',
-  s3h: 'Ополаскивание', s3p: 'Осмос-вода — без разводов после высыхания.',
-  s4h: 'Сушка и блеск', s4p: 'Сушим воздухом и наносим защитный воск.',
-  dh: 'Как новая!', dp: 'Всего за 15 минут', k1: 'Пена', k2: 'Щётки', k3: 'Вода', k4: 'Блеск',
-  ph: 'Выберите мойку', pp: 'Цена сразу пересчитывается под размер машины.',
-  bh: 'Без очереди', bp: 'Выберите день и время — бокс будет ждать вас.', bd: 'День', bt: 'Время',
-  f1: 'Ваше имя', f2: 'Телефон', f3: 'Госномер', f4: 'Записаться', tk: 'Ваш талон', tkd: 'Демо: заявка никуда не отправляется.',
-  lh: 'Помой пять раз — шестая мойка бесплатно', lp: 'После каждой мойки на карту добавляется пузырёк. Нажмите и проверьте.', lb: 'Добавить пузырёк',
-  fh: 'Машина готова к мойке?', fp: 'Астана, демо-адрес. Открыто круглосуточно, 6 боксов, бесплатный кофе в зале ожидания.', fb: 'Записаться',
-  x1: '24/7', x2: 'Щётки без царапин', ft: 'демо, бренд вымышленный', ic: 'иконки',
+  n1: 'Цены', n2: 'Запись', n3: 'Абонемент', nb: 'Записаться',
+  h1: 'Мойка.<br>Новый <span>уровень.</span>', lead: 'Автомойка с LED-тоннелем в Астане: активная пена, осмос-вода, керамический блеск. Всего 15 минут.',
+  c1: 'Записаться', c2: 'Цены', c1b: 'Записаться', m1: 'комплексная мойка', m2: 'круглосуточно', m3: 'боксов',
+  s1h: 'Активная пена', s1p: 'Густая pH-нейтральная пена размягчает грязь и дорожную соль, не царапая краску.',
+  s2h: 'Осмос-вода', s2p: 'Вода без минералов не оставляет ни пятен, ни белых разводов.',
+  s3h: 'Сушка воздухом', s3p: 'Мощный воздушный нож убирает воду за один проход — без тряпок.',
+  s4h: 'Керамический блеск', s4p: 'Зеркальный блеск и защита краски до трёх недель.',
+  dh: 'Как новая.', dp: '15 минут — заехали в тоннель, выехали сияющим.', k1: 'Пена', k2: 'Вода', k3: 'Сушка', k4: 'Блеск',
+  t1: 'минут — комплексная мойка', t2: 'боксов работают одновременно', t3: 'щёток — только пена, вода и воздух', t4: 'открыто и в праздники',
+  ph: 'Цена под вашу машину', pp: 'Выберите класс — цена пересчитается сразу.',
+  bh: 'Без очереди. Вовремя.', bp: 'Выберите день и время — бокс будет готов к вашему приезду.', bd: 'День', bt: 'Время',
+  f1: 'Ваше имя', f2: 'Телефон', f3: 'Госномер', f4: 'Подтвердить запись', tk: 'Ваш талон', tkd: 'Демо: заявка никуда не отправляется.',
+  ah: 'Один платёж в месяц. Безлимитная мойка.', ap: 'KÖBIK Pass — для тех, кто ездит каждый день. Экспресс-мойка ежедневно, комплексная — раз в неделю.',
+  a1: 'Экспресс-мойка каждый день', a2: 'Комплексная мойка раз в неделю', a3: 'Скидка 20% на детейлинг', ab: 'Оформить абонемент', ac: 'Месячный', am: '/ мес', an: 'Безлимит',
+  fh: 'Готовы к блеску?', fp: 'Астана, демо-адрес. Круглосуточно, бесплатный кофе в зале ожидания.', fb: 'Записаться',
+  x1: '24/7', x2: 'Бесконтактная мойка', x3: 'Астана', ft: 'демо, бренд вымышленный', cr: '3D-автомобиль', crm: 'цвет изменён', ic: 'иконки',
 }};
 $$('[data-t]').forEach(el => T.kk[el.dataset.t] = el.innerHTML);
 const W = {
-  kk: { cls: ['Седан', 'Кроссовер', 'Джип'], days: ['Жс', 'Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб'], today: 'Бүгін', choose: 'Таңдау', chosen: 'Таңдалды', min: 'мин', h: 'сағ',
-        hot: 'Көбі таңдайды', free: 'тегін!', freeT: 'Алтыншы жуу — тегін!', pick: 'Уақытты таңдаңыз',
-        plans: [['Экспресс', 15, ['Сыртын көбікпен жуу', 'Дөңгелек дискілері', 'Ауамен кептіру']], ['Кешенді', 40, ['Экспресстің бәрі', 'Салонды шаңсорғышпен тазалау', 'Әйнектер мен панель', 'Қорғайтын балауыз']], ['Детейлинг', 240, ['Кешендінің бәрі', 'Бояуды жылтырату', 'Керамикалық жабын', 'Орындықтарды химтазалау']]] },
-  ru: { cls: ['Седан', 'Кроссовер', 'Джип'], days: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'], today: 'Сегодня', choose: 'Выбрать', chosen: 'Выбрано', min: 'мин', h: 'ч',
-        hot: 'Выбирают чаще', free: 'бесплатно!', freeT: 'Шестая мойка — бесплатно!', pick: 'Выберите время',
-        plans: [['Экспресс', 15, ['Мойка кузова пеной', 'Колёсные диски', 'Сушка воздухом']], ['Комплекс', 40, ['Всё из экспресса', 'Пылесос салона', 'Стёкла и панель', 'Защитный воск']], ['Детейлинг', 240, ['Всё из комплекса', 'Полировка кузова', 'Керамическое покрытие', 'Химчистка сидений']]] },
+  kk: { cls: ['Седан', 'Кроссовер', 'Джип'], days: ['Жс', 'Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб'], today: 'Бүгін', choose: 'Таңдау', chosen: 'Таңдалды', min: 'мин', h: 'сағ', hot: 'Танымал', pick: 'Алдымен уақытты таңдаңыз',
+        plans: [['Экспресс', 15, ['Белсенді көбік', 'Осмос сумен шаю', 'Ауамен кептіру']], ['Кешенді', 40, ['Экспресстің бәрі', 'Салонды тазалау', 'Әйнектер мен панель', 'Керамикалық жылтыр']], ['Детейлинг', 240, ['Кешендінің бәрі', 'Бояуды жылтырату', 'Керамикалық жабын', 'Орындықтарды химтазалау']]] },
+  ru: { cls: ['Седан', 'Кроссовер', 'Джип'], days: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'], today: 'Сегодня', choose: 'Выбрать', chosen: 'Выбрано', min: 'мин', h: 'ч', hot: 'Популярный', pick: 'Сначала выберите время',
+        plans: [['Экспресс', 15, ['Активная пена', 'Ополаскивание осмос-водой', 'Сушка воздухом']], ['Комплекс', 40, ['Всё из экспресса', 'Уборка салона', 'Стёкла и панель', 'Керамический блеск']], ['Детейлинг', 240, ['Всё из комплекса', 'Полировка кузова', 'Керамическое покрытие', 'Химчистка сидений']]] },
 };
 let lang = 'kk';
-const BASE = [3000, 6500, 25000], MUL = [1, 1.25, 1.5], PIC = ['droplets', 'spray-can', 'sparkles'], PCOL = ['var(--sky)', 'var(--paper)', 'var(--pink)'];
-const st = { cls: 0, plan: 1, day: 0, slot: null, stamps: 3 };
+const BASE = [3500, 7500, 29000], MUL = [1, 1.25, 1.5], PIC = ['droplets', 'sparkles', 'gauge'];
+const st = { cls: 0, plan: 1, day: 0, slot: null };
 const fmt = n => new Intl.NumberFormat('ru-RU').format(Math.round(n / 100) * 100) + ' ₸';
-function icons() { $$('[data-ic]').forEach(el => { el.outerHTML = icon(el.dataset.ic); }); }
+const icons = () => $$('[data-ic]').forEach(el => { el.outerHTML = icon(el.dataset.ic); });
 
-/* ---------- scroll frames ---------- */
+/* ---------- frames ---------- */
 const cv = $('#cv'), ctx = cv.getContext('2d'), imgs = new Array(N);
-let loaded = 0, cur = 0, target = 0, prog = 0;
+let loaded = 0, cur = 0, target = 0, prog = 0, lastDrawn = -1;
 function loadFrames() {
-  const order = []; for (let s = 16; s >= 1; s = s >> 1) for (let i = 0; i < N; i += s) if (!order.includes(i)) order.push(i);
-  for (let i = 0; i < N; i++) if (!order.includes(i)) order.push(i);
+  const order = []; for (let s = 16; s >= 1; s >>= 1) for (let i = 0; i < N; i += s) if (!order.includes(i)) order.push(i);
   let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image(); im.decoding = 'async';
-    im.onload = () => { imgs[i] = im; loaded++; $('#load').textContent = Math.round(loaded / N * 100) + '%'; if (loaded === N) $('#load').style.opacity = 0; if (i === 0) draw(true); next(); };
+    im.onload = () => { imgs[i] = im; loaded++; $('#load').textContent = Math.round(loaded / N * 100) + '%'; if (loaded === N) $('#load').style.opacity = 0; if (Math.abs(i - Math.round(cur)) < 8) draw(true); next(); };
     im.onerror = next; im.src = `frames/f_${pad(i + 1)}.jpg`; };
   for (let c = 0; c < 4; c++) next();
 }
 function nearest(i) { for (let d = 0; d < N; d++) { if (imgs[i - d]) return imgs[i - d]; if (imgs[i + d]) return imgs[i + d]; } return null; }
-function size() { const d = Math.min(devicePixelRatio || 1, 1.6); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; draw(true); }
-let lastDrawn = -1;
+function size() { const d = Math.min(devicePixelRatio || 1, 1.75); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; draw(true); }
 function draw(force) {
   const i = Math.round(cur); if (!force && i === lastDrawn) return; const im = nearest(i); if (!im) return; lastDrawn = i;
-  const cw = cv.width, ch = cv.height, fw = im.naturalWidth, fh = im.naturalHeight, port = cw / ch < 1;
-  let s, x, y;
-  if (port) { s = cw / fw * 1.6; x = (cw - fw * s) / 2; y = ch * .36 - fh * s / 2; }
-  else { s = Math.max(cw / fw, ch / fh); const shift = cw * .14 * Math.max(0, 1 - prog / .14); x = (cw - fw * s) / 2 + shift; y = (ch - fh * s) / 2; }
-  ctx.fillStyle = '#c9ecf8'; ctx.fillRect(0, 0, cw, ch);
-  ctx.drawImage(im, x, y, fw * s, fh * s);
-  if (port) { // soften the frame edges into the page sky
-    let g = ctx.createLinearGradient(0, y, 0, y + ch * .08); g.addColorStop(0, '#cdeefa'); g.addColorStop(1, 'rgba(205,238,250,0)'); ctx.fillStyle = g; ctx.fillRect(0, y - 2, cw, ch * .08);
-    const yb = y + fh * s; g = ctx.createLinearGradient(0, yb - ch * .1, 0, yb); g.addColorStop(0, 'rgba(196,233,245,0)'); g.addColorStop(1, '#c4e9f5'); ctx.fillStyle = g; ctx.fillRect(0, yb - ch * .1, cw, ch * .1 + 2); ctx.fillStyle = '#c4e9f5'; ctx.fillRect(0, yb, cw, ch - yb);
-  } else if (prog < .14) { const g = ctx.createLinearGradient(0, 0, cw * .55, 0); g.addColorStop(0, `rgba(205,238,250,${.85 * (1 - prog / .14)})`); g.addColorStop(1, 'rgba(205,238,250,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, cw * .55, ch); }
+  const cw = cv.width, ch = cv.height, fw = im.naturalWidth, fh = im.naturalHeight;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cw, ch);
+  if (cw / ch < 1) { const s = cw / fw * 1.55, y = ch * .34 - fh * s / 2; ctx.drawImage(im, (cw - fw * s) / 2, y, fw * s, fh * s);
+    let g = ctx.createLinearGradient(0, y, 0, y + ch * .1); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, y - 1, cw, ch * .1); }
+  else { const s = Math.max(cw / fw, ch / fh) * (1.04 - .04 * prog); ctx.drawImage(im, (cw - fw * s) / 2, (ch - fh * s) / 2, fw * s, fh * s); }
 }
-const story = $('#story'), steps = $$('.step'), trackS = $$('#track span');
+const story = $('#story'), sts = $$('.st'), rail = $$('#rail span');
 function onScroll() {
   const r = story.getBoundingClientRect(), total = story.offsetHeight - innerHeight;
   prog = Math.min(1, Math.max(0, -r.top / total)); target = prog * (N - 1);
-  const hx = $('#heroTx'), a = Math.max(0, 1 - prog / .1);
-  hx.style.opacity = a; hx.style.transform = (matchMedia('(max-width:900px)').matches ? '' : 'translateY(-50%) ') + `translateY(${-(1 - a) * 40}px)`; hx.style.pointerEvents = a > .5 ? '' : 'none';
-  steps.forEach((s, k) => { const on = prog >= +s.dataset.a && prog < +s.dataset.b; s.classList.toggle('on', on); trackS[k].classList.toggle('on', prog >= +s.dataset.a); });
-  $('#done').classList.toggle('on', prog >= .87);
-  $('#track').style.opacity = prog > .12 && prog < .87 ? 1 : 0;
+  const a = Math.max(0, 1 - prog / .07), h = $('#hero');
+  h.style.opacity = a; h.style.filter = `blur(${(1 - a) * 8}px)`; h.style.transform = `translateY(${(1 - a) * -30}px)`; h.style.pointerEvents = a > .5 ? '' : 'none';
+  sts.forEach(s => { const on = prog >= +s.dataset.a && prog < +s.dataset.b; s.classList.toggle('on', on); s.style.pointerEvents = on ? 'auto' : 'none'; });
+  rail.forEach((s, k) => s.classList.toggle('on', prog >= +sts[k].dataset.a));
+  $('#rail').style.opacity = prog > .1 && prog < .92 ? 1 : 0; $('#bar').style.width = prog * 100 + '%';
+  $('#hdr').classList.toggle('sc', scrollY > 30);
 }
-(function loop() { cur += (target - cur) * (reduced ? 1 : .18); if (Math.abs(target - cur) < .01) cur = target; draw(); requestAnimationFrame(loop); })();
+(function loop() { cur += (target - cur) * (reduced ? 1 : .16); if (Math.abs(target - cur) < .01) cur = target; draw(); requestAnimationFrame(loop); })();
 addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { size(); onScroll(); });
 
 /* ---------- prices ---------- */
+let prev = 0;
 function prices() {
   const w = W[lang];
-  $('#cls').innerHTML = w.cls.map((c, i) => `<button type="button" role="tab" aria-selected="${st.cls === i}" class="${st.cls === i ? 'on' : ''}" data-i="${i}">${icon('car')}${c}</button>`).join('');
+  $('#cls').innerHTML = w.cls.map((c, i) => `<button type="button" role="tab" aria-selected="${st.cls === i}" class="${st.cls === i ? 'on' : ''}" data-i="${i}">${c}</button>`).join('');
   $$('#cls button').forEach(b => b.onclick = () => { st.cls = +b.dataset.i; prices(); bookSum(); });
-  $('#cards').innerHTML = w.plans.map(([n, mins, list], i) => `<article class="pc rv in ${i === 1 ? 'hot' : ''}">${i === 1 ? `<span class="badge">${w.hot}</span>` : ''}
-    <div class="ico" style="background:${PCOL[i]}">${icon(PIC[i])}</div><h3>${n}</h3>
-    <div class="t">${icon('clock')}${mins >= 60 ? mins / 60 + ' ' + w.h : mins + ' ' + w.min}</div>
-    <div class="p" data-v="${BASE[i] * MUL[st.cls]}">${fmt(BASE[i] * MUL[st.cls])}</div>
+  $('#cards').innerHTML = w.plans.map(([n, mins, list], i) => `<article class="pl ${i === 1 ? 'hot' : ''}">${i === 1 ? `<span class="tg">${w.hot}</span>` : ''}
+    <div class="ico">${icon(PIC[i])}</div><h3>${n}</h3><div class="t">${icon('clock')}${mins >= 60 ? mins / 60 + ' ' + w.h : mins + ' ' + w.min}</div>
+    <div class="pr" data-v="${BASE[i] * MUL[st.cls]}" data-o="${BASE[i] * MUL[prev]}">${fmt(BASE[i] * MUL[st.cls])}</div>
     <ul>${list.map(x => `<li>${icon('check')}${x}</li>`).join('')}</ul>
-    <button class="btn ${i === 1 ? 'w' : ''}" type="button" data-p="${i}">${st.plan === i ? w.chosen : w.choose}</button></article>`).join('');
-  $$('#cards [data-p]').forEach(b => b.onclick = () => { st.plan = +b.dataset.p; prices(); bookSum(); document.getElementById('book').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); });
-  if (!reduced && window.gsap) $$('#cards .p').forEach(el => { const o = { v: +el.dataset.v / MUL[st.cls] * (MUL[prevCls] || 1) }; gsap.to(o, { v: +el.dataset.v, duration: .5, ease: 'power2.out', onUpdate: () => el.textContent = fmt(o.v) }); });
-  prevCls = st.cls;
+    <button class="btn ${i === 1 ? 'p' : 'g'}" type="button" data-p="${i}">${st.plan === i ? w.chosen : w.choose}</button></article>`).join('');
+  $$('#cards [data-p]').forEach(b => b.onclick = () => { st.plan = +b.dataset.p; prices(); bookSum(); go('#book'); });
+  $$('.pl').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); }));
+  if (!reduced && window.gsap && prev !== st.cls) $$('#cards .pr').forEach(el => { const o = { v: +el.dataset.o }; gsap.to(o, { v: +el.dataset.v, duration: .6, ease: 'power3.out', onUpdate: () => el.textContent = fmt(o.v) }); });
+  prev = st.cls;
 }
-let prevCls = 0;
 
 /* ---------- booking ---------- */
 const hash = (a, b) => ((a * 9301 + b * 49297 + 233280) % 233280) / 233280;
+const dd = t => `${String(t.getDate()).padStart(2, '0')}.${String(t.getMonth() + 1).padStart(2, '0')}`;
 function days() {
   const w = W[lang], now = new Date(), box = $('#days'); box.innerHTML = '';
-  for (let d = 0; d < 5; d++) { const t = new Date(now); t.setDate(now.getDate() + d);
-    const b = document.createElement('button'); b.type = 'button'; b.className = st.day === d ? 'on' : '';
-    b.innerHTML = `${d === 0 ? w.today : w.days[t.getDay()]}<small>${String(t.getDate()).padStart(2, '0')}.${String(t.getMonth() + 1).padStart(2, '0')}</small>`;
-    b.dataset.label = `${String(t.getDate()).padStart(2, '0')}.${String(t.getMonth() + 1).padStart(2, '0')}`;
+  for (let d = 0; d < 5; d++) { const t = new Date(now); t.setDate(now.getDate() + d); const b = document.createElement('button'); b.type = 'button';
+    b.className = st.day === d ? 'on' : ''; b.dataset.label = dd(t); b.innerHTML = `${d === 0 ? w.today : w.days[t.getDay()]}<small>${dd(t)}</small>`;
     b.onclick = () => { st.day = d; st.slot = null; days(); slots(); bookSum(); }; box.append(b); }
 }
 function slots() {
@@ -112,59 +104,49 @@ function slots() {
 }
 function bookSum() {
   const w = W[lang], day = $$('#days button')[st.day]?.dataset.label || '';
-  $('#sumL').textContent = `${w.plans[st.plan][0]} · ${w.cls[st.cls]} · ${day}${st.slot != null ? ' ' + st.slot + ':00' : ''}`;
+  $('#sumL').textContent = `${w.plans[st.plan][0]} · ${w.cls[st.cls]} · ${day}${st.slot != null ? ', ' + st.slot + ':00' : ''}`;
   $('#sumP').textContent = fmt(BASE[st.plan] * MUL[st.cls]);
 }
 $('#form').addEventListener('submit', e => {
   e.preventDefault();
-  if (st.slot == null) { toastSlot(); return; }
-  $('#tkn').textContent = 'A-' + String(10 + Math.floor(hash(st.day, st.slot) * 89));
-  $('#tkw').textContent = $('#sumL').textContent; $('#form').style.display = 'none'; $('#ticket').style.display = 'block';
+  if (st.slot == null) { $('#slots').animate([{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 280 }); $('#sumL').textContent = W[lang].pick; return; }
+  $('#tkn').textContent = 'K-' + String(100 + Math.floor(hash(st.day, st.slot) * 899)); $('#tkw').textContent = $('#sumL').textContent;
+  $('#form').style.display = 'none'; $('#ticket').style.display = 'block';
 });
-function toastSlot() { const s = $('#slots'); s.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 }); $('#sumL').textContent = W[lang].pick; }
 
-/* ---------- loyalty ---------- */
-function stamps() {
-  const box = $('#stamps'); box.innerHTML = '';
-  for (let i = 0; i < 6; i++) { const d = document.createElement('div');
-    if (i === 5) { d.className = 'stamp free'; d.innerHTML = icon('gift'); if (st.stamps >= 5) d.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18) rotate(-8deg)' }, { transform: 'scale(1)' }], { duration: 600, iterations: 2 }); }
-    else { d.className = 'stamp' + (i < st.stamps ? ' on' : ''); d.textContent = i < st.stamps ? '' : i + 1; }
-    box.append(d); }
-  $('#stampBtn').textContent = st.stamps >= 5 ? W[lang].freeT : T[lang].lb ?? T.kk.lb;
-}
-$('#stampBtn').onclick = () => { st.stamps = st.stamps >= 5 ? 0 : st.stamps + 1; stamps(); };
-
-/* ---------- soap bubbles background (canvas 2D) ---------- */
-function bubbles() {
-  const c = $('#bub'), g = c.getContext('2d'); let w, h, B = [], vis = false;
-  const rs = () => { const d = Math.min(devicePixelRatio || 1, 1.5); w = c.width = c.clientWidth * d; h = c.height = c.clientHeight * d; B = Array.from({ length: Math.round(w * h / 26000) }, () => mk(true)); };
-  const mk = init => ({ x: Math.random() * w, y: init ? Math.random() * h : h + 60, r: (10 + Math.random() * 38) * (w / 1200 + .5), v: .3 + Math.random() * .8, ph: Math.random() * 6.28, hue: Math.random() * 360 });
-  new IntersectionObserver(e => vis = e[0].isIntersecting).observe(c);
-  c.parentElement.addEventListener('pointerdown', e => { const r = c.getBoundingClientRect(), d = w / r.width, px = (e.clientX - r.left) * d, py = (e.clientY - r.top) * d;
-    B.forEach((b, i) => { if (Math.hypot(b.x - px, b.y - py) < b.r * 1.2) B[i] = mk(false); }); });
-  let t = 0;
-  (function f() { requestAnimationFrame(f); if (!vis) return; t += .016; g.clearRect(0, 0, w, h);
-    for (const b of B) { if (!reduced) { b.y -= b.v; b.x += Math.sin(t + b.ph) * .4; } if (b.y < -60) Object.assign(b, mk(false));
-      const gr = g.createRadialGradient(b.x - b.r * .3, b.y - b.r * .35, b.r * .1, b.x, b.y, b.r);
-      gr.addColorStop(0, 'rgba(255,255,255,.08)'); gr.addColorStop(.8, `hsla(${(b.hue + t * 40) % 360},90%,80%,.16)`); gr.addColorStop(1, 'rgba(255,255,255,.6)');
-      g.fillStyle = gr; g.beginPath(); g.arc(b.x, b.y, b.r, 0, 6.283); g.fill();
-      g.strokeStyle = 'rgba(29,43,74,.55)'; g.lineWidth = 2; g.stroke();
-      g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.ellipse(b.x - b.r * .38, b.y - b.r * .4, b.r * .16, b.r * .09, -.7, 0, 6.283); g.fill(); } })();
-  rs(); addEventListener('resize', rs);
+/* ---------- pass card tilt ---------- */
+const pc = $('#pcard');
+if (fine && !reduced) {
+  pc.parentElement.addEventListener('pointermove', e => { const r = pc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    pc.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 12}deg)`; pc.style.setProperty('--gx', (50 - x * 120) + '%'); });
+  pc.parentElement.addEventListener('pointerleave', () => { pc.style.transform = ''; pc.style.setProperty('--gx', '100%'); });
 }
 
-/* ---------- reveal + lang ---------- */
+/* ---------- LED tunnel background (canvas 2D) ---------- */
+function tunnel() {
+  const c = $('#tun'), g = c.getContext('2d'); let w, h, vis = false, t = 0;
+  const rs = () => { const d = Math.min(devicePixelRatio || 1, 1.5); w = c.width = c.clientWidth * d; h = c.height = c.clientHeight * d; };
+  new IntersectionObserver(e => vis = e[0].isIntersecting).observe(c); rs(); addEventListener('resize', rs);
+  (function f() { requestAnimationFrame(f); if (!vis) return; t += reduced ? 0 : .006; g.fillStyle = '#05070a'; g.fillRect(0, 0, w, h);
+    const cx = w / 2, cy = h * .5;
+    for (let k = 0; k < 14; k++) { const z = ((k / 14 + t) % 1), s = Math.pow(z, 2.2), rw = w * .06 + s * w * 1.1, rh = h * .06 + s * h * 1.4, a = Math.min(1, z * 1.6) * (1 - Math.max(0, z - .8) * 5);
+      g.strokeStyle = k % 3 ? `rgba(70,217,255,${a * .5})` : `rgba(240,248,255,${a * .55})`; g.lineWidth = 1 + s * 3; g.shadowColor = '#46d9ff'; g.shadowBlur = 12 * s;
+      g.strokeRect(cx - rw / 2, cy - rh / 2, rw, rh); }
+    g.shadowBlur = 0; const gr = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * .5); gr.addColorStop(0, 'rgba(5,7,10,.75)'); gr.addColorStop(1, 'rgba(5,7,10,.2)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); })();
+}
+
+/* ---------- misc ---------- */
+let lenis = null;
+if (!reduced && window.Lenis && fine) { lenis = new Lenis({ lerp: .1 }); const r = t => { lenis.raf(t); requestAnimationFrame(r); }; requestAnimationFrame(r); }
+function go(sel) { const t = $(sel); if (!t) return; lenis ? lenis.scrollTo(t, { offset: -60, duration: 1.3 }) : t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && $(a.getAttribute('href'))) { e.preventDefault(); go(a.getAttribute('href')); } });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-function reveal() { $$('.rv:not(.in)').forEach(el => io.observe(el)); }
+$$('.rv').forEach(el => io.observe(el));
 function setLang(l) {
   lang = l; document.documentElement.lang = l; $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
   $$('[data-t]').forEach(el => { const v = T[l][el.dataset.t]; if (v != null) el.innerHTML = v; });
-  icons(); prices(); days(); slots(); bookSum(); stamps();
+  icons(); prices(); days(); slots(); bookSum();
 }
 $$('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
-$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = $(a.getAttribute('href')); if (t) { e.preventDefault(); lenis ? lenis.scrollTo(t, { duration: 1.4 }) : t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); } }));
-let lenis = null;
-if (!reduced && window.Lenis && matchMedia('(pointer:fine)').matches) { lenis = new Lenis({ lerp: .1 }); const r = t => { lenis.raf(t); requestAnimationFrame(r); }; requestAnimationFrame(r); }
-
-icons(); prices(); days(); slots(); bookSum(); stamps(); reveal(); bubbles(); size(); onScroll(); loadFrames();
+icons(); prices(); days(); slots(); bookSum(); tunnel(); size(); onScroll(); loadFrames();
 window.__kobik = { st, setLang };
