@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KÖBIK — LED-тоннельді автожуу · Астана (демо)</title>
-<meta name="description" content="KÖBIK — Астанадағы заманауи автожуудың демо-сайты: скроллмен жүретін 3D анимация, баға калькуляторы, онлайн жазылу, абонемент. Бренд ойдан шығарылған, сайтты Nurbol Dev жасады.">
+<title>KÖBIK — өзіне-өзі қызмет көрсететін автожуу · Астана (демо)</title>
+<meta name="description" content="KÖBIK — Астанадағы өзіне-өзі қызмет көрсететін автожуудың демо-сайты: 3D анимациялы нұсқаулық, бағдарламалар, баға калькуляторы, бос бокстар. Бренд ойдан шығарылған, сайтты Nurbol Dev жасады.">
 <meta name="theme-color" content="#05070a">
 <link rel="preload" as="image" href="frames/f_001.jpg">
 <style>
@@ -152,70 +152,135 @@ footer a{color:#a9b4c2}
   .slots{grid-template-columns:repeat(4,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.st{transition:none}}
+/* --- self-service additions --- */
+.st .tip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;color:var(--ac2);border:1px solid rgba(70,217,255,.35);border-radius:999px;padding:5px 12px}
+.st .tip .ic{width:16px;height:16px}
+.st .sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:2px;box-shadow:0 0 12px currentColor}
+.steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.steps5 div{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:24px 20px}
+.steps5 b{display:block;font-size:13px;color:var(--ac);font-weight:600;margin-bottom:26px;font-variant-numeric:tabular-nums}
+.steps5 .ic{width:28px;height:28px;color:#fff;margin-bottom:14px}
+.steps5 h3{font-weight:600;font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
+.steps5 p{color:var(--mu);font-size:14.5px}
+.pay{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pay div{border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(180deg,var(--s1),var(--bg))}
+.pay .ic{width:26px;height:26px;color:var(--ac);margin-bottom:16px}
+.pay h3{font-weight:600;font-size:17px}.pay p{color:var(--mu);font-size:14px;margin-top:4px}
+.prog{display:grid;gap:10px}
+.pr-row{display:grid;grid-template-columns:44px 1.1fr 2fr .9fr .8fr;gap:18px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:border-color .25s,background .25s}
+.pr-row:hover{border-color:rgba(70,217,255,.35);background:#0e141b}
+.pr-row .k{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:14px;color:#05070a}
+.pr-row h3{font-weight:600;font-size:17px}
+.pr-row p{color:var(--mu);font-size:14.5px}
+.pr-row .d{color:#c3ccd7;font-size:13.5px;display:flex;gap:6px;align-items:center}.pr-row .d .ic{width:16px;height:16px;color:var(--mu)}
+.pr-row .pz{text-align:right;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}.pr-row .pz small{color:var(--mu);font-weight:500;font-size:13px}
+.calc{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}
+.cl{display:grid;gap:14px}
+.cl-row{display:grid;grid-template-columns:22px 1fr 150px 70px;gap:14px;align-items:center}
+.cl-row i{width:12px;height:12px;border-radius:4px}
+.cl-row span{font-size:15px}
+.cl-row output{text-align:right;font-variant-numeric:tabular-nums;color:#c3ccd7;font-size:14px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(var(--ac),var(--ac)) 0/var(--p,0%) 100% no-repeat,#1c232c;padding:0;border:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 4px rgba(70,217,255,.25)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:0}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.presets button{border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-size:14px;color:#c3ccd7}
+.presets button:hover,.presets button.on{border-color:var(--ac);color:#fff}
+.tot{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.tot .big{font-weight:600;font-size:clamp(44px,5vw,64px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.tot .t2{color:var(--mu);font-size:15px}
+.tot .bonus{font-size:14px;color:var(--ac2);border-top:1px solid var(--line);padding-top:14px}
+.bays{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bay{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--s1);display:flex;justify-content:space-between;align-items:center}
+.bay b{font-weight:600;font-size:20px}
+.bay span{display:flex;align-items:center;gap:8px;font-size:14px}
+.bay span i{width:9px;height:9px;border-radius:50%}
+.bay.free span{color:#5ff0a4}.bay.free span i{background:#39d47a;box-shadow:0 0 10px #39d47a}
+.bay.busy span{color:#ffb02e}.bay.busy span i{background:#ffb02e;box-shadow:0 0 10px #ffb02e;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.35}}
+@media (max-width:900px){
+  .steps5,.pay{grid-template-columns:1fr 1fr}
+  .pr-row{grid-template-columns:40px 1fr auto;gap:12px}.pr-row p{grid-column:2/4}.pr-row .d{grid-column:2/3}
+  .calc,.bays{grid-template-columns:1fr}
+  .cl-row{grid-template-columns:16px 1fr 70px}.cl-row output{grid-row:1;grid-column:3}.cl-row input{grid-row:2;grid-column:2/4}
+}
 </style>
 </head>
 <body>
 <div class="demo" data-t="demo">Демо-сайт · KÖBIK бренді ойдан шығарылған · сайтты <a href="../uslugi/">Nurbol Dev</a> жасады</div>
 <header id="hdr">
   <a class="logo" href="#story"><i></i>KÖBIK</a>
-  <nav><a href="#price" data-t="n1">Бағалар</a><a href="#book" data-t="n2">Жазылу</a><a href="#pass" data-t="n3">Абонемент</a></nav>
+  <nav><a href="#how" data-t="n0">Қалай жуамын</a><a href="#prog" data-t="n1">Бағдарламалар</a><a href="#calc" data-t="n2">Есептеу</a><a href="#bays" data-t="n3">Бос бокстар</a></nav>
   <div class="lang"><button class="on" data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button></div>
-  <a class="btn p s" href="#book" data-t="nb">Жазылу</a>
+  <a class="btn p s" href="#bays" data-t="nb">Маршрут</a>
 </header>
 <section id="story">
   <div class="stage">
-    <canvas id="cv" aria-label="Көлік жолдан автожууға кіріп, жуылып шығады — 3D анимация"></canvas>
+    <canvas id="cv" aria-label="Көлік өзіне-өзі қызмет көрсететін автожууға кіріп, бағдарламалармен жуылады — 3D анимация"></canvas>
     <div class="shade"></div>
     <div class="hero" id="hero">
-      <h1 data-t="h1">Кірлеп кір.<br><span>Жарқырап</span> шық.</h1>
-      <p data-t="lead">Астанадағы тоннельді автожуу: жолдан тікелей кіресіз — 15 минуттан соң көлігіңіз жаңадай болып шығады.</p>
-      <div class="cta"><a class="btn p" href="#book"><span data-t="c1">Уақытқа жазылу</span><span data-ic="arrow-right"></span></a><a class="btn g" href="#price" data-t="c2">Бағалар</a></div>
-      <div class="meta"><span><b>15 мин</b><span data-t="m1">кешенді жуу</span></span><span><b>24/7</b><span data-t="m2">тәулік бойы</span></span><span><b>6</b><span data-t="m3">бокс</span></span></div>
+      <h1 data-t="h1">Өзің жу.<br><span>Өзің</span> үнемде.</h1>
+      <p data-t="lead">Астанадағы өзіне-өзі қызмет көрсететін автожуу: тәулік бойы ашық, кезек жоқ, тек жуған минутыңызға төлейсіз.</p>
+      <div class="cta"><a class="btn p" href="#how"><span data-t="c1">Қалай жуамын?</span><span data-ic="arrow-right"></span></a><a class="btn g" href="#calc" data-t="c2">Бағасын есептеу</a></div>
+      <div class="meta"><span><b>24/7</b><span data-t="m1">тәулік бойы</span></span><span><b>150 ₸</b><span data-t="m2">минутынан бастап</span></span><span><b>7</b><span data-t="m3">бағдарлама</span></span></div>
     </div>
-    <div class="st" data-a=".22" data-b=".42"><div class="n">01 / 04</div><h2 data-t="s1h">Белсенді көбік</h2><p data-t="s1p">Қалың pH-бейтарап көбік кір мен жол тұзын бояуды тырнамай жібітеді.</p></div>
-    <div class="st" data-a=".42" data-b=".60"><div class="n">02 / 04</div><h2 data-t="s2h">Жұмсақ щеткалар</h2><p data-t="s2p">Көбік-резеңке щеткалар кірді сызат қалдырмай жуып кетеді.</p></div>
-    <div class="st" data-a=".60" data-b=".78"><div class="n">03 / 04</div><h2 data-t="s3h">Шаю мен кептіру</h2><p data-t="s3p">Осмос су дақ қалдырмайды, ауа пышағы суды бір өтуде кетіреді.</p></div>
-    <div class="st" data-a=".78" data-b=".90"><div class="n">04 / 04</div><h2 data-t="s4h">Жолға — жаңадай</h2><p data-t="s4p">Керамикалық жылтыр бояуды қорғап, күн астында жарқыратады.</p></div>
-    <div class="st" id="fin1" data-a=".90" data-b="1.1"><h2 data-t="dh">Жаңадай.</h2><p data-t="dp" style="margin-bottom:22px">15 минутта — тоннельге кірдіңіз, жылтырап шықтыңыз.</p><a class="btn p" href="#book"><span data-t="c1b">Уақытқа жазылу</span><span data-ic="arrow-right"></span></a></div>
-    <div class="rail" id="rail"><span><em data-t="k1">Көбік</em><i></i></span><span><em data-t="k2">Щетка</em><i></i></span><span><em data-t="k3">Шаю</em><i></i></span><span><em data-t="k4">Жылтыр</em><i></i></span></div>
+    <div class="st" data-a=".20" data-b=".285"><div class="n" data-t="p0n">ТӨЛЕМ</div><h2 data-t="p0h">Терминалда төлеңіз</h2><p data-t="p0p">Қолма-қол ақша, банк картасы, Kaspi QR немесе KÖBIK клиент картасы. Ақша минутқа айналып, табло көрсетеді.</p></div>
+    <div class="st" data-a=".285" data-b=".375"><div class="n">01 / 07</div><h2 data-t="p1h">Жәндіктерді кетіру</h2><p data-t="p1p">Бампер мен әйнектегі жабысқан жәндіктерді жібітеді. 1–2 минут әсер етсін.</p><span class="tip"><span data-ic="gauge"></span><span data-t="p1t">Қашықтық — 30 см</span></span></div>
+    <div class="st" data-a=".375" data-b=".455"><div class="n">02 / 07</div><h2 data-t="p2h">Дөңгелек жуу</h2><p data-t="p2p">Тежегіш шаңын кетіретін арнайы құрал. Дискке жағып, 2 минуттан кейін шайыңыз.</p><span class="tip"><span data-ic="gauge"></span><span data-t="p2t">Қашықтық — 30 см</span></span></div>
+    <div class="st" data-a=".455" data-b=".55"><div class="n">03 / 07</div><h2 data-t="p3h">Жоғары қысыммен жуу</h2><p data-t="p3p">Ыстық су мен шампунь негізгі кірді сыпырады. Төбеден бастап төмен қарай жуыңыз.</p><span class="tip"><span data-ic="gauge"></span><span data-t="p3t">Қашықтық — 50 см</span></span></div>
+    <div class="st" data-a=".55" data-b=".645"><div class="n">04 / 07</div><h2 data-t="p4h">Көбікпен жуу</h2><p data-t="p4p">Белсенді көбік щеткасы қалған кірді жұмсақ тазалайды. Жоғары қысымнан кейін қолданыңыз.</p><span class="tip"><span data-ic="spray-can"></span><span data-t="p4t">Щетканы бояуға қатты баспаңыз</span></span></div>
+    <div class="st" data-a=".645" data-b=".73"><div class="n">05 / 07</div><h2 data-t="p5h">Шаю</h2><p data-t="p5p">Көбік пен шампунь қалдығын толық шайып кетеді.</p><span class="tip"><span data-ic="gauge"></span><span data-t="p5t">Қашықтық — 50 см</span></span></div>
+    <div class="st" data-a=".73" data-b=".81"><div class="n">06 / 07</div><h2 data-t="p6h">Ыстық балауыз</h2><p data-t="p6p">Бояуда қорғаныш қабат жасайды — су тамшы болып домалап кетеді.</p><span class="tip"><span data-ic="gauge"></span><span data-t="p6t">Қашықтық — 80 см</span></span></div>
+    <div class="st" data-a=".81" data-b=".87"><div class="n">07 / 07</div><h2 data-t="p7h">Жылтырату</h2><p data-t="p7p">Тұзсыз осмос су — кепкенде дақ қалмайды, сүртудің қажеті жоқ.</p><span class="tip"><span data-ic="sparkles"></span><span data-t="p7t">Соңында міндетті түрде</span></span></div>
+    <div class="st" id="fin1" data-a=".87" data-b="1.1"><h2 data-t="dh">Таза. Өз қолыңызбен.</h2><p data-t="dp" style="margin-bottom:22px">Орташа жуу — 8–10 минут және 1 500–2 000 ₸.</p><a class="btn p" href="#calc"><span data-t="c1b">Бағасын есептеу</span><span data-ic="arrow-right"></span></a></div>
+    <div class="rail" id="rail"><span><em data-t="k1">Жәндік</em><i></i></span><span><em data-t="k2">Дөңгелек</em><i></i></span><span><em data-t="k3">Қысым</em><i></i></span><span><em data-t="k4">Көбік</em><i></i></span><span><em data-t="k5">Шаю</em><i></i></span><span><em data-t="k6">Балауыз</em><i></i></span><span><em data-t="k7">Жылтыр</em><i></i></span></div>
     <div class="bar" id="bar"></div>
     <div class="load" id="load">0%</div>
   </div>
 </section>
 <section class="b"><div class="wrap">
-  <div class="stats rv"><div><b>15</b><span data-t="t1">минутта кешенді жуу</span></div><div><b>6</b><span data-t="t2">бір уақытта жұмыс істейтін бокс</span></div><div><b>4</b><span data-t="t3">кезең: көбік, щетка, шаю, кептіру</span></div><div><b>24/7</b><span data-t="t4">мерекелерде де ашық</span></div></div>
+  <div class="stats rv"><div><b>24/7</b><span data-t="t1">тәулік бойы, мерекеде де</span></div><div><b>3</b><span data-t="t2">жылы бокс, кезек жоқ</span></div><div><b>7</b><span data-t="t3">бағдарлама бір терминалда</span></div><div><b>150 ₸</b><span data-t="t4">минутынан бастап</span></div></div>
 </div></section>
-<section class="b" id="price" style="padding-top:20px"><div class="wrap">
-  <div class="hd rv"><h2 class="big" data-t="ph">Бағасы көлігіңізге қарай</h2><div><p data-t="pp" style="margin-bottom:16px">Класты таңдаңыз — баға бірден қайта есептеледі.</p><div class="seg" id="cls" role="tablist"></div></div></div>
-  <div class="plans" id="cards"></div>
-</div></section>
-<section class="b" id="book" style="background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
-  <div class="hd rv"><h2 class="big" data-t="bh">Кезексіз. Уақытында.</h2><p data-t="bp">Күн мен уақытты таңдаңыз — бокс сізге дайындалып тұрады.</p></div>
-  <div class="bk">
-    <div class="card rv" style="background:var(--bg)"><h3><span data-ic="calendar-days"></span><span data-t="bd">Күні</span></h3><div class="days" id="days"></div><h3><span data-ic="clock"></span><span data-t="bt">Уақыты</span></h3><div class="slots" id="slots"></div></div>
-    <div class="card rv" style="background:var(--bg)">
-      <form id="form">
-        <div class="sum"><span id="sumL"></span><b id="sumP"></b></div>
-        <label><span data-t="f1">Атыңыз</span><input name="n" required autocomplete="name"></label>
-        <label><span data-t="f2">Телефон</span><input name="p" type="tel" required autocomplete="tel" placeholder="+7 700 000 00 00"></label>
-        <label><span data-t="f3">Көлік нөмірі</span><input name="c" placeholder="001 ABC 01" autocomplete="off"></label>
-        <button class="btn p" type="submit" data-t="f4">Жазылуды растау</button>
-      </form>
-      <div class="ticket" id="ticket"><span data-ic="check"></span><div data-t="tk">Талоныңыз</div><b id="tkn"></b><div id="tkw"></div><p data-t="tkd">Демо: өтінім ешқайда жіберілмейді.</p></div>
-    </div>
+<section class="b" id="how" style="padding-top:20px"><div class="wrap">
+  <div class="hd rv"><h2 class="big" data-t="hh">Қалай жуамын? 5 қадам</h2><p data-t="hp">Алғаш келсеңіз де шатаспайсыз — терминал әр қадамды көрсетеді.</p></div>
+  <div class="steps5">
+    <div class="rv"><b>01</b><span data-ic="car"></span><h3 data-t="h1t">Боксқа кіріңіз</h3><p data-t="h1p">Бос бокс жасыл шаммен белгіленген.</p></div>
+    <div class="rv"><b>02</b><span data-ic="badge-percent"></span><h3 data-t="h2t">Төлеңіз</h3><p data-t="h2p">Қолма-қол, карта, Kaspi QR немесе клиент картасы.</p></div>
+    <div class="rv"><b>03</b><span data-ic="zap"></span><h3 data-t="h3t">Бағдарламаны таңдаңыз</h3><p data-t="h3p">Түрлі түсті батырманы басыңыз — тапанша дайын.</p></div>
+    <div class="rv"><b>04</b><span data-ic="droplets"></span><h3 data-t="h4t">Жуыңыз</h3><p data-t="h4p">Кез келген уақытта бағдарламаны ауыстыра аласыз.</p></div>
+    <div class="rv"><b>05</b><span data-ic="clock"></span><h3 data-t="h5t">STOP басыңыз</h3><p data-t="h5p">Қалған теңге картаңызға бонус болып түседі.</p></div>
   </div>
 </div></section>
-<section class="b" id="pass"><div class="wrap pass">
-  <div class="rv"><h2 class="big" data-t="ah">Айына бір төлем. Шексіз жуу.</h2><p data-t="ap">KÖBIK Pass — күнделікті көлігі барларға. Экспресс жуу күн сайын, кешенді жуу аптасына бір рет.</p>
-    <ul><li><span data-ic="check"></span><span data-t="a1">Күн сайын экспресс жуу</span></li><li><span data-ic="check"></span><span data-t="a2">Аптасына бір кешенді жуу</span></li><li><span data-ic="check"></span><span data-t="a3">Детейлингке 20% жеңілдік</span></li></ul>
-    <a class="btn p" href="#book"><span data-t="ab">Абонемент алу</span><span data-ic="arrow-up-right"></span></a></div>
-  <div class="pc rv"><div class="pcard" id="pcard"><div class="r1"><span class="lg"><i></i>KÖBIK PASS</span><span class="chip" data-t="ac">Айлық</span></div><div class="pr">19 900 ₸ <small data-t="am">/ ай</small></div><div class="r3"><span>•••• 2027</span><span data-t="an">Шексіз</span></div></div></div>
+<section class="b" style="padding-top:0"><div class="wrap">
+  <div class="hd rv"><h2 class="big" data-t="ph2">Ыңғайлы тәсілмен төлеңіз</h2><p data-t="pp2">Терминал ақшаны минутқа айналдырады, табло қалған уақытты көрсетеді.</p></div>
+  <div class="pay">
+    <div class="rv"><span data-ic="badge-percent"></span><h3 data-t="y1">Қолма-қол</h3><p data-t="y1p">Купюра мен тиын, қайтарымы бонус</p></div>
+    <div class="rv"><span data-ic="shield-check"></span><h3 data-t="y2">Банк картасы</h3><p data-t="y2p">Visa, Mastercard, телефонмен тию</p></div>
+    <div class="rv"><span data-ic="zap"></span><h3>Kaspi QR</h3><p data-t="y3p">Терминалдағы QR-ды сканерлеңіз</p></div>
+    <div class="rv"><span data-ic="star"></span><h3 data-t="y4">Клиент картасы</h3><p data-t="y4p">Әр толтыруға +10% бонус</p></div>
+    <div class="rv"><span data-ic="phone"></span><h3 data-t="y5">Қосымша</h3><p data-t="y5p">Боксты таңдап, телефоннан іске қосыңыз</p></div>
+  </div>
+</div></section>
+<section class="b" id="prog" style="background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="hd rv"><h2 class="big" data-t="gh">Бағдарламалар мен бағалар</h2><p data-t="gp">Тек пайдаланған уақытқа төлейсіз — секунд дәлдігімен.</p></div>
+  <div class="prog" id="progList"></div>
+</div></section>
+<section class="b" id="calc"><div class="wrap">
+  <div class="hd rv"><h2 class="big" data-t="ch">Жуу қаншаға түседі?</h2><p data-t="cp">Әр бағдарламаға неше минут жұмсайтыныңызды таңдаңыз.</p></div>
+  <div class="calc">
+    <div class="card rv" style="background:var(--s1)"><div class="presets" id="presets"></div><div class="cl" id="calcList"></div></div>
+    <div class="card rv tot" style="background:linear-gradient(180deg,#0e1a22,var(--s1))"><div><div class="t2" data-t="ct">Шамамен</div><div class="big" id="sum">0 ₸</div><div class="t2" id="mins"></div></div><div class="bonus" data-t="cb">KÖBIK картасымен 10% арзанырақ.</div></div>
+  </div>
+</div></section>
+<section class="b" id="bays" style="padding-top:0"><div class="wrap">
+  <div class="hd rv"><h2 class="big" data-t="bh">Қазір бос бокстар</h2><p data-t="bp">Келмес бұрын тексеріңіз — бос бокс жасыл түспен белгіленеді.</p></div>
+  <div class="bays" id="bayList"></div>
 </div></section>
 <section class="b fin"><canvas id="tun" aria-hidden="true"></canvas><div class="wrap">
-  <h2 class="big rv" data-t="fh">Көлігіңіз жарқырауға дайын ба?</h2>
-  <p class="rv" data-t="fp">Астана, демо-мекенжай. Тәулік бойы ашық, күту залында тегін кофе.</p>
-  <div class="cta rv"><a class="btn p" href="#book"><span data-t="fb">Уақытқа жазылу</span><span data-ic="arrow-right"></span></a><a class="btn g" href="tel:+77000000000"><span data-ic="phone"></span>+7 700 000 00 00</a></div>
-  <div class="facts rv"><span><span data-ic="clock"></span><span data-t="x1">24/7</span></span><span><span data-ic="shield-check"></span><span data-t="x2">Сызатсыз щеткалар</span></span><span><span data-ic="map-pin"></span><span data-t="x3">Астана</span></span></div>
+  <h2 class="big rv" data-t="fh">Кез келген уақытта келіңіз</h2>
+  <p class="rv" data-t="fp">Астана, демо-мекенжай. 3 жылы бокс, шаңсорғыш пен төсеніш жуғыш — тегін.</p>
+  <div class="cta rv"><a class="btn p" href="#bays"><span data-t="fb">Маршрут құру</span><span data-ic="map-pin"></span></a><a class="btn g" href="tel:+77000000000"><span data-ic="phone"></span>+7 700 000 00 00</a></div>
+  <div class="facts rv"><span><span data-ic="clock"></span><span>24/7</span></span><span><span data-ic="wind"></span><span data-t="x2">Тегін шаңсорғыш</span></span><span><span data-ic="map-pin"></span><span data-t="x3">Астана</span></span></div>
 </div></section>
 <footer><span>© 2026 KÖBIK · <span data-t="ft">демо, бренд ойдан шығарылған</span> · 3D-сайт: <a href="../uslugi/">Nurbol Dev</a></span><span><span data-t="cr">3D көлік</span>: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" rel="noopener">Car Concept</a> © Khronos Group, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> (<span data-t="crm">түсі өзгертілген</span>) · <span data-t="ic">белгішелер</span>: Lucide</span></footer>
 <script src="vendor/gsap.min.js"></script>

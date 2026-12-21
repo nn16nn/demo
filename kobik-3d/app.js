@@ -1,39 +1,55 @@
 import { icon } from './icons.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer:fine)').matches;
-const N = 140, pad = i => String(i).padStart(3, '0');
+const N = 172, pad = i => String(i).padStart(3, '0');
 
 /* ---------- i18n ---------- */
 const T = { kk: {}, ru: {
   demo: 'Демо-сайт · бренд KÖBIK вымышленный · сайт сделал <a href="../uslugi/">Nurbol Dev</a>',
-  n1: 'Цены', n2: 'Запись', n3: 'Абонемент', nb: 'Записаться',
-  h1: 'Заехал грязным.<br>Выезжай <span>сияющим.</span>', lead: 'Тоннельная автомойка в Астане: заезжаете прямо с дороги — через 15 минут машина выезжает как новая.',
-  c1: 'Записаться', c2: 'Цены', c1b: 'Записаться', m1: 'комплексная мойка', m2: 'круглосуточно', m3: 'боксов',
-  s1h: 'Активная пена', s1p: 'Густая pH-нейтральная пена размягчает грязь и дорожную соль, не царапая краску.',
-  s2h: 'Мягкие щётки', s2p: 'Щётки из вспененной резины смывают грязь без царапин.',
-  s3h: 'Ополаскивание и сушка', s3p: 'Осмос-вода не оставляет пятен, воздушный нож убирает воду за один проход.',
-  s4h: 'На дорогу — как новая', s4p: 'Керамический блеск защищает краску и сияет на солнце.',
-  dh: 'Как новая.', dp: '15 минут — заехали в тоннель, выехали сияющим.', k1: 'Пена', k2: 'Щётки', k3: 'Вода', k4: 'Блеск',
-  t1: 'минут — комплексная мойка', t2: 'боксов работают одновременно', t3: 'этапа: пена, щётки, вода, сушка', t4: 'открыто и в праздники',
-  ph: 'Цена под вашу машину', pp: 'Выберите класс — цена пересчитается сразу.',
-  bh: 'Без очереди. Вовремя.', bp: 'Выберите день и время — бокс будет готов к вашему приезду.', bd: 'День', bt: 'Время',
-  f1: 'Ваше имя', f2: 'Телефон', f3: 'Госномер', f4: 'Подтвердить запись', tk: 'Ваш талон', tkd: 'Демо: заявка никуда не отправляется.',
-  ah: 'Один платёж в месяц. Безлимитная мойка.', ap: 'KÖBIK Pass — для тех, кто ездит каждый день. Экспресс-мойка ежедневно, комплексная — раз в неделю.',
-  a1: 'Экспресс-мойка каждый день', a2: 'Комплексная мойка раз в неделю', a3: 'Скидка 20% на детейлинг', ab: 'Оформить абонемент', ac: 'Месячный', am: '/ мес', an: 'Безлимит',
-  fh: 'Готовы к блеску?', fp: 'Астана, демо-адрес. Круглосуточно, бесплатный кофе в зале ожидания.', fb: 'Записаться',
-  x1: '24/7', x2: 'Щётки без царапин', x3: 'Астана', ft: 'демо, бренд вымышленный', cr: '3D-автомобиль', crm: 'цвет изменён', ic: 'иконки',
+  n0: 'Как мыть', n1: 'Программы', n2: 'Расчёт', n3: 'Свободные боксы', nb: 'Маршрут',
+  h1: 'Мой сам.<br><span>Экономь</span> сам.', lead: 'Мойка самообслуживания в Астане: круглосуточно, без очереди, платите только за минуты мойки.',
+  c1: 'Как мыть?', c2: 'Рассчитать цену', c1b: 'Рассчитать цену', m1: 'круглосуточно', m2: 'за минуту', m3: 'программ',
+  p0n: 'ОПЛАТА', p0h: 'Оплатите на терминале', p0p: 'Наличные, банковская карта, Kaspi QR или клиентская карта KÖBIK. Деньги превращаются в минуты на табло.',
+  p1h: 'Удаление насекомых', p1p: 'Растворяет налипших насекомых на бампере и стекле. Дайте подействовать 1–2 минуты.', p1t: 'Дистанция — 30 см',
+  p2h: 'Мытьё колёс', p2p: 'Средство против тормозной пыли. Нанесите на диски и смойте через 2 минуты.', p2t: 'Дистанция — 30 см',
+  p3h: 'Мойка под высоким давлением', p3p: 'Горячая вода с шампунем смывает основную грязь. Мойте сверху вниз.', p3t: 'Дистанция — 50 см',
+  p4h: 'Мытьё с пеной', p4p: 'Щётка с активной пеной мягко снимает остатки грязи. После высокого давления.', p4t: 'Не давите щёткой на краску',
+  p5h: 'Ополаскивание', p5p: 'Полностью смывает пену и шампунь.', p5t: 'Дистанция — 50 см',
+  p6h: 'Горячий воск', p6p: 'Создаёт защитный слой — вода скатывается каплями.', p6t: 'Дистанция — 80 см',
+  p7h: 'Полировка', p7p: 'Осмос-вода без солей — без разводов, вытирать не нужно.', p7t: 'Обязательно в конце',
+  dh: 'Чисто. Своими руками.', dp: 'Средняя мойка — 8–10 минут и 1 500–2 000 ₸.',
+  k1: 'Насекомые', k2: 'Колёса', k3: 'Давление', k4: 'Пена', k5: 'Ополаск.', k6: 'Воск', k7: 'Полировка',
+  t1: 'круглосуточно, и в праздники', t2: 'тёплых бокса, без очереди', t3: 'программ на одном терминале', t4: 'за минуту',
+  hh: 'Как мыть? 5 шагов', hp: 'Даже в первый раз не запутаетесь — терминал подсказывает каждый шаг.',
+  h1t: 'Заезжайте в бокс', h1p: 'Свободный бокс отмечен зелёным светом.', h2t: 'Оплатите', h2p: 'Наличные, карта, Kaspi QR или клиентская карта.',
+  h3t: 'Выберите программу', h3p: 'Нажмите цветную кнопку — пистолет готов.', h4t: 'Мойте', h4p: 'Программу можно сменить в любой момент.', h5t: 'Нажмите STOP', h5p: 'Остаток зачислится бонусом на карту.',
+  ph2: 'Платите как удобно', pp2: 'Терминал превращает деньги в минуты, табло показывает остаток.',
+  y1: 'Наличные', y1p: 'Купюры и монеты, сдача — бонусом', y2: 'Банковская карта', y2p: 'Visa, Mastercard, оплата телефоном', y3p: 'Отсканируйте QR на терминале', y4: 'Клиентская карта', y4p: '+10% бонуса к каждому пополнению', y5: 'Приложение', y5p: 'Выберите бокс и запустите с телефона',
+  gh: 'Программы и цены', gp: 'Платите только за использованное время — с точностью до секунды.',
+  ch: 'Сколько стоит мойка?', cp: 'Выберите, сколько минут на каждую программу.', ct: 'Примерно', cb: 'С картой KÖBIK на 10% дешевле.',
+  bh: 'Свободные боксы сейчас', bp: 'Проверьте перед приездом — свободный бокс отмечен зелёным.',
+  fh: 'Приезжайте в любое время', fp: 'Астана, демо-адрес. 3 тёплых бокса, пылесос и мойка ковриков — бесплатно.', fb: 'Построить маршрут',
+  x2: 'Бесплатный пылесос', x3: 'Астана', ft: 'демо, бренд вымышленный', cr: '3D-автомобиль', crm: 'цвет изменён', ic: 'иконки',
 }};
 $$('[data-t]').forEach(el => T.kk[el.dataset.t] = el.innerHTML);
+const PG = [ // key colour = terminal button colour, ₸/min, default minutes
+  { c: '#ff5a6b', p: 200, m: 1 }, { c: '#ffb02e', p: 200, m: 1 }, { c: '#39d47a', p: 150, m: 3 }, { c: '#46d9ff', p: 250, m: 2 },
+  { c: '#b07bff', p: 150, m: 2 }, { c: '#ffffff', p: 250, m: 1 }, { c: '#ff8a3d', p: 200, m: 1 }];
 const W = {
-  kk: { cls: ['Седан', 'Кроссовер', 'Джип'], days: ['Жс', 'Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб'], today: 'Бүгін', choose: 'Таңдау', chosen: 'Таңдалды', min: 'мин', h: 'сағ', hot: 'Танымал', pick: 'Алдымен уақытты таңдаңыз',
-        plans: [['Экспресс', 15, ['Белсенді көбік', 'Осмос сумен шаю', 'Ауамен кептіру']], ['Кешенді', 40, ['Экспресстің бәрі', 'Салонды тазалау', 'Әйнектер мен панель', 'Керамикалық жылтыр']], ['Детейлинг', 240, ['Кешендінің бәрі', 'Бояуды жылтырату', 'Керамикалық жабын', 'Орындықтарды химтазалау']]] },
-  ru: { cls: ['Седан', 'Кроссовер', 'Джип'], days: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'], today: 'Сегодня', choose: 'Выбрать', chosen: 'Выбрано', min: 'мин', h: 'ч', hot: 'Популярный', pick: 'Сначала выберите время',
-        plans: [['Экспресс', 15, ['Активная пена', 'Ополаскивание осмос-водой', 'Сушка воздухом']], ['Комплекс', 40, ['Всё из экспресса', 'Уборка салона', 'Стёкла и панель', 'Керамический блеск']], ['Детейлинг', 240, ['Всё из комплекса', 'Полировка кузова', 'Керамическое покрытие', 'Химчистка сидений']]] },
+  kk: { min: 'мин', pm: '/мин', names: ['Жәндіктерді кетіру', 'Дөңгелек жуу', 'Жоғары қысым', 'Көбікпен жуу', 'Шаю', 'Ыстық балауыз', 'Жылтырату'],
+        desc: ['Бампер мен әйнектегі жәндіктер', 'Тежегіш шаңы мен жол лайы', 'Ыстық су + шампунь', 'Белсенді көбік щеткасы', 'Көбік пен шампунь қалдығы', 'Қорғаныш қабат, су домалайды', 'Осмос су, дақсыз кебеді'],
+        dist: ['30 см', '30 см', '50 см', 'щетка', '50 см', '80 см', '80 см'], stop: ['STOP', 'Үзіліс — уақыт тоқтамайды'],
+        presets: [['Экспресс', [0, 0, 3, 0, 2, 0, 1]], ['Стандарт', [1, 1, 3, 2, 2, 0, 1]], ['Толық', [1, 1, 3, 3, 2, 1, 1]]],
+        total: m => `${m} минут · бір бокс`, free: 'Бос', busy: m => `Бос емес · ~${m} мин`, bay: 'Бокс' },
+  ru: { min: 'мин', pm: '/мин', names: ['Удаление насекомых', 'Мытьё колёс', 'Высокое давление', 'Мытьё с пеной', 'Ополаскивание', 'Горячий воск', 'Полировка'],
+        desc: ['Насекомые на бампере и стекле', 'Тормозная пыль и дорожная грязь', 'Горячая вода + шампунь', 'Щётка с активной пеной', 'Остатки пены и шампуня', 'Защитный слой, вода скатывается', 'Осмос-вода, сохнет без пятен'],
+        dist: ['30 см', '30 см', '50 см', 'щётка', '50 см', '80 см', '80 см'], stop: ['STOP', 'Пауза — время не останавливается'],
+        presets: [['Экспресс', [0, 0, 3, 0, 2, 0, 1]], ['Стандарт', [1, 1, 3, 2, 2, 0, 1]], ['Полная', [1, 1, 3, 3, 2, 1, 1]]],
+        total: m => `${m} минут · один бокс`, free: 'Свободен', busy: m => `Занят · ~${m} мин`, bay: 'Бокс' },
 };
 let lang = 'kk';
-const BASE = [3500, 7500, 29000], MUL = [1, 1.25, 1.5], PIC = ['droplets', 'sparkles', 'gauge'];
-const st = { cls: 0, plan: 1, day: 0, slot: null };
-const fmt = n => new Intl.NumberFormat('ru-RU').format(Math.round(n / 100) * 100) + ' ₸';
+const mins = PG.map(p => p.m);
+const fmt = n => new Intl.NumberFormat('ru-RU').format(Math.round(n / 10) * 10) + ' ₸';
 const icons = () => $$('[data-ic]').forEach(el => { el.outerHTML = icon(el.dataset.ic); });
 
 /* ---------- frames ---------- */
@@ -60,67 +76,46 @@ const story = $('#story'), sts = $$('.st'), rail = $$('#rail span');
 function onScroll() {
   const r = story.getBoundingClientRect(), total = story.offsetHeight - innerHeight;
   prog = Math.min(1, Math.max(0, -r.top / total)); target = prog * (N - 1);
-  const a = Math.max(0, 1 - prog / .12), h = $('#hero');
+  const a = Math.max(0, 1 - prog / .15), h = $('#hero');
   h.style.opacity = a; h.style.filter = `blur(${(1 - a) * 8}px)`; h.style.transform = `translateY(${(1 - a) * -30}px)`; h.style.pointerEvents = a > .5 ? '' : 'none';
   sts.forEach(s => { const on = prog >= +s.dataset.a && prog < +s.dataset.b; s.classList.toggle('on', on); s.style.pointerEvents = on ? 'auto' : 'none'; });
-  rail.forEach((s, k) => s.classList.toggle('on', prog >= +sts[k].dataset.a));
-  $('#rail').style.opacity = prog > .2 && prog < .9 ? 1 : 0; $('#bar').style.width = prog * 100 + '%';
+  rail.forEach((s, k) => s.classList.toggle('on', prog >= +sts[k + 1].dataset.a));
+  $('#rail').style.opacity = prog > .27 && prog < .87 ? 1 : 0; $('#bar').style.width = prog * 100 + '%';
   $('#hdr').classList.toggle('sc', scrollY > 30);
 }
 (function loop() { cur += (target - cur) * (reduced ? 1 : .16); if (Math.abs(target - cur) < .01) cur = target; draw(); requestAnimationFrame(loop); })();
 addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { size(); onScroll(); });
 
-/* ---------- prices ---------- */
-let prev = 0;
-function prices() {
+/* ---------- programs ---------- */
+function progList() {
   const w = W[lang];
-  $('#cls').innerHTML = w.cls.map((c, i) => `<button type="button" role="tab" aria-selected="${st.cls === i}" class="${st.cls === i ? 'on' : ''}" data-i="${i}">${c}</button>`).join('');
-  $$('#cls button').forEach(b => b.onclick = () => { st.cls = +b.dataset.i; prices(); bookSum(); });
-  $('#cards').innerHTML = w.plans.map(([n, mins, list], i) => `<article class="pl ${i === 1 ? 'hot' : ''}">${i === 1 ? `<span class="tg">${w.hot}</span>` : ''}
-    <div class="ico">${icon(PIC[i])}</div><h3>${n}</h3><div class="t">${icon('clock')}${mins >= 60 ? mins / 60 + ' ' + w.h : mins + ' ' + w.min}</div>
-    <div class="pr" data-v="${BASE[i] * MUL[st.cls]}" data-o="${BASE[i] * MUL[prev]}">${fmt(BASE[i] * MUL[st.cls])}</div>
-    <ul>${list.map(x => `<li>${icon('check')}${x}</li>`).join('')}</ul>
-    <button class="btn ${i === 1 ? 'p' : 'g'}" type="button" data-p="${i}">${st.plan === i ? w.chosen : w.choose}</button></article>`).join('');
-  $$('#cards [data-p]').forEach(b => b.onclick = () => { st.plan = +b.dataset.p; prices(); bookSum(); go('#book'); });
-  $$('.pl').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); }));
-  if (!reduced && window.gsap && prev !== st.cls) $$('#cards .pr').forEach(el => { const o = { v: +el.dataset.o }; gsap.to(o, { v: +el.dataset.v, duration: .6, ease: 'power3.out', onUpdate: () => el.textContent = fmt(o.v) }); });
-  prev = st.cls;
+  $('#progList').innerHTML = PG.map((p, i) => `<div class="pr-row"><span class="k" style="background:${p.c}">${i + 1}</span><h3>${w.names[i]}</h3><p>${w.desc[i]}</p><span class="d">${icon('gauge')}${w.dist[i]}</span><span class="pz">${p.p} ₸<small>${w.pm}</small></span></div>`).join('')
+    + `<div class="pr-row"><span class="k" style="background:#2a333f;color:#fff">■</span><h3>${w.stop[0]}</h3><p>${w.stop[1]}</p><span class="d"></span><span class="pz" style="font-size:15px;color:var(--mu)">—</span></div>`;
 }
-
-/* ---------- booking ---------- */
-const hash = (a, b) => ((a * 9301 + b * 49297 + 233280) % 233280) / 233280;
-const dd = t => `${String(t.getDate()).padStart(2, '0')}.${String(t.getMonth() + 1).padStart(2, '0')}`;
-function days() {
-  const w = W[lang], now = new Date(), box = $('#days'); box.innerHTML = '';
-  for (let d = 0; d < 5; d++) { const t = new Date(now); t.setDate(now.getDate() + d); const b = document.createElement('button'); b.type = 'button';
-    b.className = st.day === d ? 'on' : ''; b.dataset.label = dd(t); b.innerHTML = `${d === 0 ? w.today : w.days[t.getDay()]}<small>${dd(t)}</small>`;
-    b.onclick = () => { st.day = d; st.slot = null; days(); slots(); bookSum(); }; box.append(b); }
+/* ---------- calculator ---------- */
+let shown = 0;
+function calc() {
+  const w = W[lang];
+  $('#presets').innerHTML = w.presets.map(([n], k) => `<button type="button" data-k="${k}">${n}</button>`).join('');
+  $$('#presets button').forEach(b => b.onclick = () => { const k = +b.dataset.k; w.presets[k][1].forEach((v, i) => mins[i] = v); calc(); $$('#presets button')[k].classList.add('on'); });
+  $('#calcList').innerHTML = PG.map((p, i) => `<div class="cl-row"><i style="background:${p.c}"></i><span>${w.names[i]}</span><input type="range" min="0" max="6" step="1" value="${mins[i]}" data-i="${i}" aria-label="${w.names[i]}"><output>${mins[i]} ${w.min}</output></div>`).join('');
+  $$('#calcList input').forEach(r => { r.style.setProperty('--p', r.value / 6 * 100 + '%');
+    r.oninput = () => { mins[+r.dataset.i] = +r.value; r.style.setProperty('--p', r.value / 6 * 100 + '%'); r.nextElementSibling.textContent = r.value + ' ' + w.min; total(); $$('#presets button').forEach(b => b.classList.remove('on')); }; });
+  total();
 }
-function slots() {
-  const box = $('#slots'); box.innerHTML = ''; const nowH = new Date().getHours();
-  for (let h = 8; h <= 22; h++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${h}:00`;
-    b.disabled = hash(st.day + 3, h) < .3 || (st.day === 0 && h <= nowH); b.className = st.slot === h ? 'on' : '';
-    b.onclick = () => { st.slot = h; slots(); bookSum(); }; box.append(b); }
+function total() {
+  const sum = mins.reduce((a, m, i) => a + m * PG[i].p, 0), mm = mins.reduce((a, b) => a + b, 0);
+  $('#mins').textContent = W[lang].total(mm);
+  if (reduced || !window.gsap) { $('#sum').textContent = fmt(sum); shown = sum; return; }
+  const o = { v: shown }; gsap.to(o, { v: sum, duration: .5, ease: 'power3.out', onUpdate: () => $('#sum').textContent = fmt(o.v) }); shown = sum;
 }
-function bookSum() {
-  const w = W[lang], day = $$('#days button')[st.day]?.dataset.label || '';
-  $('#sumL').textContent = `${w.plans[st.plan][0]} · ${w.cls[st.cls]} · ${day}${st.slot != null ? ', ' + st.slot + ':00' : ''}`;
-  $('#sumP').textContent = fmt(BASE[st.plan] * MUL[st.cls]);
+/* ---------- bays (demo status) ---------- */
+const bayS = [{ busy: false, m: 0 }, { busy: true, m: 6 }, { busy: false, m: 0 }];
+function bays() {
+  const w = W[lang];
+  $('#bayList').innerHTML = bayS.map((b, i) => `<div class="bay ${b.busy ? 'busy' : 'free'}"><b>${w.bay} ${i + 1}</b><span><i></i>${b.busy ? w.busy(b.m) : w.free}</span></div>`).join('');
 }
-$('#form').addEventListener('submit', e => {
-  e.preventDefault();
-  if (st.slot == null) { $('#slots').animate([{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 280 }); $('#sumL').textContent = W[lang].pick; return; }
-  $('#tkn').textContent = 'K-' + String(100 + Math.floor(hash(st.day, st.slot) * 899)); $('#tkw').textContent = $('#sumL').textContent;
-  $('#form').style.display = 'none'; $('#ticket').style.display = 'block';
-});
-
-/* ---------- pass card tilt ---------- */
-const pc = $('#pcard');
-if (fine && !reduced) {
-  pc.parentElement.addEventListener('pointermove', e => { const r = pc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    pc.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 12}deg)`; pc.style.setProperty('--gx', (50 - x * 120) + '%'); });
-  pc.parentElement.addEventListener('pointerleave', () => { pc.style.transform = ''; pc.style.setProperty('--gx', '100%'); });
-}
+setInterval(() => { const b = bayS[Math.floor(Math.random() * 3)]; if (b.busy) { b.m--; if (b.m <= 0) b.busy = false; } else if (Math.random() < .35) { b.busy = true; b.m = 6 + Math.floor(Math.random() * 6); } bays(); }, 7000);
 
 /* ---------- LED tunnel background (canvas 2D) ---------- */
 function tunnel() {
@@ -145,8 +140,8 @@ $$('.rv').forEach(el => io.observe(el));
 function setLang(l) {
   lang = l; document.documentElement.lang = l; $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
   $$('[data-t]').forEach(el => { const v = T[l][el.dataset.t]; if (v != null) el.innerHTML = v; });
-  icons(); prices(); days(); slots(); bookSum();
+  icons(); progList(); calc(); bays();
 }
 $$('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
-icons(); prices(); days(); slots(); bookSum(); tunnel(); size(); onScroll(); loadFrames();
-window.__kobik = { st, setLang };
+icons(); progList(); calc(); bays(); tunnel(); size(); onScroll(); loadFrames();
+window.__kobik = { mins, setLang };
