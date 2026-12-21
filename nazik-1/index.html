@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAZIK — сұлулық студиясы · Алматы (демо, бір беттік сайт)</title>
+<meta name="description" content="NAZIK сұлулық студиясының бір беттік демо-сайты: қызметтер мен бағалар, шеберлер, WhatsApp арқылы жазылу. Бренд ойдан шығарылған, сайтты Nurbol Dev жасады.">
+<meta name="theme-color" content="#f3f1f3">
+<style>
+@font-face{font-family:D;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:D;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:D;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:D;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-ext-400-italic.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:D;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-400-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:D;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:D;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:D;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:D;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:D;font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-ext-500-italic.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:D;font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:D;font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
+@font-face{font-family:D;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:D;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:D;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:D;font-style:italic;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-ext-600-italic.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:D;font-style:italic;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-600-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:D;font-style:italic;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2')}
+@font-face{font-family:B;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/mulish-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:B;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/mulish-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:B;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/mulish-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:B;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/mulish-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:B;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/mulish-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:B;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/mulish-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:B;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/mulish-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:B;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/mulish-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:B;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/mulish-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:B;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/mulish-cyrillic-ext-700-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:B;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/mulish-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:B;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/mulish-latin-700-normal.woff2) format('woff2')}
+:root{--bg:#f3f1f3;--paper:#fbfafb;--ink:#2b1a26;--ink2:#6d5a66;--rose:#e8c6cd;--berry:#8c2f55;--line:rgba(43,26,38,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:B,system-ui,sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--berry);outline-offset:3px}
+.demo{background:var(--ink);color:#e9dfe5;font-size:12.5px;text-align:center;padding:7px 14px}.demo a{color:var(--rose)}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,5vw,72px)}
+.logo{font-family:D;font-weight:600;font-size:26px;letter-spacing:.32em;text-decoration:none}
+header nav{display:flex;gap:30px;font-size:15px;color:var(--ink2)}header nav a{text-decoration:none}header nav a:hover{color:var(--berry)}
+.wa{display:inline-flex;align-items:center;gap:10px;background:var(--berry);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;transition:background .25s}
+.wa:hover{background:#6f2242}.wa.o{background:none;color:var(--ink);border:1px solid var(--ink)}.wa.o:hover{background:var(--ink);color:#fff}
+.wa svg{width:18px;height:18px}
+.hero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;min-height:calc(100vh - 110px);padding:20px clamp(20px,5vw,72px) 70px}
+.hero h1{font-family:D;font-weight:500;font-size:clamp(56px,8.4vw,136px);line-height:.92;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--berry)}
+.hero p{max-width:40ch;color:var(--ink2);font-size:18.5px;margin:30px 0 36px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .info{display:flex;gap:34px;margin-top:54px;font-size:14px;color:var(--ink2)}.hero .info b{display:block;color:var(--ink);font-family:D;font-size:26px;font-weight:600}
+.art{position:relative;aspect-ratio:4/5;border-radius:999px 999px 24px 24px;background:radial-gradient(120% 80% at 50% 0%,#f9e9ec,var(--rose) 70%,#d9a9b4);overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .draw path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:dr 3.2s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.art .cap{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-family:D;font-style:italic;font-size:20px;white-space:nowrap}
+section{padding:clamp(80px,10vw,140px) clamp(20px,5vw,72px)}
+.wrap{max-width:1160px;margin:0 auto}
+h2{font-family:D;font-weight:500;font-size:clamp(42px,5.4vw,78px);line-height:1;letter-spacing:-.015em}
+h2 em{font-style:italic;color:var(--berry)}
+.lead{color:var(--ink2);max-width:46ch;margin-top:18px}
+.menu{margin-top:56px;display:grid;grid-template-columns:240px 1fr;gap:50px}
+.tabs{display:flex;flex-direction:column;gap:4px;position:sticky;top:30px;align-self:start}
+.tabs button{text-align:left;font-family:D;font-size:28px;font-weight:500;color:#a89aa3;padding:4px 0;transition:color .25s}
+.tabs button.on,.tabs button:hover{color:var(--ink)}.tabs button.on::before{content:"— ";color:var(--berry)}
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);animation:fi .5s both}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+.row h3{font-family:D;font-weight:600;font-size:25px;line-height:1.2}
+.row p{color:var(--ink2);font-size:15px;grid-column:1}
+.row .t{color:var(--ink2);font-size:14px;white-space:nowrap}
+.row .pr{font-family:D;font-weight:600;font-size:25px;white-space:nowrap;font-variant-numeric:lining-nums}
+.why{background:var(--paper)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
+.three div{border-top:1px solid var(--ink);padding-top:22px}
+.three b{font-family:D;font-style:italic;font-size:22px;color:var(--berry);font-weight:500}
+.three h3{font-family:D;font-size:30px;font-weight:600;margin:6px 0 10px;line-height:1.1}
+.three p{color:var(--ink2);font-size:16px}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:56px}
+.m{text-align:center}
+.m .mono{aspect-ratio:3/4;border-radius:999px 999px 18px 18px;display:grid;place-items:center;font-family:D;font-style:italic;font-size:64px;color:#fff;margin-bottom:16px}
+.m h3{font-family:D;font-size:24px;font-weight:600}.m p{color:var(--ink2);font-size:14.5px}
+.book{background:var(--ink);color:#f3ecf0}
+.book h2 em{color:var(--rose)}
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:10px}
+.bk .lead{color:#c9b9c3}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0}
+.chips button{border:1px solid rgba(243,236,240,.3);border-radius:999px;padding:9px 16px;font-size:15px;transition:all .2s}
+.chips button.on{background:var(--rose);color:var(--ink);border-color:var(--rose)}
+.msg{background:rgba(255,255,255,.06);border:1px solid rgba(243,236,240,.15);border-radius:20px;padding:22px;font-size:15.5px;color:#e9dfe5;margin-bottom:22px;min-height:100px;white-space:pre-line}
+.book .wa{background:var(--rose);color:var(--ink)}.book .wa:hover{background:#fff}
+.hours{display:grid;gap:0;border-top:1px solid rgba(243,236,240,.18)}
+.hours div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(243,236,240,.18);font-size:16px}
+.hours div.now{color:var(--rose)}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-bottom:18px}.open i{width:8px;height:8px;border-radius:50%;background:#7fd69a}.open.c i{background:#e98aa0}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:26px clamp(20px,5vw,72px);font-size:13.5px;color:var(--ink2)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (max-width:880px){header nav{display:none}.hero{grid-template-columns:1fr;min-height:auto}.art{max-width:280px;width:100%;margin:0 auto;order:-1}.menu{grid-template-columns:1fr;gap:20px}.tabs{flex-direction:row;overflow-x:auto;position:static;gap:18px}.tabs button{font-size:22px;white-space:nowrap}.three{grid-template-columns:1fr}.team{grid-template-columns:repeat(2,1fr)}.bk{grid-template-columns:1fr}.row{grid-template-columns:1fr auto}.row .t{grid-column:1;grid-row:3}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.art .draw path{animation:none;stroke-dashoffset:0}.row{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт · NAZIK бренді ойдан шығарылған · сайтты <a href="../uslugi/">Nurbol Dev</a> жасады</div>
+<header><a class="logo" href="#">NAZIK</a><nav><a href="#menu">Қызметтер</a><a href="#why">Біз туралы</a><a href="#team">Шеберлер</a><a href="#book">Жазылу</a></nav><a class="wa o" href="#book">Жазылу</a></header>
+<main>
+<section class="hero">
+  <div>
+    <h1>Нәзік.<br><em>Ұқыпты.</em><br>Сіз үшін.</h1>
+    <p>Алматыдағы сұлулық студиясы: шаш, тырнақ, бет күтімі, қас пен кірпік. Бір жерде — бес шебер, бір шәй уақытында.</p>
+    <div class="cta"><a class="wa" href="#book">WAICON WhatsApp-қа жазылу</a><a class="wa o" href="#menu">Бағаларды көру</a></div>
+    <div class="info"><span><b>10:00–21:00</b>күн сайын</span><span><b>5</b>шебер</span><span><b>15</b>қызмет түрі</span></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 400 500" class="draw">
+      <path d="M200 430 C198 380 205 320 200 250"/>
+      <path d="M200 380 C170 360 140 362 120 380 C150 395 180 392 200 380"/>
+      <path d="M201 330 C232 305 262 304 284 318 C258 338 228 340 201 330"/>
+      <path d="M200 250 C170 230 160 190 175 160 C190 135 215 130 225 150 C240 175 230 220 200 250"/>
+      <path d="M200 250 C228 228 262 220 286 236 C300 248 290 270 268 272 C246 274 222 264 200 250"/>
+      <path d="M200 250 C172 228 138 220 114 236 C100 248 110 270 132 272 C154 274 178 264 200 250"/>
+      <path d="M200 250 C188 210 192 175 210 160"/>
+      <circle cx="200" cy="200" r="0"/>
+      
+    </svg>
+    <div class="cap">тек сізге арналған сағат</div>
+  </div>
+</section>
+<section id="menu"><div class="wrap">
+  <h2 class="rv">Қызметтер мен <em>бағалар</em></h2>
+  <p class="lead rv">Баға — бастапқы. Шаштың ұзындығы мен күрделілігіне қарай шебер нақтылайды.</p>
+  <div class="menu"><div class="tabs" id="tabs" role="tablist"></div><div class="list" id="list"></div></div>
+</div></section>
+<section class="why" id="why"><div class="wrap">
+  <h2 class="rv">Неге <em>NAZIK</em>?</h2>
+  <div class="three">
+    <div class="rv"><b>i.</b><h3>Стерильді құралдар</h3><p>Әр клиенттен кейін құралдар автоклавта зарарсыздандырылады — пакетті өз көзіңізбен ашамыз.</p></div>
+    <div class="rv"><b>ii.</b><h3>Кешікпейміз</h3><p>Жазылған уақытыңызда бастаймыз. Кезек те, күту де жоқ.</p></div>
+    <div class="rv"><b>iii.</b><h3>Кәсіби бренд</h3><p>Тек сертификатталған кәсіби құралдар мен бояулар қолданамыз.</p></div>
+  </div>
+</div></section>
+<section id="team"><div class="wrap">
+  <h2 class="rv">Біздің <em>шеберлер</em></h2>
+  <div class="team" id="teamList"></div>
+</div></section>
+<section class="book" id="book"><div class="wrap bk">
+  <div>
+    <h2 class="rv">WhatsApp-қа <em>бір басумен</em></h2>
+    <p class="lead rv">Қызметті таңдаңыз — хабарлама дайын болады. Әкімші 15 минут ішінде жауап береді.</p>
+    <div class="chips rv" id="chips"></div>
+    <div class="msg rv" id="msg"></div>
+    <a class="wa rv" id="send" href="#" target="_blank" rel="noopener">WAICON Хабарламаны жіберу</a>
+  </div>
+  <div>
+    <div class="open rv" id="open"><i></i><span></span></div>
+    <div class="hours rv" id="hours"></div>
+    <p class="lead rv" style="margin-top:26px">Алматы, демо-мекенжай · +7 700 000 00 00</p>
+  </div>
+</div></section>
+</main>
+<footer><span>© 2026 NAZIK · демо, бренд ойдан шығарылған</span><span>Бір беттік сайт: <a href="../uslugi/">Nurbol Dev</a></span></footer>
+<script>
+const WA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>';
+document.querySelectorAll('.wa').forEach(a=>a.innerHTML=a.innerHTML.replace('WAICON',WA));
+const S=[['Шаш',[['Әйел шашын қию','Жуу мен кептіру қосылған','60 мин',7000],['Бір түске бояу','Кәсіби бояу, күтім қосылған','2 сағ',18000],['Airtouch','Жұмсақ ауысатын түс','4–5 сағ',45000],['Сәндеу','Толқын немесе тегіс','45 мин',6000]]],
+['Тырнақ',[['Маникюр + гель-лак','Аппараттық тазалау','90 мин',8000],['Педикюр','Толық күтім, гель-лак','2 сағ',10000],['Тырнақ ұзарту','Гельмен, кез келген пішін','2,5 сағ',14000]]],
+['Бет',[['Бет тазалау','Кешенді, маска қосылған','90 мин',15000],['Пилинг','Тері түріне қарай','45 мин',12000],['Бет массажы','Лимфодренаждық','40 мин',9000]]],
+['Қас пен кірпік',[['Қас ламинациясы','Бояумен бірге','60 мин',7000],['Кірпік ламинациясы','Ботокс күтімі қосылған','75 мин',9000],['Кірпік ұзарту','Классика / 2D','2 сағ',12000]]],
+['Макияж',[['Күндізгі макияж','Жеңіл, табиғи','60 мин',10000],['Кешкі және той макияжы','Ұзақ сақталатын','90 мин',18000]]]];
+const fmt=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₸';
+let cur=0;
+function tabs(){const t=document.getElementById('tabs');t.innerHTML=S.map((s,i)=>`<button role="tab" aria-selected="${i===cur}" class="${i===cur?'on':''}" data-i="${i}">${s[0]}</button>`).join('');
+ t.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;tabs();});
+ document.getElementById('list').innerHTML=S[cur][1].map((r,k)=>`<div class="row" style="animation-delay:${k*.06}s"><h3>${r[0]}</h3><span class="t">${r[2]}</span><span class="pr">${fmt(r[3])}</span><p>${r[1]}</p></div>`).join('');}
+tabs();
+const M=[['Айгерім','Шаш стилисті','#8c2f55'],['Дана','Тырнақ шебері','#b0607a'],['Мадина','Косметолог','#6d4a63'],['Әсел','Қас пен кірпік','#c98b98'],['Жанар','Визажист','#4a2a3f']];
+document.getElementById('teamList').innerHTML=M.map(m=>`<div class="m rv"><div class="mono" style="background:${m[2]}">${m[0][0]}</div><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join('');
+const all=S.flatMap(s=>s[1].map(r=>r[0]));let pick=new Set(['Маникюр + гель-лак']);
+function chips(){const c=document.getElementById('chips');c.innerHTML=all.map(n=>`<button type="button" class="${pick.has(n)?'on':''}" aria-pressed="${pick.has(n)}">${n}</button>`).join('');
+ c.querySelectorAll('button').forEach(b=>b.onclick=()=>{const n=b.textContent;pick.has(n)?pick.delete(n):pick.add(n);chips();});
+ const txt=`Сәлеметсіз бе! NAZIK-ке жазылғым келеді.\nҚызмет: ${[...pick].join(', ')||'—'}\nЫңғайлы күн мен уақыт: `;
+ document.getElementById('msg').textContent=txt;document.getElementById('send').href='https://wa.me/77000000000?text='+encodeURIComponent(txt);}
+chips();
+const D=['Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Сенбі','Жексенбі'];const now=new Date(),wd=(now.getDay()+6)%7;
+document.getElementById('hours').innerHTML=D.map((d,i)=>`<div class="${i===wd?'now':''}"><span>${d}</span><span>${i===6?'11:00–19:00':'10:00–21:00'}</span></div>`).join('');
+const h=now.getHours()+now.getMinutes()/60,op=wd===6?(h>=11&&h<19):(h>=10&&h<21),o=document.getElementById('open');o.classList.toggle('c',!op);o.querySelector('span').textContent=op?'Қазір ашық':'Қазір жабық — WhatsApp-қа жаза беріңіз';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+document.querySelectorAll('.art .draw path').forEach((p,i)=>{const l=p.getTotalLength();p.style.setProperty('--l',l);p.style.animationDelay=(i*.18)+'s';});
+</script>
+</body>
+</html>

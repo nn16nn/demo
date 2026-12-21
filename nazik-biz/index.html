@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAZIK — сұлулық студиясы · онлайн жазылу (демо, бизнес-сайт)</title>
+<meta name="description" content="NAZIK сұлулық студиясының көпбетті демо бизнес-сайты: қызметтер каталогы, шеберлер, 4 қадамды онлайн жазылу, сыйлық сертификаты. Бренд ойдан шығарылған, сайтты Nurbol Dev жасады.">
+<meta name="theme-color" content="#fbfbf9">
+<style>
+
+@font-face{font-family:O;font-weight:400;font-display:swap;src:url(fonts/onest-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:O;font-weight:400;font-display:swap;src:url(fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:O;font-weight:400;font-display:swap;src:url(fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:O;font-weight:500;font-display:swap;src:url(fonts/onest-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:O;font-weight:500;font-display:swap;src:url(fonts/onest-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:O;font-weight:500;font-display:swap;src:url(fonts/onest-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:O;font-weight:600;font-display:swap;src:url(fonts/onest-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:O;font-weight:600;font-display:swap;src:url(fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:O;font-weight:600;font-display:swap;src:url(fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:O;font-weight:700;font-display:swap;src:url(fonts/onest-cyrillic-ext-700-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:O;font-weight:700;font-display:swap;src:url(fonts/onest-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:O;font-weight:700;font-display:swap;src:url(fonts/onest-latin-700-normal.woff2) format('woff2')}
+
+:root{--bg:#fbfbf9;--s1:#f2f3ef;--ink:#151816;--mu:#66706a;--line:rgba(21,24,22,.1);--sage:#3f5b4c;--sage2:#dfe8e1;--gold:#b8925a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:O,system-ui,sans-serif;font-size:16px;line-height:1.55}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--sage);outline-offset:2px;border-radius:6px}
+.ic{width:20px;height:20px;flex:none}
+.demo{background:var(--ink);color:#cfd6d1;font-size:12.5px;text-align:center;padding:7px 14px}.demo a{color:#bfe0cb}
+header{position:sticky;top:0;z-index:20;background:rgba(251,251,249,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hb{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:30px;padding:14px 24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.14em;text-decoration:none;font-size:17px}
+.logo i{width:28px;height:28px;border-radius:9px;background:var(--sage);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px;letter-spacing:0}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 12px;border-radius:10px;color:#3a423d}
+nav.main a:hover{background:var(--s1)}nav.main a.on{background:var(--sage2);color:var(--sage)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;padding:12px 20px;border-radius:12px;text-decoration:none;transition:background .2s,transform .15s;white-space:nowrap}
+.btn.p{background:var(--sage);color:#fff}.btn.p:hover{background:#2f463a}
+.btn.g{background:var(--s1)}.btn.g:hover{background:#e7e9e3}
+.btn:active{transform:scale(.98)}.btn .ic{width:18px;height:18px}
+.burger{display:none}
+main{max-width:1200px;margin:0 auto;padding:0 24px}
+.page{display:none;padding:48px 0 90px;animation:pg .45s ease}
+.page.on{display:block}
+@keyframes pg{from{opacity:0;transform:translateY(10px)}}
+h1{font-weight:600;font-size:clamp(38px,5vw,64px);line-height:1.04;letter-spacing:-.035em}
+h2{font-weight:600;font-size:clamp(28px,3.2vw,40px);line-height:1.1;letter-spacing:-.03em}
+.sub{color:var(--mu);font-size:17px;max-width:52ch;margin-top:14px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:30px 0 60px}
+.hero .cta{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+.kpi div{background:var(--s1);border-radius:16px;padding:16px 18px}.kpi b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em}.kpi span{color:var(--mu);font-size:14px}
+.panel{background:var(--sage);color:#eef3ef;border-radius:28px;padding:30px;display:grid;gap:14px;position:relative;overflow:hidden}
+.panel::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:40px solid rgba(255,255,255,.06)}
+.panel h3{font-size:20px;font-weight:600}
+.slot{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.08);border-radius:14px;padding:13px 16px;font-size:15px}
+.slot b{font-variant-numeric:tabular-nums}.slot em{font-style:normal;font-size:13px;background:#cfe3d5;color:var(--sage);border-radius:999px;padding:3px 9px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.cat{background:var(--s1);border-radius:20px;padding:24px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:background .2s}
+.cat:hover{background:var(--sage2)}.cat .ic{width:26px;height:26px;color:var(--sage);margin-bottom:10px}.cat h3{font-size:19px;font-weight:600}.cat p{color:var(--mu);font-size:14.5px}
+.sec{margin-top:70px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 18px}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.search input{border:0;outline:0;padding:12px 0;width:100%;background:none}
+.filt{display:flex;gap:6px;flex-wrap:wrap}
+.filt button{padding:10px 14px;border-radius:12px;background:var(--s1);font-size:14.5px;font-weight:500}.filt button.on{background:var(--ink);color:#fff}
+table{width:100%;border-collapse:collapse}
+td,th{padding:16px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mu);font-weight:500}
+td.p{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td .tag{display:inline-block;font-size:12.5px;color:var(--sage);background:var(--sage2);border-radius:999px;padding:3px 9px}
+td button{color:var(--sage);font-weight:600;font-size:14px}
+.empty{padding:40px;text-align:center;color:var(--mu)}
+.masters{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:28px}
+.ms{background:var(--s1);border-radius:22px;padding:22px}
+.ms .av{width:60px;height:60px;border-radius:18px;background:var(--sage);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:600;margin-bottom:16px}
+.ms h3{font-size:18px;font-weight:600}.ms p{color:var(--mu);font-size:14.5px;margin-bottom:14px}
+.ms .free{display:flex;gap:6px;flex-wrap:wrap}.ms .free span{font-size:13px;background:#fff;border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.wiz{display:grid;grid-template-columns:1fr 340px;gap:24px;margin-top:28px;align-items:start}
+.steps{display:flex;gap:6px;margin-bottom:22px}
+.steps span{flex:1;height:4px;border-radius:4px;background:#e3e6e0}.steps span.on{background:var(--sage)}
+.box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.box h3{font-size:20px;font-weight:600;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opt{border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--sage)}.opt.on{border-color:var(--sage);background:var(--sage2)}
+.opt small{color:var(--mu)}
+.nav2{display:flex;justify-content:space-between;margin-top:22px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+.days button,.times button{border:1px solid var(--line);border-radius:12px;padding:10px 2px;font-size:14px;line-height:1.2;transition:all .2s}
+.days small{display:block;color:var(--mu);font-size:12px}
+.days button.on,.times button.on{background:var(--sage);color:#fff;border-color:var(--sage)}.days button.on small{color:#cfe3d5}
+.times{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.times button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+label{display:grid;gap:6px;font-size:14px;color:var(--mu);margin-bottom:12px}
+input,select{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);width:100%}
+.sum{position:sticky;top:90px;background:var(--s1);border-radius:22px;padding:24px}
+.sum h3{font-size:17px;font-weight:600;margin-bottom:14px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;font-size:14.5px}.sum dt{color:var(--mu)}.sum dd{text-align:right;font-weight:500}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.sum .tot b{font-size:26px;letter-spacing:-.02em}
+.done{text-align:center;padding:30px 10px}.done .ic{width:48px;height:48px;color:var(--sage);margin-bottom:10px}.done b{display:block;font-size:34px;letter-spacing:-.02em;margin:8px 0}
+.gift{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:28px;align-items:center}
+.gcard{aspect-ratio:1.6;border-radius:24px;padding:28px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px rgba(21,24,22,.18);transition:background .4s;position:relative;overflow:hidden}
+.gcard::after{content:"";position:absolute;right:-50px;bottom:-50px;width:200px;height:200px;border-radius:50%;border:34px solid rgba(255,255,255,.1)}
+.gcard .r1{display:flex;justify-content:space-between;font-weight:600;letter-spacing:.14em;font-size:14px}
+.gcard .amt{font-size:46px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.gcard .to{font-size:15px;opacity:.85}
+.sw{display:flex;gap:8px;margin-bottom:14px}.sw button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}.sw button.on{box-shadow:0 0 0 2px var(--ink)}
+.amts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.amts button{padding:9px 14px;border-radius:12px;background:var(--s1);font-weight:500;font-variant-numeric:tabular-nums}.amts button.on{background:var(--ink);color:#fff}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.hrs div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}.hrs div.now{font-weight:600;color:var(--sage)}
+.st{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:14px;margin-bottom:12px}.st i{width:8px;height:8px;border-radius:50%;background:#3fae6a}.st.c i{background:#d2554f}
+footer{border-top:1px solid var(--line);margin-top:20px}
+.fb{max-width:1200px;margin:0 auto;padding:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--mu);font-size:13.5px}
+@media (max-width:900px){
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;padding:10px 16px 16px;border-bottom:1px solid var(--line)}
+  nav.main.open{display:flex}
+  .burger{display:grid;place-items:center;margin-left:auto;width:42px;height:42px;border-radius:12px;background:var(--s1)}
+  .hb .btn.p{display:none}
+  .hero,.wiz,.gift,.contact{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.opts{grid-template-columns:1fr}
+  .times{grid-template-columns:repeat(4,1fr)}.sum{position:static}
+  table thead{display:none}table tr{display:grid;grid-template-columns:1fr auto;padding:12px 0;border-bottom:1px solid var(--line)}table td{border:0;padding:3px 0}table td.d{display:none}
+}
+@media (prefers-reduced-motion:reduce){.page{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт · NAZIK бренді ойдан шығарылған · сайтты <a href="../uslugi/">Nurbol Dev</a> жасады</div>
+<header><div class="hb">
+  <a class="logo" href="#/"><i>N</i>NAZIK</a>
+  <nav class="main" id="nav"><a href="#/">Басты</a><a href="#/services">Қызметтер</a><a href="#/masters">Шеберлер</a><a href="#/book">Жазылу</a><a href="#/gift">Сертификат</a><a href="#/contact">Байланыс</a></nav>
+  <button class="burger" id="burger" aria-label="Мәзір" aria-expanded="false"><span data-ic="menu"></span></button>
+  <a class="btn p" href="#/book"><span data-ic="calendar-days"></span>Онлайн жазылу</a>
+</div></header>
+<main>
+<section class="page" data-r="/">
+  <div class="hero">
+    <div>
+      <h1>Алматыдағы сұлулық студиясы — жазылу 1 минутта</h1>
+      <p class="sub">Шаш, тырнақ, бет күтімі, қас пен кірпік, макияж. Шеберді, күнді және уақытты өзіңіз таңдайсыз — растау бірден келеді.</p>
+      <div class="cta"><a class="btn p" href="#/book">Онлайн жазылу<span data-ic="arrow-right"></span></a><a class="btn g" href="#/services">Бағалар тізімі</a></div>
+      <div class="kpi"><div><b>5</b><span>шебер</span></div><div><b>15</b><span>қызмет</span></div><div><b>10–21</b><span>күн сайын</span></div></div>
+    </div>
+    <div class="panel"><h3>Бүгінгі бос уақыттар</h3><div id="todaySlots" style="display:grid;gap:10px"></div><a class="btn" style="background:#fff;color:var(--sage)" href="#/book">Уақытты брондау</a></div>
+  </div>
+  <div class="sec"><h2>Бағыттар</h2><div class="grid3" id="cats"></div></div>
+</section>
+<section class="page" data-r="/services">
+  <h1>Қызметтер мен бағалар</h1><p class="sub">Баға — бастапқы, шебер шаштың ұзындығы мен күрделілігіне қарай нақтылайды.</p>
+  <div class="toolbar"><div class="search"><span data-ic="search"></span><input id="q" placeholder="Қызметті іздеу" aria-label="Қызметті іздеу"></div><div class="filt" id="filt"></div></div>
+  <table><thead><tr><th>Қызмет</th><th class="d">Бағыт</th><th class="d">Ұзақтығы</th><th style="text-align:right">Бағасы</th><th></th></tr></thead><tbody id="svc"></tbody></table>
+</section>
+<section class="page" data-r="/masters">
+  <h1>Шеберлер</h1><p class="sub">Әр шебердің жақын бос уақыттары. Біреуін басыңыз — жазылу ашылады.</p>
+  <div class="masters" id="ms"></div>
+</section>
+<section class="page" data-r="/book">
+  <h1>Онлайн жазылу</h1><p class="sub">4 қадам: қызмет, шебер, уақыт, байланыс.</p>
+  <div class="wiz"><div><div class="steps" id="steps"></div><div class="box" id="wz"></div></div>
+  <aside class="sum"><h3>Сіздің жазылуыңыз</h3><dl id="sumdl"></dl><div class="tot"><span>Жалпы</span><b id="sumP">0 ₸</b></div></aside></div>
+</section>
+<section class="page" data-r="/gift">
+  <h1>Сыйлық сертификаты</h1><p class="sub">Жақыныңызға сұлулық сыйлаңыз. Сертификат 6 ай жарамды, кез келген қызметке.</p>
+  <div class="gift">
+    <div class="gcard" id="gc"><div class="r1"><span>NAZIK</span><span>СЕРТИФИКАТ</span></div><div><div class="amt" id="gAmt"></div><div class="to" id="gTo"></div></div></div>
+    <div class="box"><h3>Сертификатты баптау</h3>
+      <div class="amts" id="amts"></div>
+      <div class="sw" id="sw"></div>
+      <label>Кімге<input id="gName" maxlength="24" placeholder="Мысалы: Анама"></label>
+      <label>Тілек<input id="gMsg" maxlength="40" placeholder="Мерейтойыңызбен!"></label>
+      <a class="btn p" id="gBuy" href="#" target="_blank" rel="noopener">WhatsApp арқылы тапсырыс беру</a>
+    </div>
+  </div>
+</section>
+<section class="page" data-r="/contact">
+  <h1>Байланыс</h1>
+  <div class="contact">
+    <div class="box"><div class="st" id="st"><i></i><span></span></div><div class="hrs" id="hrs"></div></div>
+    <div class="box"><h3>Мекенжай</h3><p class="sub" style="margin:0 0 20px">Алматы, демо-мекенжай. Көше бойында тегін тұрақ бар.</p>
+      <div style="display:grid;gap:10px"><a class="btn g" href="tel:+77000000000"><span data-ic="phone"></span>+7 700 000 00 00</a><a class="btn p" href="https://wa.me/77000000000" target="_blank" rel="noopener">WhatsApp-қа жазу</a></div></div>
+  </div>
+</section>
+</main>
+<footer><div class="fb"><span>© 2026 NAZIK · демо, бренд ойдан шығарылған</span><span>Бизнес-сайт: <a href="../uslugi/">Nurbol Dev</a> · белгішелер: Lucide</span></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
