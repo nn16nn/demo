@@ -59,7 +59,7 @@ const canvas = $('#gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75)); renderer.setClearColor(0x22040f, 1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x22040f, 6, 15);
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x22040f, 4, 16);
 const camera = new THREE.PerspectiveCamera(38, 1, .1, 100);
 // glow backdrop
 const bg = new THREE.Mesh(new THREE.PlaneGeometry(40, 22), new THREE.ShaderMaterial({ depthWrite: false, uniforms: { t: { value: 0 } },
@@ -68,18 +68,29 @@ const bg = new THREE.Mesh(new THREE.PlaneGeometry(40, 22), new THREE.ShaderMater
 bg.position.z = -9; scene.add(bg);
 // grid floor
 const grid = new THREE.GridHelper(40, 40, 0xff1f8e, 0x6b0f2e); grid.position.y = -1.9; grid.material.transparent = true; grid.material.opacity = .35; scene.add(grid);
-const ring = new THREE.Group(); scene.add(ring);
-const N = P.length, R = 3.4, loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+const tunnel = new THREE.Group(); scene.add(tunnel);
+const N = P.length, GAP = 2.6, loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+const hoops = [];
+for (let k = 0; k <= N + 2; k++) {
+  const h = new THREE.Mesh(new THREE.TorusGeometry(3.1, .012, 6, 96), new THREE.MeshBasicMaterial({ color: k % 2 ? 0xffc000 : 0xff1f8e, transparent: true, opacity: .55 }));
+  h.position.z = -k * GAP + GAP / 2; tunnel.add(h); hoops.push(h);
+}
 const cards = P.map((p, i) => {
-  const a = i / N * Math.PI * 2;
-  const g = new THREE.Group(); g.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); g.rotation.y = a;
-  const m = new THREE.MeshBasicMaterial({ color: 0x4a0d24, side: THREE.DoubleSide });
+  const a = i * 2.2 + .6, r = 1.75;
+  const g = new THREE.Group(); g.position.set(Math.cos(a) * r, Math.sin(a) * r * .55, -i * GAP); g.rotation.set(0, -Math.cos(a) * .35, Math.sin(a) * .08);
+  const m = new THREE.MeshBasicMaterial({ color: 0x4a0d24, side: THREE.DoubleSide, transparent: true });
   loader.load(img(p.id, 700), t => { t.colorSpace = THREE.SRGBColorSpace; m.map = t; m.color.set(0xffffff); m.needsUpdate = true; });
-  const card = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2), m); g.add(card);
-  const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1.56, 2.06)), new THREE.LineBasicMaterial({ color: 0xffc000, transparent: true, opacity: 0 }));
-  frame.position.z = .001; g.add(frame); g.userData = { frame, i };
-  ring.add(g); return g;
+  g.add(new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.8), m));
+  const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1.41, 1.86)), new THREE.LineBasicMaterial({ color: 0xffc000, transparent: true, opacity: 0 }));
+  frame.position.z = .002; g.add(frame); g.userData = { frame, i, m, base: g.position.clone() };
+  tunnel.add(g); return g;
 });
+// streaks
+const SN = 220, sg = new THREE.BufferGeometry(), sp = new Float32Array(SN * 6);
+for (let i = 0; i < SN; i++) { const a = Math.random() * Math.PI * 2, r = 3.4 + Math.random() * 3, z = 6 - Math.random() * (N * GAP + 12), l = .3 + Math.random() * .9; sp.set([Math.cos(a) * r, Math.sin(a) * r * .7, z, Math.cos(a) * r, Math.sin(a) * r * .7, z - l], i * 6); }
+sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+tunnel.add(new THREE.LineSegments(sg, new THREE.LineBasicMaterial({ color: 0xff7ac0, transparent: true, opacity: .35 })));
+grid.visible = false;
 let mobile = false;
 function layout() { const w = innerWidth, h = innerHeight; mobile = w < 760; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = mobile ? 58 : 38; camera.updateProjectionMatrix(); }
 addEventListener('resize', layout); layout();
@@ -93,22 +104,25 @@ addEventListener('click', e => {
   const el = $('#it' + o.userData.i); if (!el) { cf = 'Барлығы'; shop(); }
   const t = $('#it' + o.userData.i); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); t.classList.add('hl'); setTimeout(() => t.classList.remove('hl'), 1800);
 });
-let rot = 0, focusI = -1, first = true;
-const cam = { y: 0, z: 0 };
+let focusI = -1, first = true, camZ = 6;
 function frame(t) {
   const tt = reduce ? 0 : t / 1000;
   const sh = $('#shop').offsetTop, p = Math.min(1, scrollY / Math.max(1, sh - innerHeight * .4));
-  const target = p * Math.PI * 2 * .9 + tt * .06;
-  rot = first ? target : rot + (target - rot) * .08;
-  ring.rotation.y = -rot; ring.position.x = mobile ? 0 : 2.9;
-  const ty = mobile ? .4 : .35 - p * .25, tz = mobile ? 8.2 : 8.6 - p * 1.6;
-  cam.y = first ? ty : cam.y + (ty - cam.y) * .08; cam.z = first ? tz : cam.z + (tz - cam.z) * .08; first = false;
-  camera.position.set(mx * .8, cam.y - my * .4, cam.z); camera.lookAt(mobile ? 0 : .6, mobile ? -1.6 : 0, 0);
-  // which card faces camera
-  let best = 0, bi = 0; cards.forEach((g, i) => { const w = new THREE.Vector3(); g.getWorldPosition(w); if (w.z > best) { best = w.z; bi = i; } g.userData.frame.material.opacity = 0; });
-  cards[bi].userData.frame.material.opacity = .9;
+  const tz = 6.2 - p * ((N - 1) * GAP + 3.2);
+  camZ = first ? tz : camZ + (tz - camZ) * .08; first = false;
+  const ox = mobile ? 0 : -1.6;
+  tunnel.position.x = mobile ? 0 : 1.9; tunnel.position.y = mobile ? 1.3 : 0;
+  camera.position.set(mx * .6 + (mobile ? 0 : .3), my * -.35 + (mobile ? 1.3 : 0), camZ);
+  camera.lookAt(tunnel.position.x * .15, tunnel.position.y, camZ - 8);
+  tunnel.rotation.z = tt * .05 + p * 1.2;
+  let bi = 0, bd = 1e9;
+  cards.forEach((g, i) => { const d = camZ - 2.6 - g.position.z; const ad = Math.abs(d); if (d > -.5 && ad < bd) { bd = ad; bi = i; }
+    g.position.y = g.userData.base.y + Math.sin(tt * .9 + i) * .06; g.userData.frame.material.opacity = 0;
+    g.userData.m.opacity = THREE.MathUtils.clamp((camZ - g.position.z) / 1.6, 0, 1); });
+  cards[bi].userData.frame.material.opacity = .95;
+  hoops.forEach((h, k) => { h.rotation.z = tt * .2 * (k % 2 ? 1 : -1); h.scale.setScalar(1 + .03 * Math.sin(tt * 2 + k)); });
   if (bi !== focusI) { focusI = bi; const f = $('#focus'); f.querySelector('b').textContent = P[bi].n; f.querySelector('span').textContent = `${P[bi].c} · ${tg(P[bi].p)}`; }
-  bg.material.uniforms.t.value = tt;
+  bg.material.uniforms.t.value = tt; bg.position.z = camZ - 14;
   canvas.style.opacity = p >= 1 ? 0 : 1;
   renderer.render(scene, camera);
 }
