@@ -68,85 +68,95 @@ function ui() {
   const rows = [['Үлгі', TYPES[S.t]], ['Мата', FABS[S.f][0]], ['Түс', COLS[S.c][0]], ['Ою', ORNS[S.o][0]], ['Өлшем', SIZES[S.z]]];
   $('#sumdl').innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
   $('#send').href = `https://wa.me/${WA}?text=` + encodeURIComponent(`Сәлеметсіз бе! DEME-ге жеке тапсырыс:\n${rows.map(r => r.join(': ')).join('\n')}`);
-  setFabric(COLS[S.c][1], ORNS[S.o][1], FABS[S.f][1]);
+  if (typeof setFabric === 'function' && custom) setFabric(COLS[S.c][1], ORNS[S.o][1]);
 }
 
-/* ---------- 3D fabric ---------- */
+/* ---------- 3D tunnel of garments ---------- */
 const canvas = $('#gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-renderer.setClearColor(0x1d060d, 1);
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75)); renderer.setClearColor(0x1d060d, 1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(35, 1, .1, 100); camera.position.set(0, 0, 8);
-scene.add(new THREE.HemisphereLight(0xffeedd, 0x200810, .9));
-const key = new THREE.DirectionalLight(0xfff1dd, 2.6); key.position.set(-3, 4, 5); scene.add(key);
-const rim = new THREE.DirectionalLight(0xd4ab63, 1.6); rim.position.set(4, -1, -2); scene.add(rim);
-
-const TW = 1024, TH = 768, tc = document.createElement('canvas'); tc.width = TW; tc.height = TH;
-const tex = new THREE.CanvasTexture(tc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-function paint(base, orn) {
-  const c = tc.getContext('2d'); c.fillStyle = base; c.fillRect(0, 0, TW, TH);
-  // subtle weave
-  c.globalAlpha = .05; c.fillStyle = '#000'; for (let y = 0; y < TH; y += 3) c.fillRect(0, y, TW, 1); c.globalAlpha = 1;
-  if (!orn) return;
-  c.strokeStyle = orn;
-  // border band at bottom and sides
-  c.lineWidth = 3; c.strokeRect(24, 24, TW - 48, TH - 48); c.strokeRect(40, 40, TW - 80, TH - 80);
-  for (let x = 90; x < TW - 40; x += 100) motif(c, x, TH - 90, 34, 3.2);
-  for (let y = 120; y < TH - 160; y += 110) { motif(c, 90, y, 26, 2.6); motif(c, TW - 90, y, 26, 2.6); }
-  motif(c, TW / 2, TH * .42, 96, 5);
-  c.globalAlpha = .35; [[300, 200], [724, 200], [300, 470], [724, 470]].forEach(([x, y]) => motif(c, x, y, 30, 2.4)); c.globalAlpha = 1;
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x1d060d, 4, 17);
+const camera = new THREE.PerspectiveCamera(38, 1, .1, 100);
+const bg = new THREE.Mesh(new THREE.PlaneGeometry(44, 24), new THREE.ShaderMaterial({ depthWrite: false, uniforms: { t: { value: 0 } },
+  vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: 'varying vec2 v;uniform float t;void main(){vec2 p=v-.5;float g=exp(-dot(p*vec2(1.6,2.4),p*vec2(1.6,2.4))*8.);vec3 c=mix(vec3(.114,.024,.051),vec3(.45,.08,.16),g*.8);c+=vec3(.83,.67,.39)*exp(-dot(p,p)*120.)*.18;gl_FragColor=vec4(c,1.);}' }));
+scene.add(bg);
+function cardTex(svg, bgc, gold, title, sub) {
+  const W = 540, H = 720, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const draw = imgEl => {
+    const gr = x.createRadialGradient(W / 2, H * .38, 20, W / 2, H * .45, W * .8); gr.addColorStop(0, bgc); gr.addColorStop(1, '#160409');
+    x.fillStyle = gr; x.fillRect(0, 0, W, H);
+    x.strokeStyle = gold; x.lineWidth = 3; x.strokeRect(18, 18, W - 36, H - 36); x.lineWidth = 1.2; x.strokeRect(30, 30, W - 60, H - 60);
+    [[48, 48], [W - 48, 48], [48, H - 48], [W - 48, H - 48]].forEach(([a, b]) => motif(x, a, b, 16, 2));
+    if (imgEl) x.drawImage(imgEl, W * .16, 60, W * .68, W * .68 * 230 / 200);
+    x.fillStyle = '#f6efe4'; x.font = '44px P'; x.textAlign = 'center'; x.fillText(title, W / 2, H - 112);
+    x.fillStyle = gold; x.font = '600 20px O'; x.fillText(sub, W / 2, H - 74);
+    tex.needsUpdate = true;
+  };
+  draw(null);
+  const im = new Image(); im.onload = () => draw(im);
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230">${svg}</svg>`);
+  return { tex, redraw: (s2, b2, g2, t2, u2) => { const i2 = new Image(); i2.onload = () => { svg = s2; bgc = b2; gold = g2; title = t2; sub = u2; draw(i2); }; i2.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230">${s2}</svg>`); } };
 }
-const mat = new THREE.MeshPhysicalMaterial({ map: tex, roughness: .7, sheen: 1, sheenRoughness: .4, sheenColor: new THREE.Color(0xffd9b8), side: THREE.DoubleSide });
-const geo = new THREE.PlaneGeometry(5.2, 3.9, 110, 82);
-const base = geo.attributes.position.array.slice();
-const cloth = new THREE.Mesh(geo, mat); scene.add(cloth);
-let fold = 1;
-function setFabric(col, orn, sheen) { paint(col, orn); tex.needsUpdate = true; mat.sheen = sheen; mat.roughness = sheen > .5 ? .75 : .32; mat.sheenColor.set(orn || '#ffd9b8'); }
-
-let mobile = false, ST = [];
-function layout() {
-  const w = innerWidth, h = innerHeight; mobile = w < 820;
-  renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = mobile ? 50 : 35; camera.updateProjectionMatrix();
-  ST = mobile ? [
-    { x: 0, y: 1.6, s: .62, ry: -.15, rz: .04, a: 1 }, { x: 0, y: 1.5, s: .66, ry: .25, rz: -.05, a: 1.6 },
-    { x: 0, y: 1.5, s: .66, ry: .25, rz: -.05, a: 1.6 }, { x: 0, y: 1.2, s: .6, ry: 0, rz: 0, a: .7 }
-  ] : [
-    { x: 2.1, y: 0, s: .82, ry: -.35, rz: .05, a: 1 }, { x: -1.7, y: 0, s: 1, ry: .3, rz: -.04, a: 1.7 },
-    { x: 2.35, y: -.2, s: .72, ry: -.3, rz: .03, a: 1.2 }, { x: 2.35, y: -.2, s: .72, ry: -.3, rz: .03, a: 1.2 }
-  ];
+const tunnel = new THREE.Group(); scene.add(tunnel);
+const GAP = 2.7, NC = P.length + 1;
+const hoops = [];
+for (let k = 0; k <= NC + 1; k++) {
+  const h = new THREE.Mesh(new THREE.TorusGeometry(3.2, .014, 6, 120), new THREE.MeshBasicMaterial({ color: k % 2 ? 0xd4ab63 : 0x8a5a2a, transparent: true, opacity: .6 }));
+  h.position.z = -k * GAP + GAP / 2; tunnel.add(h); hoops.push(h);
+  for (let j = 0; j < 8; j++) { const a = j / 8 * Math.PI * 2 + k * .4; const d = new THREE.Mesh(new THREE.OctahedronGeometry(.05), h.material); d.position.set(Math.cos(a) * 3.2, Math.sin(a) * 3.2, h.position.z); tunnel.add(d); }
 }
+let custom;
+const cards = [];
+const addCard = (texObj, i) => {
+  const a = i * 2.2 + .6, r = 1.7;
+  const g = new THREE.Group(); g.position.set(Math.cos(a) * r, Math.sin(a) * r * .55, -i * GAP); g.rotation.set(0, -Math.cos(a) * .3, Math.sin(a) * .06);
+  const m = new THREE.MeshBasicMaterial({ map: texObj.tex, transparent: true, side: THREE.DoubleSide });
+  g.add(new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.8), m));
+  g.userData = { i, m, y0: g.position.y }; (i === P.length ? scene : tunnel).add(g); cards.push(g);
+};
+P.forEach(([s, n, d, p, c, gld, bgc], i) => addCard(cardTex(shape[s](c, gld), bgc, gld, n, tg(p) + '-ден'), i));
+custom = cardTex(shape.vest('#5b0f22', '#d4ab63'), '#5b1a2b', '#d4ab63', 'Сіздің киіміңіз', 'жеке тапсырыс');
+addCard(custom, P.length);
+// gold dust
+const DN = 260, dg = new THREE.BufferGeometry(), dp = new Float32Array(DN * 3);
+for (let i = 0; i < DN; i++) { const a = Math.random() * Math.PI * 2, r = 2.4 + Math.random() * 3.5; dp.set([Math.cos(a) * r, Math.sin(a) * r * .7, 6 - Math.random() * (NC * GAP + 10)], i * 3); }
+dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+tunnel.add(new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xe8c27a, size: .035, transparent: true, opacity: .8 })));
+const TYPE_SHAPE = ['coat', 'vest', 'dress', 'gown', 'coat'];
+let lastKey = '';
+function setFabric(col, orn) {
+  const k = col + orn + S.t; if (k === lastKey || !custom) return; lastKey = k;
+  custom.redraw(shape[TYPE_SHAPE[S.t]](col, orn || 'rgba(0,0,0,0)'), col, orn || '#c9b4a8', TYPES[S.t], 'сіздің таңдауыңыз');
+}
+
+let mobile = false;
+function layout() { const w = innerWidth, h = innerHeight; mobile = w < 820; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = mobile ? 56 : 38; camera.updateProjectionMatrix(); }
 addEventListener('resize', layout); layout();
-const anchors = [...document.querySelectorAll('[data-s]')];
-// section map: hero(0) → fabric(1) → catalog (solid, keep 1) → tailor(2)
-function stateAt() {
-  const y = scrollY + innerHeight / 2, A = anchors.map(a => a.offsetTop + Math.min(a.offsetHeight, innerHeight) / 2);
-  if (y <= A[0]) return 0;
-  for (let i = 0; i < A.length - 1; i++) if (y < A[i + 1]) return i + (y - A[i]) / (A[i + 1] - A[i]);
-  return A.length - 1;
-}
-const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-const cur = { x: 0, y: 0, s: 1, ry: 0, rz: 0, a: 1 }; let first = true, mx = 0, my = 0;
-addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+const tailor = $('#tailor');
+let camZ = 6, first = true;
 function frame(t) {
-  const f = stateAt(), i0 = Math.floor(f), i1 = Math.min(ST.length - 1, i0 + 1), k = ease(f - i0), A = ST[i0], B = ST[i1];
-  for (const q in cur) { const g = A[q] + (B[q] - A[q]) * k; cur[q] = first ? g : cur[q] + (g - cur[q]) * .08; } first = false;
-  const tt = reduce ? 0 : t / 1000, p = geo.attributes.position.array;
-  for (let i = 0; i < p.length; i += 3) {
-    const x = base[i], y = base[i + 1], hang = (1.95 - y) / 3.9; // 0 top → 1 bottom
-    p[i + 2] = cur.a * hang * (.28 * Math.sin(x * 2.1 + tt * 1.1) + .12 * Math.sin(x * 5.3 - tt * 1.7 + y)) + .06 * Math.sin(y * 3 + tt * .8);
-    p[i] = x + cur.a * hang * hang * .08 * Math.sin(y * 2 + tt);
-  }
-  geo.attributes.position.needsUpdate = true; geo.computeVertexNormals();
-  cloth.position.set(cur.x, cur.y, 0); cloth.scale.setScalar(cur.s);
-  cloth.rotation.set(-.08 + my * .1, cur.ry + mx * .25, cur.rz);
+  const tt = reduce ? 0 : t / 1000;
+  const end = tailor.offsetTop - innerHeight * .15, p = Math.min(1, Math.max(0, scrollY / Math.max(1, end)));
+  const tz = 6.2 - p * ((NC - 1) * GAP + 1.4);
+  camZ = first ? tz : camZ + (tz - camZ) * .08; first = false;
+  tunnel.position.set(mobile ? 0 : 2.0, mobile ? 1.35 : 0, 0);
+  camera.position.set(mx * .5 + (mobile ? 0 : .4), -my * .3 + (mobile ? 1.35 : 0), camZ);
+  camera.lookAt(mobile ? 0 : .3, mobile ? 1.35 : 0, camZ - 8);
+  tunnel.rotation.z = tt * .04 + p * 1.1;
+  const cc = cards[P.length]; cc.position.x = mobile ? 0 : 2.05; cc.userData.y0 = mobile ? 2.2 : -.1; cc.rotation.set(0, mobile ? 0 : -.18, 0); cc.scale.setScalar(mobile ? 1 : .82);
+  cards.forEach((g, i) => { g.position.y = g.userData.y0 + Math.sin(tt * .9 + i) * .05; g.userData.m.opacity = THREE.MathUtils.clamp((camZ - g.position.z) / 1.6, 0, 1) * (mobile && p > .97 ? .45 : 1); });
+  hoops.forEach((h, k) => { h.rotation.z = tt * .15 * (k % 2 ? 1 : -1); });
+  bg.position.z = camZ - 15;
   renderer.render(scene, camera);
 }
 let run = true;
 function loop(t) { if (run) frame(t); requestAnimationFrame(loop); }
 document.addEventListener('visibilitychange', () => { run = !document.hidden; });
+document.fonts.ready.then(() => { lastKey = ''; ui(); cards.forEach(() => {}); });
 ui();
 requestAnimationFrame(t => { frame(t); $('#load').classList.add('off'); requestAnimationFrame(loop); });
 window.__d = { frame, stop() { run = false; }, reset() { first = true; } };
