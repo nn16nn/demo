@@ -37,6 +37,7 @@ $('#medal').innerHTML = medalSvg();
 
 /* ---------- catalog ---------- */
 const shape = {
+  set: (c, g) => `<path d="M70 40 L52 60 L40 150 L52 154 L64 78 Z M130 40 L148 60 L160 150 L148 154 L136 78 Z" fill="#f3ede4"/><path d="M42 148 h12 v8 h-12z M146 148 h12 v8 h-12z" fill="#f3ede4" stroke="${g}" stroke-width="1"/>${[0,1,2,3].map(k=>{const y=118+k*26,w=44+k*9;return `<path d="M${100-w} ${y+26} Q${100-w+6} ${y+18} ${100-w+12} ${y+26} ${Array.from({length:Math.round(w/6)},(_,j)=>`T${100-w+12+(j+1)*12} ${y+26}`).join(' ')} L${100+w-4} ${y} L${100-w+4} ${y}Z" fill="#f6f1ea" stroke="#d9cfc0" stroke-width=".8"/>`}).join('')}<path d="M88 22 Q100 30 112 22 L114 30 Q100 36 86 30Z" fill="#f6f1ea" stroke="#d9cfc0" stroke-width=".8"/><path d="M70 36 L88 30 L100 64 L112 30 L130 36 Q128 60 136 74 L136 124 L64 124 L64 74 Q72 60 70 36Z" fill="${c}"/><path d="M100 64 L100 124" stroke="#00000055" stroke-width="1.5"/><path d="M90 32 L98 64 L98 122 M110 32 L102 64 L102 122" stroke="${g}" stroke-width="3" fill="none"/>${[0,1,2,3,4].map(k=>`<path d="M${92-k*.4} ${74+k*10} l-4 -4 l-4 4 l4 4z M${108+k*.4} ${74+k*10} l4 -4 l4 4 l-4 4z" fill="${g}"/>`).join('')}<path d="M66 120 L134 120" stroke="${g}" stroke-width="2.4" stroke-dasharray="3 3"/><circle cx="100" cy="44" r="2.6" fill="${g}"/>`,
   coat: (c, g) => `<path d="M60 20 L82 14 Q100 30 118 14 L140 20 L170 70 L156 78 L142 56 L146 214 L54 214 L58 56 L44 78 L30 70Z" fill="${c}"/><path d="M100 30 L100 214" stroke="${g}" stroke-width="2"/><path d="M82 14 Q100 30 118 14 M58 56 L58 214 M142 56 L142 214 M54 206 L146 206" stroke="${g}" stroke-width="2.4" fill="none"/>`,
   vest: (c, g) => `<path d="M68 22 L86 16 Q100 40 114 16 L132 22 Q130 52 146 70 L146 190 L54 190 L54 70 Q70 52 68 22Z" fill="${c}"/><path d="M86 16 Q100 40 114 16 M100 40 L100 190 M54 182 L146 182" stroke="${g}" stroke-width="2.4" fill="none"/><circle cx="100" cy="70" r="3" fill="${g}"/><circle cx="100" cy="100" r="3" fill="${g}"/><circle cx="100" cy="130" r="3" fill="${g}"/>`,
   dress: (c, g) => `<path d="M78 18 L90 14 Q100 26 110 14 L122 18 L128 44 L150 50 L156 60 L132 66 L126 92 L164 214 L36 214 L74 92 L68 66 L44 60 L50 50 L72 44Z" fill="${c}"/><path d="M90 14 Q100 26 110 14 M74 92 L126 92 M46 196 L154 196 M40 206 L160 206" stroke="${g}" stroke-width="2.4" fill="none"/>`,
@@ -44,7 +45,8 @@ const shape = {
 };
 const P = [
   ['coat', 'Бешпент', 'Ерлерге, шұғадан, алтын оюмен', 95000, '#3a1420', '#d4ab63', '#5b1a2b'],
-  ['vest', 'Кажекей', 'Әйелдерге, бархат, қолмен тігілген ою', 45000, '#0f3b3a', '#d4ab63', '#174d4b'],
+  ['set', 'Кажекей · жасыл', 'Бархат, алтын жіппен кесте, ақ шифон көйлекпен', 45000, '#4c6440', '#d4ab63', '#3a4d30'],
+  ['set', 'Кажекей · шие', 'Бархат, моншақпен тігілген ою, ақ көйлекпен', 45000, '#7a1d18', '#d9b25e', '#5b1a1a'],
   ['dress', 'Ұлттық көйлек', 'Атлас, кең етек, жеңі кестемен', 65000, '#f1e6d6', '#a8803c', '#d9c6ab'],
   ['gown', 'Кешкі көйлек', 'Жібек, ұзын, той мен кешке', 75000, '#1e2a4a', '#cfd6e6', '#2c3b63'],
   ['coat', 'Шапан', 'Сыйлыққа, күміс оюмен', 85000, '#18202e', '#cfd6e6', '#263248'],
