@@ -3,7 +3,7 @@ import * as THREE from 'three';
 const $ = s => document.querySelector(s);
 const tg = n => new Intl.NumberFormat('ru-RU').format(n) + ' ₸';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const WA = '77000000000'; // демо: нақты сайтта DEME нөмірі қойылады
+const WA = '77059051425'; // DEME, 2GIS-тегі нөмір
 
 /* ---------- ornament (қошқар мүйіз) ---------- */
 function horn(c, s) { // one ram-horn curl from origin to the right/up
@@ -49,7 +49,9 @@ const P = [
   ['set', 'Кажекей · шие', 'Бархат, моншақпен тігілген ою, ақ көйлекпен', 45000, '#7a1d18', '#d9b25e', '#5b1a1a'],
   ['dress', 'Ұлттық көйлек', 'Атлас, кең етек, жеңі кестемен', 65000, '#f1e6d6', '#a8803c', '#d9c6ab'],
   ['gown', 'Кешкі көйлек', 'Жібек, ұзын, той мен кешке', 75000, '#1e2a4a', '#cfd6e6', '#2c3b63'],
-  ['coat', 'Шапан', 'Сыйлыққа, күміс оюмен', 85000, '#18202e', '#cfd6e6', '#263248'],
+  ['coat', 'Барқыт шапан', 'Қызыл бархат, алтын кесте, той мен сыйлыққа', 85000, '#8a1626', '#d9b25e', '#5e1020'],
+  ['gown', 'Шифон көйлек', 'Жеңіл шифон, бүрмелі етек, жалбыр жең', 55000, '#a9c4bd', '#eef3ef', '#3f5a55'],
+  ['coat', 'Барқыт пальто', 'Жылы бархат, белбеумен, күміс кесте', 90000, '#5a4a40', '#cfd6e6', '#3b302a'],
   ['vest', 'Ерлер қамзолы', 'Бархат, күнделікті және мерекелік', 42000, '#4a3018', '#d4ab63', '#6b4724']
 ];
 $('#grid').innerHTML = P.map(([s, n, d, p, c, g, bg], i) => `<div class="card"><div class="ph" style="background:radial-gradient(circle at 50% 40%, ${bg}, #160409)"><svg class="g" viewBox="0 0 200 230" aria-hidden="true">${shape[s](c, g)}</svg><span class="note">DEME фотосы осында болады</span></div>
