@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Баймол — 3D киім сөресі · демо-сайт · Nurbol Dev</title>
+<meta name="description" content="«Баймол» әйелдер киімі дүкеніне 3D демо-сайт: айналатын киім сөресі, ілгіштегі киімдер, WhatsApp арқылы тапсырыс. Nurbol Dev ұсынысы.">
+<meta name="theme-color" content="#f4e2e0">
+<link rel="stylesheet" href="ff.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<style>
+:root{--bg:#f4e2e0;--bg2:#fbf3f1;--ink:#2b1820;--mu:#6e535a;--rose:#d63d6f;--rose-d:#ab2654;--line:rgba(43,24,32,.12);--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 M,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:6px}
+.demo{position:relative;z-index:31;background:var(--ink);color:#f6e7ea;font-size:12.5px;text-align:center;padding:7px 16px}.demo a{text-decoration:underline;color:#ffb3c9}
+header{position:fixed;left:0;right:0;top:34px;z-index:30;transition:top .3s}
+body.scrolled header{top:0}
+.hd{max-width:1320px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px}.logo svg{width:38px;height:38px}
+.logo b{font:400 25px/1 Y}.logo small{display:block;font-size:11.5px;color:var(--mu);margin-top:3px}
+nav{display:flex;gap:26px;font-size:15px;color:var(--mu);background:rgba(251,243,241,.7);backdrop-filter:blur(8px);padding:10px 22px;border-radius:999px}nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:999px;background:var(--rose-d);color:#fff;font-weight:600;font-size:15px;transition:background .2s,transform .15s}
+.btn:hover{background:#94204a}.btn:active{transform:translateY(1px)}
+.btn.o{background:rgba(255,255,255,.6);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+#stage{position:relative;height:560vh}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.intro{position:absolute;left:max(32px,calc(50vw - 628px));top:21vh;max-width:470px;transition:opacity .3s,transform .3s}
+.kick{font-size:14px;font-weight:600;color:var(--rose-d);margin-bottom:14px}
+h1{font:400 clamp(42px,5vw,72px)/1.04 Y}
+.intro p{color:var(--mu);font-size:17.5px;margin:20px 0 28px;max-width:38ch}
+.hint{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mu);margin-top:26px}
+.hint i{width:22px;height:34px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--mu);position:relative}
+.hint i:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--mu);transform:translateX(-50%);animation:wh 1.6s infinite}
+@keyframes wh{50%{transform:translate(-50%,8px);opacity:.3}}
+.panel{position:absolute;right:max(32px,calc(50vw - 628px));bottom:8vh;width:340px;background:rgba(255,250,249,.92);backdrop-filter:blur(12px);border-radius:20px;padding:24px;box-shadow:0 20px 60px rgba(43,24,32,.14)}
+.panel .n{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:5px}.dots i{width:6px;height:6px;border-radius:9px;background:rgba(43,24,32,.18);transition:.3s}.dots i.on{width:18px;background:var(--rose-d)}
+.panel b{display:block;font:400 28px/1.15 Y;margin:14px 0 4px}
+.panel p{color:var(--mu);font-size:15px}
+.panel .pr{font-weight:700;font-size:20px;margin:12px 0;font-variant-numeric:tabular-nums}
+.sizes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.sizes button{min-width:42px;height:36px;padding:0 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:600;background:#fff}
+.sizes button.on{background:var(--ink);color:#fff;box-shadow:none}
+.panel .btn{width:100%}
+.nav2{display:flex;gap:8px;margin-top:10px}
+.nav2 button{flex:1;height:40px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:14px}
+.nav2 button:hover{background:#fff}
+#load{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);transition:opacity .5s;font:400 22px Y;color:var(--mu)}#load.off{opacity:0;pointer-events:none}
+.after{background:var(--bg2);position:relative}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.sec{padding:96px 0}
+h2{font:400 clamp(34px,4.2vw,54px)/1.08 Y}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.box{padding:28px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.box b{display:block;font:400 22px/1.25 Y;margin-bottom:8px}.box p{color:var(--mu);font-size:15px}
+.contact{background:var(--ink);color:#fff;border-radius:28px;padding:60px;display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
+.contact h2{color:#fff}.contact p{color:#e6c9d2;margin:14px 0 28px;max-width:40ch}
+.contact dl{display:grid;gap:18px}.contact dt{font-size:13px;color:#d9b3c0}.contact dd{font:400 22px/1.3 Y}
+footer{padding:40px 0 56px;color:var(--mu);font-size:14px}.ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:900px){nav{display:none}.three,.contact{grid-template-columns:1fr}}
+@media (max-width:640px){.hd{padding:0 20px;height:64px}.hd .btn{height:40px;padding:0 16px;font-size:14px}
+.intro{left:12px;right:12px;top:11vh;padding:14px 12px;border-radius:16px;background:rgba(244,226,224,.82);backdrop-filter:blur(6px)}.intro p{font-size:15.5px;margin:12px 0 0}.intro .cta,.hint{display:none}h1{font-size:38px}
+.panel{left:12px;right:12px;bottom:12px;width:auto;padding:18px;border-radius:18px}.panel b{font-size:23px;margin:8px 0 0}.panel p,.nav2{display:none}.panel .pr{margin:8px 0;font-size:18px}.sizes{margin-bottom:12px}.sizes button{height:34px}
+.wrap{padding:0 20px}.sec{padding:68px 0}.contact{padding:34px 24px;border-radius:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-концепт · «Баймол» дүкені үшін <a href="../uslugi/">Nurbol Dev</a> ұсынысы · фотолар Unsplash-тен, орнына дүкеннің өз фотолары қойылады</div>
+<header><div class="hd">
+ <a class="logo" href="#top"><span id="lg"></span><span><b>Баймол</b><small>әйелдер киімі · Талдықорған</small></span></a>
+ <nav><a href="#stage">Сөре</a><a href="#why">Дүкен туралы</a><a href="#contact">Байланыс</a></nav>
+ <a class="btn" id="waTop" target="_blank" rel="noopener">WhatsApp</a>
+</div></header>
+<main id="top">
+<section id="stage"><div class="stick">
+ <canvas id="gl" aria-label="Айналатын 3D киім сөресі"></canvas>
+ <div class="intro" id="intro">
+  <div class="kick">Күзгі топтама · 3D сөре</div>
+  <h1>Сөрені айналдырып, киім таңдаңыз</h1>
+  <p>Әр ілгіште — «Баймол» дүкенінің бір үлгісі. Төмен айналдырыңыз немесе киімді басыңыз.</p>
+  <div class="hint"><i></i>Төмен айналдырыңыз</div>
+ </div>
+ <div class="panel" id="panel" aria-live="polite">
+  <div class="n"><span id="pos">01 / 08</span><span class="dots" id="dots"></span></div>
+  <b id="pn"></b><p id="pd"></p><div class="pr" id="pp"></div>
+  <div class="sizes" id="ps"></div>
+  <a class="btn" id="order" target="_blank" rel="noopener">WhatsApp арқылы тапсырыс</a>
+  <div class="nav2"><button id="prev" aria-label="Алдыңғы киім">← Алдыңғы</button><button id="next" aria-label="Келесі киім">Келесі →</button></div>
+ </div>
+ <div id="load">Баймол</div>
+</div></section>
+
+<div class="after">
+<section class="sec" id="why"><div class="wrap">
+ <h2>Дүкенге келіп, киіп көріңіз</h2>
+ <div class="three">
+  <div class="box"><b>S-тен L-ге дейін</b><p>Және 42–48 өлшемдер. Бойыңыз бен салмағыңызды жазсаңыз, дұрыс өлшемді өзіміз айтамыз.</p></div>
+  <div class="box"><b>Жаңа топтама</b><p>Жаңа киімді Instagram-да және WhatsApp тобында бірінші көрсетеміз.</p></div>
+  <div class="box"><b>Оңай тапсырыс</b><p>Сөреде ұнаған киімді таңдап, батырманы басыңыз — хабарлама өзі дайын болады.</p></div>
+ </div>
+</div></section>
+<section class="sec" id="contact" style="padding-top:0"><div class="wrap"><div class="contact">
+ <div><h2>Біржан сал, 80</h2><p>Талдықорғандағы дүкенімізге келіңіз немесе WhatsApp-қа жазыңыз.</p><a class="btn" id="waC" target="_blank" rel="noopener">WhatsApp-қа жазу</a></div>
+ <dl><div><dt>Мекенжай</dt><dd>Талдықорған, Біржан сал көшесі, 80</dd></div><div><dt>Телефон</dt><dd><a href="tel:+77025643221">8 702 564 32 21</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/baymol_ayelder_kimder.tdk.888/" target="_blank" rel="noopener">@baymol_ayelder_kimder</a></dd></div></dl>
+</div></div></section>
+<footer><div class="wrap ft"><span>Демо-концепт «Баймол» үшін · сайтты Nurbol Dev жасады · 3D: three.js</span><a href="https://wa.me/77066979772?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D0%9C%D0%B0%D2%93%D0%B0%D0%BD%20%D0%BE%D1%81%D1%8B%D0%BD%D0%B4%D0%B0%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA" target="_blank" rel="noopener" style="color:var(--rose-d);font-weight:600">Осындай сайт керек</a></div></footer>
+</div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
