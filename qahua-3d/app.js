@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 import { animate, stagger, splitText } from './anime.esm.min.js';
+import { intro, cursor, magnetic, progressBar, revealHeads, reveal, tilt, fxCSS } from './fx.js';
+document.head.insertAdjacentHTML('beforeend', `<style>${fxCSS}</style>`); document.body.classList.add('fx-hide-cursor');
 const M = window.Motion, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tg = n => new Intl.NumberFormat('ru-RU').format(n) + ' ₸';
 const WA = '77000000000';
 addEventListener('scroll', () => document.body.classList.toggle('sc', scrollY > 30), { passive: true });
-$$('[data-spring]').forEach(el => M.press(el, () => { M.animate(el, { scale: .95 }, { type: 'spring', stiffness: 600, damping: 22 }); return () => M.animate(el, { scale: 1 }, { type: 'spring', stiffness: 380, damping: 14 }); }));
 
 /* ---------- renderer ---------- */
 const canvas = $('#gl');
@@ -37,7 +38,7 @@ const beans = new THREE.InstancedMesh(beanGeo(), bMat, N); scene.add(beans);
 const rnd = (a, b) => a + Math.random() * (b - a);
 const B = Array.from({ length: N }, (_, i) => ({
   // stage A: floating cloud
-  a: new THREE.Vector3(rnd(-1, 4.6), rnd(-2.4, 2.4), rnd(-3.5, 1.2)),
+  a: new THREE.Vector3(rnd(.9, 5.2), rnd(-2.4, 2.4), rnd(-3.5, 1.2)),
   // stage B: drum orbit params
   ang: Math.random() * Math.PI * 2, rad: rnd(.7, 1.9), dz: rnd(-.9, .9), sp: rnd(.6, 1.2),
   // stage C: cup pile
@@ -74,7 +75,7 @@ coffee.rotation.x = -Math.PI / 2; coffee.position.y = .3; coffee.scale.setScalar
 // steam ribbons
 const steam = [];
 for (let k = 0; k < 3; k++) {
-  const pts = Array.from({ length: 24 }, (_, i) => new THREE.Vector3((k - 1) * .35, .6 + i * .07, 0));
+  const pts = Array.from({ length: 24 }, (_, i) => new THREE.Vector3((k - 1) * .3 + Math.sin(i * .45 + k * 2) * .1 * (i / 24), .6 + i * .07, Math.cos(i * .4 + k) * .06 * (i / 24)));
   const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, .025, 6);
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xefe6d6, transparent: true, opacity: 0, depthWrite: false }));
   m.userData = { pts, k }; cup.add(m); steam.push(m);
@@ -123,7 +124,7 @@ function frame(t) {
   // drum
   const drumOn = ab * (1 - sm(.62, .72, p));
   drum.visible = drumOn > .01; drum.scale.setScalar(.6 + .4 * drumOn); drum.rotation.z = tt * .9 + p * 6; drum.children.forEach(c => c.material.opacity = 1);
-  drum.position.set(mobile ? 0 : 2.1, mobile ? .9 : 0, 0);
+  drum.position.set(mobile ? 0 : 2.5, mobile ? .9 : 0, 0);
   sparks.material.opacity = Math.sin(roast * Math.PI) * (1 - bc) * .9;
   const sa = sg.attributes.position;
   for (let i = 0; i < SN; i++) { let y = sa.getY(i) + sv[i] * dt * 1.2; if (y > 2.2) y = -2.4; sa.setY(i, y); }
@@ -131,12 +132,12 @@ function frame(t) {
   // cup
   cup.visible = bc > .01; cup.position.set(mobile ? 0 : 2.0, (mobile ? .7 : -.1) - (1 - bc) * 3, 0); cup.rotation.y = -.5 + mx * .4 + tt * .05; cup.scale.setScalar(mobile ? .85 : 1.0);
   const fill = sm(.86, .97, p); coffee.scale.setScalar(.001 + fill); coffee.position.y = -.5 + fill * .78; coffee.rotation.z = tt * .2;
-  steam.forEach(s => { s.material.opacity = fill * .28; const { pts, k } = s.userData; pts.forEach((q, i) => { q.x = (k - 1) * .3 + Math.sin(tt * 1.4 + i * .35 + k * 2) * .12 * (i / 24); q.z = Math.cos(tt * 1.1 + i * .3 + k) * .08 * (i / 24); }); s.geometry.dispose(); s.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, .022, 6); });
+  steam.forEach(s => { const k = s.userData.k, ph = (tt * .35 + k * .33) % 1; s.material.opacity = fill * .3 * Math.sin(ph * Math.PI); s.position.y = ph * .5; s.rotation.y = tt * .6 + k * 2; s.rotation.z = Math.sin(tt * 1.3 + k) * .12; s.scale.set(1 + ph * .6, 1, 1 + ph * .6); });
   // beans
   for (let i = 0; i < N; i++) {
     const b = B[i];
     // A: floating
-    V.copy(b.a); V.y += Math.sin(tt * .6 + i) * .12; if (mobile) { V.x = (b.a.x - 1.8) * .55; V.y = b.a.y * .9 + 1.2; }
+    V.copy(b.a); V.y += Math.sin(tt * .6 + i) * .12; if (mobile) { V.x = (b.a.x - 3.05) * .55; V.y = b.a.y * .9 + 1.2; }
     // B: drum orbit
     const ang = b.ang + tt * b.sp * 1.4 + p * 8;
     Vb.set(Math.cos(ang) * b.rad + drum.position.x, Math.sin(ang) * b.rad * .9 + drum.position.y - .1, b.dz);
@@ -160,11 +161,12 @@ function frame(t) {
 let run = true;
 function loop(t) { if (run) frame(t); requestAnimationFrame(loop); }
 document.addEventListener('visibilitychange', () => { run = !document.hidden; });
-document.fonts.ready.then(() => { requestAnimationFrame(t => { frame(t); $('#load').classList.add('off'); requestAnimationFrame(loop); }); });
+document.fonts.ready.then(() => { requestAnimationFrame(t => { frame(t); $('#load').classList.add('off'); requestAnimationFrame(loop); intro($('#intro'), () => { curCh = -1; showCh(0); }); }); });
+cursor(); progressBar(); revealHeads('h3'); magnetic('[data-spring]');
 window.__c = { frame, stop() { run = false; }, reset() { first = true; } };
 
 /* ---------- shop ---------- */
 const BEANS = [['Эфиопия', 'Гуджи · 250 г', 'Жасмин, шабдалы, бергамот', 6500], ['Колумбия', 'Уила · 250 г', 'Шоколад, алма, карамель', 5900], ['Кения', 'Ньери AA · 250 г', 'Қарақат, грейпфрут, бал', 7200]];
 $('#beans').innerHTML = BEANS.map(([n, o, d, p]) => `<div class="card"><span class="o">${o}</span><b>${n}</b><p>${d}</p><div class="row"><span class="pr">${tg(p)}</span><a class="btn" data-spring target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(`Сәлеметсіз бе! «${n}» дәнін (250 г, ${tg(p)}) алғым келеді.`)}">Тапсырыс</a></div></div>`).join('');
-$$('#beans [data-spring]').forEach(el => M.press(el, () => { M.animate(el, { scale: .95 }, { type: 'spring', stiffness: 600, damping: 22 }); return () => M.animate(el, { scale: 1 }, { type: 'spring', stiffness: 380, damping: 14 }); }));
+magnetic('#beans [data-spring]'); $$('.card').forEach(c => c.setAttribute('data-tilt', '')); tilt();
 if (!reduce) M.inView('.card', el => { M.animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: .7, ease: [.22, 1, .36, 1] }); }, { amount: .3 });

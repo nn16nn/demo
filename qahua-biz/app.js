@@ -1,4 +1,6 @@
 import { animate, stagger, splitText } from './anime.esm.min.js';
+import { intro, cursor, magnetic, progressBar, revealHeads, reveal, images, marquee, tilt, counters, fxCSS } from './fx.js';
+document.head.insertAdjacentHTML('beforeend', `<style>${fxCSS}</style>`); document.body.classList.add('fx-hide-cursor');
 const M = window.Motion, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tg = n => new Intl.NumberFormat('ru-RU').format(Math.round(n)) + ' ₸';
@@ -16,22 +18,34 @@ $('#waCorp').href = wa('Сәлеметсіз бе! Кеңсеге кофе бо�
 /* open-now badge */
 (() => { const h = new Date().getHours(), o = h >= 8 && h < 22, el = $('#open'); el.classList.toggle('cl', !o); el.querySelector('span').textContent = o ? 'Қазір ашық · 22:00-ге дейін' : 'Қазір жабық · таңғы 8:00-де ашылады'; })();
 
-/* hero */
+/* hero (after intro curtain) */
 const { chars } = splitText('#h1', { words: { wrap: 'clip', class: 'w' }, chars: true });
-if (!reduce) {
-  animate(chars, { y: ['110%', '0%'], duration: 900, delay: stagger(16, { start: 100 }), ease: 'out(4)' });
-  animate('.lead, .cta, .open', { opacity: [0, 1], y: [14, 0], duration: 700, delay: stagger(90, { start: 480 }), ease: 'out(3)' });
-  animate('.pics .p1', { clipPath: ['inset(100% 0 0 0 round 200px 200px 22px 22px)', 'inset(0% 0 0 0 round 200px 200px 22px 22px)'], duration: 1200, delay: 200, ease: 'inOut(3)' });
-  animate('.pics .p2', { scale: [.6, 1], opacity: [0, 1], duration: 900, delay: 800, ease: 'outElastic(1, .75)' });
-}
-const springify = root => root.querySelectorAll('[data-spring]').forEach(el => M.press(el, () => { M.animate(el, { scale: .95 }, { type: 'spring', stiffness: 600, damping: 22 }); return () => M.animate(el, { scale: 1 }, { type: 'spring', stiffness: 380, damping: 14 }); }));
-springify(document);
+if (!reduce) { chars.forEach(c => c.style.transform = 'translateY(110%)'); document.querySelectorAll('.lead,.cta,.open,.pics .p2').forEach(e => e.style.opacity = 0); $('.pics .p1').style.clipPath = 'inset(100% 0 0 0 round 200px 200px 22px 22px)'; }
+intro($('#intro'), () => {
+  if (reduce) return;
+  animate(chars, { y: ['110%', '0%'], rotate: [8, 0], duration: 1000, delay: stagger(18), ease: 'out(4)' });
+  animate('.open, .lead, .cta', { opacity: [0, 1], y: [18, 0], duration: 800, delay: stagger(110, { start: 420 }), ease: 'out(3)' });
+  animate('.pics .p1', { clipPath: ['inset(100% 0 0 0 round 200px 200px 22px 22px)', 'inset(0% 0 0 0 round 200px 200px 22px 22px)'], duration: 1300, delay: 100, ease: 'inOut(4)' });
+  animate('.pics .p1 img', { scale: [1.4, 1], duration: 1800, delay: 100, ease: 'out(3)' });
+  animate('.pics .p2', { scale: [.4, 1], rotate: [-90, 0], opacity: [0, 1], duration: 1100, delay: 750, ease: 'outElastic(1, .7)' });
+});
+if (!reduce) { M.scroll(M.animate('.pics .p2', { y: [0, -120] }, { ease: 'linear' }), { target: $('.hero'), offset: ['start start', 'end start'] }); M.scroll(M.animate('.pics .p1', { y: [0, 60] }, { ease: 'linear' }), { target: $('.hero'), offset: ['start start', 'end start'] }); }
+cursor(); progressBar(); revealHeads(); images(); marquee(); counters();
+const springify = () => {};
 
 /* cart */
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('qahua-cart') || '[]'); } catch (e) {}
 const save = () => { try { localStorage.setItem('qahua-cart', JSON.stringify(cart)); } catch (e) {} };
-function addCart(item) { const f = cart.find(c => c.k === item.k); f ? f.q++ : cart.push({ ...item, q: 1 }); save(); renderCart(); M.animate('#cnt', { scale: [1.45, 1] }, { type: 'spring', stiffness: 500, damping: 14 }); toast(`«${item.n}» себетке қосылды`); }
+function fly(from) {
+  if (reduce || !from) return;
+  const a = from.getBoundingClientRect(), b = $('#cartB').getBoundingClientRect(), el = document.createElement('div');
+  el.innerHTML = '<svg viewBox="0 0 100 100" width="26" height="26"><ellipse cx="50" cy="50" rx="30" ry="42" fill="#e3a64b" transform="rotate(28 50 50)"/></svg>';
+  Object.assign(el.style, { position: 'fixed', left: a.left + a.width / 2 - 13 + 'px', top: a.top + a.height / 2 - 13 + 'px', zIndex: 70, pointerEvents: 'none' }); document.body.append(el);
+  const dx = b.left + b.width - 26 - a.left - a.width / 2, dy = b.top + b.height / 2 - a.top - a.height / 2;
+  animate(el, { x: [0, dx], y: [{ to: dy * .5 - 120, ease: 'out(2)' }, { to: dy, ease: 'in(2)' }], rotate: [0, 540], scale: [1, .5], duration: 750, onComplete: () => { el.remove(); M.animate('#cartB', { scale: [1.15, 1] }, { type: 'spring', stiffness: 500, damping: 12 }); } });
+}
+function addCart(item, from) { fly(from); const f = cart.find(c => c.k === item.k); f ? f.q++ : cart.push({ ...item, q: 1 }); save(); renderCart(); M.animate('#cnt', { scale: [1.45, 1] }, { type: 'spring', stiffness: 500, damping: 14 }); toast(`«${item.n}» себетке қосылды`); }
 function renderCart() {
   const n = cart.reduce((a, c) => a + c.q, 0), sum = cart.reduce((a, c) => a + c.q * c.p, 0);
   $('#cnt').textContent = n; $('#total').textContent = tg(sum);
@@ -72,10 +86,10 @@ Object.keys(MENU).forEach(k => { const b = document.createElement('button'); b.t
 function movePill(now) { const b = tabs.querySelector(`[data-k="${cur}"]`); tabs.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); M.animate(pill, { x: b.offsetLeft - 5, width: b.offsetWidth }, now || reduce ? { duration: 0 } : spring); }
 function renderMenu() {
   $('#list').innerHTML = MENU[cur].map(([n, d, p, img], i) => `<div class="it"><div class="th${img ? '' : ' no'}">${img ? `<img loading="lazy" src="${U(img, 160)}" alt="">` : CUP}</div><div><b>${n}</b><p>${d}</p></div><span class="pr">${tg(p)}</span><button class="add" data-i="${i}" aria-label="${n} себетке"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>`).join('');
-  if (!reduce) animate('#list .it', { opacity: [0, 1], x: [-12, 0], duration: 500, delay: stagger(40), ease: 'out(3)' });
+  if (!reduce) animate('#list .it', { opacity: [0, 1], x: [36, 0], filter: ['blur(6px)', 'blur(0px)'], duration: 650, delay: stagger(50), ease: 'out(4)' });
 }
 tabs.onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.k !== cur) { cur = b.dataset.k; movePill(); renderMenu(); } };
-$('#list').onclick = e => { const b = e.target.closest('.add'); if (!b) return; const [n, d, p] = MENU[cur][+b.dataset.i]; burst(b); addCart({ k: 'm-' + n, n, d: '', p }); b.classList.add('ok'); M.animate(b, { scale: [.8, 1] }, { type: 'spring', stiffness: 500, damping: 12 }); setTimeout(() => b.classList.remove('ok'), 900); };
+$('#list').onclick = e => { const b = e.target.closest('.add'); if (!b) return; const [n, d, p] = MENU[cur][+b.dataset.i]; burst(b); addCart({ k: 'm-' + n, n, d: '', p }, b); b.classList.add('ok'); M.animate(b, { scale: [.8, 1] }, { type: 'spring', stiffness: 500, damping: 12 }); setTimeout(() => b.classList.remove('ok'), 900); };
 addEventListener('resize', () => { movePill(true); $$('.seg').forEach(s => segPill(s, true)); });
 
 /* bean shop */
@@ -88,7 +102,7 @@ $('#shopList').innerHTML = BEANS.map(([n, o, notes, p, c], i) => `<article class
 <div class="lbl">Салмағы</div><div class="seg" data-t="w"><span class="sp"></span>${W.map((w, k) => `<button type="button" data-v="${k}">${w[0]}</button>`).join('')}</div>
 <div class="lbl">Ұнтақтау</div><div class="seg" data-t="g"><span class="sp"></span>${G.map((g, k) => `<button type="button" data-v="${k}">${g}</button>`).join('')}</div>
 <div class="row"><span class="pr">${tg(p)}</span><button class="btn d" data-buy="${i}" data-spring>Себетке</button></div></article>`).join('');
-springify($('#shopList'));
+$$('.bag').forEach(b => b.setAttribute('data-tilt', '')); $('#shopList').setAttribute('data-rv', 'kids');
 const price = i => BEANS[i][3] * W[sel[i].w][1];
 function segPill(seg, now) { const i = +seg.closest('.bag').dataset.i, v = sel[i][seg.dataset.t], b = seg.querySelectorAll('button')[v]; seg.querySelectorAll('button').forEach((x, k) => x.classList.toggle('on', k === v)); M.animate(seg.querySelector('.sp'), { x: b.offsetLeft - 4, width: b.offsetWidth }, now || reduce ? { duration: 0 } : spring); }
 function updPrice(i) {
@@ -101,7 +115,7 @@ $('#shopList').onclick = e => {
   const b = e.target.closest('.seg button');
   if (b) { const seg = b.parentNode, i = +seg.closest('.bag').dataset.i; sel[i][seg.dataset.t] = +b.dataset.v; segPill(seg); if (seg.dataset.t === 'w') updPrice(i); return; }
   const buy = e.target.closest('[data-buy]'); if (!buy) return; const i = +buy.dataset.buy, s = sel[i];
-  burst(buy); addCart({ k: `b-${i}-${s.w}-${s.g}`, n: `${BEANS[i][0]} дәні`, d: `${W[s.w][0]}, ${G[s.g].toLowerCase()}`, p: price(i) });
+  burst(buy); addCart({ k: `b-${i}-${s.w}-${s.g}`, n: `${BEANS[i][0]} дәні`, d: `${W[s.w][0]}, ${G[s.g].toLowerCase()}`, p: price(i) }, buy);
 };
 document.fonts.ready.then(() => { movePill(true); $$('.seg').forEach(s => segPill(s, true)); });
 
@@ -126,5 +140,5 @@ $('#form').onsubmit = e => {
   open(wa(`Сәлеметсіз бе! Үстел брондағым келеді:\nКүні: ${d}\nУақыты: ${slot}\nАдам саны: ${guests}\nАтым: ${$('#nm').value.trim()}\nТелефон: ${$('#ph').value.trim()}`), '_blank', 'noopener');
 };
 /* reveals */
-if (!reduce) M.inView('.sh, .step, .bag, .corp, .form', el => { M.animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: .7, ease: [.22, 1, .36, 1] }); }, { amount: .25 });
+reveal(); tilt(); magnetic('[data-mag]');
 renderMenu(); renderCart();

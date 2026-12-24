@@ -127,9 +127,20 @@ body.open .scrim{opacity:1;pointer-events:auto}
 @media (max-width:1060px){nav{display:none}.hg,.proc,.book,.corp,.two{grid-template-columns:1fr}.shop{grid-template-columns:1fr 1fr}.menu{grid-template-columns:1fr}.facts .wrap{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0;padding-left:0}.visit dl{grid-template-columns:1fr 1fr}.pics{height:520px}}
 @media (max-width:640px){.wrap{padding:0 20px}.hero{padding:36px 0 60px}.lead{font-size:16.5px}.pics{height:440px}.facts .wrap{grid-template-columns:1fr}.fact,.fact+.fact{padding:16px 0;border-left:0;border-top:1px solid var(--line)}.fact:first-child{border-top:0}.sec{padding:72px 0}.shop{grid-template-columns:1fr}.it{grid-template-columns:auto 1fr auto;gap:12px}.it .pr{grid-column:2;grid-row:2;margin-top:-8px}.it .add{grid-row:1/3;grid-column:3}.it .th{width:52px;height:52px;grid-row:1/3}.form{grid-template-columns:1fr;padding:22px}.corp .t{padding:32px 24px}.corp .ph{min-height:260px}.visit dl{grid-template-columns:1fr}.cartb span{display:none}.cartb{padding:0 8px}.tabs button{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.intro{position:fixed;inset:0;z-index:300;background:#0b1f19;display:grid;place-items:center}
+.iw{display:grid;justify-items:center;gap:10px;overflow:hidden}
+.il{font-weight:700;font-size:clamp(44px,9vw,120px);letter-spacing:.18em;line-height:1;display:block}.il.sm{font-size:15px;letter-spacing:.06em;font-weight:500;color:var(--mu)}
+.ib{display:block;width:160px;height:2px;background:var(--amb);transform-origin:0 50%;transform:scaleX(0)}
+.mq{background:var(--amb);color:#1a1206;padding:16px 0;font-weight:700;font-size:clamp(22px,3vw,38px)}
+.mq-t span{padding:0 28px}.mq-t i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#1a1206;align-self:center}
+.fact b{font-size:clamp(26px,2.6vw,36px);color:var(--amb);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.fx-prog{background:var(--amb)}.bag{transform-style:preserve-3d}
+body{overflow-x:clip}.hero{overflow:clip}
 </style>
 </head>
 <body>
+<div class="intro" id="intro"><div class="iw"><span class="il">QAHUA</span><span class="il sm">кофе бар · қуыру шеберханасы</span><i class="ib"></i></div></div>
 <div class="demo">Демо-сайт · QAHUA бренді ойдан шығарылған · фотолар Unsplash-тен · жасаған <a href="../uslugi/">Nurbol Dev</a></div>
 <header><div class="wrap hd">
  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="10" ry="14" fill="#e3a64b" transform="rotate(28 16 16)"/><path d="M11 6c6 5 4 15 10 20" stroke="#13322a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>QAHUA</a>
@@ -142,31 +153,32 @@ body.open .scrim{opacity:1;pointer-events:auto}
   <div class="open" id="open"><i></i><span>Жұмыс уақыты 8:00–22:00</span></div>
   <h1 id="h1">Тараздағы өзіміз қуырған кофе</h1>
   <p class="lead">Кофе бар және қуыру шеберханасы. Мұнда отырып ішесіз, үйге жаңа дән аласыз немесе кеңсеңізге кофе тапсырыс бересіз.</p>
-  <div class="cta"><a class="btn" href="#menu" data-spring>Мәзірді көру</a><a class="btn g" href="#book" data-spring>Үстел брондау</a></div>
+  <div class="cta"><a class="btn" href="#menu" data-mag data-cursor="Мәзір"><span class="shimmer">Мәзірді көру</span></a><a class="btn g" href="#book" data-mag>Үстел брондау</a></div>
  </div>
  <div class="pics"><div class="p1"><img id="i1" alt="Кесеге кофе құйылып жатыр" fetchpriority="high"></div><div class="p2"><img id="i2" alt="Қуырылған кофе дәндері"></div></div>
 </div></section>
-<div class="facts"><div class="wrap">
- <div class="fact"><b>Сейсенбі мен жұма</b><span>дән қуыратын күндер</span></div>
- <div class="fact"><b>8:00–22:00</b><span>күн сайын</span></div>
- <div class="fact"><b>3 елдің дәні</b><span>Эфиопия, Колумбия, Кения</span></div>
- <div class="fact"><b>Wi-Fi және розетка</b><span>жұмыс істеуге ыңғайлы</span></div>
+<div class="mq" data-marquee><div class="mq-t"><span>Эфиопия</span><i></i><span>Колумбия</span><i></i><span>Кения</span><i></i><span>Эспрессо</span><i></i><span>V60</span><i></i><span>Колд брю</span><i></i><span>Бауырсақ</span><i></i></div></div>
+<div class="facts"><div class="wrap" data-rv="kids">
+ <div class="fact"><b data-count="12" data-suf=" мин"></b><span>бір партияны қуыру</span></div>
+ <div class="fact"><b data-count="210" data-suf="°C"></b><span>барабан температурасы</span></div>
+ <div class="fact"><b data-count="3"></b><span>елдің дәні: Эфиопия, Колумбия, Кения</span></div>
+ <div class="fact"><b>8:00–22:00</b><span>күн сайын, Wi-Fi және розетка бар</span></div>
 </div></div>
 
 <section class="sec" id="menu"><div class="wrap">
- <div class="sh"><h2>Мәзір</h2><div class="tabs" id="tabs" role="tablist"><span class="pill" id="pill"></span></div></div>
+ <div class="sh"><h2 data-split>Мәзір</h2><div class="tabs" id="tabs" role="tablist"><span class="pill" id="pill"></span></div></div>
  <div class="menu" id="list"></div>
 </div></section>
 
 <section class="sec light" id="shop"><div class="wrap">
- <div class="sh"><h2>Үйге дән</h2><p>Салмағын және ұнтақтауын таңдаңыз. Дән қуырылғаннан кейін 3 күн ішінде жөнелтіледі.</p></div>
+ <div class="sh"><h2 data-split>Үйге дән</h2><p>Салмағын және ұнтақтауын таңдаңыз. Дән қуырылғаннан кейін 3 күн ішінде жөнелтіледі.</p></div>
  <div class="shop" id="shopList"></div>
 </div></section>
 
 <section class="sec" id="process"><div class="wrap proc">
- <div class="ph"><img id="i3" loading="lazy" alt="Қуырылған дәнді қасықпен араластыру"></div>
- <div><h2>Дәннен кесеге дейін</h2>
-  <div class="steps">
+ <div class="ph" data-img><img id="i3" loading="lazy" alt="Қуырылған дәнді қасықпен араластыру"></div>
+ <div><h2 data-split>Дәннен кесеге дейін</h2>
+  <div class="steps" data-rv="kids">
    <div class="step"><i>01</i><div><b>Дәнді таңдаймыз</b><p>Эфиопия, Колумбия және Кенияның жасыл дәнін аз партиямен аламыз.</p></div></div>
    <div class="step"><i>02</i><div><b>Шеберханада қуырамыз</b><p>Әр сорттың өз профилі бар: ашық, орташа немесе эспрессоға арналған.</p></div></div>
    <div class="step"><i>03</i><div><b>Тынықтырамыз</b><p>Қуырылған дән 3–5 күн демалады, сонда дәмі толық ашылады.</p></div></div>
@@ -176,32 +188,32 @@ body.open .scrim{opacity:1;pointer-events:auto}
 </div></section>
 
 <section class="sec light" id="book"><div class="wrap book">
- <div><h2>Үстел брондау</h2><p class="mu" style="margin-top:16px;max-width:38ch">Күнін, уақытын және адам санын таңдаңыз. Брондау WhatsApp арқылы расталады.</p></div>
+ <div><h2 data-split>Үстел брондау</h2><p class="mu" style="margin-top:16px;max-width:38ch">Күнін, уақытын және адам санын таңдаңыз. Брондау WhatsApp арқылы расталады.</p></div>
  <form class="form" id="form" novalidate>
   <div class="f"><label for="bd">Күні</label><input id="bd" type="date" required></div>
   <div class="f"><label>Адам саны</label><div class="step2"><button type="button" id="gm" aria-label="Азайту">−</button><output id="gn">2</output><button type="button" id="gp" aria-label="Көбейту">+</button></div></div>
   <div class="f full"><label>Уақыты</label><div class="slots" id="slots"></div><span class="e" id="se"></span></div>
   <div class="f"><label for="nm">Атыңыз</label><input id="nm" autocomplete="name" placeholder="Мысалы, Айгерім" required><span class="e"></span></div>
   <div class="f"><label for="ph">Телефон</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" required><span class="e"></span></div>
-  <button class="btn d" type="submit" data-spring>Брондауды жіберу</button>
+  <button class="btn d" type="submit" data-mag>Брондауды жіберу</button>
   <small>Бариста 15 минут ішінде жауап береді</small>
  </form>
 </div></section>
 
 <section class="sec" id="corp"><div class="wrap"><div class="corp">
- <div class="t"><h2>Кеңсеңізге кофе</h2>
+ <div class="t"><h2 data-split>Кеңсеңізге кофе</h2>
   <ul>
    <li><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Кеңсе кофемашинасына ай сайын дән жеткіземіз</li>
    <li><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Іс-шараға кофе-брейк және бариста</li>
    <li><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Серіктестерге сыйлық қаптама</li>
   </ul>
-  <a class="btn" id="waCorp" target="_blank" rel="noopener" data-spring>Ұсыныс сұрау</a></div>
- <div class="ph"><img id="i4" loading="lazy" alt="Эспрессо машинасы"></div>
+  <a class="btn" id="waCorp" target="_blank" rel="noopener" data-mag>Ұсыныс сұрау</a></div>
+ <div class="ph" data-img><img id="i4" loading="lazy" alt="Эспрессо машинасы"></div>
 </div></div></section>
 
 <section class="sec" id="faq" style="padding-top:0"><div class="wrap two">
- <h2>Сұрақтар</h2>
- <div class="faq">
+ <h2 data-split>Сұрақтар</h2>
+ <div class="faq" data-rv="kids">
   <details open><summary>Дәнді басқа қалаға жібересіз бе?</summary><p>Иә, Қазақстан бойынша жөнелтеміз. Мерзімі мен бағасын тапсырыс кезінде айтамыз.</p></details>
   <details><summary>Қай ұнтақтауды таңдаймын?</summary><p>Кофемашинаға — эспрессо, V60 мен кемексқа — фильтр. Кофе тартқышыңыз болса, дән күйінде алыңыз.</p></details>
   <details><summary>Сүтсіз немесе өсімдік сүтімен бола ма?</summary><p>Иә, сұлы және бадам сүті бар. Тапсырыс бергенде айтыңыз.</p></details>
@@ -210,8 +222,8 @@ body.open .scrim{opacity:1;pointer-events:auto}
 </div></section>
 
 <section class="sec visit" id="visit" style="padding-top:0"><div class="wrap">
- <h2>Кофеге келіңіз</h2>
- <dl><div><dt>Мекенжай</dt><dd>Тараз, Төле би даңғылы (демо)</dd></div><div><dt>Жұмыс уақыты</dt><dd>Күн сайын 8:00–22:00</dd></div><div><dt>Қуыру күндері</dt><dd>Сейсенбі, жұма</dd></div><div><dt>Байланыс</dt><dd>WhatsApp арқылы</dd></div></dl>
+ <h2 data-split>Кофеге келіңіз</h2>
+ <dl data-rv="kids"><div><dt>Мекенжай</dt><dd>Тараз, Төле би даңғылы (демо)</dd></div><div><dt>Жұмыс уақыты</dt><dd>Күн сайын 8:00–22:00</dd></div><div><dt>Қуыру күндері</dt><dd>Сейсенбі, жұма</dd></div><div><dt>Байланыс</dt><dd>WhatsApp арқылы</dd></div></dl>
 </div></section>
 </main>
 <footer><div class="wrap ft"><span>QAHUA — демо-бренд · сайтты Nurbol Dev жасады · Anime.js, Motion</span><a href="https://wa.me/77066979772?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D0%9C%D0%B0%D2%93%D0%B0%D0%BD%20%D0%BE%D1%81%D1%8B%D0%BD%D0%B4%D0%B0%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA" target="_blank" rel="noopener" style="color:var(--amb);font-weight:600">Осындай сайт керек</a></div></footer>

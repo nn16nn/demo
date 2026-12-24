@@ -55,9 +55,15 @@ footer{padding:40px 0 60px;color:var(--mu);font-size:14px;border-top:1px solid v
 .ch h1,.ch h2{font-size:34px}.ch p{font-size:15px;margin:10px 0 16px}.meter b{font-size:24px}
 .prog{right:12px;top:110px;transform:none}.prog button span{display:none}.hint{display:none}.wrap{padding:0 20px}.sec{padding:72px 0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.intro{position:fixed;inset:0;z-index:300;background:#0a1b16;display:grid;place-items:center}
+.iw{display:grid;justify-items:center;gap:10px;overflow:hidden}
+.il{font-weight:700;font-size:clamp(44px,9vw,120px);letter-spacing:.18em;line-height:1;display:block}.il.sm{font-size:15px;letter-spacing:.06em;font-weight:500;color:var(--mu)}
+.ib{display:block;width:160px;height:2px;background:var(--amb);transform-origin:0 50%;transform:scaleX(0)}
+.fx-prog{background:var(--amb)}.card{position:relative;transform-style:preserve-3d}
 </style>
 </head>
 <body>
+<div class="intro" id="intro"><div class="iw"><span class="il">QAHUA</span><span class="il sm">дәннен кесеге дейін</span><i class="ib"></i></div></div>
 <div class="demo">Демо-сайт · QAHUA бренді ойдан шығарылған · жасаған <a href="../uslugi/">Nurbol Dev</a></div>
 <header><div class="hd">
  <a class="logo" href="#story"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="10" ry="14" fill="#e3a64b" transform="rotate(28 16 16)"/><path d="M11 6c6 5 4 15 10 20" stroke="#0f2620" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>QAHUA</a>
@@ -68,7 +74,7 @@ footer{padding:40px 0 60px;color:var(--mu);font-size:14px;border-top:1px solid v
  <canvas id="gl" aria-label="Кофе дәнінің 3D жолы: шикі дән, қуыру, кесе"></canvas>
  <div class="ch" data-c="0"><div class="k">01 · Шикі дән</div><h1>Әр кесе жасыл дәннен басталады</h1><p>Эфиопия тауларынан келген шикі дән. Әзірге иісі шөпке ұқсайды — дәмі әлі ашылмаған.</p><div class="meter"><div><b>1 900 м</b><span>өскен биіктігі</span></div><div><b>Гуджи</b><span>аймақ</span></div></div></div>
  <div class="ch" data-c="1"><div class="k">02 · Қуыру</div><h2>12 минут от — және дәм ашылады</h2><p>Барабан айналады, дән жасылдан қоңырға ауысады. Қант карамельге айналып, жасмин мен шабдалы иісі шығады.</p><div class="meter"><div><b id="temp">20°C</b><span>барабан температурасы</span></div><div><b id="time">0:00</b><span>қуыру уақыты</span></div></div></div>
- <div class="ch" data-c="2"><div class="k">03 · Кесе</div><h2>Ал енді — сіздің кесеңізде</h2><p>Тынықтырылған дән эспрессоға тартылады. Келіп дәмін татыңыз немесе дәнді үйге алыңыз.</p><a class="btn" href="#shop" data-spring>Дәнді таңдау</a></div>
+ <div class="ch" data-c="2"><div class="k">03 · Кесе</div><h2>Ал енді — сіздің кесеңізде</h2><p>Тынықтырылған дән эспрессоға тартылады. Келіп дәмін татыңыз немесе дәнді үйге алыңыз.</p><a class="btn" href="#shop" data-spring data-cursor="Дүкен"><span class="shimmer">Дәнді таңдау</span></a></div>
  <nav class="prog" aria-label="Оқиға бөлімдері"><button data-g="0"><span>Шикі дән</span><i></i></button><button data-g="1"><span>Қуыру</span><i></i></button><button data-g="2"><span>Кесе</span><i></i></button></nav>
  <div class="hint" id="hint"><i></i>Төмен айналдырыңыз</div>
  <div id="load">QAHUA</div>
