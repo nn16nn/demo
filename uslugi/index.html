@@ -83,6 +83,11 @@ h2{font-size:clamp(30px,5vw,58px);font-weight:700}
 .svc ul{list-style:none;display:grid;gap:5px;font-size:14.5px;color:#cfd5dc}
 .svc li{display:flex;gap:8px}.svc li i{color:var(--a);margin-top:3px}
 .svc .row{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.ny{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(200,245,96,.08);box-shadow:inset 0 0 0 1px rgba(200,245,96,.35);font-size:14px;color:var(--ink)}
+.ny .nyb{background:var(--a);color:#0e1116;font-weight:800;padding:5px 12px;border-radius:999px;font-size:13px}
+.ny b{font-variant-numeric:tabular-nums;color:var(--a);font-weight:700}
+.price s.old{display:block;font-size:13px;font-weight:600;color:var(--mut);text-decoration-thickness:1.5px}
+.price .off{display:inline-block;margin-left:8px;vertical-align:3px;font-size:12px;font-weight:800;color:#0e1116;background:var(--a);padding:2px 8px;border-radius:999px}
 .price{font-family:Manrope;font-weight:800;letter-spacing:-.02em;font-size:20px;white-space:nowrap}
 .term{color:var(--mut);font-size:13px}
 .ex{font-size:14px;color:var(--a);white-space:nowrap}.ex:hover{text-decoration:underline}
@@ -129,6 +134,7 @@ footer .brand{color:var(--ink);font-size:14px}footer .brand img{width:30px;heigh
   <div class="gridbg"></div><div class="glow"></div>
   <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="w" style="width:100%">
+    <a class="ny" id="ny" href="#services" hidden><span class="nyb">Новогодние цены</span><span>до −33% на сайты, QR-меню и ботов до 15 января</span><b id="nyt"></b></a>
     <h1 data-split>Сайты, которые <em>приводят клиентов</em></h1>
     <p class="lead">Сайты, QR-меню и боты для бизнеса в Казахстане. Покажу бесплатное демо под ваш бизнес за 1 день, платите, только если понравится.</p>
     <div class="ctas"><a class="btn a" href="#services">Выбрать услугу</a><a class="btn o" href="#works">Смотреть работы</a></div>
@@ -210,8 +216,11 @@ const S=[
  ['pwa','ph-device-mobile','PWA-приложение','Приложение, которое ставится на телефон с сайта, без Play Market.',['Иконка на экране телефона','Работает быстро, даже офлайн','Уведомления'],'от 150 000 ₸','от 2 недель',''],
  ['tgbot','ph-telegram-logo','Telegram-бот','Запись и заказы прямо в Telegram, заявки приходят вам.',['Меню кнопками','Заявки вам в личку','Рассылки клиентам'],'от 40 000 ₸','от 3 дней',''],
  ['support','ph-lifebuoy','Обслуживание','Обновляю цены, фото, акции, слежу за хостингом и работой сайта.',['Правки в течение дня','Хостинг и домен','Всё работает без вашего участия'],'10 000 ₸/мес','ежемесячно','']];
+const NY_END=new Date('2027-01-15T23:59:59+05:00'),NY_ON=Date.now()<NY_END;
+const NY={start:'49 000 ₸',biz:'100 000 ₸',premium:'250 000 ₸',qr:'25 000 ₸',pwa:'от 100 000 ₸',tgbot:'от 30 000 ₸'};
+const num=s=>+s.replace(/\D/g,'');const cur=s=>NY_ON&&NY[s[0]]?NY[s[0]]:s[5];
 const grid=document.getElementById('grid'),sel=new Set();
-grid.innerHTML=S.map(([id,ic,t,d,li,p,term,ex,pop])=>`<div class="svc${pop?' pop':''}" role="checkbox" aria-checked="false" tabindex="0" data-id="${id}"><div class="top"><span class="ic"><i class="ph ${ic}"></i></span><span class="ck"><i class="ph-bold ph-check"></i></span></div><h3>${t}</h3><p>${d}</p><ul>${li.map(x=>`<li><i class="ph ph-check"></i>${x}</li>`).join('')}</ul><div class="row"><div><div class="price">${p}</div><div class="term">${term}</div></div>${ex?`<a class="ex" href="${SITE+ex}" target="_blank" rel="noopener">Пример →</a>`:''}</div></div>`).join('');
+grid.innerHTML=S.map(([id,ic,t,d,li,p,term,ex,pop])=>`<div class="svc${pop?' pop':''}" role="checkbox" aria-checked="false" tabindex="0" data-id="${id}"><div class="top"><span class="ic"><i class="ph ${ic}"></i></span><span class="ck"><i class="ph-bold ph-check"></i></span></div><h3>${t}</h3><p>${d}</p><ul>${li.map(x=>`<li><i class="ph ph-check"></i>${x}</li>`).join('')}</ul><div class="row"><div><div class="price">${NY_ON&&NY[id]?`<s class="old">${p}</s>${NY[id]}<span class="off">−${Math.round((1-num(NY[id])/num(p))*100)}%</span>`:p}</div><div class="term">${term}</div></div>${ex?`<a class="ex" href="${SITE+ex}" target="_blank" rel="noopener">Пример →</a>`:''}</div></div>`).join('');
 const toggle=el=>{const id=el.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);el.classList.toggle('on',sel.has(id));el.setAttribute('aria-checked',sel.has(id));upd()};
 grid.onclick=e=>{if(e.target.closest('.ex'))return;const c=e.target.closest('.svc');if(c)toggle(c)};
 grid.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&e.target.classList.contains('svc')){e.preventDefault();toggle(e.target)}};
@@ -220,7 +229,7 @@ one(document.getElementById('biz'),['Кафе / ресторан','Салон к
 one(document.getElementById('when'),['Срочно','На этой неделе','В этом месяце','Пока узнаю цену']);
 const pick=id=>document.querySelector('#'+id+' .chip.on')?.textContent||'';
 function upd(){const n=[...sel].map(id=>S.find(s=>s[0]===id)[2]);document.getElementById('sel').innerHTML=n.length?`Выбрано: <b>${n.join(', ')}</b>`:'Отметьте услугу выше'}
-function msg(){const n=[...sel].map(id=>{const s=S.find(x=>x[0]===id);return `• ${s[2]} (${s[5]})`});
+function msg(){const n=[...sel].map(id=>{const s=S.find(x=>x[0]===id);return `• ${s[2]} (${cur(s)})`});
  const L=['Здравствуйте, Нурбол! Хочу заказать:',...(n.length?n:['• Пока не решил, нужна консультация'])];
  const b=pick('biz'),w=pick('when'),nm=document.getElementById('nm').value.trim(),tx=document.getElementById('tx').value.trim();
  if(b)L.push('Сфера: '+b);if(w)L.push('Когда: '+w);if(nm)L.push('Я: '+nm);if(tx)L.push('Важно: '+tx);return L.join('\n')}
@@ -340,6 +349,14 @@ document.getElementById('tg').onclick=()=>{const t=msg();try{navigator.clipboard
     ST.refresh();
   }
 })();
+</script>
+<script>
+(function(){var end=new Date('2027-01-15T23:59:59+05:00'),el=document.getElementById('ny'),t=document.getElementById('nyt');
+if(Date.now()>=end)return;el.hidden=false;
+function p(n){return String(n).padStart(2,'0')}
+function tick(){var s=Math.max(0,Math.floor((end-Date.now())/1000));if(!s){location.reload();return}
+var d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);t.textContent='осталось '+d+' дн '+p(hh)+':'+p(m)+':'+p(s%60);}
+tick();setInterval(tick,1000);})();
 </script>
 </body>
 </html>
