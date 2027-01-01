@@ -101,7 +101,7 @@ const rib = new THREE.Group(); bq.add(rib);
 rib.add(new THREE.Mesh(new THREE.TorusGeometry(.2, .035, 10, 40), ribMat)); rib.children[0].rotation.x = Math.PI / 2;
 [-1, 1].forEach(sd => { const b = new THREE.Mesh(new THREE.TorusGeometry(.12, .03, 8, 24), ribMat); b.scale.set(1.5, .8, 1); b.position.set(sd * .2, .02, .2); b.rotation.z = sd * .4; rib.add(b);
   const tail = new THREE.Mesh(new THREE.BoxGeometry(.07, .5, .012), ribMat); tail.position.set(sd * .1, -.28, .22); tail.rotation.z = sd * .25; rib.add(tail); });
-const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.4, 48), new THREE.MeshBasicMaterial({ color: 0x2a0f1f, transparent: true, opacity: .06, depthWrite: false }));
+const shadow = new THREE.Mesh(new THREE.CircleGeometry(.85, 48), new THREE.MeshBasicMaterial({ color: 0x2a0f1f, transparent: true, opacity: .06, depthWrite: false }));
 shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.8; bq.add(shadow);
 
 /* ---------- falling petals ---------- */
@@ -189,7 +189,7 @@ function frame(t) {
   shadow.scale.setScalar(.35 + wr * .3);
   // pose
   if (!dragging) { vel *= .94; spin += vel; }
-  const asp = Math.min(1, camera.aspect / 1.6), baseX = mobile ? 0 : (i === 0 ? 1.75 : 1.5) * (.75 + .25 * asp), baseY = mobile ? (i === 0 ? 1.3 : i === 4 ? 2.05 : 1.35) : .05;
+  const asp = Math.min(1, camera.aspect / 1.6), baseX = mobile ? 0 : (i === 0 ? 2.15 : 1.7) * (.8 + .2 * asp), baseY = mobile ? (i === 0 ? 1.3 : i === 4 ? 2.05 : 1.35) : .05;
   bq.position.x += (baseX - bq.position.x) * Math.min(1, dt * 3); bq.position.y += (baseY - bq.position.y) * Math.min(1, dt * 3);
   bq.rotation.y = tt * .22 + p * Math.PI * 1.5 + mx * .5 + spin;
   bq.rotation.x = .18 + my * .12 + Math.sin(tt * .8) * .03;
