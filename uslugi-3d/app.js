@@ -85,8 +85,8 @@ const ext = (shape, depth, bev) => { const g = new THREE.ExtrudeGeometry(shape, 
 const tileMat = new THREE.MeshPhysicalMaterial({ color: 0xc8f560, roughness: .28, clearcoat: 1, clearcoatRoughness: .15, emissive: 0xc8f560, emissiveIntensity: .06 });
 const barMat = new THREE.MeshPhysicalMaterial({ color: 0x12161c, roughness: .18, metalness: .35, clearcoat: 1, clearcoatRoughness: .08, emissive: 0xc8f560, emissiveIntensity: 0 });
 const tile = new THREE.Mesh(ext(rounded(2.1, 2.1, .5), .26, .07), tileMat);
-const barG = ext(rounded(.34, 1.2, .17), .22, .05);
-const leanG = barG.clone(); leanG.applyMatrix4(new THREE.Matrix4().set(1, -Math.tan(.24), 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1));
+const barG = ext(rounded(.17, .88, .035), .2, .022);
+const leanG = barG.clone(); leanG.applyMatrix4(new THREE.Matrix4().set(1, -Math.tan(.1605), 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1));
 const bars = [new THREE.Mesh(barG, barMat), new THREE.Mesh(leanG, barMat), new THREE.Mesh(barG, barMat)];
 const rig = new THREE.Group(); scene.add(rig); rig.add(tile, ...bars);
 // lime dust + dotted floor
@@ -102,12 +102,12 @@ floor.position.y = -2.3; scene.add(floor);
 const P = (x, y, z, rx = 0, ry = 0, rz = 0, s = 1, sy = s, sz = s) => ({ p: new THREE.Vector3(x, y, z), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), s: new THREE.Vector3(s, sy, sz) });
 const logo = (ry, sc = 1, ox = 0, oy = 0, oz = 0) => { const e = new THREE.Euler(.12, ry, 0), q = new THREE.Quaternion().setFromEuler(e), o = new THREE.Vector3(ox, oy, oz);
   const at = v => v.applyQuaternion(q).multiplyScalar(sc).add(o);
-  return [{ p: o.clone(), q: q.clone(), s: new THREE.Vector3(sc, sc, sc) }, ...[-.5, -.02, .5].map(x => ({ p: at(new THREE.Vector3(x, 0, .26)), q: q.clone(), s: new THREE.Vector3(sc, sc, sc) }))]; };
+  return [{ p: o.clone(), q: q.clone(), s: new THREE.Vector3(sc, sc, sc) }, ...[-.357, 0, .35].map(x => ({ p: at(new THREE.Vector3(x, 0, .26)), q: q.clone(), s: new THREE.Vector3(sc, sc, sc) }))]; };
 const mkST = m => [
   logo(-.5, 1),
-  [P(0, 0, 0, 0, 0, 0, .001), P(-1.5, .55, -.6, .2, 0, .5, 1.5), P(.05, -.15, .5, -.1, 0, -.35, 1.6), P(1.55, .45, -.5, .1, 0, .3, 1.5)],
-  [P(0, -1.12, 0, -Math.PI / 2, 0, 0, .95), P(-.62, -1.1 + .42, 0, 0, -.5, 0, 1, .7, 1), P(0, -1.1 + .66, .0, 0, -.5, 0, 1, 1.1, 1), P(.62, -1.1 + 1.02, 0, 0, -.5, 0, 1, 1.7, 1)],
-  [P(0, -1.6, 0, -Math.PI / 2, 0, 0, .001), P(-.75, -.75, 0, .1, -.4, Math.PI / 2, 1.2), P(0, -.05, 0, .1, -.4, Math.PI / 2, 1.2), P(.75, .65, 0, .1, -.4, Math.PI / 2, 1.2)],
+  [P(0, 0, 0, 0, 0, 0, .001), P(-1.5, .55, -.6, .2, 0, .5, 2), P(.05, -.15, .5, -.1, 0, -.35, 2.1), P(1.55, .45, -.5, .1, 0, .3, 2)],
+  [P(0, -1.12, 0, -Math.PI / 2, 0, 0, .95), P(-.62, -1.1 + .42, 0, 0, -.5, 0, 1.6, .95, 1.6), P(0, -1.1 + .66, .0, 0, -.5, 0, 1.6, 1.5, 1.6), P(.62, -1.1 + 1.02, 0, 0, -.5, 0, 1.6, 2.3, 1.6)],
+  [P(0, -1.6, 0, -Math.PI / 2, 0, 0, .001), P(-.75, -.75, 0, .1, -.4, Math.PI / 2, 1.6), P(0, -.05, 0, .1, -.4, Math.PI / 2, 1.6), P(.75, .65, 0, .1, -.4, Math.PI / 2, 1.6)],
   m ? logo(.55, .7, 0, -.2, -1.5) : logo(.55, .6, .95, -1.75, -1),
   m ? logo(0, .001) : logo(0, .45, -2.25, 2.35, -1)
 ];
@@ -156,8 +156,9 @@ document.addEventListener('visibilitychange', () => { run = !document.hidden; })
 window.__c = { frame, stop() { run = false; } };
 
 /* ================= preloader -> intro ================= */
-const pre = $('#pre'), pb = $$('#pre .mk i'), pn = $('#pnum');
-function setP(v) { pn.textContent = String(Math.round(v)).padStart(3, '0'); pb.forEach((b, i) => b.style.setProperty('--p', Math.max(0, Math.min(100, (v - i * 25) / 50 * 100)) + '%')); }
+const pre = $('#pre'), pb = $$('#pre .mk .br'), pn = $('#pnum'), mk = $('#pre .mk');
+function setP(v) { pn.textContent = String(Math.round(v)).padStart(3, '0'); mk.style.setProperty('--ts', v > 2 ? 1 : .6); mk.style.setProperty('--to', v > 2 ? 1 : 0);
+  pb.forEach((b, i) => b.style.setProperty('--p', Math.max(0, Math.min(1, (v - 10 - i * 22) / 45)))); }
 const go = () => {
   pre.classList.add('out'); started = true; document.body.classList.remove('lock');
   if (reduce) { $$('.rv').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); return; }
