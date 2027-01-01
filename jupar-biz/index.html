@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JUPAR — гүл дүкені, Тараз · бизнес демо-сайт · Nurbol Dev</title>
+<meta name="description" content="JUPAR гүл дүкенінің бизнес демо-сайты: себет, жеткізу уақытын таңдау, гүл жазылымы, корпоративтік тапсырыс, WhatsApp арқылы рәсімдеу. Бренд ойдан шығарылған, Nurbol Dev жасаған.">
+<meta name="theme-color" content="#ff2d78">
+<link rel="stylesheet" href="ff.css">
+<style>
+:root{--bg:#fff5ef;--card:#fff;--ink:#2a0f1f;--mu:#7a5a68;--pink:#ff2d78;--pink-d:#e0145f;--blush:#ffe1ec;--sun:#ffd23f;--leaf:#0d8a5c;--mint:#d6f5e6;--lilac:#c9a4ff;--lil2:#efe4ff;--coral:#ff6a3d;--line:rgba(42,15,31,.1);--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}body{overflow-x:clip;background:var(--bg);color:var(--ink);font:400 16px/1.6 O,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--pink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.intro{position:fixed;inset:0;z-index:300;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.iw{display:grid;justify-items:center;gap:10px;overflow:hidden}.il{display:block;font-weight:700;font-size:clamp(56px,11vw,150px);letter-spacing:.12em;line-height:1}.il.sm{font-size:15px;font-weight:500;opacity:.85}
+.ib{display:block;width:150px;height:3px;background:var(--pink);transform-origin:0 50%;transform:scaleX(0)}
+.demo{background:var(--ink);color:#f0d9e3;font-size:12.5px;text-align:center;padding:7px 16px}.demo a{color:#fff;text-decoration:underline}
+header{position:sticky;top:0;z-index:40;background:rgba(255,245,239,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.12em}.logo svg{width:38px;height:38px}
+nav{display:flex;gap:26px;font-size:15px;color:var(--mu)}nav a:hover{color:var(--pink)}
+.hr{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;background:var(--pink);color:#fff;font-weight:600;font-size:15.5px;white-space:nowrap;will-change:transform}
+.btn svg{width:20px;height:20px}.btn:hover{background:var(--pink-d)}
+.btn.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.o:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.y{background:var(--sun);color:var(--ink)}.btn.y:hover{background:#ffc400}
+.btn.k{background:var(--ink)}.btn.k:hover{background:#4a1d36}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.cartb{position:relative;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}.cartb svg{width:22px;height:22px}
+.cartb .n{position:absolute;right:-4px;top:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--pink);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px;border:2px solid var(--bg)}
+.cartb .n:empty{display:none}
+.hd .btn{height:46px;padding:0 20px;font-size:14.5px}
+/* hero bento */
+.hero{padding:40px 0 70px}
+.hb{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:300px 300px;gap:16px}
+.hx{grid-row:1/3;background:var(--pink);color:#fff;border-radius:32px;padding:44px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.hx h1{font-weight:700;font-size:clamp(38px,3.5vw,56px);line-height:1;letter-spacing:-.035em}
+.hx h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.hx p{color:#ffe1ec;font-size:17.5px;max-width:36ch;margin:22px 0 30px}
+.hx .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hx .btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.hx .deco{position:absolute;right:-70px;bottom:-70px;width:200px;opacity:.9;pointer-events:none}.hx>*{position:relative;z-index:1}
+.tile{border-radius:32px;overflow:hidden;position:relative;background:var(--blush)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile .lb{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
+.tile .lb i{width:10px;height:10px;border-radius:50%}
+.t3{grid-column:3;grid-row:1/3}
+.slots{background:var(--ink);color:#fff;border-radius:32px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.slots h3{font-size:18px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.slots h3 small{color:var(--sun);font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.slots h3 small i{width:8px;height:8px;border-radius:50%;background:var(--sun);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.sl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sl span{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 0;text-align:center;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.sl span.off{opacity:.3;text-decoration:line-through}
+.sl span.on{background:var(--sun);color:var(--ink)}
+.slots p{color:#d8bccb;font-size:13.5px}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.fc{border-radius:24px;padding:24px 26px}
+.fc:nth-child(1){background:var(--sun)}.fc:nth-child(2){background:var(--mint)}.fc:nth-child(3){background:var(--lil2)}.fc:nth-child(4){background:var(--blush)}
+.fc b{display:block;font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}.fc span{color:var(--mu);font-size:15px}
+/* sections */
+section{padding:100px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:36px;flex-wrap:wrap}
+.eyb{font-size:14px;font-weight:600;color:var(--pink);margin-bottom:12px}
+h2{font-weight:700;font-size:clamp(34px,4.2vw,58px);line-height:1.04;letter-spacing:-.03em;max-width:18ch}
+.sub{color:var(--mu);font-size:17px;max-width:46ch}
+.bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;background:#fff;padding:6px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.tab{height:40px;padding:0 16px;border-radius:999px;font-weight:500;font-size:14.5px;position:relative;z-index:1;transition:color .3s}
+.tab[aria-pressed=true]{color:#fff}
+.pill{position:absolute;top:6px;height:40px;border-radius:999px;background:var(--ink);z-index:0}
+.sort{height:52px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:#fff;padding:0 18px;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.bq{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.bq .ph{position:relative;aspect-ratio:1/1.1;overflow:hidden;background:var(--blush)}
+.bq .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.bq:hover .ph img{transform:scale(1.07)}
+.tag{position:absolute;left:12px;top:12px;background:var(--sun);font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px}
+.bq .bd{padding:16px 18px 18px;display:grid;gap:3px;flex:1}
+.bq b{font-size:17.5px}.bq p{color:var(--mu);font-size:14px;line-height:1.45}
+.bq .rw{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.pr{font-weight:700;font-size:19px}
+.add{width:44px;height:44px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center}.add svg{width:20px;height:20px}
+.add:hover{background:var(--ink)}
+.fly{position:fixed;z-index:90;width:26px;height:26px;border-radius:50%;background:var(--pink);pointer-events:none;display:grid;place-items:center;color:#fff}.fly svg{width:16px;height:16px}
+/* occasions */
+.occ{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.oc{border-radius:24px;padding:22px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);transition:transform .3s}
+.oc:hover{transform:translateY(-6px) rotate(-1deg)}
+.oc b{font-size:20px;line-height:1.15}.oc p{font-size:14px;opacity:.8}
+.oc svg{width:44px;height:44px}
+/* subscription */
+.subs{background:var(--ink);color:#fff;border-radius:40px;margin:0 20px;padding:100px 0}
+.subs .eyb{color:var(--sun)}.subs .sub{color:#d8bccb}
+.tog{display:inline-flex;background:rgba(255,255,255,.08);border-radius:999px;padding:5px;position:relative}
+.tog button{height:42px;padding:0 20px;border-radius:999px;font-weight:600;font-size:14.5px;position:relative;z-index:1}
+.tog button[aria-pressed=true]{color:var(--ink)}
+.tog .pill{top:5px;height:42px;background:var(--sun)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.pl{background:rgba(255,255,255,.06);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:14px;position:relative}
+.pl.hot{background:var(--pink)}
+.pl .bdg{position:absolute;right:20px;top:20px;background:var(--sun);color:var(--ink);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.pl b{font-size:22px}.pl .pp{font-size:42px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.pl .pp small{font-size:15px;font-weight:500;opacity:.75}
+.pl ul{list-style:none;display:grid;gap:8px;color:#f0d9e3;font-size:15px;flex:1}.pl li{display:flex;gap:10px}.pl li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sun);margin-top:9px}
+.pl .btn{background:#fff;color:var(--ink)}.pl .btn:hover{background:var(--sun)}
+/* corporate */
+.corp{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cph{border-radius:32px;overflow:hidden;height:520px;background:var(--blush)}.cph img{width:100%;height:100%;object-fit:cover}
+.form{display:grid;gap:14px;margin-top:26px}
+.fl{display:grid;gap:6px;font-size:14px;font-weight:600}
+.in{height:54px;border-radius:16px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:#fff;padding:0 16px;font-size:16px;font-weight:400}
+textarea.in{height:96px;padding:14px 16px;resize:vertical}
+.in:focus{outline:none;box-shadow:inset 0 0 0 2px var(--pink)}
+.in.bad{box-shadow:inset 0 0 0 2px var(--coral)}
+.err{color:var(--coral);font-size:13px;font-weight:500;min-height:1em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* faq */
+.fq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--pink);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mu);padding:0 0 22px;max-width:60ch}
+footer{padding:30px 0 60px;color:var(--mu);font-size:14px}.ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.ft a{text-decoration:underline}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(42,15,31,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;right:0;top:0;bottom:0;width:min(480px,100%);background:var(--bg);z-index:81;transform:translateX(105%);display:flex;flex-direction:column;box-shadow:-30px 0 60px -30px rgba(42,15,31,.4)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dh b{font-size:20px}.x{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center}.x svg{width:20px;height:20px}
+.stepper{display:flex;gap:6px;padding:14px 24px 0}
+.stepper span{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+.stepper span i{position:absolute;inset:0;background:var(--pink);transform-origin:0 50%;transform:scaleX(0);transition:transform .5s cubic-bezier(.6,0,.2,1)}
+.stepper span.on i{transform:none}
+.db{flex:1;overflow:auto;padding:20px 24px;position:relative}
+.pane{display:none}.pane.on{display:block}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--blush)}
+.it b{display:block;font-size:15.5px}.it small{color:var(--mu)}
+.qty{display:flex;align-items:center;gap:4px}
+.qb{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}.qb svg{width:16px;height:16px}
+.qb:hover{background:var(--blush)}
+.qn{min-width:24px;text-align:center;font-weight:700}
+.empty{text-align:center;padding:60px 10px;color:var(--mu)}.empty svg{width:60px;height:60px;color:var(--pink);margin:0 auto 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.ch{height:42px;padding:0 14px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-size:14.5px;font-weight:500}
+.ch[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.ch[disabled]{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.lbl{font-weight:600;font-size:14.5px;margin-top:6px;display:block}
+.df{padding:18px 24px 24px;border-top:1px solid var(--line);display:grid;gap:12px;background:#fff}
+.ln{display:flex;justify-content:space-between;font-size:15px;color:var(--mu)}.ln.t{color:var(--ink);font-size:20px;font-weight:700}
+.ln .fr{color:var(--leaf);font-weight:600}
+.prog{font-size:13px;color:var(--mu)}.prog i{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.prog i b{display:block;height:100%;background:var(--leaf);transform-origin:0 50%;transition:transform .5s}
+.dfb{display:flex;gap:10px}.dfb .btn{flex:1}
+.sum{background:#fff;border-radius:18px;padding:16px;display:grid;gap:6px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:12px}.sum span{color:var(--mu)}
+.toast{position:fixed;left:50%;bottom:26px;z-index:95;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-weight:600;font-size:14.5px;transform:translate(-50%,300%);display:flex;gap:10px;align-items:center;white-space:nowrap}
+.toast i{width:10px;height:10px;border-radius:50%;background:var(--sun)}
+@media (max-width:1100px){nav{display:none}.hb{grid-template-columns:1fr 1fr;grid-template-rows:auto 260px 260px}.hx{grid-column:1/3;grid-row:auto}.t3{grid-column:auto;grid-row:auto}.grid{grid-template-columns:repeat(3,1fr)}.occ{grid-template-columns:repeat(3,1fr)}.facts{grid-template-columns:1fr 1fr}.fq,.corp{grid-template-columns:1fr}}
+@media (max-width:680px){.wrap{padding:0 16px}.hd .btn{display:none}.hero{padding:20px 0 50px}.hx{padding:30px 24px}.hx h1{font-size:40px}
+  .hb{grid-template-columns:1fr 1fr;grid-template-rows:auto 200px auto;gap:10px}.slots{grid-column:1/3}.t3{display:none}.hb>.tile:not(.t3){grid-column:1/3}
+  .facts{gap:10px}.fc{padding:18px}.fc b{font-size:30px}section{padding:70px 0}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}.bq .bd{padding:12px}.bq b{font-size:15px}.bq p{font-size:12.5px}.pr{font-size:16px}.add{width:38px;height:38px}
+  .occ{grid-template-columns:1fr 1fr}.oc{min-height:170px}.plans{grid-template-columns:1fr}.subs{margin:0 8px;border-radius:28px;padding:70px 0}
+  .tabs{overflow-x:auto;flex-wrap:nowrap;max-width:100%;scrollbar-width:none}.tab{flex:none}.cph{height:320px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><div class="iw"><span class="il">JUPAR</span><span class="ib"></span><span class="il sm">гүл дүкені · Тараз</span></div></div>
+<div class="demo">Демо-сайт · JUPAR бренді ойдан шығарылған · фотолар Unsplash-тен · жасаған <a href="../uslugi/">Nurbol Dev</a></div>
+<header><div class="wrap hd">
+  <a class="logo" href="#"><span id="lg"></span>JUPAR</a>
+  <nav><a href="#cat">Каталог</a><a href="#occ">Себеп бойынша</a><a href="#subs">Жазылым</a><a href="#corp">Кеңселерге</a><a href="#faq">Сұрақтар</a></nav>
+  <div class="hr"><a class="btn o" id="waTop" target="_blank" rel="noopener" data-mag>WhatsApp</a><button class="cartb" id="cartB" aria-label="Себет" data-mag><i id="icb"></i><span class="n" id="cn"></span></button></div>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="hb">
+    <div class="hx">
+      <div><h1 id="h1">Букетті 2 минутта таңдаңыз, қалғанын біз істейміз</h1>
+      <p>Себетке салыңыз, жеткізу уақытын белгілеңіз. Тапсырыс WhatsApp-қа толық мәтінмен түседі, флорист 5 минутта растайды.</p></div>
+      <div class="cta"><a class="btn y" href="#cat" data-mag>Каталогқа өту</a><a class="btn o" href="#subs" data-mag>Гүл жазылымы</a></div>
+      <svg class="deco" viewBox="0 0 200 200" aria-hidden="true" data-float="1.2" data-spin="1"><g fill="#ffd23f">%PET%</g><circle cx="100" cy="100" r="22" fill="#2a0f1f"/></svg>
+    </div>
+    <div class="tile" data-tilt><img id="p1" alt="Пион букеті" fetchpriority="high"><span class="lb"><i style="background:#ffa3c8"></i>Пион маусымы</span></div>
+    <div class="tile t3" data-tilt><img id="p2" alt="Флорист букет ұстап тұр"><span class="lb"><i style="background:#ff2d78"></i>Бүгін жиналады</span></div>
+    <div class="slots"><h3>Бүгінгі жеткізу <small><i></i>тірі кесте</small></h3><div class="sl" id="slots"></div><p>Сары уақытқа әлі үлгересіз. Сызылғандары толып кеткен.</p></div>
+  </div>
+  <div class="facts" id="facts">
+    <div class="fc"><b data-count="90" data-suf=" мин">0</b><span>қала ішінде жеткізу</span></div>
+    <div class="fc"><b data-count="12" data-suf=" сағ">0</b><span>күн сайын 9:00–21:00</span></div>
+    <div class="fc"><b data-count="25000" data-suf=" ₸">0</b><span>осыдан бастап жеткізу тегін</span></div>
+    <div class="fc"><b data-count="5" data-suf=" мин">0</b><span>дайын букеттің фотосы</span></div>
+  </div>
+</div></section>
+
+<section id="cat" style="padding-top:20px"><div class="wrap">
+  <div class="sh"><div><p class="eyb">Каталог</p><h2 data-split>Себетке салып, бір-ақ рет рәсімдеңіз</h2></div><p class="sub">Бірнеше букетті бірге тапсыруға болады, әрқайсысына бөлек мекенжай да жазасыз.</p></div>
+  <div class="bar"><div class="tabs" id="tabs" role="group" aria-label="Санат"><span class="pill" id="pill"></span></div>
+    <select class="sort" id="sort" aria-label="Сұрыптау"><option value="pop">Алдымен танымалдары</option><option value="lo">Арзаннан қымбатқа</option><option value="hi">Қымбаттан арзанға</option></select></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="occ" style="padding-top:20px"><div class="wrap">
+  <div class="sh"><div><p class="eyb">Себеп бойынша</p><h2 data-split>Қандай күнге гүл іздеп жүрсіз?</h2></div></div>
+  <div class="occ" id="occL" data-rv="kids"></div>
+</div></section>
+
+<section class="subs" id="subs"><div class="wrap">
+  <div class="sh"><div><p class="eyb">Гүл жазылымы</p><h2 data-split>Үйде үнемі жаңа гүл тұрсын</h2><p class="sub" style="margin-top:16px">Кесте бойынша әкелеміз, әр жолы жаңа композиция. Кез келген уақытта тоқтатуға болады.</p></div>
+    <div class="tog" id="tog"><span class="pill" id="tpill"></span><button aria-pressed="true" data-f="1">Апта сайын</button><button aria-pressed="false" data-f="2">2 аптада бір</button></div></div>
+  <div class="plans" id="plans"></div>
+</div></section>
+
+<section id="corp"><div class="wrap corp">
+  <div class="cph" data-img><img id="p3" alt="Гүл дүкені сөрелері" loading="lazy"></div>
+  <div><p class="eyb">Кеңселерге</p><h2 data-split>Қызметкерлерге, клиенттерге, ресепшнге</h2>
+    <p class="sub" style="margin-top:16px">8 наурыз бен мерекелерге топтық тапсырыс, ай сайынғы кеңсе гүлдері. Шот-фактура береміз.</p>
+    <form class="form" id="cf" novalidate>
+      <div class="two"><label class="fl">Компания<input class="in" id="fco" autocomplete="organization" placeholder="ЖШС атауы"></label>
+      <label class="fl">Телефон<input class="in" id="fph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label></div>
+      <label class="fl">Не керек?<textarea class="in" id="fmsg" placeholder="Мысалы: 8 наурызға 40 қызғалдақ букеті, 7 наурыз күні"></textarea></label>
+      <span class="err" id="ferr" role="alert"></span>
+      <button class="btn k" data-mag>Ұсыныс алу</button>
+    </form></div>
+</div></section>
+
+<section id="faq" style="padding-top:20px"><div class="wrap fq">
+  <div><p class="eyb">Сұрақтар</p><h2 data-split>Тапсырыс бермес бұрын</h2></div>
+  <div id="faqL"></div>
+</div></section>
+</main>
+<footer><div class="wrap ft"><span>JUPAR — демо-бренд · сайтты Nurbol Dev жасады · Anime.js, Motion</span><a href="../uslugi/">Осындай сайт керек пе?</a></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="dr" id="dr" aria-label="Себет" aria-hidden="true">
+  <div class="dh"><b id="dt">Себет</b><button class="x" id="dx" aria-label="Жабу"></button></div>
+  <div class="stepper" id="stepper"><span class="on"><i></i></span><span><i></i></span><span><i></i></span></div>
+  <div class="db">
+    <div class="pane on" data-p="0"><div id="items"></div></div>
+    <div class="pane" data-p="1">
+      <span class="lbl">Аудан</span><div class="chips" id="zn"></div>
+      <span class="lbl">Күні</span><div class="chips" id="dy"></div>
+      <span class="lbl">Уақыты</span><div class="chips" id="tm"></div>
+      <label class="fl">Мекенжай<input class="in" id="adr" autocomplete="street-address" placeholder="Көше, үй, пәтер"></label>
+      <label class="fl" style="margin-top:12px">Алушының телефоны<input class="in" id="rph" type="tel" inputmode="tel" placeholder="+7 7__ ___ __ __"></label>
+      <label class="fl" style="margin-top:12px">Ашықхаттағы сөз<textarea class="in" id="note" placeholder="Мысалы: Туған күніңмен, анашым!"></textarea></label>
+      <span class="err" id="derr" role="alert"></span>
+    </div>
+    <div class="pane" data-p="2"><div class="sum" id="sumL"></div><p class="prog" style="margin-top:14px">«Жіберу» басылғанда WhatsApp ашылады, тапсырыс мәтіні дайын тұрады.</p></div>
+  </div>
+  <div class="df">
+    <div class="prog" id="fp">Тегін жеткізуге дейін <b id="fpl"></b><i><b id="fpb"></b></i></div>
+    <div class="ln"><span>Букеттер</span><span id="s1">0 ₸</span></div>
+    <div class="ln"><span>Жеткізу</span><span id="s2">—</span></div>
+    <div class="ln t"><span>Барлығы</span><span id="s3">0 ₸</span></div>
+    <div class="dfb"><button class="btn o" id="bk" hidden>Артқа</button><button class="btn" id="nx">Рәсімдеу</button><a class="btn" id="go" hidden target="_blank" rel="noopener">WhatsApp-қа жіберу</a></div>
+  </div>
+</aside>
+<div class="toast" id="toast"><i></i><span id="tt"></span></div>
+<script src="motion.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
